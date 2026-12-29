@@ -1,0 +1,56 @@
+{
+ "count": 40,
+ "direct": 34,
+ "open": [],
+ "close": [
+  [
+   0.979162679311522,
+   "S01"
+  ],
+  [
+   1.1625708569045647,
+   "S06"
+  ],
+  [
+   1.2194888060378788,
+   "S18"
+  ],
+  [
+   1.6637739982827668,
+   "S17"
+  ],
+  [
+   1.6854269975400344,
+   "S04"
+  ],
+  [
+   2.178470989586673,
+   "S27"
+  ],
+  [
+   2.339123976245586,
+   "S13"
+  ],
+  [
+   2.8556979687716826,
+   "S07"
+  ],
+  [
+   2.9009141192176404,
+   "S25"
+  ],
+  [
+   3.0082647042736417,
+   "S19"
+  ]
+ ],
+ "methods": {
+  "axial": 34,
+  "bypass": 1,
+  "under": 1,
+  "one bend": 3,
+  "retarget": 1
+ },
+ "release": false,
+ "limits": "Full gun mesh on unblended straight transfers, constant orientation, exterior to stock and modeled fixture only. No cell floor, mounting table, safety boundaries, reach, cables, tolerance or WPS approval."
+}
