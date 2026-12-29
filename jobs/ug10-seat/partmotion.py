@@ -99,6 +99,33 @@ def run(solids, pv, pt, out, mesh):
     # and stops in place. Run reverse loading along the same paths by symmetry.
     op = {n:obj(g,offsets[n]) for n,g in geom.items()}
     obox = {n:(a+offsets[n],b+offsets[n]) for n,(a,b) in bounds.items()}
+    from scipy.spatial.transform import Rotation
+    turns={}
+    for k in keys:
+        pivot=np.array(solids[k+'_HINGE'].Center().toTuple())
+        pin=k+'_LOCKPIN'
+        pinhits=[]
+        for mm in range(50):
+            pr=obj(geom[pin],np.array([float(mm),0.,0.]))
+            for n,b in op.items():
+                if n not in (pin,k+'_LEFT',k+'_RIGHT',k+'_SLIDE') and hit(pr,b):pinhits.append(n)
+        op.pop(pin);obox.pop(pin)
+        group=[k+'_'+s for s in ('SLIDE','GUIDE','NUT','CLAMP_BODY','JAW')]
+        failures={}
+        for angle in range(91):
+            R=Rotation.from_euler('x',-angle,degrees=True).as_matrix()
+            for name in group:
+                d=pivot-R@pivot+R@offsets[name]
+                pr=fcl.CollisionObject(geom[name],fcl.Transform(R,d))
+                if hit(pr,obj(prod,zero)):failures.setdefault(name+' vs product',angle)
+                for n,b in op.items():
+                    if n in group or (n==k+'_HINGE' and name==k+'_SLIDE'):continue
+                    if hit(pr,b):failures.setdefault(name+' vs '+n,angle)
+                if angle==90:
+                    op[name]=pr
+                    verts=tris[name][0]@R.T+d
+                    obox[name]=(verts.min(0),verts.max(0))
+        turns[k]=dict(pin_hits=sorted(set(pinhits)),turn_contacts=failures)
     frame_min = np.min([a for a,b in obox.values()],axis=0)
     frame_max = np.max([b for a,b in obox.values()],axis=0)
 
@@ -153,11 +180,11 @@ def run(solids, pv, pt, out, mesh):
     for label,pts in candidates.items():
         paths[label]=dict(waypoints_mm=[xyz(p) for p in pts],**path(pts))
     free=[name for name,x in paths.items() if x['clear']]
-    clear=all(v['clear'] for v in actuators.values())
+    clear=all(v['clear'] for v in actuators.values()) and not any(v['pin_hits'] or v['turn_contacts'] for v in turns.values())
     report=dict(units='mm',release=False,verified_for_production=False,
         scope='Closed screw to retracted and reverse; straight unloading/loading candidates; world XYZ',
         source='Part 2 JT triangle mesh; fixture CadQuery solids tessellated at 0.04 mm, 0.1 rad',
-        opening=actuators,opening_clear=clear,rigid_egress=paths,
+        opening=actuators,turns=turns,opening_clear=clear,rigid_egress=paths,
         clearance_candidate_paths=free if clear else [],
         max_path_step_mm=1,travel_is_estimated=True,
         limitations=['Thread pitch, rotation, access for tools, operator and clamp forces are not verified.',

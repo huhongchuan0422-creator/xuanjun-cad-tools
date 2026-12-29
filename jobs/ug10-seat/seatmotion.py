@@ -35,8 +35,13 @@ def run(solids,pv,pt,out,mesh,axes):
         pose[k]=(ident,np.array(a)*16.)
     guide=[k for k in pose if k.startswith('SF_G2_')]
     if guide:
-        operation('gage_turn_deg',guide,range(0,91,2),origin=np.array([1163.,310.,0.]))
-    for n,x,y,angle,lift in [(1,1713.868,246,90,78),(2,1713.868,470,-90,78),(3,1094.17,487,-90,32)]:
+        bearing={('SF_G2_CARRIER','SF_GB_SHOULDER')}
+        vols=[solids['SF_G2_CARRIER'].rotate((1163,310,0),(1163,310,1),i).intersect(solids['SF_GB_SHOULDER']).Volume() for i in range(0,91,2)]
+        trace.append(dict(step='bearing',count=len(vols),peak_mm3=max(vols),contacts={} if max(vols)<.001 else {'bearing':max(vols)}))
+        operation('gage_turn_deg',guide,range(0,91,2),origin=np.array([1163.,310.,0.]),interfaces=bearing)
+        operation('guide_lift_off',guide,range(0,321),axis=np.array([0.,0.,1.]),interfaces=bearing)
+        for key in guide:del pose[key]
+    for n,x,y,angle,lift in [(1,1713.868,246,90,78),(2,1713.868,470,-90,78),(3,1094.17,487,90,32)]:
         prefix='SF_A'+str(n)+'P_'
         group=[prefix+s for s in ['ARM','AXLE','RETAINER','ADJUSTER','JAM','LOCK']]+['SF_A'+str(n)+'_JAW']
         touch={(prefix+k,prefix+'ROD') for k in ('ARM','AXLE')}

@@ -132,6 +132,9 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         (out/'closed-fit.json').write_text(json.dumps(dict(total=len(test['R']),collisions=contacts)))
         import seatmotion
         seatmotion.run(solids,pv,pt,out,mesh,axes)
+    elif tag=='staged':
+        import premotion
+        premotion.run(solids,pv,pt,out,mesh,{})
     elif tag in ('part','tube'):
         import importlib
         importlib.import_module(tag+'motion').run(solids,pv,pt,out,mesh)

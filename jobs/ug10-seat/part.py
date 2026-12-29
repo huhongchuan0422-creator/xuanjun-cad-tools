@@ -99,12 +99,19 @@ def build(cq, points, add):
         keep(key+"_POST",box(x,734,z,24,124,24))
         keep(key+"_BUSH",rod(x,651,z,22,21))
         keep(key+"_PAD",add.fit(lambda s:rod(x,649-s,z,d,2+s),82))
-        top=281
+        top=296
         foot(key+"_ARM",x,top,52)
         keep(key+"_BRIDGE",box(x,660,top,26,272,24))
         # Through guide and flanged lead nut. The spindle withdraws toward -Y.
-        slide=box(x,536,(top-12+z-16)/2,22,24,top-12-z+16)
-        keep(key+"_SLIDE",slide.cut(rod(x,523,z,14,26)))
+        def axle(x0,y0,z0,d,l):return rod(x0,y0,z0,d,l,(1,0,0))
+        holes=[axle(x-24,548,266,10,48),axle(x-24,536,246,8,48)]
+        for direction in (-1,1):
+            cheek=box(x+direction*16,543,260,9,36,48)
+            keep(key+("_LEFT" if direction<0 else "_RIGHT"),cheek.cut(*holes))
+        keep(key+"_HINGE",axle(x-22,548,266,10,44))
+        keep(key+"_LOCKPIN",axle(x-22,536,246,8,44))
+        slide=box(x,536,(266+z-16)/2,22,24,266-z+16).fuse(axle(x-11,548,266,11*2,22)).clean()
+        keep(key+"_SLIDE",slide.cut(rod(x,523,z,14,26),*holes))
         keep(key+"_GUIDE",sleeve(x,524,z,14,10.4,24))
         keep(key+"_NUT",sleeve(x,548,z,20,10,12))
         # Fit the original cylinder first, preserving the exact contact plane.

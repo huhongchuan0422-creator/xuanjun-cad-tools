@@ -78,7 +78,7 @@ def build(cq, points, add):
 
     def press(key, x, y, tip, pad_top):
         # Lift clear before rotating. The two right drives open away
-        # from one another. The left drive opens toward decreasing Y.
+        # from one another. The left drive opens toward increasing Y.
         store(key+"_FLANGE",post(x,y,102,110,54))
         store(key+"_BARREL",post(x,y,110,216,44))
         store(key+"_GLAND",post(x,y,216,230,34))
