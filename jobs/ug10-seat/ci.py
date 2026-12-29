@@ -33,17 +33,41 @@ from PIL import Image
 import io
 
 sp.run([sys.executable,'-m','pip','install','-q','ijson==3.4.0.post0','numpy==2.3.4'],check=True)
-import xtopen as xt
+import xtopen as xt,numpy as np
 from xtopen.prt import extract_prt
-archive=extract_prt(frame.read_bytes())
-for s in archive.streams:
-    if s.index not in (2,12,188):continue
-    m=xt.extract_brep(xt.parse_xb(s.raw_xb))
-    def info(x):
-        if isinstance(x,dict):return x
-        return {k:getattr(x,k) for k in dir(x) if not k.startswith('_') and not callable(getattr(x,k))}
-    data={k:info(next(iter(getattr(m,k).values()))) for k in ['faces','vertices','edges','curves']}
-    data['cyl']=info(next(x for x in m.faces.values() if x.surface_type=='cylinder'))
-    data['plane']=info(next(x for x in m.faces.values() if x.surface_type=='plane'))
-    data['points']=[str(x) for x in m.vertices.values()][:70]
-    (out/f'probe{s.index}.json').write_text(json.dumps(data,default=str))
+a=extract_prt(frame.read_bytes())
+models={s.index:xt.extract_brep(xt.parse_xb(s.raw_xb)) for s in a.streams if s.index in (2,12,188)}
+def ar(x):return np.round(x,7).tolist()
+def pts(m):return {k:np.array(v.point)*1000 for k,v in m.vertices.items()}
+def edges(m):
+    d=pts(m);res={}
+    for f in m.faces.values():
+        for loop in f.loops:
+            for e in loop.coedges:
+                if e.start_vertex in d and e.end_vertex in d:
+                    res[e.edge_index]=(d[e.start_vertex],d[e.end_vertex],m.edges[e.edge_index].curve_type)
+    return res
+tube=models[12];pe=edges(tube);planes=[]
+for f in tube.faces.values():
+    if f.surface_type!='plane':continue
+    n=np.array(f.surface['normal']);d=n@(np.array(f.surface['origin'])*1000)
+    if abs(n[1])>.01:continue
+    ids=[e.edge_index for loop in f.loops for e in loop.coedges]
+    surf=np.vstack([pe[i][:2] for i in ids if i in pe])
+    w=np.cross(n,[0,1,0]);w=w/np.linalg.norm(w)
+    planes.append([f.index,n,d,w,(surf@w).min(),(surf@w).max(),surf[:,1].min(),surf[:,1].max()])
+(out/'walls.json').write_text(json.dumps([[i,ar(n),d,b-a,y0,y1] for i,n,d,w,a,b,y0,y1 in planes]))
+for k in [2,188]:
+    m=models[k];results=[];near=[]
+    for idx,(p,q,t) in edges(m).items():
+        if min(p[0],q[0])>1275 or max(p[0],q[0])<1235 or max(p[2],q[2])<198:continue
+        for i,n,d,w,lo,hi,y0,y1 in planes:
+            x=float(p@n-d);y=float(q@n-d)
+            if x*y>=0:continue
+            root=p+x/(x-y)*(q-p)
+            margin=min(root@w-lo,hi-root@w,root[1]-y0,y1-root[1])
+            if margin<0:continue
+            results.append([idx,t,i,ar(root),round(float(margin),5),round(x,6),round(y,6),ar(p),ar(q)])
+        near.append([idx,t,ar(p),ar(q)])
+    (out/f'hits{k}.json').write_text(json.dumps(results))
+    (out/f'near{k}.json').write_text(json.dumps(near))
