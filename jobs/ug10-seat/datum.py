@@ -178,6 +178,8 @@ for deg in [.01,.025,.05,.075,.1]:
     angles.append([deg,sum(1 for r in rows if r[2]<=0),min(r[2] for r in rows),rows])
 (out/'joint.json').write_text(json.dumps(joint))
 (out/'skew.json').write_text(json.dumps(angles))
+from alignment import study
+study(tmp,out,geom,uv,vx,pivot,delta,joint,summary[0]['minimum'])
 inds=np.unique(tri[np.isin(o,list(rail))])
 assert not np.intersect1d(inds,tri[~np.isin(o,list(rail))]).size
 v=v.astype('float64');v[inds]+=delta
