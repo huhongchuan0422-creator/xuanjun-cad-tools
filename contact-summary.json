@@ -1,0 +1,71 @@
+{
+ "release": false,
+ "ref": "https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/1d7ba9ff226fa69e0855ee18d0eaa722812da017/",
+ "counts": {
+  "part": 193,
+  "seat": 202,
+  "staged": 115,
+  "tube": 246
+ },
+ "selected": 50,
+ "review_nearest_mark": [],
+ "review_intersections": [],
+ "raw_intersections": [
+  [
+   "seat",
+   "SF_A3_PAD",
+   158,
+   0.0
+  ],
+  [
+   "seat",
+   "SF_G2_U_SLIDE",
+   158,
+   0.0
+  ],
+  [
+   "staged",
+   "Rail0_rest",
+   127,
+   0.0
+  ],
+  [
+   "staged",
+   "Rail1_rest",
+   158,
+   0.0
+  ],
+  [
+   "staged",
+   "WideL_stop",
+   127,
+   0.0
+  ],
+  [
+   "staged",
+   "WideR_rest",
+   127,
+   0.0
+  ],
+  [
+   "staged",
+   "ShortL_stop",
+   125,
+   0.0
+  ],
+  [
+   "staged",
+   "SideL_stop",
+   158,
+   0.0
+  ],
+  [
+   "staged",
+   "Gauge_stop",
+   127,
+   0.0
+  ]
+ ],
+ "uneven_gaps": [],
+ "limits": "Frame links inherited by envelope association. Distance between display triangles and neutral STEP tooling only. Other does not prove a load-bearing product wall. Positive distance is not pressure, and nearest category does not establish process ownership. No tolerance, layer or strength sign-off."
+}
