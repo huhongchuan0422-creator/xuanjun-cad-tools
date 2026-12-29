@@ -365,3 +365,103 @@ assert dwg.read_bytes()[:6]==b'AC1021'
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
 print('Readback',len(opened.modelspace()),len(opened.blocks))
 (out/'roundtrip.json').write_text(json.dumps([summary(M),summary(opened.modelspace())]))
+
+def backcheck():
+    old=Counter(e.dxftype() for e in M if e.dxf.layer!=DLY)
+    ret=opened.modelspace()
+    newd=[e for e in ret if e.dxf.layer==DLY]
+    assert all(e.dxftype()=='DIMENSION' for e in newd)
+    assert Counter(e.dxftype() for e in ret if e.dxf.layer!=DLY)==old
+    assert len(newd)==len(records)
+    assert len(opened.layouts)==len(doc.layouts)
+    assert {b.name for b in doc.blocks if not b.name.upper().startswith('*D')}=={b.name for b in opened.blocks if not b.name.upper().startswith('*D')}
+    assert opened.dxfversion=='AC1021'
+    def pt(p):
+        return tuple(round(q,4) for q in list(p)[:2])
+    def dimsignature(d):
+        a=d.dxf
+        return ((a.dimtype&15),a.dimstyle,a.text,pt(a.defpoint),pt(a.text_midpoint) if a.hasattr('text_midpoint') else ())
+    def oldkeep(entities):
+        items=Counter()
+        for e in entities:
+            a=e.dxf;t=e.dxftype()
+            if a.layer==DLY:continue
+            detail=()
+            if t=='INSERT':detail=(pt(a.insert),a.name)
+            elif t=='LINE':detail=(pt(a.start),pt(a.end))
+            elif t in ('TEXT','MTEXT'):detail=(pt(a.insert),e.plain_text().strip())
+            elif t=='CIRCLE':detail=(pt(a.center),round(a.radius,5))
+            elif t=='ARC':detail=(pt(a.center),round(a.radius,5),round(a.start_angle%360,4)%360,round(a.end_angle%360,4)%360)
+            elif t=='DIMENSION':detail=dimsignature(e)
+            items[t,a.layer,detail]+=1
+        return items
+    before,after=oldkeep(M),oldkeep(ret)
+    differences=Counter(q[0] for q in (before-after).elements())
+    def signature(e):
+        a=e.dxf;k=a.dimtype&15
+        if k==0:
+            p,q=Vec2(a.defpoint2),Vec2(a.defpoint3)
+            axis=round((a.angle%180)/90)%2
+        else:
+            assert k==3
+            p,q=Vec2(a.defpoint),Vec2(a.defpoint4)
+            p=p.lerp(q);q=p;axis=2
+        return axis,*(tuple(sorted((pt(p),pt(q)))))
+    a=Counter(signature(e) for e in M if e.dxf.layer==DLY)
+    b=Counter(signature(e) for e in newd)
+    bad=Counter()
+    for e in newd:
+        g=e.get_geometry_block()
+        if g is None:bad['no block']+=1;continue
+        ts=list(g.query('TEXT MTEXT'))
+        if len(ts)!=1:bad['text count']+=1;continue
+        t=ts[0].plain_text().replace('%%c','').replace('%%C','')
+        nums=re.findall(r'\d+(?:[.,]\d+)?',t)
+        measure=e.get_measurement()
+        if not nums or abs(float(nums[-1].replace(',','.'))-measure)>.0006:bad['display']+=1
+        if abs(e.override().get('dimlfac',1.)-1.)>1e-7:bad['scale']+=1
+        if e.dxf.dimstyle not in ('SC-1','SC-1$0'):bad['style']+=1
+    info={'original_change_candidates':dict(differences),'new_mismatch':sum((a-b).values()),'invalid':dict(bad),'original':sum(old.values()),'existing':old['DIMENSION'],'returned':len(ret),'new':len(newd),'sheets':len(stats),'types':dict(Counter(z[1] for z in records)),'output_sha256':hashlib.sha256(dwg.read_bytes()).hexdigest(),'bytes':dwg.stat().st_size,'format':opened.dxfversion}
+    (out/'qa.json').write_text(json.dumps(info))
+    print('QA',len(newd),dict(differences),sum((a-b).values()),dict(bad))
+    return info
+qa=backcheck()
+
+import matplotlib as mpl
+mpl.use('Agg')
+import matplotlib.pyplot as plt
+from ezdxf.addons.drawing import RenderContext,Frontend
+from ezdxf.addons.drawing.matplotlib import MatplotlibBackend
+from ezdxf.addons.drawing.config import Configuration,BackgroundPolicy,ColorPolicy
+def render_detail(key):
+    i,j=map(int,key.split('-'))
+    x,y,xr,yr=a3(i,j)
+    plot=[]
+    for e in opened.modelspace():
+        a=e.dxf
+        if a.layer not in ['DRAWING','CENTER','HIDDEN',DLY,'0']:continue
+        t=e.dxftype()
+        pos=None
+        if t=='LINE':pos=a.start
+        elif t in ('ARC','CIRCLE','ELLIPSE'):pos=a.center
+        elif t=='INSERT':pos=a.insert
+        elif t=='DIMENSION':pos=a.defpoint
+        elif t=='SPLINE' and len(e.control_points):pos=e.control_points[0]
+        if pos is None or not (x+22<pos[0]<xr-3 and y+5<pos[1]<yr-3):continue
+        plot.append(e)
+    fig=plt.figure(figsize=(12,8.3),dpi=110,facecolor='white')
+    ax=fig.add_axes([0,0,1,1]);ax.set_axis_off()
+    ctx=RenderContext(opened)
+    ctx.set_current_layout(opened.modelspace())
+    ctx.current_layout_properties.set_colors('#ffffff')
+    backend=MatplotlibBackend(ax,adjust_figure=False)
+    cfg=Configuration(background_policy=BackgroundPolicy.WHITE,color_policy=ColorPolicy.BLACK,min_lineweight=0.18)
+    frontend=Frontend(ctx,backend,config=cfg)
+    frontend.draw_entities(plot)
+    ax.set_aspect('equal');ax.set_xlim(x+22,xr);ax.set_ylim(y+8,yr)
+    ax.plot([x+235,x+235,x+415],[y+5,y+68,y+68],color='#7388a0',lw=.6)
+    fig.savefig(str(out/('proof-'+key+'.png')),dpi=110)
+    plt.close(fig)
+for sample in ('01-01','01-03','03-09','07-03','02-12','09-01'):
+    try:render_detail(sample)
+    except Exception as e: print('Rendering error',str(e)[:160]);break
