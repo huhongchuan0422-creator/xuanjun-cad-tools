@@ -45,7 +45,16 @@ def run(solids,pv,pt,out,mesh,axes):
         k='Rail'+str(index)
         keys=[k+'_press',k+'_screw']
         operation(k+'_lift',keys,range(1,21),np.array([0.,0.,1.]),interfaces={(k+'_screw',k+suffix) for suffix in ['_bar','_lock']})
-        operation(k+'_swing',keys+[k+'_bar',k+'_lock'],range(0,sign*90+sign,2*sign),origin=np.array([1158.17,y,0]),interfaces={(k+'_bar',k+suffix) for suffix in ['P_tower','_retainer','_pivot']})
+        # Withdraw and transfer the closed-position stop only after the shoe lifts.
+        pin=k+'_index'
+        operation(k+'_unindex',[pin],range(41),np.array([0.,0.,1.]),
+                  interfaces={(pin,k+'_bar'),(pin,k+'P_boss')})
+        # Confirm the screw is completely above the stationary structure.
+        assert solids[pin].BoundingBox().zmin+40>solids[k+'_bar'].BoundingBox().zmax
+        operation(k+'_clear_index',[pin],range(0,201),np.array([-1.,0.,0.]))
+        assert solids[pin].BoundingBox().xmax-200<min(pv[:,0].min(),solids['Plate'].BoundingBox().xmin)
+        del pose[pin]
+        operation(k+'_swing',keys+[k+'_bar',k+'_lock'],range(0,sign*90+sign,2*sign),origin=np.array([1158.17,y,0]),interfaces={(k+'_bar',k+suffix) for suffix in ['P_tower','P_boss','_retainer','_pivot']})
     fixed={k:at(k,t) for k,t in pose.items()}
     blocked={}
     fixture_top=max(solids[k].BoundingBox().zmax+d[2] for k,(R,d) in pose.items())

@@ -7,7 +7,6 @@ def make_fixture(module,tag,pv,pt,out,mesh):
             solid=solid.val()
         assert name not in solids and len(solid.Solids())==1 and solid.isValid() and solid.Volume()>0,name
         solids[name]=solid.Solids()[0]
-        assembly.add(solids[name],name=name)
     work=fcl.CollisionObject(mesh(pv,pt))
     def fit(factory,limit):
         def contact(s):
@@ -92,6 +91,12 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         (out/(tag+'-loads.json')).write_text(json.dumps(data,default=str,indent=2,ensure_ascii=False))
     (out/(tag+'-material-volume.json')).write_text(json.dumps(dict(volume_mm3=sum(s.Volume() for s in solids.values()),parts={k:s.Volume() for k,s in solids.items()})))
     (out/(tag+'-metal.json')).write_text(json.dumps({key:solids[key].Volume() for key in picks[tag]}))
+    # Keep the original section boundaries for contact exemptions, opening
+    # and local section calculations; export only the actual union geometry.
+    import fabrication
+    sections=solids
+    solids=fabrication.finish(tag,sections,out)
+    for key,body in solids.items():assembly.add(body,name=key)
     def overlaps(a,b):
         return all(getattr(a,t+'max')>getattr(b,t+'min')+.0001 and getattr(b,t+'max')>getattr(a,t+'min')+.0001 for t in 'xyz')
     clashes=[];links={k:set() for k in solids}
@@ -201,10 +206,10 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         for e in stats.values():e['affected']=len(e['affected'])
         (out/'readout-study.json').write_text(json.dumps(stats))
         import seatmotion
-        seatmotion.run(solids,pv,pt,out,mesh,axes)
+        seatmotion.run(sections,pv,pt,out,mesh,axes)
     elif tag=='staged':
         import premotion
-        premotion.run(solids,pv,pt,out,mesh,{})
+        premotion.run(sections,pv,pt,out,mesh,{})
     elif tag=='tube':
         import unlock,tubemotion
         import passive
@@ -213,5 +218,5 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         tubemotion.run(available,pv,pt,out,mesh)
     elif tag=='part':
         import importlib
-        importlib.import_module(tag+'motion').run(solids,pv,pt,out,mesh)
+        importlib.import_module(tag+'motion').run(sections,pv,pt,out,mesh)
     return fixture

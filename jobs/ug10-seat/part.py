@@ -109,8 +109,15 @@ def build(cq, points, add):
         for direction in (-1,1):
             cheek=box(x+direction*16,540,270,9,32,44)
             keep(key+("_LEFT" if direction<0 else "_RIGHT"),cheek.cut(*holes))
-        keep(key+"_HINGE",axle(x-22,536,271,10,44))
-        keep(key+"_LOCKPIN",axle(x-22,536,257,10,44))
+        for kind,h in (("HINGE",271.),("LOCKPIN",257.)):
+            # The 10 mm bearing surface spans both cheeks. Shoulder ends are
+            # outside the loaded span; the reduced M6 tail is a pitch proxy.
+            pin=axle(x-20.5,536,h,10,41).fuse(axle(x-30,536,h,5.35,9.5),
+                                              axle(x+20.5,536,h,12,5))
+            keyway=cq.Workplane('YZ',origin=(x+22,536,h)).polygon(6,5.7735).extrude(5).val()
+            keep(key+"_"+kind,pin.cut(keyway).clean())
+            nut=cq.Workplane('YZ',origin=(x-26.5,536,h)).polygon(6,11.547).extrude(6).val()
+            keep(key+"_"+kind+"_END",nut.cut(axle(x-28,536,h,5.35,10)).clean())
         slide=box(x,536,(271+z-16)/2,22,24,271-z+16).fuse(axle(x-11,536,271,11*2,22)).clean()
         keep(key+"_SLIDE",slide.cut(rod(x,523,z,14,26),*holes))
         keep(key+"_GUIDE",sleeve(x,524,z,14,10.4,24))

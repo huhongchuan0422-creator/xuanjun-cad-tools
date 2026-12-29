@@ -107,7 +107,28 @@ def run(solids, pv, pt, out, mesh):
         pinhits=[]
         overlap_pin=0.
         overlap_hinge=0.
-        for mm in range(50):
+        end=pin+'_END'
+        # Check axial withdrawal at nominal thread and left cheek, followed
+        # by a lateral transfer past the forward edge of the fixture.
+        for mm in range(25):
+            pos=np.array([-float(mm),0.,0.])
+            pr=obj(geom[end],pos)
+            if hit(pr,product):pinhits.append('nut vs product')
+            for n,b in op.items():
+                if n in (end,pin,k+'_LEFT'):continue
+                if hit(pr,b):pinhits.append('nut vs '+n)
+            nutbody=solids[end].translate(tuple(pos))
+            for mate in (pin,k+'_LEFT'):
+                overlap_pin=max(overlap_pin,abs(nutbody.intersect(solids[mate]).Volume()))
+        def park(name,xout):
+            for dy in range(131):
+                pr=obj(geom[name],np.array([xout,-float(dy),0.]))
+                if hit(pr,product):pinhits.append(name+' vs product')
+                for n,b in op.items():
+                    if n!=name and hit(pr,b):pinhits.append(name+' vs '+n)
+            op.pop(name);obox.pop(name)
+        park(end,-24.)
+        for mm in range(61):
             pr=obj(geom[pin],np.array([float(mm),0.,0.]))
             if hit(pr,product):pinhits.append('product')
             translated=solids[pin].translate((float(mm),0.,0.))
@@ -115,7 +136,7 @@ def run(solids, pv, pt, out, mesh):
                 overlap_pin=max(overlap_pin,abs(translated.intersect(solids[mate]).Volume()))
             for n,b in op.items():
                 if n not in (pin,k+'_LEFT',k+'_RIGHT',k+'_SLIDE') and hit(pr,b):pinhits.append(n)
-        op.pop(pin);obox.pop(pin)
+        park(pin,60.)
         group=[k+'_'+s for s in ('SLIDE','GUIDE','NUT','CLAMP_BODY','JAW')]
         failures={}
         for angle in range(97):

@@ -64,6 +64,9 @@ def run(solids, tag):
             support = prefix+"_TOWER" if prefix=="SF_A3" else prefix+"_COLUMN"
             r = prefix+"_PAD" if prefix=="SF_A3" else prefix+"_CRADLE"
         x,y,_,pin,_,_ = dims(p)
+        if not staged:
+            # The D flat offsets the boss bounding box, not its axis.
+            x,y=dims(prefix+'P_ROD')[:2]
         tx,ty,_,d,_,_ = dims(q)
         L = abs(tx-x)
         _,_,_,length,w,h = dims(a)
@@ -83,6 +86,14 @@ def run(solids, tag):
             raise ValueError("Cannot identify both holes in " + a)
         bore, tip = [max(group) for group in holes]
         expected = length*w*h - pi*(bore**2+tip**2)*h/4.
+        if staged:
+            idx=[e for e in solids[a].Edges() if e.geomType()=='CIRCLE'
+                 and abs(e.arcCenter().x-x-18.)<.001 and abs(e.arcCenter().y-y)<.001]
+            assert idx and abs(idx[0].radius()-4.1)<.001
+            expected-=pi*4.1**2*h
+        else:
+            radius=bore/2
+            expected+=h*(radius**2*math.acos(7.6/radius)-7.6*math.sqrt(radius**2-7.6**2))
         if abs(expected-solids[a].Volume())>.1 or min(w-bore,w-tip)<=0:
             raise ValueError("New arm profile needs separate analysis " + a)
         gross = w*h**3/12.
@@ -96,6 +107,7 @@ def run(solids, tag):
         for i in range(1024):
             pos = (i+.5)*ds
             remain = w-chord(bore,pos)-chord(tip,L-pos)
+            if staged:remain-=chord(8.2,pos-18.)
             bend += F*(L-pos)**2*ds/(E*remain*h**3/12.)
         ax,ay = dims(tower)[:2]
         sx,sy = dims(support)[:2]

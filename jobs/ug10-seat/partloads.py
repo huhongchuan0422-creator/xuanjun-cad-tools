@@ -23,10 +23,9 @@ def run(solids):
     def area(d):
         return pi*d*d/4.
 
-    def pin(b, load, span, cheek_t, link_t):
+    def pin(d, load, span, cheek_t, link_t):
         # Round X pin. Equal reactions at cheek centroids; point load at
         # centre of pin is a simple bending screen, not a bearing solution.
-        d = min(b.ylen,b.zlen)
         q = abs(load)
         return dict(diameter_mm=rnd(d), reaction_on_slide_y_N=rnd(load),
                     amplification=rnd(q/f), double_shear_MPa=rnd(q/(2*area(d))),
@@ -49,9 +48,18 @@ def run(solids):
         rhinge = f-rlock
         span = mid(right,'x')-mid(left,'x')
         tc,tl = min(left.xlen,right.xlen),link.xlen
-        pins = {'hinge':pin(h,rhinge,span,tc,tl),
-                'lock':pin(k,rlock,span,tc,tl)}
-        hole_web = spacing-(h.zlen+k.zlen)*.5
+        def shank(name):
+            # Read the long concentric bearing surface, never the screw head.
+            from OCP.BRepAdaptor import BRepAdaptor_Surface
+            values=[2*BRepAdaptor_Surface(face.wrapped).Cylinder().Radius()
+                    for face in solids[key+'_'+name].Faces()
+                    if face.geomType()=='CYLINDER' and abs(face.BoundingBox().xlen-41)<.001]
+            assert len(values)==1 and abs(values[0]-10.)<.001
+            return values[0]
+        dh,dk=shank('HINGE'),shank('LOCKPIN')
+        pins = {'hinge':pin(dh,rhinge,span,tc,tl),
+                'lock':pin(dk,rlock,span,tc,tl)}
+        hole_web = spacing-(dh+dk)*.5
         # Nominal bridge root is at its mounting foot, not the pin.
         L = arm.ymax-ypin
         eccentricity = mid(arm,'z')-z

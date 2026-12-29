@@ -171,6 +171,10 @@ for tag in ('part','seat','tube'):
         assert abs((tip-c)@tangent)<.0001
         collision_ids={};touched=set();body_hits=[];depths=[]
         shifts=[lift*target for lift in range(61)]+[v*tangent for v in travel]+[v*tangent+lift*target for v in (lo,hi) for lift in range(1,61)]
+        if zone['id']=='S13':
+            import underside
+            mat,target,spin,hits,shifts,swept,approach=underside.check(tmp,out,tool,mesh,collide,fixed,combined,gv-start,gt,tip,axis,tangent,lo,hi,target,work_angle,float(whole['xyz'][len(pv):,1].max()))
+            roll+=spin
         for sample,(shift,h) in enumerate(zip(shifts,hits)):
             if h&1:
                 pr=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))

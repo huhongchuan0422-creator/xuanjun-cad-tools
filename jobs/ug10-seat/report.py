@@ -21,7 +21,7 @@ for k,item in full.items():
 assert len(rows)==40
 with (out/'route-review.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f);w.writerow(['zone','fixture','complete_assembly_clear','trial_route_clear','samples','start_retract','middle_retract','end_retract','traverse','assumed_transverse_degrees','inclination','axis_x','axis_y','axis_z','proxy_mesh_id','envelope_offset_mm']);w.writerows(rows)
-report={'manufacturing_release':False,'route_intersections':events,'samples':sum(x[4] for x in rows),'sweeps':len(rows)*4,'assembly_insertion':read('insertion'),'checks':{}}
+report={'manufacturing_release':False,'route_intersections':events,'samples':sum(x[4] for x in rows),'sweeps':(len(rows)-1)*4+read('S13-full')['segments'],'S13_underside':read('S13-full')['verified_mesh'],'assembly_insertion':read('insertion'),'checks':{}}
 for k in [*full,'staged']:
     data=read(k+'-inspection')
     report['checks'][k]={n:data[n] for n in ['count','internal','product_contacts','vertex_depth','detached','max_descriptor_delta_mm']}

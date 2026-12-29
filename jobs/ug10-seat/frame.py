@@ -70,10 +70,13 @@ def build(cq, points, add):
             holes.append((a,b,9))
             shoe=shoe.cut(post(a,b,-1,15,9))
             k=key+"_B"+str(i)
-            store(k+"_PIN",post(a,b,-36,14,8))
-            store(k+"_CAP",post(a,b,14,22,13))
+            # Insert from above, before fitting the press barrel.
+            shank=post(a,b,-36,-24,7.188).fuse(post(a,b,-24,14,8),post(a,b,14,22,13))
+            wrench=cq.Workplane("XY",origin=(a,b,17)).polygon(6,6.928203).extrude(6).val()
+            store(k+"_PIN",shank.cut(wrench).clean())
             ring(k+"_WS",a,b,-25.6,-24,16,8.4)
-            ring(k+"_NUT",a,b,-32.4,-25.6,15.02,8)
+            nut=cq.Workplane("XY",origin=(a,b,-32.4)).polygon(6,15.0111).extrude(6.8).val()
+            store(k+"_NUT",nut.cut(post(a,b,-33,-25,7.188)).clean())
         store(key+"_FOOT",shoe)
 
     def press(key, x, y, tip, pad_top):
@@ -84,13 +87,23 @@ def build(cq, points, add):
         store(key+"_GLAND",post(x,y,216,230,34))
         store(key+"_ROD",post(x,y,230,264,22))
         arm=box((x+tip)/2,y,264,282,abs(x-tip)+28,36 if key=='A3P' else 32)
-        arm=arm.cut(post(x,y,263,283,18)).cut(post(tip,y,263,283,11))
+        # The shoulder and D spigot are manufactured as part of the rod.
+        # Extra axial retention is provided by the removable flange screw.
+        bore=post(x,y,263,283,18).cut(box(x,y+12.6,262,284,24,10))
+        arm=arm.cut(bore).cut(post(tip,y,263,283,11))
         store(key+"_ARM",arm)
-        store(key+"_AXLE",post(x,y,264,282,17.8))
-        store(key+"_RETAINER",post(x,y,282,290,23))
-        store(key+"_ADJUSTER",post(tip,y,pad_top,293,10))
-        ring(key+"_JAM",tip,y,256,264,18.5,10)
-        ring(key+"_LOCK",tip,y,282,290,18.5,10)
+        axle=post(x,y,264,282,17.8).cut(box(x,y+12.5,263,283,24,10))
+        axle=axle.cut(post(x,y,270,283,7.188),post(x,y,268,271,6.8))
+        store(key+"_AXLE",axle.clean())
+        cap=post(x,y,282,290,23).fuse(post(x,y,272,282,7.188))
+        socket=cq.Workplane('XY',origin=(x,y,285)).polygon(6,6.928203).extrude(6).val()
+        store(key+"_RETAINER",cap.cut(socket).clean())
+        shaft=post(tip,y,pad_top,293,10)
+        tool=cq.Workplane('XY',origin=(tip,y,288)).polygon(6,5.7735).extrude(6).val()
+        store(key+"_ADJUSTER",shaft.cut(tool).clean())
+        for suffix,level in [("_JAM",256),("_LOCK",282)]:
+            nut=cq.Workplane("XY",origin=(tip,y,level)).polygon(6,18.4752).extrude(8).val()
+            store(key+suffix,nut.cut(post(tip,y,level-1,level+9,10)).clean())
 
     # Two cradles on #27. The first section is between the end bracket
     # (Y <= 230) and the ancillary rod (#140 starts at Y=262.916).
