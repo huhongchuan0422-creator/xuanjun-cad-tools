@@ -14,9 +14,9 @@ Module CheckB561
     Dim ses As Session = Session.GetSession()
     Dim uf As UFSession = UFSession.GetUFSession()
     Dim folder As String = Path.GetDirectoryName(ses.ExecutingJournal)
-    Dim dst As String = Path.Combine(folder,"B561_FIX_R02_REVIEW.prt")
+    Dim dst As String = Path.Combine(folder,"B561_FIX_R03_REVIEW.prt")
     Dim expected As New Dictionary(Of String,Double())(StringComparer.Ordinal)
-    For Each line As String In File.ReadAllLines(Path.Combine(folder,"B561_R02.csv"))
+    For Each line As String In File.ReadAllLines(Path.Combine(folder,"B561_R03.csv"))
       Dim f As String() = line.Split(","c)
       If f(0)="H" Then Continue For
       Dim val(5) As Double

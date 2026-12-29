@@ -6,18 +6,18 @@ $runner=Get-Item -LiteralPath $NxRunner
 if($runner.Name -ne 'run_journal.exe' -or !$env:UGII_BASE_DIR){ throw 'Use the authorized NX environment.' }
 $nxHome=(Resolve-Path -LiteralPath $env:UGII_BASE_DIR).Path.TrimEnd('\')+'\'
 if(!$runner.FullName.StartsWith($nxHome,[StringComparison]::OrdinalIgnoreCase)){throw 'Runner is not part of the current NX install.'}
-foreach($file in @('B561_FIX_R02_REVIEW.prt','created.txt','reopened.txt','nx-part.json')){
+foreach($file in @('B561_FIX_R03_REVIEW.prt','created.txt','reopened.txt','nx-part.json')){
     if(Test-Path -LiteralPath (Join-Path $PSScriptRoot $file)){throw 'Use a clean revision folder. Existing files will not be replaced.'}
 }
-$paths=@('B561_R02.csv','build.vb','reopen.vb','interference.json')
+$paths=@('B561_R03.csv','build.vb','reopen.vb','interference.json')
 $rows=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'checks.sha256')
 foreach($name in $paths) {
     $sha=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PSScriptRoot $name)).Hash.ToLowerInvariant()
     if($rows -notcontains ($sha+'  '+$name)){throw 'Cloud source manifest does not match.'}
 }
 $expected=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'interference.json') -Raw | ConvertFrom-Json
-if($expected.revision -ne 'R02' -or $expected.parts -lt 1 -or $expected.fixtureOverlap.Count -or $expected.productOverlap.Count -or $expected.openRisks.Count){throw 'Resolve the remaining geometric findings.'}
-$prt=Join-Path $PSScriptRoot 'B561_FIX_R02_REVIEW.prt'
+if($expected.revision -ne 'R03' -or $expected.parts -lt 1 -or $expected.fixtureOverlap.Count -or $expected.productOverlap.Count -or $expected.openRisks.Count){throw 'Resolve the remaining geometric findings.'}
+$prt=Join-Path $PSScriptRoot 'B561_FIX_R03_REVIEW.prt'
 foreach($job in @(@{script='build.vb';result='created.txt'},@{script='reopen.vb';result='reopened.txt'})){
     & $runner.FullName (Join-Path $PSScriptRoot $job.script)
     if($LASTEXITCODE -ne 0){throw ('NX process failed at '+$job.script)}

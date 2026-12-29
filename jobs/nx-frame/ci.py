@@ -51,20 +51,35 @@ def penetration(a,b):
     cm=a.intersect(b)
     return sum(s.Volume() for s in cm.Solids())
 src=[(k+1,s,edges(s)) for k,s in enumerate(raw)]
+def travel(v):
+    # Translating a horizontal contact pin along -X produces a capsule.
+    if v['shape']=='C' and v['axis']!=[0,0,1]:
+        atom=shape(v,local=True,cut=False)
+        x0,y0,z0=edges(atom)[:3]
+        x1,y1,z1=edges(atom)[3:]
+        bar=cq.Solid.makeBox(260,y1-y0,z1-z0,((x0+x1)*.5-260,y0,z0))
+        return [atom,bar,atom.translate((-260,0,0))]
+    return [shape(v,local=True,sweep=260,cut=False)]
+clearance=[]
 def withdrawal(which):
     blocked=[]
     for v in j[which]:
-        if not any(v['name'].endswith('_'+x) for x in ('ARM','THRUST','SCREW','LOCK','SPINDLE','CAP','JAM')):continue
-        prism=shape(v,local=True,sweep=260,cut=False)
-        bb=edges(prism)
-        for k,solid,other in src:
-            if overlaps(bb,other):
-                vol=penetration(prism,solid)
-                if vol>0.001:blocked.append([v['name'],k,round(vol,5)])
+        if v['shape']=='C' and v['center'][2]+v['size'][1]/2 < -95: continue
+        for prism in travel(v):
+            bb=edges(prism)
+            if bb[3]<min(z[2][0] for z in src):continue
+            for k,solid,other in src:
+                if overlaps(bb,other):
+                    vol=penetration(prism,solid)
+                    if vol>0.001:blocked.append([v['name'],k,round(vol,5)])
+                if which=='opened' and overlaps(bb,other,-15):
+                    if not v['name'].endswith(('_CONTACT','_BUTTON')):
+                        clearance.append((round(solid.distance(prism),5),v['name'],k))
     return blocked
-report={'sourceSolids':49,'revision':'R02','nxVerified':False,'productionRelease':False,
+report={'sourceSolids':49,'revision':'R03','nxVerified':False,'productionRelease':False,
         'priorOpenRisks':withdrawal('priorOpen'),'openRisks':withdrawal('opened'),
         'fixtureOverlap':[],'productOverlap':[],'closures':[]}
+report['minimumWithdrawalDistances']=sorted(clearance)[:20]
 def record():
     (out/'interference.json').write_text(json.dumps(report,indent=2))
 record()
@@ -97,6 +112,23 @@ assert max(e[3] for k,s,e in src)<2597.492+61
 report['fullRotationMinimumVerticalMargin']=2597.492+61-max(e[3] for k,s,e in src)
 record()
 if report['fixtureOverlap'] or report['productOverlap'] or report['openRisks'] or any(x[-1]>.02 for x in report['closures']):
-    raise RuntimeError('Candidate requires revision. See private geometric findings.')
-(out/'checks.sha256').write_text('\n'.join(digest(out/n)+'  '+n for n in ('B561_R02.csv','build.vb','reopen.vb','interference.json'))+'\n')
+    raise RuntimeError('Candidate requires revision. See geometric findings.')
+# Independently reopen a neutral transfer candidate for an approved evaluation system.
+stage=out/'B561_R03_EVALUATION.stp'
+import os as _os
+fixture=cq.Compound.makeCompound([s for name,s,bb in built])
+fixture.exportStep(str(stage))
+again=cq.importers.importStep(str(stage)).solids().vals()
+assert len(again)==len(built)==411 and all(p.isValid() for p in again)
+def volume_signature(sh):
+    return tuple(round(x,3) for x in edges(sh))+(round(sh.Volume(),2),)
+from collections import Counter
+left=Counter(volume_signature(p) for _,p,_ in built)
+right=Counter(volume_signature(p) for p in again)
+report['stepReadbackSolids']=len(again)
+report['stepReadbackDifferences']=sum((left-right).values())
+report['stepDigest']=digest(stage)
+record()
+assert left==right
+(out/'checks.sha256').write_text('\n'.join(digest(out/n)+'  '+n for n in ('B561_R03.csv','build.vb','reopen.vb','interference.json'))+'\n')
 print('Geometry precheck complete; native NX and process acceptance outstanding.')

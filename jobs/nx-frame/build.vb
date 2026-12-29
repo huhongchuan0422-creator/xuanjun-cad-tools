@@ -17,8 +17,8 @@ Module BuildB561
     Dim ses As Session = Session.GetSession()
     Dim uf As UFSession = UFSession.GetUFSession()
     Dim folder As String = Path.GetDirectoryName(ses.ExecutingJournal)
-    Dim csv As String = Path.Combine(folder, "B561_R02.csv")
-    Dim dst As String = Path.Combine(folder, "B561_FIX_R02_REVIEW.prt")
+    Dim csv As String = Path.Combine(folder, "B561_R03.csv")
+    Dim dst As String = Path.Combine(folder, "B561_FIX_R03_REVIEW.prt")
     If File.Exists(dst) Then Throw New IOException("No overwrite.")
     Dim wp As Part = ses.Parts.NewDisplay(dst, Part.Units.Millimeters)
     Dim ft As Tag = Tag.Null
