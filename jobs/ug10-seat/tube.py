@@ -167,9 +167,10 @@ def build(cq, points, add):
         b=seat+5
         def vertical(offset,radius,height):
             return rod(cx,y,b+offset,radius,height)
-        cartridge(add,a+"_",vertical)
-        add(a+"_adjuster",rod(cx,y,b+18,5,242-b-18))
-        socket(a+"_lower_nut",cx,y,b+18,8.5,215-b-18,5)
+        cartridge(add,a+"_",vertical,2)
+        tip_end=b+18+stack_extra(2)
+        add(a+"_adjuster",rod(cx,y,tip_end,5,242-tip_end))
+        socket(a+"_lower_nut",cx,y,tip_end,8.5,215-tip_end,5)
         socket(a+"_lock",cx,y,231,8.5,8,5)
 
     # End abutments approach the annular wall from outside the assembly,
@@ -241,7 +242,7 @@ def build(cq, points, add):
     axis=(ca,0,sa)
     # R14: retain per-disc installed deflection. All actuator dimensions
     # after the nose use a station origin shifted by the stack increment.
-    extension=9*(30/13-1)
+    extension=stack_extra(6)
     for g,yy in (("Near",252.),("Far",508.)):
         k="Tube_"+g+"_diag_"
         def along(start,radius,length):
@@ -251,7 +252,7 @@ def build(cq, points, add):
         def station(s):
             return cq.Workplane(cq.Plane(origin=(cx+ca*(s+extension),yy,cz+sa*(s+extension)),
                                         xDir=(0,1,0),normal=axis))
-        h=foot(k+"base",cx+56+ca*extension,yy,42,40)
+        h=foot(k+"base",cx+56+ca*extension-8,yy,42,40)
         clevis=box(cx+56+ca*extension,yy,h,24,30,cz+86+sa*extension-h)
         # A front counterbore stops the housing at s=81. The 28/24 mm
         # shoulder bears on the stand in +s, independent of bore friction.
@@ -262,13 +263,16 @@ def build(cq, points, add):
         # stop are represented by nominal pitch cylinders, not helical
         # flanks. Cutting tap drills D13 / D11 respectively.
         housing=along(66,12,49).fuse(along(74,14,7),along(115,6.675,8))
-        housing= housing.cut(along(52,4.15,72),along(71,9,41)).clean()
+        # Removable front gland with simplified M20x1 seat. Insert rod
+        # before fitting gland and attaching cartridge. Seal details pending.
+        housing=housing.cut(along(52,4.15,72),along(70,9.05,42),along(65,9.675,6)).clean()
+        add(k+"gland",along(66,9.675,5).cut(along(65,4.15,7)).clean())
         add(k+"housing",housing)
         nose=add.fit(lambda d:along(18-d-extension,2.6,6+d),6.)
         add(k+"tip",nose)
         # The cross-hole is in the tail, never in the original seal land.
         # The piston ends at 108 when retracted, 4 short of the rear cap.
-        cartridge(add,k,lambda s,r,h:along(24+s-extension,r,h),extension)
+        cartridge(add,k,lambda s,r,h:along(24+s-extension,r,h),6)
         piston=along(42,4,38).fuse(along(80,9,6),along(86,4,59))
         add(k+"rod",piston.cut(crosspin(-6,2.02,12)).clean())
         # 22 wide by 18 high fork, open between s=141 and 171. Side
@@ -306,14 +310,24 @@ def build(cq, points, add):
     add("Tube_base_table",drill(table,cutters))
 
 
-def cartridge(add,key,cylinder,extra=0.):
+def stack_extra(groups):
+    return groups*8*9/13+(groups-1)-9
+
+def cartridge(add,key,cylinder,groups):
+    extra=stack_extra(groups)
     # Nominal installed travel to the captive lip = 0.4 mm.
     # A removable cap and retainer require supplier joint specifications.
     plunger=cylinder(0,3.25,4.4).fuse(cylinder(4.4,6.8,2.6)).clean()
-    jacket=cylinder(2,9,14+extra).cut(cylinder(1,3.4,4),cylinder(4,7.1,13+extra)).clean()
-    pack=cylinder(7,6.6,9+extra).cut(cylinder(6,2.5,11+extra)).clean()
+    jacket=cylinder(2,9,14+extra).cut(cylinder(1,3.4,4),cylinder(4,7.1,13+extra),
+            cylinder(12+extra,7.675,5)).clean()
+    h=8*9/13
+    for i in range(groups):
+        z0=7+i*(h+1)
+        add(key+"pack_"+str(i),cylinder(z0,6,h).cut(cylinder(z0-1,2.6,h+2)))
+        if i<groups-1:
+            add(key+"washer_"+str(i),cylinder(z0+h,6.6,1).cut(cylinder(z0+h-1,2.6,3)))
     add(key+"plunger",plunger)
     add(key+"jacket",jacket)
-    add(key+"pack_envelope",pack)
     # Pilot runs inside the spring pack; verify remaining axial space.
-    add(key+"endcap",cylinder(16+extra,9,2).fuse(cylinder(7.6,2.35,8.4+extra)).clean())
+    skirt=cylinder(12+extra,7.675,4).cut(cylinder(11+extra,7.1,6))
+    add(key+"endcap",cylinder(16+extra,9,2).fuse(cylinder(7.6,2.5,8.4+extra),skirt).clean())

@@ -27,7 +27,8 @@ def run(solids, pv, pt, out, mesh):
         a = "Tube_" + g + "_clamp_"
         groups[g] = [a + k for k in
                      ("arm", "cap", "spindle", "shoe", "adjuster", "lock",
-                      "plunger","pack_envelope","jacket","endcap","lower_nut")]
+                      "plunger","jacket","endcap","lower_nut")]
+        groups[g].extend(n for n in solids if n.startswith((a+"pack_",a+"washer_")))
         box = solids[a + "spindle"].BoundingBox()
         x, y = (box.xmin + box.xmax)/2, (box.ymin + box.ymax)/2
         pivots[g] = np.array([x, y, 0.])
@@ -47,7 +48,8 @@ def run(solids, pv, pt, out, mesh):
         raise ValueError("Tube station axes do not match the inward swing")
     diagonal=("Near_diag","Far_diag")
     for g in diagonal:
-        groups[g]=["Tube_"+g+"_"+suffix for suffix in ("tip","rod","plunger","pack_envelope","jacket","endcap")]
+        groups[g]=["Tube_"+g+"_"+suffix for suffix in ("tip","rod","plunger","jacket","endcap")]
+        groups[g].extend(n for n in solids if n.startswith(("Tube_"+g+"_pack_","Tube_"+g+"_washer_")))
         reserves[g]=66-42-22
         mates["Tube_"+g+"_rod"]="Tube_"+g+"_housing"
     name_group = {n:g for g,ns in groups.items() for n in ns}
