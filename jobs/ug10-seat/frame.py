@@ -83,7 +83,7 @@ def build(cq, points, add):
         store(key+"_BARREL",post(x,y,110,216,44))
         store(key+"_GLAND",post(x,y,216,230,34))
         store(key+"_ROD",post(x,y,230,264,22))
-        arm=box((x+tip)/2,y,264,282,abs(x-tip)+28,24)
+        arm=box((x+tip)/2,y,264,282,abs(x-tip)+28,36 if key=='A3P' else 32)
         arm=arm.cut(post(x,y,263,283,18)).cut(post(tip,y,263,283,11))
         store(key+"_ARM",arm)
         store(key+"_AXLE",post(x,y,264,282,17.8))

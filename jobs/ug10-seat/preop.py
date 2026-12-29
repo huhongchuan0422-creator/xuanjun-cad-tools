@@ -27,7 +27,7 @@ def build(cq,points,add):
         mount(k,x,y,level)
         add(k+'_rest',add.fit(lambda d:cyl(x,y,level,8,12+d),100))
         mount(k+'P',x-96,y,271)
-        add(k+'_bar',box(x-48,y,271,120,20,16).cut(cyl(x,y,270,5,19),cyl(x-96,y,270,6.1,19)))
+        add(k+'_bar',box(x-48,y,271,120,28,16).cut(cyl(x,y,270,5,19),cyl(x-96,y,270,6.1,19)))
         add(k+'_pivot',cyl(x-96,y,271,6,16))
         add(k+'_retainer',cyl(x-96,y,287,8,5))
         add(k+'_screw',cyl(x,y,250,5,51))

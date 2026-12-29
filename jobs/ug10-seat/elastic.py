@@ -64,8 +64,8 @@ def solve_case(path,h):
     return result
 results={}
 for path in sorted((tmp/'members').glob('*.step')):
-    records=[solve_case(path,h) for h in (5.,3.5)]
-    change=abs(records[0]['compliance_mm_per_kN']/records[-1]['compliance_mm_per_kN']-1)
+    records=[solve_case(path,h) for h in (5.,3.5,2.8)]
+    change=abs(records[-2]['compliance_mm_per_kN']/records[-1]['compliance_mm_per_kN']-1)
     results[path.stem]=dict(meshes=records,relative_compliance_change=change)
     print('FEM',path.stem,change,flush=True)
     (out/'elastic.json').write_text(json.dumps(dict(release=False,E_MPa=200000.,nu=.3,load_N=1000,scope='Isolated linear tetrahedra. Fixed bore or fixed bridge rear face. No joint, contact, yield or strength certification.',members=results),indent=2))

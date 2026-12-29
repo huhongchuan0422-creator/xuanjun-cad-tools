@@ -131,7 +131,7 @@ def build(cq, points, add):
         # One-piece stepped spindle passes through the pivot end of the arm.
         stem = rod(x,y,196,10,19).fuse(rod(x,y,215,8,16))
         add(a+"_spindle",stem.clean())
-        arm = box((x+cx)/2,y,215,cx-x+24,22,16)
+        arm = box((x+cx)/2,y,215,cx-x+24,30,16)
         add(a+"_arm",drill(arm,[rod(x,y,214,8.1,18),rod(cx,y,214,5.1,18)]))
         add(a+"_cap",rod(x,y,231,10,5))
         shoe = (fit(lambda s: rod(cx,y,cz+r+6-s,7,5),12)

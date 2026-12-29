@@ -46,7 +46,7 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         fn=importlib.import_module(module_name).run
         data=fn(solids,tag) if tag in ('seat','staged') else fn(solids)
         (out/(tag+'-loads.json')).write_text(json.dumps(data,default=str,indent=2,ensure_ascii=False))
-    return
+    (out/(tag+'-metal.json')).write_text(json.dumps({key:solids[key].Volume() for key in picks[tag]}))
     def overlaps(a,b):
         return all(getattr(a,t+'max')>getattr(b,t+'min')+.0001 and getattr(b,t+'max')>getattr(a,t+'min')+.0001 for t in 'xyz')
     clashes=[];links={k:set() for k in solids}

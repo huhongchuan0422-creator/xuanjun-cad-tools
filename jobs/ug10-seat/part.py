@@ -102,7 +102,7 @@ def build(cq, points, add):
         # Preserve the 96-degree exit pose and lift only the bridge and its seat.
         top=304
         foot(key+"_ARM",x,top,52)
-        keep(key+"_BRIDGE",box(x,660,top,26,272,24))
+        keep(key+"_BRIDGE",box(x,660,top,34,272,24))
         # Through guide and flanged lead nut. The spindle withdraws toward -Y.
         def axle(x0,y0,z0,d,l):return rod(x0,y0,z0,d,l,(1,0,0))
         holes=[axle(x-24,536,271,10,48),axle(x-24,536,257,8,48)]
