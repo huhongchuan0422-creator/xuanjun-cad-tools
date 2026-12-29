@@ -1,0 +1,260 @@
+{
+  "pivot_y": 399.05555380715265,
+  "points": [
+    [
+      "Tube_master_rest",
+      1532.7425003051758,
+      198.50002229213715,
+      108.6086705327034,
+      8.0
+    ],
+    [
+      "Tube_follow_rest",
+      1503.7810802459717,
+      559.499979019165,
+      94.96619552373886,
+      8.0
+    ]
+  ],
+  "ballast_width": 34.890888064806965,
+  "moving": [
+    "Tube_EQ_bush_1",
+    "Tube_EQ_bush_2",
+    "Tube_master_rest_lock",
+    "Tube_master_rest_button",
+    "Tube_follow_rest_lock",
+    "Tube_follow_rest_button",
+    "Tube_EQ_beam"
+  ],
+  "master_arm": 200.5555315150155,
+  "follow_arm": 160.4444252120124,
+  "nominal_ratio": 0.7999999999999999,
+  "mass_kg": 3.0443481752335653,
+  "center_xyz": [
+    1498.491338304527,
+    399.05555380715236,
+    57.68526139550229
+  ],
+  "gravity_Nmm": -8.485260716683524e-12,
+  "release": false,
+  "limits": "Ideal pivot axis. Uniform density 7850 kg/m3, undeformed. No positive lock of the equalizing motion. Contact stops bypass force sharing. Free travel is for the unloaded fixture only.",
+  "end_angles_deg": [
+    0.2197494506835937,
+    -0.21765747070312497
+  ],
+  "travel": [
+    {
+      "angle_deg": 0.0,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "angle_deg": 0.02197494506835937,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.07692388864877153,
+        0.061533281882655076
+      ]
+    },
+    {
+      "angle_deg": 0.04394989013671874,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.15385535757651123,
+        0.12306096991663151
+      ]
+    },
+    {
+      "angle_deg": 0.06592483520507811,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.23079439546666894,
+        0.1845830550512496
+      ]
+    },
+    {
+      "angle_deg": 0.08789978027343748,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.30774099100156893,
+        0.2460995282366627
+      ]
+    },
+    {
+      "angle_deg": 0.10987472534179685,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.38469513286242907,
+        0.30761038042384586
+      ]
+    },
+    {
+      "angle_deg": 0.13184967041015622,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.4616568097293566,
+        0.36911560256460146
+      ]
+    },
+    {
+      "angle_deg": 0.1538246154785156,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.5386260102813496,
+        0.4306151856115603
+      ]
+    },
+    {
+      "angle_deg": 0.17579956054687496,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.6156027231963047,
+        0.4921091205181793
+      ]
+    },
+    {
+      "angle_deg": 0.19777450561523433,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.6925869371510015,
+        0.5535973982387545
+      ]
+    },
+    {
+      "angle_deg": 0.2197494506835937,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        -0.769578640821121,
+        0.6150800097284108
+      ]
+    },
+    {
+      "angle_deg": -0.0,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "angle_deg": -0.021765747070312497,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.07618410191032235,
+        -0.06095300010987846
+      ]
+    },
+    {
+      "angle_deg": -0.043531494140624995,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.15236074508550299,
+        -0.12191147039407522
+      ]
+    },
+    {
+      "angle_deg": -0.0652972412109375,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.22852991853236163,
+        -0.182875402055556
+      ]
+    },
+    {
+      "angle_deg": -0.08706298828124999,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.3046916112587869,
+        -0.24384478629650502
+      ]
+    },
+    {
+      "angle_deg": -0.10882873535156248,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.380845812273738,
+        -0.3048196143183263
+      ]
+    },
+    {
+      "angle_deg": -0.130594482421875,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.4569925105872748,
+        -0.3657998773216241
+      ]
+    },
+    {
+      "angle_deg": -0.15236022949218747,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.5331316952105191,
+        -0.42678556650623284
+      ]
+    },
+    {
+      "angle_deg": -0.17412597656249998,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.6092633551556914,
+        -0.4877766730711944
+      ]
+    },
+    {
+      "angle_deg": -0.19589172363281246,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.6853874794360945,
+        -0.5487731882147708
+      ]
+    },
+    {
+      "angle_deg": -0.21765747070312497,
+      "interferences": [],
+      "other_clearance_capped_mm": 0.20000000000004547,
+      "tip_shift_z": [
+        0.7615040570661209,
+        -0.6097751031344423
+      ]
+    }
+  ],
+  "fixed_product_first_contact_brackets_deg": [
+    [
+      "Tube_follow_rest_button",
+      0.015000000000000568,
+      0.005351564381271599,
+      0.005358270602300761
+    ],
+    [
+      "Tube_master_rest_button",
+      0.015000000000000568,
+      -0.004284334369003773,
+      -0.0042909767478704446
+    ]
+  ],
+  "axle_withdraw": []
+}
