@@ -53,7 +53,8 @@ def run(solids):
             from OCP.BRepAdaptor import BRepAdaptor_Surface
             values=[2*BRepAdaptor_Surface(face.wrapped).Cylinder().Radius()
                     for face in solids[key+'_'+name].Faces()
-                    if face.geomType()=='CYLINDER' and abs(face.BoundingBox().xlen-41)<.001]
+                    if face.geomType()=='CYLINDER' and face.BoundingBox().xmin<=left.xmin+.001
+                    and face.BoundingBox().xmax>=right.xmax-.001]
             assert len(values)==1 and abs(values[0]-10.)<.001
             return values[0]
         dh,dk=shank('HINGE'),shank('LOCKPIN')

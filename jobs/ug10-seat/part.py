@@ -112,11 +112,13 @@ def build(cq, points, add):
         for kind,h in (("HINGE",271.),("LOCKPIN",257.)):
             # The 10 mm bearing surface spans both cheeks. Shoulder ends are
             # outside the loaded span; the reduced M6 tail is a pitch proxy.
-            pin=axle(x-20.5,536,h,10,41).fuse(axle(x-30,536,h,5.35,9.5),
+            # The end nut seats on the projecting pin shoulder rather than
+            # squeezing the cheeks. Diametral fits still require tolerances.
+            pin=axle(x-20.7,536,h,10,41.2).fuse(axle(x-30.2,536,h,5.35,9.5),
                                               axle(x+20.5,536,h,12,5))
             keyway=cq.Workplane('YZ',origin=(x+22,536,h)).polygon(6,5.7735).extrude(5).val()
             keep(key+"_"+kind,pin.cut(keyway).clean())
-            nut=cq.Workplane('YZ',origin=(x-26.5,536,h)).polygon(6,11.547).extrude(6).val()
+            nut=cq.Workplane('YZ',origin=(x-26.7,536,h)).polygon(6,11.547).extrude(6).val()
             keep(key+"_"+kind+"_END",nut.cut(axle(x-28,536,h,5.35,10)).clean())
         slide=box(x,536,(271+z-16)/2,22,24,271-z+16).fuse(axle(x-11,536,271,11*2,22)).clean()
         keep(key+"_SLIDE",slide.cut(rod(x,523,z,14,26),*holes))

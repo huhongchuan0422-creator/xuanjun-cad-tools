@@ -94,18 +94,23 @@ def build(cq, points, add):
         half=18. if key=='A3P' else 16.
         # 1:50 diameter taper, threaded tail outside both bearing lands.
         taper=cq.Solid.makeCone(3.4,3.4-.02*half,2*half,(x,y-half,273),(0,1,0))
-        thread=cross(x,y+half,273,9.,4.48,(0,1,0))
-        store(key+"_INDEX",taper.fuse(thread).clean())
-        nut=cq.Workplane('XZ',origin=(x,y+half+6,273)).polygon(6,9.2376).extrude(5).val()
+        # Extend the large end and recess the small end. The conical land
+        # cannot bottom against the thrust washer at nominal insertion.
+        body=cq.Solid.makeCone(3.41,3.4-.02*half+.008,2*half+.2,(x,y-half-1.,273),(0,1,0))
+        thread=cross(x,y+half-.8,273,11.,4.48,(0,1,0))
+        store(key+"_INDEX",body.fuse(thread).clean())
+        nut=cq.Workplane('XZ',origin=(x,y+half+7.5,273)).polygon(6,9.2376).extrude(5).val()
         store(key+"_INDEX_NUT",nut.cut(thread).clean())
-        washer=cross(x,y+half,273,1.,10,(0,1,0)).cut(cross(x,y+half-.1,273,1.2,5.4,(0,1,0)))
+        washer=cross(x,y+half,273,2.5,12,(0,1,0)).cut(
+            cross(x,y+half-.1,273,3.,5.4,(0,1,0)),cross(x,y+half-.1,273,1.1,6.8,(0,1,0)))
         store(key+"_INDEX_WASHER",washer.clean())
         store(key+"_ARM",arm.cut(taper).clean())
-        axle=post(x,y,264,282,17.8).cut(box(x,y+12.5,263,283,24,10))
-        axle=axle.cut(taper).fuse(post(x,y,282,294,11.026))
+        axle=post(x,y,264,281.5,17.8).cut(box(x,y+12.5,263,283,24,10))
+        axle=axle.cut(taper).fuse(post(x,y,281.5,297,11.026))
         store(key+"_AXLE",axle.clean())
-        cap=cq.Workplane('XY',origin=(x,y,282)).polygon(6,20.78461).extrude(10).val()
-        store(key+"_RETAINER",cap.cut(post(x,y,281,293,11.026)).clean())
+        cap=cq.Workplane('XY',origin=(x,y,284.5)).polygon(6,20.78461).extrude(10).val()
+        cap=cap.fuse(post(x,y,282,284.5,24))
+        store(key+"_RETAINER",cap.cut(post(x,y,281,296,11.026)).clean())
         shaft=post(tip,y,pad_top,293,10)
         tool=cq.Workplane('XY',origin=(tip,y,288)).polygon(6,5.7735).extrude(6).val()
         store(key+"_ADJUSTER",shaft.cut(tool).clean())
