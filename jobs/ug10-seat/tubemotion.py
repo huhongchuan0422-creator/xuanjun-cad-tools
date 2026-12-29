@@ -26,7 +26,8 @@ def run(solids, pv, pt, out, mesh):
     for g in arms:
         a = "Tube_" + g + "_clamp_"
         groups[g] = [a + k for k in
-                     ("arm", "cap", "spindle", "shoe", "adjuster", "lock")]
+                     ("arm", "cap", "spindle", "shoe", "adjuster", "lock",
+                      "plunger","pack_envelope","jacket","endcap","lower_nut")]
         box = solids[a + "spindle"].BoundingBox()
         x, y = (box.xmin + box.xmax)/2, (box.ymin + box.ymax)/2
         pivots[g] = np.array([x, y, 0.])
@@ -46,8 +47,8 @@ def run(solids, pv, pt, out, mesh):
         raise ValueError("Tube station axes do not match the inward swing")
     diagonal=("Near_diag","Far_diag")
     for g in diagonal:
-        groups[g]=["Tube_"+g+"_tip","Tube_"+g+"_rod"]
-        reserves[g]=53-24-22
+        groups[g]=["Tube_"+g+"_"+suffix for suffix in ("tip","rod","plunger","pack_envelope","jacket","endcap")]
+        reserves[g]=66-42-22
         mates["Tube_"+g+"_rod"]="Tube_"+g+"_housing"
     name_group = {n:g for g,ns in groups.items() for n in ns}
     missing = sorted(set(name_group).union(mates.values()) - set(solids))
@@ -89,14 +90,27 @@ def run(solids, pv, pt, out, mesh):
             objects[name] = fcl.CollisionObject(models[name],tf)
 
     diag_stroke=0.
+    def follower(g,R,translation,direction,stroke):
+        # Rod/arm rises first. The seated nose follows after the captive lip
+        # takes up 0.4 mm. The full pack is inside the moving jacket bore.
+        lag=min(stroke,.4)
+        move(g,R,translation)
+        for key in ("plunger","tip" if g in diagonal else "shoe"):
+            name="Tube_"+g+("_" if g in diagonal else "_clamp_")+key
+            i=names.index(name)
+            d=translation-lag*direction
+            loc=centers[i]@R.T+d;rad=radii[i]@np.abs(R.T)
+            lo[i]=loc-rad;hi[i]=loc+rad
+            objects[name]=fcl.CollisionObject(models[name],fcl.Transform(R,d))
     def set_pose(z, a, d, height):
         for g in diagonal:
-            move(g,ident,diag_stroke*np.array([math.cos(math.radians(47)),0.,math.sin(math.radians(47))]))
+            direction=np.array([math.cos(math.radians(47)),0.,math.sin(math.radians(47))])
+            follower(g,ident,diag_stroke*direction,direction,diag_stroke)
         for g, deg in (("Near", a), ("Far", -a)):
             t = math.radians(deg)
             c, s = math.cos(t), math.sin(t)
             R = np.array([[c,-s,0.],[s,c,0.],[0.,0.,1.]])
-            move(g, R, pivots[g] - R @ pivots[g] + [0.,0.,z])
+            follower(g,R,pivots[g]-R@pivots[g]+[0.,0.,z],np.array([0.,0.,1.]),z)
         move("axial",ident,np.array([0.,d,0.]))
         for g in ("master","follow"):
             move(g,ident,np.array([-d,0.,0.]))

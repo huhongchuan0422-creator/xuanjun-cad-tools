@@ -162,7 +162,14 @@ def build(cq, points, add):
                 if fit else rod(cx,y,cz+r+gap,7,5))
         seat = float(shoe.BoundingBox().zmin)
         add(a+"_shoe",shoe)
-        add(a+"_adjuster",rod(cx,y,seat+5,5,242-seat-5))
+        # R13 captured compliance unit, closed position. Annulus describes
+        # the spring pack keep-out only, not a selected production spring.
+        b=seat+5
+        def vertical(offset,radius,height):
+            return rod(cx,y,b+offset,radius,height)
+        cartridge(add,a,vertical)
+        add(a+"_adjuster",rod(cx,y,b+18,5,242-b-18))
+        socket(a+"_lower_nut",cx,y,b+18,8.5,215-b-18,5)
         socket(a+"_lock",cx,y,231,8.5,8,5)
 
     # End abutments approach the annular wall from outside the assembly,
@@ -251,14 +258,15 @@ def build(cq, points, add):
         # couples the yoke to the cap. Threads here and on the M12x1
         # stop are represented by nominal pitch cylinders, not helical
         # flanks. Cutting tap drills D13 / D11 respectively.
-        housing=along(53,12,62).fuse(along(74,14,7),along(115,6.675,8))
+        housing=along(66,12,49).fuse(along(74,14,7),along(115,6.675,8))
         housing= housing.cut(along(52,4.15,72),along(71,9,41)).clean()
         add(k+"housing",housing)
         nose=add.fit(lambda d:along(18-d,2.6,6+d),6.)
         add(k+"tip",nose)
         # The cross-hole is in the tail, never in the original seal land.
         # The piston ends at 108 when retracted, 4 short of the rear cap.
-        piston=along(24,4,56).fuse(along(80,9,6),along(86,4,59))
+        cartridge(add,k,lambda s,r,h:along(24+s,r,h))
+        piston=along(42,4,38).fuse(along(80,9,6),along(86,4,59))
         add(k+"rod",piston.cut(crosspin(-6,2.05,12)).clean())
         # 22 wide by 18 high fork, open between s=141 and 171. Side
         # webs are each 4 mm. The rear bridge has 20 mm of M12x1 thread.
@@ -293,3 +301,15 @@ def build(cq, points, add):
     for u,v in ((1445,80),(1655,680)):
         cutters.append(rod(u,v,-1,5,26))
     add("Tube_base_table",drill(table,cutters))
+
+
+def cartridge(add,key,cylinder):
+    # Nominal installed travel to the captive lip = 0.4 mm.
+    # A removable cap and retainer require supplier joint specifications.
+    plunger=cylinder(0,3.25,4.4).fuse(cylinder(4.4,6.8,2.6)).clean()
+    jacket=cylinder(2,9,14).cut(cylinder(1,3.4,4),cylinder(4,7.1,13)).clean()
+    pack=cylinder(7,6.6,9).cut(cylinder(6,2.5,11)).clean()
+    add(key+"plunger",plunger)
+    add(key+"jacket",jacket)
+    add(key+"pack_envelope",pack)
+    add(key+"endcap",cylinder(16,9,2))

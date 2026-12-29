@@ -41,6 +41,8 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     if tag=='tube':
         from landcheck import verify
         verify(solids,work,out,mesh)
+        import cartridges
+        cartridges.audit(solids,out)
     import sys, importlib
     from pathlib import Path
     temp=Path(sys.argv[1])
