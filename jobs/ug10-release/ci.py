@@ -714,6 +714,7 @@ for tag in ['part','seat','staged','tube']:
         (out/'guide-locks.json').write_text(json.dumps(locks))
     if tag=='tube':equalizer_audit(shapes,boxes)
     plate[tag]=pattern(tag,anchor,shapes)
+    retentions(tag,shapes,boxes)
     # A graph bridge means the entire subtree relies on only one interface.
     def component(omit):
         seen={anchor};todo=[anchor]
@@ -745,6 +746,7 @@ for file,header,records in [('mounting-review.csv',['工位','顺序','底板','
 (out/'reference.json').write_text(json.dumps(dict(source=origin,inputs=inputs,release=False,warning='Geometric proximity within 0.005 mm is not proof of fastening or load transfer. Categories require engineering review.'),indent=2))
 
 # Verify the corrected kinematic run on exactly the bound source hashes.
+assert all((out/(t+'-retention.json')).is_file() for t in ('part','seat','staged'))
 motion=json.loads((tmp/'passive.json').read_text())
 checks=[]
 for q in motion['heads']:
