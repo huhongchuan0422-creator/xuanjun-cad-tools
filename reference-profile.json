@@ -1,0 +1,79 @@
+{
+ "JT": {
+  "bytes": 20549952,
+  "version_headers": 851
+ },
+ "DisplayJT": {
+  "bytes": 17961573,
+  "version_headers": 758
+ },
+ "prt": {
+  "decode": 0,
+  "size": 492933,
+  "keys": [
+   "ir_version",
+   "fragment",
+   "scope",
+   "source",
+   "units",
+   "tolerances",
+   "geometry",
+   "model",
+   "design",
+   "process",
+   "native"
+  ],
+  "interesting": {
+   "geometry.faces.item.surface": 8,
+   "native.nx.parasolid_trimmed_curve_records.item.points": 2,
+   "geometry.bodies": 1,
+   "geometry.regions.item.shells": 1,
+   "geometry.shells": 1,
+   "geometry.faces": 1,
+   "geometry.edges": 1,
+   "geometry.vertices": 1,
+   "geometry.points": 1,
+   "geometry.curves": 1,
+   "model.product_definitions.item.bodies": 1,
+   "model.tessellations": 1
+  },
+  "collections": {
+   "native.nx.parasolid_entity_51_records.item.leading_references.item": 520,
+   "native.nx.external_reference_records.item.handles.item": 342,
+   "native.nx.persistent_handles.item": 256,
+   "model.attributes.item.values.item": 143,
+   "model.attributes.item": 133,
+   "native.nx.parasolid_attribute_field_uses.item": 124,
+   "native.nx.parasolid_entity_51_records.item.trailing_references.item": 124,
+   "native.nx.parasolid_attribute_class_uses.item": 104,
+   "native.nx.parasolid_attribute_definitions.item.action_codes.item": 104,
+   "native.nx.parasolid_entity_51_records.item": 104,
+   "native.nx.parasolid_entity_51_numeric_uses.item": 97,
+   "native.nx.parasolid_entity_52_integer_records.item": 96,
+   "native.nx.parasolid_entity_52_integer_records.item.values.item": 96,
+   "native.nx.parasolid_topology_attribute_class_uses.item": 49,
+   "native.nx.external_reference_tail_reference_pairs.item": 40,
+   "geometry.coedges.item": 36,
+   "native.nx.parasolid_entity_51_string_uses.item": 27,
+   "native.nx.parasolid_entity_54_string_records.item": 27,
+   "native.nx.parasolid_topology_attribute_list_references.item": 26,
+   "geometry.edges.item": 18,
+   "geometry.curves.item": 18,
+   "native.nx.parasolid_attribute_definitions.item.field_codes.item": 17,
+   "native.nx.parasolid_attribute_definitions.item": 13,
+   "geometry.vertices.item": 12,
+   "geometry.points.item": 12,
+   "native.nx.external_reference_record_string_uses.item": 12,
+   "native.nx.external_reference_records.item.id_slots.item": 12,
+   "native.nx.parasolid_trimmed_curve_records.item.points.item.item": 12,
+   "native.nx.external_references.item": 9,
+   "geometry.faces.item": 8,
+   "geometry.loops.item": 8,
+   "geometry.surfaces.item": 8,
+   "native.nx.parasolid_group_members.item": 8,
+   "native.nx.external_reference_indexed_records.item": 5,
+   "native.nx.parasolid_group_records.item.references.item": 5
+  },
+  "layerfields": {}
+ }
+}
