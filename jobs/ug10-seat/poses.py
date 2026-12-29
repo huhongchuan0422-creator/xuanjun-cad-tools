@@ -29,7 +29,7 @@ for tag in ('part','seat','tube'):
     raw=cKDTree(pv)
     nearest=raw.query(gv)[0]
     start=gv[nearest.argmin()]
-    local=gv[np.linalg.norm(gv-start,axis=1)<2]
+    local=np.unique(gv[np.linalg.norm(gv-start,axis=1)<2],axis=0)
     assert len(local)==17
     start=local.mean(axis=0)
     basis=np.linalg.svd(local-start,full_matrices=False)[2]
