@@ -1,0 +1,92 @@
+{
+  "part": {
+    "screened": 6,
+    "possible_hits": [],
+    "rings": 0,
+    "origin": [
+      1406.727076,
+      607.523501,
+      175.085194
+    ],
+    "source_tip_estimate": [
+      1527.372164,
+      595.007062,
+      187.882019
+    ],
+    "source_axis_estimate": [
+      0.715458,
+      0.665353,
+      -0.213135
+    ],
+    "tip_vertices": 17,
+    "angle_to_global_axes": [
+      44.31929,
+      48.290626,
+      77.693865
+    ],
+    "plane_residual": 3.421648266298882e-05,
+    "source_angular_approval": false
+  },
+  "seat": {
+    "screened": 28,
+    "possible_hits": [
+      "S05",
+      "S08",
+      "S13",
+      "S14",
+      "S15"
+    ],
+    "rings": 4,
+    "origin": [
+      1406.727076,
+      390.723526,
+      171.644028
+    ],
+    "source_tip_estimate": [
+      1243.174314,
+      176.313034,
+      216.146772
+    ],
+    "source_axis_estimate": [
+      -0.376707,
+      -0.717539,
+      0.585857
+    ],
+    "tip_vertices": 17,
+    "angle_to_global_axes": [
+      67.870137,
+      44.148303,
+      54.136409
+    ],
+    "plane_residual": 1.893761273718069e-05,
+    "source_angular_approval": false
+  },
+  "tube": {
+    "screened": 6,
+    "possible_hits": [],
+    "rings": 2,
+    "origin": [
+      1562.117994,
+      380.00001,
+      141.317088
+    ],
+    "source_tip_estimate": [
+      1608.047569,
+      213.930271,
+      183.287498
+    ],
+    "source_axis_estimate": [
+      0.365255,
+      -0.653455,
+      0.663012
+    ],
+    "tip_vertices": 17,
+    "angle_to_global_axes": [
+      68.576714,
+      49.197386,
+      48.47
+    ],
+    "plane_residual": 2.159396805198636e-05,
+    "source_angular_approval": false
+  }
+}
