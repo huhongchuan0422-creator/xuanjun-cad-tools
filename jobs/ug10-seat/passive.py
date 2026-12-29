@@ -65,7 +65,7 @@ def release(cq,parts,add,out):
         group=['pad','piston','spring_envelope','sleeve','gland','jam']
         moving={key+k for k in group}
         fixed={n:(p,p.BoundingBox()) for n,p in opened.items() if n not in moving}
-        results=[];min_gap=1.e9;checks=0
+        results=[];min_gap=1.e9;checks=0;states=[];self_hits=[];total=0
         # The freed nut stays on the body. A round outer envelope bounds all
         # rotations of both hexagons during release. Tool access is separate.
         nut_swept=cq.Solid.makeCylinder(21.95,46,at(120),tuple(AXIS))
@@ -81,7 +81,7 @@ def release(cq,parts,add,out):
         for step in [-1.,0.,.1,.4,.8]+list(np.arange(1.,STROKE+1.,1.)):
             d=max(0.,step);lag=min(d,TAKEUP)
             for k in group:
-                shift=d if k not in ('piston','pad') else d-lag
+                shift=d if k not in ('piston','pad','spring_envelope') else d-lag
                 if k=='jam':shift=d+(0. if step<0 else 1.)
                 obj=parts[key+k].translate(tuple(shift*AXIS))
                 if k=='spring_envelope':
@@ -97,6 +97,21 @@ def release(cq,parts,add,out):
                 min_gap=min(min_gap,clear)
                 if clear<=0:results.append([float(step),k,'tube',clear])
                 opened[key+k]=obj
+            # The front seat follows the plunger and the rear follows the shell.
+            # Check all inner pairs at every pose; also reject a floating spring.
+            for first,second in itertools.combinations(sorted(moving),2):
+                total+=1
+                left,right=opened[first],opened[second]
+                if not possible(left.BoundingBox(),right.BoundingBox()): continue
+                vol=abs(left.intersect(right).Volume())
+                if vol>.001:self_hits.append([float(step),first,second,vol])
+            spring=opened[key+'spring_envelope']
+            nose=opened[key+'piston'];shell=opened[key+'sleeve']
+            length=spring.Volume()/(math.pi*72.)
+            front=nose.distance(spring);rear=shell.distance(spring)
+            lip=nose.distance(opened[key+'gland'])
+            assert max(front,rear)<.0001 and abs(length-49.6-lag)<.0001
+            states.append([float(step),float(lag),float(length),float(front),float(rear),float(lip)])
         # Validate moved piston, lip and spring contacts at the end of the stroke.
         internal=[]
         for n,m in itertools.combinations(sorted(moving),2):
@@ -107,7 +122,7 @@ def release(cq,parts,add,out):
             b=parts[key+'base_M6_'+str(j)].BoundingBox()
             tool=cq.Solid.makeCylinder(3.,80,((b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2,-79.01))
             under.append([n for n,(s,bb) in fixed.items() if possible(tool.BoundingBox(),bb) and abs(tool.intersect(s).Volume())>.001])
-        summary.append(dict(**q,pair_checks=checks,motion_hits=results,opened_intersections=internal,
+        summary.append(dict(**q,states=states,internal_checks=total,internal_hits=self_hits,pair_checks=checks,motion_hits=results,opened_intersections=internal,
              tools=clearance_tools,lower_access=under,minimum_mesh_gap=min_gap))
     (out/'passive.json').write_text(json.dumps(dict(release=False,heads=summary,coils='D4 wire, mean D18, assumed eight active turns, 56 mm free, 49.6 installed, preload captured with 0.8 mm stroke. Envelope only.',scope='Central neutral model. Sequential discrete withdrawal before removal of original locks. Threads, pad contact pressure, tooling, spring life, locking and load transfer are not certified.'),indent=2))
     return opened
