@@ -1,0 +1,17 @@
+{
+  "release": false,
+  "tag": "staged",
+  "notes": "Nominal pitch interfaces only. Hex tool envelopes represent straight access, not torque or manual handspace. Pull-through probes test geometric obstacles only, not strengths or actual fit.",
+  "positions": [
+    {
+      "stop": "Rail0",
+      "block_4deg_mm3": 142.3365383279238,
+      "hex_access": []
+    },
+    {
+      "stop": "Rail1",
+      "block_4deg_mm3": 142.33653832791632,
+      "hex_access": []
+    }
+  ]
+}

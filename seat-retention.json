@@ -1,0 +1,339 @@
+{
+  "release": false,
+  "tag": "seat",
+  "notes": "Nominal pitch interfaces only. Hex tool envelopes represent straight access, not torque or manual handspace. Pull-through probes test geometric obstacles only, not strengths or actual fit.",
+  "spindles": [
+    {
+      "stem": "SF_A1P_",
+      "radius": 112.36799999999994,
+      "nominal_turn": [
+        {
+          "contact_deg": -1.218017578125,
+          "station_displacement": 2.3887208308219905,
+          "blocked_mm3_at_6deg": 13.257675123325546
+        },
+        {
+          "contact_deg": 1.218017578125,
+          "station_displacement": 2.3887208308219905,
+          "blocked_mm3_at_6deg": 13.257675121310331
+        }
+      ],
+      "capture_mm3": 170.15543619100066,
+      "socket_hits": []
+    },
+    {
+      "stem": "SF_A2P_",
+      "radius": 112.36799999999994,
+      "nominal_turn": [
+        {
+          "contact_deg": -1.218017578125,
+          "station_displacement": 2.3887208308219905,
+          "blocked_mm3_at_6deg": 13.257675123322056
+        },
+        {
+          "contact_deg": 1.218017578125,
+          "station_displacement": 2.3887208308219905,
+          "blocked_mm3_at_6deg": 13.257675121310273
+        }
+      ],
+      "capture_mm3": 170.15543619100046,
+      "socket_hits": []
+    },
+    {
+      "stem": "SF_A3P_",
+      "radius": 160.0,
+      "nominal_turn": [
+        {
+          "contact_deg": -1.218017578125,
+          "station_displacement": 3.4012826866324812,
+          "blocked_mm3_at_6deg": 13.257675123323656
+        },
+        {
+          "contact_deg": 1.218017578125,
+          "station_displacement": 3.4012826866324812,
+          "blocked_mm3_at_6deg": 13.257675121302606
+        }
+      ],
+      "capture_mm3": 170.15543619100012,
+      "socket_hits": []
+    }
+  ],
+  "base_fasteners": [
+    {
+      "fastener": "SF_A1_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B1_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B2_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B3_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B4_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B1_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B2_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B3_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B4_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B1_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B2_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B3_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B4_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    }
+  ]
+}

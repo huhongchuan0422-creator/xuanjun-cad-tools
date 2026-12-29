@@ -1,0 +1,63 @@
+{
+  "release": false,
+  "tag": "part",
+  "notes": "Nominal pitch interfaces only. Hex tool envelopes represent straight access, not torque or manual handspace. Pull-through probes test geometric obstacles only, not strengths or actual fit.",
+  "pin_stops": [
+    {
+      "pin": "A1_HINGE",
+      "positive_block": 8.062643371783938,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A1_LOCKPIN",
+      "positive_block": 8.062643371792475,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A2_HINGE",
+      "positive_block": 8.062643371783938,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A2_LOCKPIN",
+      "positive_block": 8.062643371792475,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A3_HINGE",
+      "positive_block": 8.062643371783938,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A3_LOCKPIN",
+      "positive_block": 8.062643371792475,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "S4_HINGE",
+      "positive_block": 8.062643371783938,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "S4_LOCKPIN",
+      "positive_block": 8.062643371792475,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    }
+  ]
+}
