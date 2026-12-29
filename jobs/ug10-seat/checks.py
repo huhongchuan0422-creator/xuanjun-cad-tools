@@ -33,6 +33,9 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     if tag=='seat':
         import guide
         guide.build(cq,pv,add)
+    if tag=='tube':
+        from landcheck import verify
+        verify(solids,work,out,mesh)
     import sys, importlib
     from pathlib import Path
     temp=Path(sys.argv[1])

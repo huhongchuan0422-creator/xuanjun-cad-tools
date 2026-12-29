@@ -30,7 +30,7 @@ for case in base:
                 T=G*math.tan(math.radians(47))
                 Rz=P+T-J;Rx=G-X
                 Rp=(Rz+Rx)/math.sqrt(2);Rm=(Rz-Rx)/math.sqrt(2)
-                if name=='off':assert np.max(np.abs(np.column_stack((Rp,Rm)).ravel()-row[4:]))<.001
+                if name=='off':assert np.max(np.abs(np.column_stack((Rm,Rp)).ravel()-row[4:]))<.001
                 checkx=(Rp-Rm)/math.sqrt(2)+X-G
                 checkz=(Rp+Rm)/math.sqrt(2)-P-T+J
                 residual=max(residual,abs(roll),max(abs(checkx))*span,max(abs(checkz))*span)

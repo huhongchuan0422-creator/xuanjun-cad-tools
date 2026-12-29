@@ -48,6 +48,7 @@ def run(solids, pv, pt, out, mesh):
     for g in diagonal:
         groups[g]=["Tube_"+g+"_tip","Tube_"+g+"_rod"]
         reserves[g]=53-24-22
+        mates["Tube_"+g+"_rod"]="Tube_"+g+"_housing"
     name_group = {n:g for g,ns in groups.items() for n in ns}
     missing = sorted(set(name_group).union(mates.values()) - set(solids))
     if missing:
@@ -120,7 +121,9 @@ def run(solids, pv, pt, out, mesh):
     common = {}
     def check_mates(z,d):
         for k,m in mates.items():
-            if k.endswith("_spindle"):
+            if k.endswith("_diag_rod"):
+                shift=(diag_stroke*math.cos(math.radians(47)),0.,diag_stroke*math.sin(math.radians(47)))
+            elif k.endswith("_spindle"):
                 shift = (0.,0.,z)
             elif k.endswith("_stem"):
                 shift = (0.,d,0.)

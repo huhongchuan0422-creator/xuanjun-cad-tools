@@ -206,10 +206,11 @@ def build(cq, points, add):
         h=foot(k+"base",cx+56,yy,42,40)
         clevis=box(cx+56,yy,h,24,30,cz+86-h)
         add(k+"stand",clevis.cut(along(25,12,120)))
-        add(k+"housing",along(53,12,62).cut(along(52,4.15,64)))
+        # Idealized piston bearing surface, travel 22 mm plus end reserve.
+        add(k+"housing",along(53,12,62).cut(along(52,4.15,28),along(71,9,41)).clean())
         nose=add.fit(lambda d:along(18-d,2.6,6+d),6.)
         add(k+"tip",nose)
-        add(k+"rod",along(24,4,62))
+        add(k+"rod",along(24,4,56).fuse(along(80,9,6)).clean())
 
     # Table top Z24: tapped M6x1 down to Z9, D5.0 tap-drill relief down
     # to Z6. Machine mounting and registration bores are independent.
