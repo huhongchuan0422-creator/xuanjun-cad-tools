@@ -1,0 +1,71 @@
+{
+  "manufacturing_release": false,
+  "route_intersections": [],
+  "samples": 8013,
+  "sweeps": 160,
+  "assembly_insertion": {
+    "low": {
+      "count": 4,
+      "blocked": []
+    },
+    "high": {
+      "count": 69,
+      "blocked": []
+    }
+  },
+  "checks": {
+    "part": {
+      "count": 208,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.004973187987161509
+    },
+    "seat": {
+      "count": 248,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.008392185978252087
+    },
+    "tube": {
+      "count": 242,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.004227048528392174
+    },
+    "staged": {
+      "count": 127,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.004662369988015058
+    }
+  },
+  "independent_end_contact_pairs": {
+    "37": {
+      "contact_pairs": 0,
+      "limits": []
+    },
+    "194": {
+      "contact_pairs": 0,
+      "limits": []
+    }
+  },
+  "open_items": [
+    "stage grouping and process approval",
+    "real datum and tolerance study",
+    "original layers and candidate ring classification",
+    "insertion and unloading",
+    "opening and release sequence",
+    "gun TCP and WPS angles",
+    "robot, services and transfer movements",
+    "load, clamp force and thermal distortion",
+    "weld trial and dimensional inspection"
+  ]
+}
