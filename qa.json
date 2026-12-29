@@ -1,0 +1,1 @@
+{"original_change_candidates": {}, "new_mismatch": 0, "invalid": {}, "original": 104546, "existing": 419, "returned": 106964, "new": 2418, "sheets": 167, "types": {"overall": 501, "location": 1040, "diameter": 525, "step": 352}, "output_sha256": "5ac04b43fe9e2ab3cb65fb056ab3d5f30297edca4ae59c55b183ae637688daf4", "bytes": 10637376, "format": "AC1021"}
