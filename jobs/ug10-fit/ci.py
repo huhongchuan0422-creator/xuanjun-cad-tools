@@ -266,3 +266,5 @@ axes[0].legend(loc='upper left',bbox_to_anchor=(1,1))
 fig.suptitle('Display JT overlay  |  raw product coordinates  |  review only')
 fig.savefig(out/'surface-53-9.png',dpi=150)
 save('topology.json',features)
+
+sp.run([sys.executable,root/'section.py',tmp,out.resolve()],check=True)
