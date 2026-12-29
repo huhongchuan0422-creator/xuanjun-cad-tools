@@ -38,6 +38,13 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     if tag=='seat':
         import guide
         guide.build(cq,pv,add)
+        access=[]
+        for x,y in guide.MOUNTS:
+            for side,tool in [('top',cq.Solid.makeCylinder(5.,310,(x,y,26.01))),
+                              ('underside',cq.Solid.makeCylinder(10.,60,(x,y,-85.61)).cut(cq.Solid.makeCylinder(8.,62,(x,y,-86))))]:
+                hits=[k for k,v in solids.items() if v.intersect(tool).Volume()>.001]
+                access.append([x,y,side,hits])
+        (out/'bracket-fit.json').write_text(json.dumps(dict(mounts=guide.MOUNTS,pins=guide.LOCATORS,access=access,nominal_base_clearance_mm=11,approval=False)))
     if tag=='tube':
         from landcheck import verify
         access=[]

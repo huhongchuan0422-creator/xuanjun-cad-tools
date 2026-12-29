@@ -162,5 +162,8 @@ def build(cq, points, add):
     store("C1_PLUNGER",cross(sx,99,sz,stop_y-107,14,(0,1,0)))
     store("C1_STOP",add.fit(lambda s:cross(sx,stop_y-8,sz,8+s,12,(0,1,0)),2))
 
+    from guide import MOUNTS,LOCATORS
+    holes.extend((x,y,9) for x,y in MOUNTS)
+    holes.extend((x,y,8) for x,y in LOCATORS)
     bores=[post(x,y,-25,1,d) for x,y,d in holes]
     store("TABLE",base.cut(*bores))

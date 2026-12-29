@@ -14,6 +14,8 @@ PIVOT = (1163.0, FLOAT_Y, 151.0)
 OPEN_DEG = 90.0
 RETRACT = 16.0
 SETTING = (-1.0, 1.0)  # free adjustment, not guaranteed part correction
+MOUNTS = [(x, FLOAT_Y+d) for x in (1478.,1508.) for d in (-24.,24.)]
+LOCATORS = [(1478.,FLOAT_Y),(1508.,FLOAT_Y)]
 
 
 def build(cq, points, add):
@@ -48,19 +50,25 @@ def build(cq, points, add):
                 .rotate((0,0,0),(0,1,0),math.degrees(theta))
                 .translate((cx,0,cz)))
 
-    # SF_GB stays below the part. The saddle uses the existing X1464
-    # edge of the table opening without machining a new hole. Its bottom
-    # at -38 clears the common machine datum -48. S13 remains open.
-    saddle = block(1430,1510,-38,26,48).cut(block(1464,1512,-24,10,52))
-    for i, yy in enumerate((y-12,y+12),1):
-        saddle = saddle.cut(pin(1488,yy,8,28,11.2))
-        save("GB_CLAMP%d" % i, pin(1488,yy,0,34,11))
-        save("GB_CAP%d" % i, pin(1488,yy,34,42,18))
-    save("GB_SADDLE",saddle)
-    save("GB_TOWER",block(1431,1461,26,76,34))
-    save("GB_BEAM",block(1144,1462,76,105,36))
-    save("GB_SHOULDER",pin(px,y,105,shoulder,32))
-    save("GB_PIVOT",pin(px,y,shoulder,207,16))
+    # Continuous fixed bracket, through-fastened to the fixture only.
+    saddle=block(1430,1522,0,18,76)
+    for i,(x,yy) in enumerate(MOUNTS,1):
+        saddle=saddle.cut(pin(x,yy,-1,19,9))
+        body=pin(x,yy,-37,18,8).fuse(pin(x,yy,18,26,13))
+        socket=cq.Workplane("XY",origin=(x,yy,21)).polygon(6,6.9282).extrude(6).val()
+        save("GB_BOLT%d"%i,body.cut(socket).clean())
+        save("GB_WASHER%d"%i,pin(x,yy,-25.6,-24,16).cut(pin(x,yy,-26,-23,8.4)))
+        nut=cq.Workplane("XY",origin=(x,yy,-32.1)).polygon(6,15.0111).extrude(6.5).val()
+        save("GB_NUT%d"%i,nut.cut(pin(x,yy,-33,-25,8)))
+    for i,(x,yy) in enumerate(LOCATORS):
+        bore=pin(x,yy,-1,19,8)
+        if i:
+            bore=cq.Workplane('XY',origin=(x,yy,-1)).slot2D(10,8).extrude(20).val()
+        saddle=saddle.cut(bore)
+        save("GB_DOWEL%d"%i,pin(x,yy,-20,15,8))
+    fixed=saddle.fuse(block(1431,1461,18,76,34),block(1144,1462,76,105,36),
+                      pin(px,y,105,shoulder,32),pin(px,y,shoulder,207,16)).clean()
+    save("GB_SHOULDER",fixed)
 
     # Everything named SF_G2_ travels with the removable swing head.
     # Release U/W locks, withdraw both 16, release pivot clamp, rotate
@@ -81,15 +89,16 @@ def build(cq, points, add):
             ("P",px,182.,y-16,y-8.1,6.),
             ("U",px,uz,y-16,y-4.06,4.),
             ("W",wx,262.,y-12,y-4.06,5.)):
-        hole = bolt(xx,zz,front-1,back+.1,diam+.12)
+        pitch_d={6.:5.350,4.:3.545,5.:4.480}[diam]
+        hole = bolt(xx,zz,front-1,back+.1,pitch_d)
         if axis == "W":
             beam = beam.cut(hole)
         else:
             tower = tower.cut(hole)
-        save("G2_"+axis+"_LOCK",bolt(xx,zz,front,back,diam))
-        save("G2_"+axis+"_CAP",bolt(xx,zz,front-5,front,diam+4))
-    save("G2_CARRIER",tower)
-    save("G2_BRIDGE",beam)
+        screw=bolt(xx,zz,front,back,pitch_d).fuse(bolt(xx,zz,front-5,front,diam+4))
+        recess=cq.Workplane("XZ",origin=(xx,front-2,zz)).polygon(6,.866*diam).extrude(4).val()
+        save("G2_"+axis+"_LOCK",screw.cut(recess).clean())
+    save("G2_CARRIER",tower.fuse(beam).clean())
 
     # Fitting is on the real trial geometry. Both stops approach their
     # own wall; no preload, forced deformation or clearance is inferred.
