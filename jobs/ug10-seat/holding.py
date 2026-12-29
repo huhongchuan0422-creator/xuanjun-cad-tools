@@ -25,7 +25,7 @@ for group in raw:
             result=[]
             for i,(X,J) in enumerate(loads):
                 h=force[i]*c-X
-                v=(pp[i] if top else 0)+force[i]*s-J
+                v=(pp[i]*top if top else 0)+force[i]*s-J
                 result.extend([(v+h)/math.sqrt(2),(v-h)/math.sqrt(2)])
             return result
         floor=[max(0,(X+J-pp[i])/(s+c),(J-X-pp[i])/(s-c)) for i,(X,J) in enumerate(loads)]
@@ -45,6 +45,21 @@ for group in raw:
             # independent mechanical preload at handover; conditional on full engagement
             f=max(0.,transfer*H/c-stiffness*retreat)
             entry['gap_cases'].append((transfer,stiffness,retreat,f,min(reactions([f,f]))))
+        entry['retained']={}
+        for fraction in [0,.5,.65,.7,.75,.8,.85,.9,1.]:
+            entry['retained'][str(fraction)]=min(reactions([.8*H/c]*2,fraction))
+        entry['system']=[]
+        for kd,kt in itertools.product([100.,500.,1000.,5000.],repeat=2):
+            for reserve in [0.,.005,.02,.05]:
+                # Pins alone take up clearance; diagonal hard stop initially bearing.
+                # Closure stiffness includes head and workpiece. Not a spring rating.
+                for stop_loss in (0.,.05):
+                    axial=max(0,.8*H/c-kd*(reserve+stop_loss))
+                    vmin=[]
+                    for i,(X,J) in enumerate(loads):
+                        z=max(0.,pp[i]-kt*(.02+reserve))+axial*s-J
+                        vmin.append((z-abs(axial*c-X))/math.sqrt(2))
+                    entry['system'].append([kd,kt,reserve,stop_loss,min(vmin)])
         rows.append(entry)
 assert len(rows)==144 and [sum(r[k]<=0 for r in rows) for k in old]==[44,46]
 result=dict(release=False,assumptions='Unverified static sensitivity only. Both V lands engaged, previous side loads, top clamps maintained unless stated, no transient inertia. Retention ratios are hypotheses, not achieved force. Neither pin rating nor load transfer measured.',thresholds=[],states={},gap_sensitivity=[])
@@ -57,6 +72,17 @@ for k in rows[0]['states']:
 for i in range(len(rows[0]['gap_cases'])):
     g=[r['gap_cases'][i] for r in rows]
     result['gap_sensitivity'].append([*g[0][:3],sum(v[4]<=0 for v in g),min(v[4] for v in g)])
+result['top_retention_with_diags_80']={}
+for key in rows[0]['retained']:
+    mins=[r['retained'][key] for r in rows]
+    result['top_retention_with_diags_80'][key]=[sum(v<=0 for v in mins),min(mins)]
+result['shared_loss_stiffness']=[]
+for j in range(len(rows[0]['system'])):
+    cases=[r['system'][j] for r in rows]
+    result['shared_loss_stiffness'].append([*cases[0][:4],sum(v[4]<=0 for v in cases),min(v[4] for v in cases)])
+result['pin_screen']={}
+for name,D,thickness,span,force in [('diag',4.,6.85,15.15,1.2*200/c),('top',6.,6.,27.,600.)]:
+    result['pin_screen'][name]=dict(assumed_static_N=force,ideal_double_shear_MPa=force/(2*math.pi*D**2/4),ear_bearing_MPa=force/(2*thickness*D),point_bend_MPa=(force*span/4)/(math.pi*D**3/32))
 with (out/'R12-holding.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['case','P','H','p1','p2','h1','h2','R11_near','R11_far','near_zero_N','far_zero_N','nominal_N','both_80_min_N','top_lost_80_min_N'])
     for r in rows:w.writerow([r['id'],r['P'],r['H'],*r['multipliers'],r['near_loss'],r['far_loss'],*r['threshold_N'],r['reference_N'],*r['states']['0.8'][2:]])
