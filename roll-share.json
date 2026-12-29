@@ -1,0 +1,107 @@
+{
+  "release": false,
+  "critical": {
+    "load": {
+      "case": "35",
+      "P": "100",
+      "H": "200",
+      "p1": "0.8",
+      "p2": "0.8",
+      "h1": "1.2",
+      "h2": "0.8",
+      "kd": "5000",
+      "kt": "5000",
+      "old_N": "11.448184720210847",
+      "new_N": "15.953019219580213"
+    },
+    "nominal": 0.47945743241990385,
+    "lower": 0.0,
+    "upper": 0.5469031272029116,
+    "margin": 0.06744569478300771
+  },
+  "common_interval": [
+    0.24815800189758366,
+    0.48183771190753655
+  ],
+  "equal_moment": {
+    "min_N": -5.414059339496617,
+    "peak_N": 566.8786440102493,
+    "worst_case": 36,
+    "worst_land": "near-",
+    "nonpositive": 32,
+    "cases": 2304
+  },
+  "sensitivity": [
+    {
+      "delta": 0.0,
+      "distinct_loads": 0,
+      "min_N": 14.268018022528416,
+      "peak_N": 555.5251734680503,
+      "worst_case": 34,
+      "worst_land": "far-",
+      "nonpositive": 0,
+      "cases": 2304
+    },
+    {
+      "delta": 0.01,
+      "distinct_loads": 0,
+      "min_N": 12.180711231019124,
+      "peak_N": 553.1598616017568,
+      "worst_case": 34,
+      "worst_land": "far-",
+      "nonpositive": 0,
+      "cases": 2304
+    },
+    {
+      "delta": 0.025,
+      "distinct_loads": 0,
+      "min_N": 9.049751043755187,
+      "peak_N": 549.6118938023166,
+      "worst_case": 34,
+      "worst_land": "far-",
+      "nonpositive": 0,
+      "cases": 2304
+    },
+    {
+      "delta": 0.05,
+      "distinct_loads": 0,
+      "min_N": 3.8314840649819644,
+      "peak_N": 543.6986141365829,
+      "worst_case": 34,
+      "worst_land": "far-",
+      "nonpositive": 0,
+      "cases": 2304
+    },
+    {
+      "delta": 0.1,
+      "distinct_loads": 4,
+      "min_N": -7.70010844286918,
+      "peak_N": 531.8720548051155,
+      "worst_case": 35,
+      "worst_land": "near-",
+      "nonpositive": 64,
+      "cases": 2304
+    },
+    {
+      "delta": 0.15,
+      "distinct_loads": 7,
+      "min_N": -19.526667774336545,
+      "peak_N": 520.0454954736481,
+      "worst_case": 35,
+      "worst_land": "near-",
+      "nonpositive": 112,
+      "cases": 2304
+    },
+    {
+      "delta": 0.2,
+      "distinct_loads": 9,
+      "min_N": -31.353227105803967,
+      "peak_N": 508.2189361421807,
+      "worst_case": 35,
+      "worst_land": "near-",
+      "nonpositive": 140,
+      "cases": 2304
+    }
+  ],
+  "limits": "Master fraction of total roll moment, not a pressure or a force ratio. Split is indeterminate without compliance or test data. Strict contact only, zero safety margin. Nominal station axes and initial 79% transfer."
+}

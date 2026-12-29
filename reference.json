@@ -1,0 +1,17 @@
+{
+  "source": "https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/e78f8361aaf59a188b2a578c9d7cc57d8aa4178c/",
+  "inputs": {
+    "R16-compare.csv": "d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61",
+    "part-REVIEW-ONLY.stp": "d26924b578e7307d181a54cbfbcb37d2b313e1e2cbd6b332d6facad25c9b6d1e",
+    "part-inspection.json": "f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99",
+    "seat-REVIEW-ONLY.stp": "dee333fe79abdef3e573e0eca54bc3e0afa851b6704b5a1dfa0a439dfdda8444",
+    "seat-inspection.json": "4790c75fefa0c59e7383dd350f5ac1c24b4f61b120fea2300839670a28ec8c6f",
+    "staged-REVIEW-ONLY.stp": "424384b6e397a056391db539d493ff0a062e9b05dc0815d0c3a8850e36d63c8f",
+    "staged-inspection.json": "5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60",
+    "tube-REVIEW-ONLY.stp": "82da6d9beb8b4fce4c04ccce66035106cc166e4546e2a3d85007f6c0ae50cc53",
+    "tube-inspection.json": "9af46a41d97bcc8c6fe00b52df395932129a39e223752aeaa8cd5b4ce3c71ea2",
+    "tube-loads.json": "2f71d990d3c79db5b27329baaa94f97a5a40fdb1d66f0bc9c8b676e6426f108a"
+  },
+  "release": false,
+  "warning": "Geometric proximity within 0.005 mm is not proof of fastening or load transfer. Categories require engineering review."
+}
