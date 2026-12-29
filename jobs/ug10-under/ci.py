@@ -198,40 +198,111 @@ def pose(lean,spin):
     r=rot(d,spin)@rot(unit(np.cross(perp,T)),lean-math.degrees(math.asin(A@T)))@M
     assert np.linalg.norm(r@axis-d)<.00001
     return d,r,gv@r.T+tip
-def path(Q,d,length,ex):
-    return [Q+T*ex,Q+d*length+T*ex,Q+d*length+T*ex-Z*(max(0.,(Q+d*length+T*ex)[:,2].max()+80.))]
-def test(Q,d,length):
-    for end in (lo,hi,0.):
-        a,b,c=path(Q,d,length,end)
-        if mask(tool(b,c[0]-b[0])):return False
-        if mask(tool(a,b[0]-a[0])):return False
-    return True
-def detail(Q,d,length):
-    rows=[]
-    for end in (lo,hi,0.):
-        a,b,c=path(Q,d,length,end)
-        rows.append([end,gaps(tool(a,b[0]-a[0])),gaps(tool(b,c[0]-b[0])),gaps(tool(a,b[0]-a[0],True))])
-    return rows
-summary=[];successful=[];progress=[]
-for lean in (-10,-30,-45,-20,-40,-50,-55,-60,-15,-25,-35,-65,-70,-75):
-    counts=[0,0,0,0,0];attempts=0
-    for spin in [0]+[x for i in range(15,181,15) for x in (i,-i) if x!=-180]:
-        d,r,Q=pose(lean,spin)
-        if mask(tool(Q+T*lo,(hi-lo)*T)):continue
-        counts[0]+=1
-        if mask(tool(Q+T*lo,d*15)):continue
-        counts[1]+=1
-        if mask(tool(Q+T*hi,d*15)):continue
-        counts[2]+=1
-        for length in (30.,15.,45.,60.,10.,5.,2.,1.,80.):
-            attempts+=1
-            if test(Q,d,length):
-                counts[3]+=1
-                values=detail(Q,d,length)
-                successful.append(dict(lean=lean,spin=spin,length=length,values=values,axis=d.tolist(),matrix=r.tolist(),tip=tip.tolist()))
-                break
-        if monotonic()-clock>365:break
-    progress.append([lean,counts,attempts])
-    save('scan.json',dict(progress=progress,success=successful))
-    print('SCAN',lean,counts,attempts,flush=True)
-    if monotonic()-clock>365:break
+
+DIRECTIONS=[(0.,1.,0.),(1.,0.,0.),(-1.,0.,0.),(0.,-1.,0.)]
+gmesh=mesh(gv,gt)
+def free(p,m=M):
+    return not mask(fcl.CollisionObject(gmesh,fcl.Transform(m,p)))
+def block(p,q,m=M):
+    return mask(tool(gv@m.T+p,q-p))
+def line(p,q,m=M):
+    for a in (.5,1.,.25,.75,.125,.375,.625,.875,.0625,.9375):
+        if not free(p+(q-p)*a,m):return False
+    return not block(p,q,m)
+def outside(Q,p):
+    start=Q+p
+    return (start[:,0].max()<1000 or start[:,1].min()>755 or start[:,0].min()>1865 or start[:,1].max()<5 or start[:,2].max()<-75)
+def fallback(p,m):
+    rel=gv@m.T
+    for delta in ([0,780.,0],[840.,0,0],[-840.,0,0],[0,-930.,0]):
+        q=p+delta
+        if outside(rel,q) and line(p,q,m):return q
+def direct(m,d,length):
+    p=tip+length*d
+    if not all(line(tip+T*x,p,m) for x in (lo,hi,0.)):return None
+    return p
+def proof(p,m,d,path):
+    full=[]
+    for start in (lo,hi,0.):
+        way=np.array([tip+start*T]+path)
+        checks=[]
+        for a,b in zip(way,way[1:]):
+            V=gv@m.T+a
+            obs0=tool(V,b-a)
+            checks.append(dict(hit=mask(obs0),gaps=gaps(obs0),body_gap=gaps(tool(V,b-a,True)),distance=np.linalg.norm(b-a)))
+        full.append(dict(offset=start,tip_path=way.tolist(),legs=checks))
+    return full
+def finish(path,m):
+    q=path[-1].copy()
+    q[2]=-85.-(gv@m.T)[:,2].max()
+    if line(path[-1],q,m):path=path+[q]
+    return path
+def fastpath(p,m):
+    # Approach underneath the frame from the rear free edge. Include
+    # the intermediate shoulder region rather than merely the gun tip.
+    rel=gv@m.T
+    for z0 in [112.,120.,100.,130.,90.,140.,150.,160.,170.,185.]:
+        if rel[:,2].min()+z0<3:continue
+        for dx,dy in [(0,0),(10,10),(-10,0),(30,10),(-30,5),(60,0),(-60,0),(100,0),(-110,0),(0,-30),(0,30),(35,-35),(-35,-35)]:
+            u=np.array([p[0]+dx,p[1]+dy,z0])
+            if not free(u,m) or not line(p,u,m):continue
+            for shift in (0,-20,20,50,-50,100,-100,180,-180):
+                end=np.array([u[0]+shift,775.-rel[:,1].min(),z0])
+                if line(u,end,m):
+                    return finish([p,u,end],m)
+    return None
+def findpath(p,m):
+    # RRT in translational configuration space with the full rigid gun.
+    from scipy.spatial import cKDTree
+    rng=np.random.default_rng(217)
+    rel=gv@m.T
+    nodes=[p];parents=[-1]
+    for it in range(14000):
+        if monotonic()-clock>310:break
+        cand=rng.uniform([1000.,260.,40.],[1520.,850.,214.])
+        if it%4==0:cand=np.array([p[0]+rng.uniform(-60,60),rng.uniform(490,840),rng.uniform(90,150)])
+        mat=np.array(nodes);index=int(np.argmin(np.linalg.norm(mat-cand,axis=1)))
+        old=nodes[index];delta=cand-old
+        q=old+delta*min(1.,22/max(1.e-7,np.linalg.norm(delta)))
+        if not free(q,m):continue
+        if not all(free(q*t+old*(1-t),m) for t in (.25,.5,.75)):continue
+        if block(old,q,m):continue
+        nodes.append(q);parents.append(index)
+        if not outside(rel,q):continue
+        chain=[];i=len(nodes)-1
+        while i>=0:
+            chain.append(nodes[i]);i=parents[i]
+        way=[chain[-1]];i=len(chain)-1
+        while i:
+            for j in range(i):
+                if line(way[-1],chain[j],m):
+                    way.append(chain[j]);i=j;break
+            else:raise ValueError('disconnect')
+        return finish(way,m),len(nodes)
+    return None,len(nodes)
+diag=[];found=[]
+for dist in [14.,60.,70.,80.,90.,100.,115.]:
+    outpose=tool(B+A*dist)
+    hits=[]
+    for label in np.unique(o[o!=196]):
+        if hit(outpose,fcl.CollisionObject(mesh(*subset(o==label)))):hits.append(int(label))
+    diag.append([dist,hits,gaps(outpose)])
+save('extend.json',diag)
+for lean,spin in [(-10,0),(-15,0),(-10,5),(-10,-5),(-15,5),(-15,-5),(-12,0),(-8,0)]:
+    d,m,Q=pose(lean,spin)
+    if mask(tool(Q+T*lo,(hi-lo)*T)):continue
+    for length in [40.,25.,15.,55.,10.,65.]:
+        p=direct(m,d,length)
+        if p is None:continue
+        path=fastpath(p,m)
+        nodes=0
+        if path is None and not found:path,nodes=findpath(p,m)
+        if path:
+            trace=proof(p,m,d,path)
+            found.append(dict(lean=lean,spin=spin,lead=length,proof=trace,nodes=nodes,matrix=m.tolist(),axis=d.tolist(),traverse=gaps(tool(Q+T*lo,(hi-lo)*T))))
+            save('discovery.json',found)
+            print('PATH',lean,spin,length,nodes,len(path),flush=True)
+            break
+        if monotonic()-clock>310:break
+    if monotonic()-clock>310 or len(found)>=4:break
+save('discovery.json',found)
