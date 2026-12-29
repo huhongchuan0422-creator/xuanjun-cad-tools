@@ -183,3 +183,86 @@ save('matches.json',rows)
 with (out/'index.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f);w.writerow(['来源','子件几何序号','座框几何序号','子件显示表面积mm2','座框显示表面积mm2','最大点对点mm','最大点对面mm','双向取样数'])
     for r in rows:w.writerow([r['tag'],r['source_id'],r['seat_id'],r['source_area'],r['seat_area'],r['vertex_gap'],r['max_surface_gap'],r['to'][0]+r['back'][0]])
+
+# Compare each disputed display shell to both independent fixture assemblies
+# at its original world coordinates. Trial rail shift does not apply to these IDs.
+sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','python-fcl==0.7.0.10','matplotlib==3.10.3'],check=True)
+import cadquery as cq, fcl
+from OCP.STEPCAFControl import STEPCAFControl_Reader
+from OCP.TDocStd import TDocStd_Document
+from OCP.TCollection import TCollection_ExtendedString
+from OCP.XCAFDoc import XCAFDoc_DocumentTool
+from OCP.TDF import TDF_LabelSequence,TDF_Label
+from OCP.TDataStd import TDataStd_Name
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.TopLoc import TopLoc_Location
+def readstep(path):
+    doc=TDocStd_Document(TCollection_ExtendedString("MDTV-XCAF"))
+    r=STEPCAFControl_Reader();r.SetNameMode(True)
+    assert r.ReadFile(str(path))==IFSelect_RetDone and r.Transfer(doc)
+    st=XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    seq=TDF_LabelSequence();st.GetFreeShapes(seq)
+    def name(l):
+        a=TDataStd_Name()
+        if l.FindAttribute(TDataStd_Name.GetID_s(),a):return a.Get().ToExtString()
+        return ''
+    def walk(l,loc,parents):
+        if st.IsReference_s(l):
+            ref=TDF_Label();assert st.GetReferredShape_s(l,ref)
+            yield from walk(ref,loc.Multiplied(st.GetLocation_s(l)),parents+[name(l)])
+        elif st.IsAssembly_s(l):
+            sub=TDF_LabelSequence();st.GetComponents_s(l,sub,False)
+            for n in range(1,sub.Length()+1):yield from walk(sub.Value(n),loc,parents+[name(l)])
+        else:
+            s=cq.Shape.cast(st.GetShape_s(l).Moved(loc))
+            yield parents+[name(l)],s
+    for i in range(1,seq.Length()+1):yield from walk(seq.Value(i),TopLoc_Location(),[])
+
+def ob(v,t):
+    m=fcl.BVHModel();m.beginModel(len(t),len(v));m.addSubModel(np.asarray(v,dtype='float64'),np.asarray(t,dtype='int32'));m.endModel()
+    return fcl.CollisionObject(m)
+def scene(name):
+    tmpfile=tmp/name
+    fetch(base+'ce15caef6bfb8a5ec59af904f125d7ff3457a423/'+name,tmpfile,refs[name])
+    models=[]
+    for keys,s in readstep(tmpfile):
+        label=next((k for k in reversed(keys) if k.startswith(('SF_','A1','A2','A3','S4','BASE'))),keys[-1])
+        v,t=s.tessellate(.02,.08)
+        models.append((label,ob([p.toTuple() for p in v],t)))
+    return models
+refs={"part-REVIEW-ONLY.stp":"1baebecc35d8e57cb3d39382636ac5619953d7716c2063c471a5f7da672954c4","seat-REVIEW-ONLY.stp":"87df54491d81cc2366e5904ab46f05017c1c3a81fe911587ac9449e95db7ffd3"}
+measure=[]
+for name in refs:
+    group=scene(name)
+    assert len(group)==(248 if name.startswith('seat') else 208)
+    for link in rows:
+        if link['tag']!='part' or link['max_surface_gap']<=.10:continue
+        for k,i in [('part',link['source_id']),('seat',link['seat_id'])]:
+            obj=ob(*raw[k][i])
+            results=sorted((float(fcl.distance(obj,n,fcl.DistanceRequest(),fcl.DistanceResult())),label) for label,n in group)
+            measure.append(dict(fixture=name,variant=k,index=i,closest=results[:3],hits=[name for d,name in results if d<=0]))
+save('variant-fit.json',dict(release=False,ref=refs,scope='Static triangle-surface distance to R18 closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.',checks=measure))
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
+# Largest point-to-face discrepancy. Show actual open triangle edges rather
+# than filling an inferred solid or smoothing across missing facets.
+fig,axes=plt.subplots(3,1,figsize=(12,7.5),constrained_layout=True)
+features={}
+for tag,i,color in [('part',53,'#1763bd'),('seat',9,'#dd4a1c')]:
+    vv,tt=raw[tag][i]
+    uniq,inverse=np.unique(vv,axis=0,return_inverse=True)
+    tri=inverse.ravel()[tt]
+    e=np.vstack([tri[:,[0,1]],tri[:,[1,2]],tri[:,[0,2]]])
+    edges,count=np.unique(np.sort(e,axis=1),axis=0,return_counts=True)
+    features[tag]=dict(triangles=len(tt),boundary_edges=int((count==1).sum()),free_edge_length=float(np.linalg.norm(uniq[edges[count==1,1]]-uniq[edges[count==1,0]],axis=1).sum()))
+    for ax,(i1,i2) in zip(axes,[(0,2),(0,1),(1,2)]):
+        ax.add_collection(LineCollection(uniq[edges][:,:,[i1,i2]],lw=.8,alpha=.82,color=color,label=tag+' / '+str(i)))
+        ax.autoscale();ax.set_aspect('equal',adjustable='box')
+        ax.set_xlabel('XYZ'[i1]+' (mm)');ax.set_ylabel('XYZ'[i2]+' (mm)')
+        ax.ticklabel_format(useOffset=False)
+axes[0].legend(loc='upper left',bbox_to_anchor=(1,1))
+fig.suptitle('Display JT overlay  |  raw product coordinates  |  review only')
+fig.savefig(out/'surface-53-9.png',dpi=150)
+save('topology.json',features)
