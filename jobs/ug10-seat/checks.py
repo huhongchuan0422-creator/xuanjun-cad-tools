@@ -18,16 +18,33 @@ def make_fixture(module,tag,pv,pt,out,mesh):
             if vol>.001:clashes.append([n,m,round(vol,4)])
     fixture=[];touch=[]
     product=fcl.CollisionObject(mesh(pv,pt))
+    allv=[pv];allt=[pt];labels=[np.full(len(pt),6)];total=len(pv);intrusions={}
     for key,solid in solids.items():
         vs,ts=solid.tessellate(.04,.1)
-        ob=fcl.CollisionObject(mesh(np.array([v.toTuple() for v in vs]),np.array(ts)))
+        vv=np.array([v.toTuple() for v in vs]);tt=np.array(ts)
+        allv.append(vv);allt.append(tt+total);total+=len(vv)
+        labels.append(np.full(len(tt),5 if 'base' in key.lower() else (3 if 'arm' in key.lower() or 'clamp' in key.lower() else 1)))
+        ob=fcl.CollisionObject(mesh(vv,tt))
+        candidates=pv[np.all((pv>=vv.min(0))&(pv<=vv.max(0)),axis=1)]
+        if len(candidates):
+            import vtk
+            from vtk.util.numpy_support import numpy_to_vtk,numpy_to_vtkIdTypeArray
+            body=vtk.vtkPolyData();pts=vtk.vtkPoints();pts.SetData(numpy_to_vtk(vv,deep=True));body.SetPoints(pts)
+            cells=vtk.vtkCellArray();cells.SetData(3,numpy_to_vtkIdTypeArray(tt.astype(np.int64).ravel(),deep=True));body.SetPolys(cells)
+            sd=vtk.vtkImplicitPolyDataDistance();sd.SetInput(body)
+            distances=np.array([sd.EvaluateFunction(point) for point in np.unique(candidates,axis=0)])
+            if distances.min()<-.005:intrusions[key]=round(float(-distances.min()),5)
         if fcl.collide(ob,product,fcl.CollisionRequest(),fcl.CollisionResult()):touch.append(key)
         fixture.append((key,ob))
+    import subprocess,sys
+    scene=__import__('pathlib').Path(sys.argv[1])/(tag+'-layout.npz')
+    np.savez(scene,xyz=np.vstack(allv),tri=np.vstack(allt),owner=np.concatenate(labels))
+    subprocess.run([sys.executable,__import__('pathlib').Path(__file__).with_name('views.py'),scene,out],check=True)
     path=out/(tag+'-REVIEW-ONLY.stp')
     assembly.export(str(path),exportType='STEP')
     read=cq.importers.importStep(str(path)).solids().vals()
     assert len(read)==len(solids) and all(s.isValid() for s in read),(tag,len(read),len(solids))
     delta=abs(sum(s.Volume() for s in read)-sum(s.Volume() for s in solids.values()))
     assert delta<.1,delta
-    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),volume_delta=delta,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
+    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),volume_delta=delta,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
     return fixture

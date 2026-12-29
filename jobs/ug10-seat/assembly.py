@@ -86,13 +86,18 @@ for tag in ('part','seat','tube'):
         if (c-centers[pick])@n<0:n=-n
         transverse=norm(np.cross(tangent,n))
         best=None; lower=zone['id']=='S13'
-        for side in [1,-1,2,-2]:
+        tricky=zone['id'] in ['S05','S08','S13','S14','S15']
+        for side in ([-1,1,-2,2] if lower else [1,-1,2,-2]):
           for angle in ([45,40,50,42.5,47.5] if tag=='seat' else [45]):
+           for tilt in ([0,10,-10,20,-20,30,-30] if tricky else [0]):
+            if best is not None and best[0][:3]==(False,0,0):break
             target=norm((1 if abs(side)==1 else -1)*n+np.sign(side)*transverse*np.tan(np.deg2rad(angle)))
+            target=norm(target+tangent*np.tan(np.deg2rad(tilt)))
+            if abs(target@n)<.64278 or abs(target@n)>.76605:continue
             ang=np.arccos(np.clip(axis@target,-1,1))
             rotation=Rotation.from_rotvec(norm(np.cross(axis,target))*ang)
             tip=c+target*(max((pts-c)@target)+.3)
-            label=str(side)+'_'+str(angle)
+            label=str(side)+'_'+str(angle)+'_'+str(tilt)
             if lower:approach[label]={'axis':arr(target),'clear':0,'best_hits':61}
             for roll in [0]+[i for i in range(-165,181,15) if i]:
                 mat=(Rotation.from_rotvec(target*np.deg2rad(roll))*rotation).as_matrix()
@@ -109,12 +114,12 @@ for tag in ('part','seat','tube'):
                     entry=approach[label]
                     entry['best_hits']=min(int(count),entry['best_hits'])
                     entry['clear']+=int(count==0)
-                score=(bool(hits[0]),count,0 if not lower or target[2]<-.2 or target[1]<-.2 else 1,abs(angle-45),abs(roll))
-                if best is None or score<best[0]:best=(score,tip,target,mat,hits,roll,sorted(onparts),angle)
+                score=(bool(hits[0]),count,0 if not lower or target[2]<-.35 or target[1]<-.2 else 1,abs(angle-45),abs(roll))
+                if best is None or score<best[0]:best=(score,tip,target,mat,hits,roll,sorted(onparts),angle,tilt)
                 if count==0:break
           if not lower and best[0][1]==0 and best[0][3]==0:break
-        _,tip,target,mat,hits,roll,touched,angle=best
-        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),hits=hits,fixture=touched,roll=roll,assumed_angle=angle))
+        _,tip,target,mat,hits,roll,touched,angle,tilt=best
+        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),hits=hits,fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
     (out/'evaluation.json').write_text(json.dumps(diagnostics))
 (out/'evaluation.json').write_text(json.dumps(diagnostics))
