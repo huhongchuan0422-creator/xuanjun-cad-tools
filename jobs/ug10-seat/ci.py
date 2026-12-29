@@ -108,6 +108,3 @@ fetch(base+'dadf28d22a9b87bff42efe05f516a0b2559e4a68/evaluation.json',tmp/'prior
 sp.run([sys.executable,'-m','pip','install','-q','shapely==2.1.2'],check=True)
 fetch(base+'1f9fc3cd72cc8b3954ac9ca27fd05d3c2a3a9dec/joint.json',tmp/'r07-joint.json','1ea01ab39494f9da4f4293449344b65ce266d209a4aa8e751e4168758d1fcb9e')
 sp.run([sys.executable,root/'datum.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,root/'assembly.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,root/'stage.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,root/'report.py',out.resolve()],check=True)

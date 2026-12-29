@@ -3,7 +3,8 @@ import itertools,json,csv
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap):
+def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap,tx,sides,sweep):
+    import fcl
     old=json.loads((tmp/'r07-joint.json').read_text())
     assert len(old)==len(joint)==384
     assert all(a[:6]==b[:6] and (a[6]<=0)==(b[6]<=0) for a,b in zip(old,joint))
@@ -25,7 +26,7 @@ def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap):
             x=a[take];r=b[take]-x
             assert len(x)>=8
             poly=(x+r*((y-x[:,1])/r[:,1])[:,None]-centre)@uv.T
-            sections.append(poly.max(0))
+            sections.append([poly[:,0].max() if y==487 else poly[:,0].min(),poly[:,1].min() if y==487 else poly[:,1].max()])
         return np.array(sections)
     zero=read(np.eye(3),np.zeros(3))
     radius=np.linalg.norm(vx-pivot,axis=1).max()
@@ -43,6 +44,7 @@ def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap):
         # Rigid displacement bound for all vertices AND all translated
         # triangles swept along the same insertion vector.
         return float(reference_gap-np.linalg.norm(Q@t+d)-radius*np.linalg.norm(Q@R-np.eye(3),ord=2))
+    final=[];cache={};direct=[]
     for row in joint:
         deg,mm,x,y,i,k,base,_=row
         R=Rotation.from_rotvec(np.deg2rad(deg)*(x*u+y*w)).as_matrix()
@@ -52,6 +54,17 @@ def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap):
         for err in bounds:
             series=corners if err else corners[:1]
             gaps.append(min(limit(*correction(z+sign*err),R,t) for sign in series))
+        Q,d=correction(z)
+        transform=Q@R;trans=Q@t+d
+        final.append([transform.tolist(),(centre+trans-transform@centre).tolist()])
+        key=tuple(np.round(transform.ravel(),12))
+        if key not in cache:
+            rotated=(vx-pivot)@transform.T+centre
+            cache[key]={s:sweep(rotated,tx,np.array([0.,s*100.,0.])) for s in [-1,1]}
+        tools=cache[key]
+        for tool in tools.values():tool.setTranslation(trans)
+        values=[float(fcl.distance(other,tools[side],fcl.DistanceRequest(),fcl.DistanceResult())) for _,other,side in sides]
+        direct.append(min(values))
         results.append([*row[:7],*z.ravel().tolist(),*gaps])
     with (out/'two-station.csv').open('w',encoding='utf-8-sig',newline='') as f:
         wr=csv.writer(f);wr.writerow(['deg','mm','s1','s2','su','sw','before','fixed_u','fixed_w','movable_u','movable_w']+['bound_mm_'+str(b) for b in bounds]);wr.writerows(results)
@@ -60,4 +73,8 @@ def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap):
     for i,err in enumerate(bounds):
         b=data[:,11+i]
         summary['scenarios'].append(dict(error=err,clear_bound=int((b>0).sum()),prior_risks_clear_bound=int((b[failed]>0).sum()),min_bound=float(b.min())))
+    np.savez(tmp/'alignment.npz',R=np.array([x[0] for x in final]),T=np.array([x[1] for x in final]),vv=vx+delta,tt=tx)
+    summary['sweep_check']=dict(min_mm=min(direct),collisions=sum(g<=0 for g in direct),original_risk_collisions=sum(g<=0 and fail for g,fail in zip(direct,failed.tolist())),rows=len(direct))
+    assert all(g>=b-1.e-5 for g,b in zip(direct,data[:,11]))
+    (out/'corrected-gap.json').write_text(json.dumps(direct))
     (out/'alignment.json').write_text(json.dumps(summary,indent=2))
