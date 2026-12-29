@@ -169,7 +169,7 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     elif tag=='staged':
         import premotion
         premotion.run(solids,pv,pt,out,mesh,{})
-    elif tag in ('part','tube'):
+    elif tag in ('part',):
         import importlib
         importlib.import_module(tag+'motion').run(solids,pv,pt,out,mesh)
     return fixture

@@ -142,7 +142,19 @@ def build(cq, points, add):
         add(a+"_gland", rod(x,y,188,16,8))
         # One-piece stepped spindle passes through the pivot end of the arm.
         stem = rod(x,y,196,10,19).fuse(rod(x,y,215,8,16))
-        add(a+"_spindle",stem.clean())
+        # Exposed rod only: transverse backup does not cross the seal
+        # during the modelled upward stroke. Positive pin, no pneumatic hold credit.
+        def cross_top(y0,diam,length):
+            return rod(x,y+y0,205.,diam/2,length,(0,1,0))
+        # Draw taper on the exposed stem, small end secured by a removable nut.
+        # Conical seat is ideal, not evidence of achieved preload.
+        taper=cq.Solid.makeCone(3.20,3.86,33,(x,y-16.5,205.),(0,1,0))
+        add(a+"_spindle",stem.cut(taper).clean())
+        for label,sgn in (("L",-1),("R",1)):
+            ear=box(x,y+sgn*13.5,196,13,6,17)
+            add(a+"_catch_"+label,ear.cut(taper).clean())
+        add(a+"_catch_pin",taper.fuse(cross_top(-25.5,5.35,9),cross_top(16.5,11,4)).clean())
+        add(a+"_keeper",cq.Workplane("XZ",origin=(x,y-16.5,205.)).polygon(6,11.54).extrude(5).val().cut(cross_top(-23,5.35,8)).clean())
         arm = box((x+cx)/2,y,215,cx-x+24,30,16)
         add(a+"_arm",drill(arm,[rod(x,y,214,8.1,18),rod(cx,y,214,5.1,18)]))
         add(a+"_cap",rod(x,y,231,10,5))
@@ -207,22 +219,68 @@ def build(cq, points, add):
         add(a+"_lock",nut.clean())
         print("Clock rest and side shoe",name,(u,v,zmin),(xmin,w,z))
 
-    # R11 compliant follower envelope at each V. The force axis intersects
-    # the tube centre. Force control and supply hardware are not represented.
+    # R12. One independent screw-backed, cross-pinned lock at each V.
+    # s increases from the tube centre towards the rear of the actuator.
+    # No assumption of equal load sharing between the screw and safety pin.
+    # First seat the tube under monitored thrust. Advance the M12 stop to
+    # contact, fit the pin and progressively transfer the load to the screw.
+    # Before opening, positively support the thrust again. Verify zero load
+    # on BOTH locks, back off 25 turns, extract the pin +Y by 30, then move
+    # rod and tip together +22 along the existing axis. Pin is removable.
+    # Commanded strokes are review envelopes, not proven actuator strokes.
+    # No pressure is needed for the engaged positive stop. Preload loss,
+    # thread backdrive, pin retention, interlocks and strength require tests.
     ca=math.cos(math.radians(47));sa=math.sin(math.radians(47))
     axis=(ca,0,sa)
     for g,yy in (("Near",252.),("Far",508.)):
         k="Tube_"+g+"_diag_"
         def along(start,radius,length):
             return rod(cx+ca*start,yy,cz+sa*start,radius,length,axis)
+        def crosspin(start,radius,length):
+            return rod(cx+ca*129.,yy+start,cz+sa*129.,radius,length,(0,1,0))
+        def station(s):
+            return cq.Workplane(cq.Plane(origin=(cx+ca*s,yy,cz+sa*s),
+                                        xDir=(0,1,0),normal=axis))
         h=foot(k+"base",cx+56,yy,42,40)
         clevis=box(cx+56,yy,h,24,30,cz+86-h)
-        add(k+"stand",clevis.cut(along(25,12,120)))
-        # Idealized piston bearing surface, travel 22 mm plus end reserve.
-        add(k+"housing",along(53,12,62).cut(along(52,4.15,28),along(71,9,41)).clean())
+        # A front counterbore stops the housing at s=81. The 28/24 mm
+        # shoulder bears on the stand in +s, independent of bore friction.
+        bore=along(25,12,120).fuse(along(24,14.15,57)).clean()
+        add(k+"stand",clevis.cut(bore).clean())
+        # Rigid cartridge envelope. An M14x1 spigot (8 mm engagement)
+        # couples the yoke to the cap. Threads here and on the M12x1
+        # stop are represented by nominal pitch cylinders, not helical
+        # flanks. Cutting tap drills D13 / D11 respectively.
+        housing=along(53,12,62).fuse(along(74,14,7),along(115,6.675,8))
+        housing= housing.cut(along(52,4.15,72),along(71,9,41)).clean()
+        add(k+"housing",housing)
         nose=add.fit(lambda d:along(18-d,2.6,6+d),6.)
         add(k+"tip",nose)
-        add(k+"rod",along(24,4,56).fuse(along(80,9,6)).clean())
+        # The cross-hole is in the tail, never in the original seal land.
+        # The piston ends at 108 when retracted, 4 short of the rear cap.
+        piston=along(24,4,56).fuse(along(80,9,6),along(86,4,59))
+        add(k+"rod",piston.cut(crosspin(-6,2.05,12)).clean())
+        # 22 wide by 18 high fork, open between s=141 and 171. Side
+        # webs are each 4 mm. The rear bridge has 20 mm of M12x1 thread.
+        fork=station(115).rect(22,18).extrude(76).val()
+        window=station(141).rect(14,22).extrude(30).val()
+        guide=along(114,4.15,28).fuse(along(114,6.675,9)).clean()
+        yoke=fork.cut(window,guide,crosspin(-12,2,24),
+                      along(170,5.675,22)).clean()
+        add(k+"lock_yoke",yoke)
+        # Screw nose s=145, flush against the tail end D8 at full extension.
+        # Nominal screw-to-tail gap 0. Bearing area pi*4^2, full-face ideal.
+        # After unloading and back-off: s=170 vs tail end s=167, gap 3.
+        stop=along(145,5.675,56).fuse(along(201,9,8))
+        drive=station(203).polygon(6,8./math.cos(math.pi/6)).extrude(7).val()
+        add(k+"lock_screw",stop.cut(drive).clean())
+        # Double shear at the two sides of the D8 tail. Nominal D4 in D4
+        # guide bores, D4.10 tail hole. With the stop released, the ideal
+        # centered pin catches after 0.05 mm, not a retained force claim.
+        pin=crosspin(-11,2,22).fuse(crosspin(11,5,5),crosspin(-18,1.32,7)).clean()
+        add(k+"lock_pin",pin)
+        keeper=cq.Workplane("XZ",origin=(cx+ca*129,yy-11,cz+sa*129)).polygon(6,6.35).extrude(3).val()
+        add(k+"keeper",keeper.cut(crosspin(-15,1.32,5)).clean())
 
     # Table top Z24: tapped M6x1 down to Z9, D5.0 tap-drill relief down
     # to Z6. Machine mounting and registration bores are independent.

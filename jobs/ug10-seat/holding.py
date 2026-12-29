@@ -57,7 +57,7 @@ for group in raw:
                     axial=max(0,.8*H/c-kd*(reserve+stop_loss))
                     vmin=[]
                     for i,(X,J) in enumerate(loads):
-                        z=max(0.,pp[i]-kt*(.02+reserve))+axial*s-J
+                        z=max(0.,pp[i]-kt*reserve)+axial*s-J
                         vmin.append((z-abs(axial*c-X))/math.sqrt(2))
                     entry['system'].append([kd,kt,reserve,stop_loss,min(vmin)])
         rows.append(entry)
@@ -80,8 +80,9 @@ result['shared_loss_stiffness']=[]
 for j in range(len(rows[0]['system'])):
     cases=[r['system'][j] for r in rows]
     result['shared_loss_stiffness'].append([*cases[0][:4],sum(v[4]<=0 for v in cases),min(v[4] for v in cases)])
+result['taper_note']='Seated taper, no nominal lost motion, nonzero adverse backoff sampled explicitly. Screw loss adds 0.05 mm at diagonal. No validated stiffness or preload.'
 result['pin_screen']={}
-for name,D,thickness,span,force in [('diag',4.,6.85,15.15,1.2*200/c),('top',6.,6.,27.,600.)]:
+for name,D,thickness,span,force in [('diag',4.,6.85,15.15,1.2*200/c),('top',6.4,6.,27.,600.)]:
     result['pin_screen'][name]=dict(assumed_static_N=force,ideal_double_shear_MPa=force/(2*math.pi*D**2/4),ear_bearing_MPa=force/(2*thickness*D),point_bend_MPa=(force*span/4)/(math.pi*D**3/32))
 with (out/'R12-holding.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['case','P','H','p1','p2','h1','h2','R11_near','R11_far','near_zero_N','far_zero_N','nominal_N','both_80_min_N','top_lost_80_min_N'])
