@@ -1,0 +1,65 @@
+name: Seat frame NX10 source inspection
+on:
+  push:
+    branches: [ug10-seat]
+    paths: ['inputs/seat.prt', 'jobs/ug10-seat/**', '.github/workflows/read.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inspect:
+    if: github.repository == 'huhongchuan0422-creator/xuanjun-cad-tools' && github.ref == 'refs/heads/ug10-seat'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run input-specific CAD jobs
+        run: |
+          mkdir -p out
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python jobs/ug10-seat/ci.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ug10-inspection
+          path: out/
+          retention-days: 3
+          if-no-files-found: error
+  archive:
+    needs: inspect
+    if: always() && github.repository == 'huhongchuan0422-creator/xuanjun-cad-tools' && github.ref == 'refs/heads/ug10-seat' && needs.inspect.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ug10-inspection
+          path: evidence
+      - name: Store geometry checks by source SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd evidence
+          test -z "$(find . -name .git -o -name .github -o -type l)"
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" >SOURCE
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          git init -q
+          git config user.name cad-actions
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -qm "UG10 read checks for $GITHUB_SHA"
+          gh auth setup-git
+          git push -q "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/evidence/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
