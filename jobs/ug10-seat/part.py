@@ -99,14 +99,15 @@ def build(cq, points, add):
         keep(key+"_POST",box(x,734,z,24,124,24))
         keep(key+"_BUSH",rod(x,651,z,22,21))
         keep(key+"_PAD",add.fit(lambda s:rod(x,649-s,z,d,2+s),82))
-        top=296
+        # Preserve the 96-degree exit pose and lift only the bridge and its seat.
+        top=304
         foot(key+"_ARM",x,top,52)
         keep(key+"_BRIDGE",box(x,660,top,26,272,24))
         # Through guide and flanged lead nut. The spindle withdraws toward -Y.
         def axle(x0,y0,z0,d,l):return rod(x0,y0,z0,d,l,(1,0,0))
         holes=[axle(x-24,536,271,10,48),axle(x-24,536,257,8,48)]
         for direction in (-1,1):
-            cheek=box(x+direction*16,540,266,9,32,36)
+            cheek=box(x+direction*16,540,270,9,32,44)
             keep(key+("_LEFT" if direction<0 else "_RIGHT"),cheek.cut(*holes))
         keep(key+"_HINGE",axle(x-22,536,271,10,44))
         keep(key+"_LOCKPIN",axle(x-22,536,257,8,44))
