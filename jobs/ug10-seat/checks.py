@@ -8,6 +8,20 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         assert name not in solids and len(solid.Solids())==1 and solid.isValid() and solid.Volume()>0,name
         solids[name]=solid.Solids()[0]
         assembly.add(solids[name],name=name)
+    work=fcl.CollisionObject(mesh(pv,pt))
+    def fit(factory,limit):
+        def contact(s):
+            a=factory(s);vs,ts=a.tessellate(.04,.1)
+            ob=fcl.CollisionObject(mesh(np.array([v.toTuple() for v in vs]),np.array(ts)))
+            return fcl.collide(ob,work,fcl.CollisionRequest(),fcl.CollisionResult())
+        lo=0.;hi=limit
+        if contact(lo) or not contact(hi):return factory(lo)
+        for _ in range(14):
+            mid=(lo+hi)/2
+            if contact(mid):hi=mid
+            else:lo=mid
+        return factory(max(0.,lo-.015))
+    add.fit=fit
     module.build(cq,pv,add)
     def overlaps(a,b):
         return all(getattr(a,t+'max')>getattr(b,t+'min')+.0001 and getattr(b,t+'max')>getattr(a,t+'min')+.0001 for t in 'xyz')

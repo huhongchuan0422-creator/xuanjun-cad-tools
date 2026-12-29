@@ -89,7 +89,7 @@ for tag in ('part','seat','tube'):
         if (c-centers[pick])@n<0:n=-n
         transverse=norm(np.cross(tangent,n))
         best=None; lower=zone['id']=='S13'
-        tricky=zone['id'] in ['S05','S08','S13','S14','S15']
+        tricky=zone['id'] in ['S01','S04','S05','S06','S08','S09','S13','S14','S15','S27']
         for side in ([-1,1,-2,2] if lower else [1,-1,2,-2]):
           for angle in ([45,40,50,42.5,47.5] if tag=='seat' else [45]):
            for tilt in ([0,10,-10,20,-20,30,-30] if tricky else [0]):
@@ -111,9 +111,10 @@ for tag in ('part','seat','tube'):
                 shifts=[lift*target for lift in range(61)]
                 shifts.extend(v*tangent for v in travel)
                 shifts.extend(v*tangent+lift*target for v in (lo,hi) for lift in range(1,61))
-                for shift in shifts:
+                for ix,shift in enumerate(shifts):
                     probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))
                     h=int(fcl.collide(fixed,probe,fcl.CollisionRequest(),fcl.CollisionResult())>0)
+                    if ix==0 and h and best and not best[0][0]:break
                     if fixtures and fcl.collide(combined,probe,fcl.CollisionRequest(),fcl.CollisionResult()):h|=2
                     hits.append(h)
                     if best and h and (bool(hits[0]),np.count_nonzero(hits))>best[0][:2]:break
@@ -123,7 +124,7 @@ for tag in ('part','seat','tube'):
                     entry=approach[label]
                     entry['best_hits']=min(int(count),entry['best_hits'])
                     entry['clear']+=int(count==0)
-                score=(bool(hits[0]),count,0 if not lower or target[2]<-.35 or target[1]<-.2 else 1,abs(angle-45),abs(roll))
+                score=(bool(hits[0]),count,0 if not lower or target[2]<-.3 or target[1]<-.2 else 1,abs(angle-45),abs(roll))
                 if best is None or score<best[0]:best=(score,tip,target,mat,hits,roll,sorted(onparts),angle,tilt)
                 if count==0:break
           if not lower and best[0][1]==0 and best[0][3]==0:break

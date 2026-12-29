@@ -94,13 +94,14 @@ def build(cq, points, add):
         anchor(a,tx,y)
         store(a+"_COLUMN",post(tx,y,14,118,36))
         store(a+"_TOP",box(tx,y,118,130,58,24))
-        cutter=cross(tx,y-18,tz,36,38.3,(0,1,0))
-        seat=box(tx,y,130,154.5,58,22).cut(cutter)
+        def shoe(s):
+            return box(tx,y,130,154.5,58,22).cut(cross(tx,y-18,tz,36,38.3-2*s,(0,1,0)))
+        seat=add.fit(shoe,6)
         store(a+"_CRADLE",seat)
         # #140 projects to X>=1608.22. Put the upper shoe on the
         # inboard arc only, below the swing arm, clear of that bracket.
         tip=1601.5
-        jaw=box(tip,y,173,205,10,16).cut(cutter)
+        jaw=add.fit(lambda s:box(tip,y,173,205,10,16).cut(cross(tx,y-18,tz,36,38.3-2*s,(0,1,0))),8)
         store(a+"_JAW",jaw)
         pivot=tx+100
         anchor(a+"P",pivot,y)
@@ -113,7 +114,7 @@ def build(cq, points, add):
         store(b+"_COLUMN",box(px,y,14,154,28,24))
         store(b+"_HEAD",box(px,y,154,184,28,24))
         store(b+"_STEM",cross(px+14,y,tz,30,14,(1,0,0)))
-        store(b+"_BUTTON",cross(px+44,y,tz,9.85,12,(1,0,0)))
+        store(b+"_BUTTON",add.fit(lambda s:cross(px+44,y,tz,9.85+s,12,(1,0,0)),6))
 
     # The left transverse member #158 is exposed between Y=426.55 and
     # 497.5. Offset both feet behind the opening so no pedestal stands
@@ -125,8 +126,8 @@ def build(cq, points, add):
         store(key+"_BRIDGE",box(x,(low+566)/2,80,102,width,566-low))
     store("A3_COLUMN",post(lx,ly,102,181,26))
     store("A3_STEM",post(lx,ly,181,194,16))
-    store("A3_PAD",box(lx,ly,194,203.0,26,15))
-    store("A3_JAW",box(lx,ly,231.55,242,26,15))
+    store("A3_PAD",add.fit(lambda s:box(lx,ly,194,203.0+s,26,15),1))
+    store("A3_JAW",add.fit(lambda s:box(lx,ly,231.55-s,242,26,15),1))
     press("A3P",lx-112,ly,lx,242)
 
     # One longitudinal limit. No reliance on weld models for locating.
@@ -134,7 +135,7 @@ def build(cq, points, add):
     store("C1_COLUMN",box(sx,85,14,sz-15,30,28))
     store("C1_HEAD",box(sx,85,sz-15,sz+15,30,28))
     store("C1_PLUNGER",cross(sx,99,sz,stop_y-107,14,(0,1,0)))
-    store("C1_STOP",cross(sx,stop_y-8,sz,8,12,(0,1,0)))
+    store("C1_STOP",add.fit(lambda s:cross(sx,stop_y-8,sz,8+s,12,(0,1,0)),2))
 
     bores=[post(x,y,-25,1,d) for x,y,d in holes]
     store("TABLE",base.cut(*bores))
