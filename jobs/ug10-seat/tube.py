@@ -195,6 +195,22 @@ def build(cq, points, add):
         add(a+"_lock",nut.clean())
         print("Clock rest and side shoe",name,(u,v,zmin),(xmin,w,z))
 
+    # R11 compliant follower envelope at each V. The force axis intersects
+    # the tube centre. Force control and supply hardware are not represented.
+    ca=math.cos(math.radians(47));sa=math.sin(math.radians(47))
+    axis=(ca,0,sa)
+    for g,yy in (("Near",252.),("Far",508.)):
+        k="Tube_"+g+"_diag_"
+        def along(start,radius,length):
+            return rod(cx+ca*start,yy,cz+sa*start,radius,length,axis)
+        h=foot(k+"base",cx+56,yy,42,40)
+        clevis=box(cx+56,yy,h,24,30,cz+86-h)
+        add(k+"stand",clevis.cut(along(25,12,120)))
+        add(k+"housing",along(53,12,62).cut(along(52,4.15,64)))
+        nose=add.fit(lambda d:along(18-d,2.6,6+d),6.)
+        add(k+"tip",nose)
+        add(k+"rod",along(24,4,62))
+
     # Table top Z24: tapped M6x1 down to Z9, D5.0 tap-drill relief down
     # to Z6. Machine mounting and registration bores are independent.
     table = box(1550,380,0,320,640,z0)

@@ -44,6 +44,10 @@ def run(solids, pv, pt, out, mesh):
         reserves[g] = (c.ymin-b.ymax if axial else b.xmin-c.xmax) - retract
     if not pivots["Near"][1] < pivots["Far"][1]:
         raise ValueError("Tube station axes do not match the inward swing")
+    diagonal=("Near_diag","Far_diag")
+    for g in diagonal:
+        groups[g]=["Tube_"+g+"_tip","Tube_"+g+"_rod"]
+        reserves[g]=53-24-22
     name_group = {n:g for g,ns in groups.items() for n in ns}
     missing = sorted(set(name_group).union(mates.values()) - set(solids))
     if missing:
@@ -83,7 +87,10 @@ def run(solids, pv, pt, out, mesh):
         for name in groups[g]:
             objects[name] = fcl.CollisionObject(models[name],tf)
 
+    diag_stroke=0.
     def set_pose(z, a, d, height):
+        for g in diagonal:
+            move(g,ident,diag_stroke*np.array([math.cos(math.radians(47)),0.,math.sin(math.radians(47))]))
         for g, deg in (("Near", a), ("Far", -a)):
             t = math.radians(deg)
             c, s = math.cos(t), math.sin(t)
@@ -127,6 +134,7 @@ def run(solids, pv, pt, out, mesh):
     phases = {}
     hits = []
     def stage(label,active,steps,pose):
+        nonlocal diag_stroke
         ii,jj = pairs_for(active)
         closest = {}
         checked = 0
@@ -134,6 +142,7 @@ def run(solids, pv, pt, out, mesh):
                       active=list(active),minimum_mm=closest,contacts=[])
         phases[label] = report
         for step in steps:
+            if label=="unload_diagonal_mm":diag_stroke=float(step)
             z,a,d,h = pose(float(step))
             set_pose(z,a,d,h)
             check_mates(z,d)
@@ -173,6 +182,7 @@ def run(solids, pv, pt, out, mesh):
 
     stage("closed",list(groups),[0],lambda s:(0.,0.,0.,0.))
     stage("release_screws_mm",screws,stroke(retract),lambda s:(0.,0.,s,0.))
+    stage("unload_diagonal_mm",diagonal,stroke(22),lambda s:(0.,0.,retract,0.))
     stage("raise_clamps_mm",arms,stroke(lift),lambda s:(s,0.,retract,0.))
     stage("swing_inward_deg",arms,list(range(91)),lambda s:(lift,s,retract,0.))
     # Check the entire opened machine at the first extraction sample.
