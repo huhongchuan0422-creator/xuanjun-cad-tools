@@ -237,72 +237,115 @@ def finish(path,m):
     q[2]=-85.-(gv@m.T)[:,2].max()
     if line(path[-1],q,m):path=path+[q]
     return path
-def fastpath(p,m):
-    # Approach underneath the frame from the rear free edge. Include
-    # the intermediate shoulder region rather than merely the gun tip.
-    rel=gv@m.T
-    for z0 in [112.,120.,100.,130.,90.,140.,150.,160.,170.,185.]:
-        if rel[:,2].min()+z0<3:continue
-        for dx,dy in [(0,0),(10,10),(-10,0),(30,10),(-30,5),(60,0),(-60,0),(100,0),(-110,0),(0,-30),(0,30),(35,-35),(-35,-35)]:
-            u=np.array([p[0]+dx,p[1]+dy,z0])
-            if not free(u,m) or not line(p,u,m):continue
-            for shift in (0,-20,20,50,-50,100,-100,180,-180):
-                end=np.array([u[0]+shift,775.-rel[:,1].min(),z0])
-                if line(u,end,m):
-                    return finish([p,u,end],m)
-    return None
-def findpath(p,m):
-    # RRT in translational configuration space with the full rigid gun.
-    from scipy.spatial import cKDTree
-    rng=np.random.default_rng(217)
-    rel=gv@m.T
-    nodes=[p];parents=[-1]
-    for it in range(14000):
-        if monotonic()-clock>310:break
-        cand=rng.uniform([1000.,260.,40.],[1520.,850.,214.])
-        if it%4==0:cand=np.array([p[0]+rng.uniform(-60,60),rng.uniform(490,840),rng.uniform(90,150)])
-        mat=np.array(nodes);index=int(np.argmin(np.linalg.norm(mat-cand,axis=1)))
-        old=nodes[index];delta=cand-old
-        q=old+delta*min(1.,22/max(1.e-7,np.linalg.norm(delta)))
-        if not free(q,m):continue
-        if not all(free(q*t+old*(1-t),m) for t in (.25,.5,.75)):continue
-        if block(old,q,m):continue
-        nodes.append(q);parents.append(index)
-        if not outside(rel,q):continue
-        chain=[];i=len(nodes)-1
-        while i>=0:
-            chain.append(nodes[i]);i=parents[i]
-        way=[chain[-1]];i=len(chain)-1
-        while i:
-            for j in range(i):
-                if line(way[-1],chain[j],m):
-                    way.append(chain[j]);i=j;break
-            else:raise ValueError('disconnect')
-        return finish(way,m),len(nodes)
-    return None,len(nodes)
-diag=[];found=[]
-for dist in [14.,60.,70.,80.,90.,100.,115.]:
-    outpose=tool(B+A*dist)
-    hits=[]
-    for label in np.unique(o[o!=196]):
-        if hit(outpose,fcl.CollisionObject(mesh(*subset(o==label)))):hits.append(int(label))
-    diag.append([dist,hits,gaps(outpose)])
-save('extend.json',diag)
-for lean,spin in [(-10,0),(-15,0),(-10,5),(-10,-5),(-15,5),(-15,-5),(-12,0),(-8,0)]:
+fetch(base+'5bb525a4d6ae8eb1e879347a076775dad4e38444/discovery.json',tmp/'discovery.json','3636aabdce9b6fb537e7af5257342d8c238d3c9f9fcfca4e910da2578def9f8b')
+oldpath=load('discovery')[0]['proof'][2]['tip_path']
+oldleg=np.array(oldpath[1:])
+# Keep transverse work angle, tip registration and seam endpoints fixed.
+route=[]
+for lean in [-10,-12,-8,-14,-16,-18,-6,-4,-20]:
+    for spin in [0]+[v for i in range(1,11) for v in (i,-i)]:
+        d,m,Q=pose(lean,spin)
+        if any(not free(tip+t*T,m) for t in (lo,hi,0.)):continue
+        sweep=tool(Q+T*lo,T*(hi-lo))
+        if mask(sweep):continue
+        traverse=gaps(sweep);bare=gaps(tool(Q+T*lo,T*(hi-lo),True))
+        if min(traverse)<.13:continue
+        route.append(dict(lean=lean,spin=spin,nonwire=bare,traverse=traverse))
+save('angles.json',route)
+candidates=[]
+def checkroute(lean,spin,legs):
     d,m,Q=pose(lean,spin)
-    if mask(tool(Q+T*lo,(hi-lo)*T)):continue
-    for length in [40.,25.,15.,55.,10.,65.]:
-        p=direct(m,d,length)
-        if p is None:continue
-        path=fastpath(p,m)
-        nodes=0
-        if path is None and not found:path,nodes=findpath(p,m)
-        if path:
-            trace=proof(p,m,d,path)
-            found.append(dict(lean=lean,spin=spin,lead=length,proof=trace,nodes=nodes,matrix=m.tolist(),axis=d.tolist(),traverse=gaps(tool(Q+T*lo,(hi-lo)*T))))
-            save('discovery.json',found)
-            print('PATH',lean,spin,length,nodes,len(path),flush=True)
-            break
-        if monotonic()-clock>310:break
-    if monotonic()-clock>310 or len(found)>=4:break
-save('discovery.json',found)
+    rows=[]
+    V=Q+lo*T
+    for a,b in [(tip+T*lo,tip+T*hi)]+[(tip+T*t,legs[0]) for t in (lo,0.,hi)]+list(zip(legs,legs[1:])):
+        vertices=gv@m.T+a
+        full=tool(vertices,b-a)
+        if mask(full):return None
+        rows.append([*gaps(full),*gaps(tool(vertices,b-a,True))])
+    return np.array(rows)
+def route_data(lean,spin,legs,test):
+    d,m,Q=pose(lean,spin)
+    return dict(lean=lean,spin=spin,path=legs.tolist(),matrix=m.tolist(),axis=d.tolist(),clearance=test.tolist(),
+                bare=float(test[:,2:].min()),fixture=float(test[:,1].min()),work=float(test[:,0].min()),access=float(test[4:,:2].min()))
+baseline=checkroute(-10,0,oldleg)
+assert baseline is not None
+initial=route_data(-10,0,oldleg,baseline)
+save('baseline.json',initial)
+candidates=[initial]
+for r0 in sorted(route,key=lambda row:-min(row['nonwire'])):
+    spin=r0['spin'];lean=r0['lean']
+    d,m,Q=pose(lean,spin)
+    if min(r0['nonwire'])<=max(x['bare'] for x in candidates):continue
+    legs=oldleg.copy()
+    legs[-1,2]=min(legs[-1,2],-85.-(Q-tip)[:,2].max())
+    for lead0 in [40.,30.,50.]:
+        legs[0]=tip+lead0*d
+        for offset in ([0,0,0],[0,0,-6],[0,0,6],[10,0,-6],[-10,0,6]):
+            legs[1]=oldleg[1]+offset
+            if not all(free(x,m) for x in legs[:3]):continue
+            if any(not free((a+b)/2,m) for a,b in zip(legs,legs[1:])):continue
+            outcome=checkroute(lean,spin,legs)
+            if outcome is None:continue
+            candidate=route_data(lean,spin,legs,outcome)
+            if candidate['access']>=2 and candidate['work']>=.15:
+                candidates.append(candidate)
+                break
+        if candidates[-1]['lean']==lean and candidates[-1]['spin']==spin:break
+    if monotonic()-clock>295:break
+top=max(candidates,key=lambda x:(x['bare'],x['access']))
+legs=np.array(top['path'])
+for step in (6.,3.):
+    if monotonic()-clock>320:break
+    for dx,dy,dz in [(0,0,step),(0,0,-step),(step,0,0),(-step,0,0),(0,step,0),(0,-step,0)]:
+        proposal=np.array(top['path']);proposal[1]+=[dx,dy,dz]
+        outcome=checkroute(top['lean'],top['spin'],proposal)
+        if outcome is None:continue
+        item=route_data(top['lean'],top['spin'],proposal,outcome)
+        if item['bare']>=top['bare']-.00001 and item['access']>top['access']:top=item
+m=np.array(top['matrix']);d=np.array(top['axis'])
+path=[np.array(s) for s in top['path']]
+verified=proof(path[0],m,d,path)
+assert all(not any(t['hit'] for t in r['legs']) for r in verified)
+park=path[-1]+gv@m.T
+assert park[:,2].max()<=-79.
+assert (path[-2]+gv@m.T)[:,1].min()>fv[:,1].max()
+check_angle=math.degrees(math.acos(np.clip(unit(d-d.dot(T)*T)@unit(A-A.dot(T)*T),-1,1)))
+assert check_angle<.001
+final=dict(release=False,scope='S13 candidate. Full display gun at fixed rotation in R20c, parked below rear edge. No robot arm, cable bundle, cell table or welding parameters.',datum=load('trial-datum'),old=initial,best=top,projected_angle_change_deg=check_angle,park_top=float(park[:,2].max()),work_angle=phase['work_angle'],found=len(candidates),proof=verified)
+save('final.json',final)
+with (out/'route-review.csv').open('w',newline='') as f:
+    w=csv.writer(f);w.writerow(['geometric_review_only','X_mm','Y_mm','Z_mm','axisX','axisY','axisZ'])
+    for name,p in zip(['outside_low','behind_table','under_frame','approach','start','finish','approach','under_frame','behind_table','outside_low'],list(reversed(path))+[tip+lo*T,tip+hi*T]+path):
+        w.writerow([name,*p,*d])
+def illustrate(best,proof):
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib.collections import PolyCollection
+    import matplotlib.pyplot as plt
+    d=np.array(best['axis']);r=np.array(best['matrix'])
+    local=gv@r.T;gun=local+tip
+    fig,axs=plt.subplots(2,1,figsize=(12,11),layout='constrained')
+    fig.suptitle('S13     /     SEAT FRAME        •        UNDERSIDE ACCESS STUDY',fontsize=18,color='#173658',weight=700)
+    for j,ax in enumerate(axs):
+        cols=[j,2]
+        def draw(vv,tt,ink,alpha=1.,order=2):
+            poly=PolyCollection(vv[tt][:,:,cols],edgecolors='none',facecolors=ink,alpha=alpha,zorder=order)
+            ax.add_collection(poly)
+        for k,(vv,tt) in fixed.items():draw(vv,tt,'#bed0dd',.88,1)
+        draw(pv,pt,'#728a9f',.58,2)
+        draw(gun,gt,'#cd5c16',.93,4)
+        track=np.array(proof['center']['tip_path'])
+        draw(local+track[-1],gt,'#228969',.82,3)
+        ax.plot(track[:,j],track[:,2],lw=2,c='#0a745c',marker='o',markersize=5,zorder=7)
+        ax.annotate('S13',xy=(tip[j],tip[2]),xytext=(tip[j]-85,tip[2]+55),weight='bold',color='#9f3d07',arrowprops=dict(arrowstyle='->',color='#9f3d07'),zorder=10)
+        ax.axhline(-48,ls='--',c='#667784',lw=1)
+        ax.set_aspect('equal',adjustable='box')
+        ax.set_xlim(min(gun[:,j].min()-35,tip[j]-225),max(gun[:,j].max()+35,tip[j]+420))
+        ax.set_ylim(float(local[:,2].min()+track[-1,2]-32),max(310.,gun[:,2].max()+25))
+        ax.set_title(['X-Z   /   mm','Y-Z   /   mm'][j],loc='left',weight='bold')
+        ax.set_xlabel(['X','Y'][j]);ax.set_ylabel('Z')
+        ax.grid(True,color='#e5ebee',linewidth=.4);ax.set_axisbelow(True)
+    fig.text(.5,.008,'Orange: weld pose    •    Green: parked below    •    Dashed: fixture underside    •    Orthographic projection, not collision evidence',ha='center',fontsize=9)
+    fig.savefig(out/'S13-review.png',dpi=125)
+
+illustrate(top,{'center':verified[2]})
