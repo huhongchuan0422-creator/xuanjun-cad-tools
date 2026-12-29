@@ -94,8 +94,8 @@ def gather(src,tag):
 root=P(__file__).resolve().parent
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
 gather(frame,'seat')
-origin=base+'a616755711580e2e4ade0cb1a1c5a4adcf2ab605/'
-refs={"evaluation.json":"953bf7b9cee85171ed5767659e45d90638689ef61998ae0ba311717273306274","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","seat-REVIEW-ONLY.stp":"ca2ce97511740733c472adb1269b276b0b13cdbac5fd67fbc7c09a4ad6f455bb","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8"}
+origin=base+'41ffd1305ca8e10e0f654426a10697c01d6b7666/'
+refs={"S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"3322c4c9248622e9c65b6232e60ffc6c318298c1c8b89ac5220e04762b3a2e2f","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","seat-REVIEW-ONLY.stp":"fb748df12345ab940d35ae8dcd4c45fcec8c08b67b68ea5eee84a69abc255265","seat-inspection.json":"eac5a9bcbc61d6d4fcbada679b98420e8bbeeb43cbadbb2d11c1203e12802266","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8"}
 for k,digest in refs.items():fetch(origin+k,tmp/k,digest)
 sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10','cadquery==2.6.1','scipy==1.16.3','matplotlib==3.10.3'],check=True)
 import cadquery as cq, fcl
@@ -185,10 +185,6 @@ tip=np.array(phase['tip']);M=Rot.from_matrix(phase['matrix']).as_matrix()
 assert np.linalg.norm(M@axis-A)<1.e-5
 lo,hi=phase['path_span'];lead=np.array([lo,0.,hi])
 Z=np.array([0.,0.,1.]);B=gv@M.T+tip
-old={}
-for length in (14,60,100,180,300,650):
-    old[length]=[mask(tool(B+T*t,A*length)) for t in lead]
-save('prior.json',dict(source=origin,refs=refs,pose=phase,old=old,limits=[B.min(0).tolist(),B.max(0).tolist()],offset60=(A*60).tolist()))
 from time import monotonic
 clock=monotonic()
 def rot(axis,angle):return Rot.from_rotvec(np.radians(angle)*axis).as_matrix()
@@ -232,86 +228,35 @@ def proof(p,m,d,path):
             checks.append(dict(hit=mask(obs0),gaps=gaps(obs0),body_gap=gaps(tool(V,b-a,True)),distance=np.linalg.norm(b-a)))
         full.append(dict(offset=start,tip_path=way.tolist(),legs=checks))
     return full
-def finish(path,m):
-    q=path[-1].copy()
-    q[2]=-85.-(gv@m.T)[:,2].max()
-    if line(path[-1],q,m):path=path+[q]
-    return path
-fetch(base+'5bb525a4d6ae8eb1e879347a076775dad4e38444/discovery.json',tmp/'discovery.json','3636aabdce9b6fb537e7af5257342d8c238d3c9f9fcfca4e910da2578def9f8b')
-oldpath=load('discovery')[0]['proof'][2]['tip_path']
-oldleg=np.array(oldpath[1:])
-# Keep transverse work angle, tip registration and seam endpoints fixed.
-route=[]
-for lean in [-10,-12,-8,-14,-16,-18,-6,-4,-20]:
-    for spin in [0]+[v for i in range(1,11) for v in (i,-i)]:
-        d,m,Q=pose(lean,spin)
-        if any(not free(tip+t*T,m) for t in (lo,hi,0.)):continue
-        sweep=tool(Q+T*lo,T*(hi-lo))
-        if mask(sweep):continue
-        traverse=gaps(sweep);bare=gaps(tool(Q+T*lo,T*(hi-lo),True))
-        if min(traverse)<.13:continue
-        route.append(dict(lean=lean,spin=spin,nonwire=bare,traverse=traverse))
-save('angles.json',route)
-candidates=[]
-def checkroute(lean,spin,legs):
-    d,m,Q=pose(lean,spin)
-    rows=[]
-    V=Q+lo*T
-    for a,b in [(tip+T*lo,tip+T*hi)]+[(tip+T*t,legs[0]) for t in (lo,0.,hi)]+list(zip(legs,legs[1:])):
-        vertices=gv@m.T+a
-        full=tool(vertices,b-a)
-        if mask(full):return None
-        rows.append([*gaps(full),*gaps(tool(vertices,b-a,True))])
-    return np.array(rows)
-def route_data(lean,spin,legs,test):
-    d,m,Q=pose(lean,spin)
-    return dict(lean=lean,spin=spin,path=legs.tolist(),matrix=m.tolist(),axis=d.tolist(),clearance=test.tolist(),
-                bare=float(test[:,2:].min()),fixture=float(test[:,1].min()),work=float(test[:,0].min()),access=float(test[4:,:2].min()))
-baseline=checkroute(-10,0,oldleg)
-assert baseline is not None
-initial=route_data(-10,0,oldleg,baseline)
-save('baseline.json',initial)
-candidates=[initial]
-for r0 in sorted(route,key=lambda row:-min(row['nonwire'])):
-    spin=r0['spin'];lean=r0['lean']
-    d,m,Q=pose(lean,spin)
-    if min(r0['nonwire'])<=max(x['bare'] for x in candidates):continue
-    legs=oldleg.copy()
-    legs[-1,2]=min(legs[-1,2],-85.-(Q-tip)[:,2].max())
-    for lead0 in [40.,30.,50.]:
-        legs[0]=tip+lead0*d
-        for offset in ([0,0,0],[0,0,-6],[0,0,6],[10,0,-6],[-10,0,6]):
-            legs[1]=oldleg[1]+offset
-            if not all(free(x,m) for x in legs[:3]):continue
-            if any(not free((a+b)/2,m) for a,b in zip(legs,legs[1:])):continue
-            outcome=checkroute(lean,spin,legs)
-            if outcome is None:continue
-            candidate=route_data(lean,spin,legs,outcome)
-            if candidate['access']>=2 and candidate['work']>=.15:
-                candidates.append(candidate)
-                break
-        if candidates[-1]['lean']==lean and candidates[-1]['spin']==spin:break
-    if monotonic()-clock>295:break
-top=max(candidates,key=lambda x:(x['bare'],x['access']))
-legs=np.array(top['path'])
-for step in (6.,3.):
-    if monotonic()-clock>320:break
-    for dx,dy,dz in [(0,0,step),(0,0,-step),(step,0,0),(-step,0,0),(0,step,0),(0,-step,0)]:
-        proposal=np.array(top['path']);proposal[1]+=[dx,dy,dz]
-        outcome=checkroute(top['lean'],top['spin'],proposal)
-        if outcome is None:continue
-        item=route_data(top['lean'],top['spin'],proposal,outcome)
-        if item['bare']>=top['bare']-.00001 and item['access']>top['access']:top=item
-m=np.array(top['matrix']);d=np.array(top['axis'])
-path=[np.array(s) for s in top['path']]
+
+plan=load('S13-full')
+assert plan['segments']==7
+assert abs(phase['work_angle']-45.)<.001
+path=[np.array(plan['legs'][0]['end'])]+[np.array(r['end']) for r in plan['legs'][4:]]
+m=M;d=A
 verified=proof(path[0],m,d,path)
+V=gv@m.T
+records=[]
+for leg in plan['legs']:
+    a=np.array(leg['begin']);b=np.array(leg['end'])
+    probe=tool(V+a,b-a)
+    nozzle=tool(V+a,b-a,True)
+    looks=[gaps(probe),gaps(nozzle)]
+    records.append(dict(start=leg['begin'],end=leg['end'],hits=mask(probe),distances=looks,
+                        change_mm=float(np.max(np.abs(np.array(looks)-np.array(leg['gap_mm']))))))
 assert all(not any(t['hit'] for t in r['legs']) for r in verified)
-park=path[-1]+gv@m.T
-assert park[:,2].max()<=-79.
-assert (path[-2]+gv@m.T)[:,1].min()>fv[:,1].max()
-check_angle=math.degrees(math.acos(np.clip(unit(d-d.dot(T)*T)@unit(A-A.dot(T)*T),-1,1)))
-assert check_angle<.001
-final=dict(release=False,scope='S13 candidate. Full display gun at fixed rotation in R20c, parked below rear edge. No robot arm, cable bundle, cell table or welding parameters.',datum=load('trial-datum'),old=initial,best=top,projected_angle_change_deg=check_angle,park_top=float(park[:,2].max()),work_angle=phase['work_angle'],found=len(candidates),proof=verified)
+park=path[-1]+V
+assert park[:,2].max()<-79 and (path[-2]+V)[:,1].min()>fv[:,1].max()
+clearance=np.array([p['distances'] for p in records]).reshape(-1,4)
+top=dict(clearance=clearance.tolist(),fixture=float(clearance[:,1].min()))
+# Compare a perturbed gun with the nonwire gun at the checked translations.
+# Error ball about the tip is bounded by q + 2*r*sin(theta/2).
+rmax=float(np.linalg.norm(gv,axis=1).max())
+bounds=[]
+for theta in [0.,.05,.10,.15,.25,.3,.5,1.]:
+    displacement=2*rmax*math.sin(math.radians(theta/2))
+    bounds.append(dict(orientation_deg=theta,worst_displacement_mm=displacement,remaining_nonwire_mm=float(np.min(clearance[:,2:])-displacement)))
+final=dict(release=False,scope='S13 integrated underside recheck on R21 archived geometry. Rigid gun display, unblended translations. No robot or cable model. Bounds exclude wire. Nonpositive bound is inconclusive.',park_top=float(park[:,2].max()),work_angle=phase['work_angle'],actual_matrix=m.tolist(),unit_axis=d.tolist(),sweeps=records,wire_included_product_mm=float(clearance[:,0].min()),bare_product_mm=float(clearance[:,2].min()),fixture_mm=top['fixture'],max_difference_mm=max(x['change_mm'] for x in records),max_radius_mm=rmax,orientation_bounds=bounds,proof=verified)
 save('final.json',final)
 with (out/'route-review.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['geometric_review_only','X_mm','Y_mm','Z_mm','axisX','axisY','axisZ'])

@@ -10,8 +10,8 @@ def sha(f):
 def fetch(url,where,checksum):
     sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
     if sha(where)!=checksum:raise ValueError('invalid source hash')
-origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/a616755711580e2e4ade0cb1a1c5a4adcf2ab605/'
-inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"1c04a9ccf91c09e93adfe17dd88072c8adac83e88f19dd8299be9951574ce307","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"ca2ce97511740733c472adb1269b276b0b13cdbac5fd67fbc7c09a4ad6f455bb","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"8fab2b152719682cb6a248473d5dc71a27f62353e623571c0034170fa462e9d1","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"924b522bd85b274b62ca50d8931d6ed7528819fe707313cfd043dea249223c6d","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
+origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/41ffd1305ca8e10e0f654426a10697c01d6b7666/'
+inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"3322c4c9248622e9c65b6232e60ffc6c318298c1c8b89ac5220e04762b3a2e2f","part-REVIEW-ONLY.stp":"72fe7d61f6eb92283cb3482ddbd7b5438b6543ec3d79beb7c2a3f29b07bee133","part-inspection.json":"c3592eaae1a05c872a1f5cafe3f442c330962cdadd1c258bff9c0d7877949eba","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"fb748df12345ab940d35ae8dcd4c45fcec8c08b67b68ea5eee84a69abc255265","seat-inspection.json":"eac5a9bcbc61d6d4fcbada679b98420e8bbeeb43cbadbb2d11c1203e12802266","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"9105fbfcbcad2136884c45c5c7b72884a53d41222f726aad41db1060b2955873","staged-REVIEW-ONLY.stp":"c11bd8de83ee827c17fac8654bca1519db40508b55f64d432dbbf4aa19ec3208","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"796f73f7a0704baf9ebcf828db32f3a643d0745880097263531578acb6b7e401","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
 sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','shapely==2.1.2'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
@@ -547,6 +547,243 @@ def kind(k):
 def box(s):
     b=s.BoundingBox()
     return [b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax]
+def retentions(tag,parts,boxes):
+    if tag=='tube':return
+    def mid(n):
+        b=boxes[n];return [(a+c)*.5 for a,c in zip(b[:3],b[3:])]
+    def vol(a,b):return abs(a.intersect(b).Volume())
+    def tool(s,excludes):
+        b=box(s);hits=[]
+        for k,t in parts.items():
+            if k in excludes:continue
+            bb=boxes[k]
+            if min(min(b[i+3],bb[i+3])-max(b[i],bb[i]) for i in range(3))<=.00001:continue
+            if vol(s,t)>.001:hits.append(k)
+        return hits
+    def bar(point,vector,r,length):
+        return cq.Solid.makeCylinder(r,length,tuple(point),tuple(vector))
+    evidence=dict(release=False,tag=tag,notes='Nominal pitch interfaces only. Hex tool envelopes represent straight access, not torque or manual handspace. Pull-through probes test geometric obstacles only, not strengths or actual fit.')
+    if tag=='part':
+        res=[]
+        for k in ('A1','A2','A3','S4'):
+            support=parts[k+'_BRIDGE']
+            x,_,_=mid(k+'_SLIDE')
+            for p in ['HINGE','LOCKPIN']:
+                pin=k+'_'+p;cap=pin+'_END';body=parts[pin];nut=parts[cap]
+                _,y,z=mid(pin)
+                assert abs(y-536)<.01 and abs(z-(271 if p=='HINGE' else 257))<.01
+                # Axial pull without first releasing either end should be blocked in each direction.
+                positive=vol(nut.translate((1.,0.,0.)),support)
+                negative=vol(body.translate((-1.,0.,0.)),support)
+                left=bar((x-20.51,y,z),(-1,0,0),7.25,60)
+                right=bar((x+25.51,y,z),(1,0,0),3.,60)
+                res.append(dict(pin=pin,positive_block=positive,negative_block=negative,
+                     left_access=tool(left,{pin,cap}),right_access=tool(right,{pin})))
+        evidence['pin_stops']=res
+    if tag=='seat':
+        res=[];fast=[]
+        for i in '123':
+            k='SF_A'+i+'P_'
+            arm=parts[k+'ARM'];rod=parts[k+'ROD'];cap=parts[k+'RETAINER']
+            x,y,_=mid(k+'ROD');u,v,_=mid(k+'ADJUSTER');L=math.hypot(u-x,v-y)
+            # Rotate about the measured spindle until the D face bears on the bore.
+            def penetration(deg):return vol(arm.rotate((x,y,0),(x,y,1),deg),rod)
+            turns=[]
+            for sign in (-1.,1.):
+                lo=0.;hi=6.
+                for _ in range(15):
+                    m=(lo+hi)*.5
+                    if penetration(sign*m)>.00001:hi=m
+                    else:lo=m
+                turns.append(dict(contact_deg=sign*hi,station_displacement=2*L*math.sin(math.radians(hi/2)),blocked_mm3_at_6deg=penetration(sign*6)))
+            lift=vol(arm.translate((0,0,1)),cap)
+            res.append(dict(stem=k,radius=L,nominal_turn=turns,capture_mm3=lift,
+                socket_hits=tool(bar((x,y,290.01),(0,0,1),4,70),{k+'RETAINER'})))
+        evidence['spindles']=res
+        for name,bolt in parts.items():
+            if not re.match(r'^SF_(?:A[123]P?|B[12]|C1)_B[1-4]_PIN
+    path=tmp/(tag+'-REVIEW-ONLY.stp')
+    prior=json.loads((tmp/(tag+'-inspection.json')).read_text())
+    expected=set(prior['names'])
+    shapes={};boxes={};centres={};vol={};paths=[]
+    for names,s in readstep(path):
+        paths.append(names)
+        keys=list(dict.fromkeys(n for n in names if n in expected))
+        if not keys:keys=list(dict.fromkeys(n.rsplit('_part',1)[0] for n in names if n.rsplit('_part',1)[0] in expected))
+        if len(keys)!=1:continue
+        key=keys[0]
+        assert key not in shapes and s.isValid() and len(s.Solids())==1,key
+        shapes[key]=s;boxes[key]=box(s);centres[key]=s.Center().toTuple();vol[key]=s.Volume()
+    print('LABELS',tag,len(expected),len(shapes),paths[:2],flush=True)
+    assert set(shapes)==expected and len(paths)==len(expected)
+    adj=collections.defaultdict(set);overlaps=[]
+    for a,b in itertools.combinations(shapes,2):
+        d=[min(boxes[a][i+3],boxes[b][i+3])-max(boxes[a][i],boxes[b][i]) for i in range(3)]
+        if min(d)<-.005:continue
+        u,w=shapes[a],shapes[b]
+        distance=u.distance(w)
+        if distance>.005:continue
+        common=abs(u.intersect(w).Volume()) if min(d)>.0001 else 0.
+        if common>.001:overlaps.append([a,b,common])
+        adj[a].add(b);adj[b].add(a)
+        pairs.append([tag,a,b,round(distance,6),round(common,6)])
+    anchor={'seat':'SF_TABLE','part':'BASE','staged':'Plate','tube':'Tube_base_table'}[tag]
+    assert anchor in expected
+    if tag=='seat':
+        locks={}
+        for axis,target in [('P','SF_GB_SHOULDER'),('U','SF_G2_U_SLIDE'),('W','SF_G2_W_SLIDE')]:
+            screw=shapes['SF_G2_'+axis+'_LOCK'];carrier=shapes['SF_G2_CARRIER']
+            gap=screw.distance(shapes[target])
+            locked=screw.translate((0,gap,0))
+            locks[axis]=dict(released_gap_mm=gap,closing_interference_mm3=abs(locked.intersect(carrier).Volume()),closed_gap_mm=locked.distance(shapes[target]))
+        a=math.atan2(.22848761445,.97354681965)
+        u=(-math.cos(a),0.,math.sin(a));w=(math.sin(a),0.,math.cos(a))
+        pose={k:np.zeros(3) for k in shapes if k.startswith('SF_G2_')}
+        checks=[];pairs18=[]
+        def both(dx,dz):
+            return [dx,0,dz]
+        def record(title):
+            trial={k:shapes[k].translate(tuple(v)) for k,v in pose.items()}
+            conflicts=[]
+            for k,p in trial.items():
+                b=box(p)
+                for n,part in shapes.items():
+                    if n in trial and n<=k:continue
+                    t=trial.get(n,part)
+                    bb=box(t) if n in trial else boxes[n]
+                    if min(min(b[i+3],bb[i+3])-max(b[i],bb[i]) for i in range(3))<.00001:continue
+                    common=abs(p.intersect(t).Volume())
+                    if common>.001:conflicts.append([k,n,common])
+            gaps={}
+            for axis,target in [('P','SF_GB_SHOULDER'),('U','SF_G2_U_SLIDE'),('W','SF_G2_W_SLIDE')]:
+                gaps[axis]=trial['SF_G2_'+axis+'_LOCK'].distance(trial.get(target,shapes[target]))
+            checks.append(dict(state=title,conflicts=conflicts,tip_clearance=gaps))
+        ey=np.array([0.,1.,0.])
+        def pivot(on):
+            for k in pose:pose[k]+=(-.10 if on else .10)*ey
+            pose['SF_G2_P_LOCK']+=(.20 if on else -.20)*ey
+        def hold(k,on):
+            pose['SF_G2_'+k+'_SLIDE']+=(.06 if on else -.06)*ey
+            pose['SF_G2_'+k+'_LOCK']+=(.12 if on else -.12)*ey
+        pivot(True)
+        for key in 'UW':hold(key,True)
+        record('edge_contact')
+        for key,direction in [('U',u),('W',w)]:
+            hold(key,False);record(key+'_released')
+            for step in range(16):
+                pose['SF_G2_'+key+'_SLIDE']+=np.array(direction)
+                record(key+'_withdraw_'+str(step+1))
+            hold(key,True);record(key+'_held_back')
+        pivot(False);record('pivot_centered')
+        rotated={}
+        for k,t in pose.items():
+            p=shapes[k].translate(tuple(t))
+            rotated[k]=p.rotate((1163,310,0),(1163,310,1),90)
+        shaft=shapes['SF_GB_SHOULDER'];head=rotated['SF_G2_CARRIER']
+        lift=[abs(head.translate((0,0,i)).intersect(shaft).Volume()) for i in range(58)]
+        high=max(b[5] for k,b in boxes.items() if k not in pose)
+        low=min(box(p)[2] for p in rotated.values())+320
+        (out/'release-path.json').write_text(json.dumps(dict(poses=checks,peak_lift_mm3=max(lift),lift_to_fixed_mm=low-high,release=False,limits='Fixture only. Discrete sliding states with manual support and deliberate re-centering before turn. Post-lift parking, gravity, tip force, thread engagement, angular registration, product and robot are not proven.'),indent=2))
+        (out/'guide-locks.json').write_text(json.dumps(locks))
+    if tag=='tube':equalizer_audit(shapes,boxes)
+    plate[tag]=pattern(tag,anchor,shapes)
+    retentions(tag,shapes,boxes)
+    # A graph bridge means the entire subtree relies on only one interface.
+    def component(omit):
+        seen={anchor};todo=[anchor]
+        while todo:
+            k=todo.pop()
+            for v in adj[k]-seen:
+                if {k,v}==omit:continue
+                seen.add(v);todo.append(v)
+        return seen
+    all_keys=component(set())
+    critical=[]
+    for k in sorted(expected):
+        for other in sorted(adj[k]):
+            if other<=k:continue
+            affected=all_keys-component({k,other})
+            if not affected:continue
+            v=sum(vol[x] for x in affected)
+            child=k if k in affected else other
+            parent=other if k==child else k
+            critical.append([parent,child,len(affected),round(v,2)])
+        b=boxes[k]
+        rows.append([tag,k,kind(k),*[round(x,4) for x in b+list(centres[k])],round(vol[k],3),len(adj[k]),' | '.join(sorted(adj[k])), '未放行'])
+    summary[tag]=dict(readback_count=len(shapes),name_matches=len(shapes),disconnected=sorted(expected-all_keys),overlaps=overlaps,types=dict(collections.Counter(map(kind,shapes))),sole_interfaces=sorted(critical,key=lambda a:-a[3]))
+    (out/'interfaces.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+(out/'plate-summary.json').write_text(json.dumps(plate))
+for file,header,records in [('mounting-review.csv',['工位','顺序','底板','孔轴','坐标系投影','坐标1毫米','坐标2毫米','柱面直径和轴向区间(绝对值mm)','同轴柱面零件','仅供复核'],holes),('components.csv',['工位','实体名','用途初筛','X最小mm','Y最小mm','Z最小mm','X最大mm','Y最大mm','Z最大mm','形心X','形心Y','形心Z','体积mm³','近邻数','几何近邻','状态'],rows),('joints.csv',['工位','成员1','成员2','距离mm','实体相交体积mm³'],pairs)]:
+    with (out/file).open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.writer(f);w.writerow(header);w.writerows(records)
+(out/'reference.json').write_text(json.dumps(dict(source=origin,inputs=inputs,release=False,warning='Geometric proximity within 0.005 mm is not proof of fastening or load transfer. Categories require engineering review.'),indent=2))
+
+# Verify the corrected kinematic run on exactly the bound source hashes.
+motion=json.loads((tmp/'passive.json').read_text())
+checks=[]
+for q in motion['heads']:
+    key=q['prefix']
+    samples=q['states']
+    growth=max(abs(t[2]-49.6-t[1]) for t in samples)
+    max_gap=max(max(t[3:5]) for t in samples)
+    lip=max(abs(min(.1,.8-t[1])-t[5]) for t in samples)
+    issues=len(q['internal_hits'])+len(q['opened_intersections'])+len(q['motion_hits'])+sum(len(x) for x in q['lower_access'])+sum(len(t[1])+(t[2]<=0) for t in q['tools'])
+    bounds=q['contact_bounds_mm']
+    travel=q['contact_approach_mm']
+    blocked=min(min(t[1:]) for t in q['pin_block'])
+    freed=max(q['pad_without_pin'])
+    if not (0.<travel<=bounds[0]<=bounds[1]<.8 and bounds[1]-bounds[0]<.000002 and blocked>.001 and freed<.001):issues+=1
+    checks.append(dict(key=key,bracket=bounds,pin_min_block_mm3=blocked,pad_slide_without_pin_mm3=freed,samples=len(samples),issues=issues,internal=q['internal_checks'],external=q['pair_checks'],
+                       length_error=growth,max_spring_gap=max_gap,lip_error=lip))
+summary_motion=dict(steps=checks,release=False,kinematic_ok=all(r['samples']==38 and not r['issues'] and max(r['length_error'],r['max_spring_gap'],r['lip_error'])<.0001 for r in checks))
+with (out/'R20-states.csv').open() as f:
+    allm=list(csv.reader(f))[1:]
+assert len(allm)==256 and len(set((r[0],r[1]) for r in allm))==256
+aggregates=[]
+for n in range(5):
+    selected=[r for r in allm if r[1].count('1')==n]
+    aggregates.append(dict(passive_count=n,states=len(selected),nominal_risk_rows=sum(int(r[2]) for r in selected),rows=len(selected)*2304,
+        combinations_at_risk=sum(int(r[2])>0 for r in selected)))
+summary_motion.update(states=aggregates,readback_ok=all(not info['overlaps'] and not info['disconnected'] for info in summary.values()))
+(out/'kinematics.json').write_text(json.dumps(summary_motion,indent=2))
+sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','gmsh==4.13.1','scikit-fem==11.0.0'],check=True)
+sp.run([sys.executable,str(__import__('pathlib').Path(__file__).with_name('beam.py')),tmp,out.resolve()],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
+
+fetch('https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/8cf8f48fb0d0c6512cff9bcf6cb7431ff235bcd5/section-inertia.csv',tmp/'section-inertia.csv','f06c6c954f67a8979bc9d92930cfd13d24afb87422efb445d97865f95dd584a7')
+sp.run([sys.executable,str(__import__('pathlib').Path(__file__).with_name('support.py')),tmp,out.resolve()],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
+
+flex=json.loads((out/'support-flex.json').read_text())
+bound=json.loads((out/'R20.json').read_text())['coil']
+assert min(v['min_force_N'] for v in flex['conditions'])>=bound['low']
+assert max(v['max_force_N'] for v in flex['conditions'])<=bound['high']
+,name):continue
+            x,y,_=mid(name);root=name[:-3]
+            assert abs(boxes[name][2]+36.)<.001 and abs(boxes[name][5]-22.)<.001
+            top=bar((x,y,22.01),(0,0,1),3.5,125.)
+            short=bar((x,y,22.01),(0,0,1),3.5,32.)
+            back=bar((x,y,-90),(0,0,1),9.5,64.39)
+            right=name.split('_B')[-1][0] in ('3','4')
+            # Laterally insert into a complete fixed blank at +52, then seat.
+            support=name.rsplit('_B',1)[0]
+            candidates=[support+t for t in ('_BRIDGE','_COLUMN','_RISER')]
+            mate=parts[next(z for z in candidates if z in parts)]
+            samples=[(0.,0.,float(t)) for t in range(53)]+[((1 if right else -1)*float(w),0.,52.) for w in range(1,23)]
+            clash=max(vol(bolt.translate(offset),mate) for offset in samples)
+            fast.append(dict(fastener=name,above=tool(top,{name}),short_bit=tool(short,{name}),
+                 below=tool(back,{name,root+'WS',root+'NUT'}),insertion_overlap=clash))
+        evidence['base_fasteners']=fast
+    if tag=='staged':
+        pins=[]
+        for name in ('Rail0','Rail1'):
+            stop=parts[name+'_index'];beam=parts[name+'_bar'];x,y,z=mid(name+'_pivot')
+            pin=vol(beam.rotate((x,y,0),(x,y,1),4),stop)
+            keyx,keyy,_=mid(name+'_index')
+            pins.append(dict(stop=name,block_4deg_mm3=pin,
+                hex_access=tool(bar((keyx,keyy,294.01),(0,0,1),3.,65),{name+'_index'})))
+        evidence['positions']=pins
+    (out/(tag+'-retention.json')).write_text(json.dumps(evidence,indent=2))
+
 for tag in ['part','seat','staged','tube']:
     path=tmp/(tag+'-REVIEW-ONLY.stp')
     prior=json.loads((tmp/(tag+'-inspection.json')).read_text())

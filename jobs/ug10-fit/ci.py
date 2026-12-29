@@ -223,25 +223,27 @@ def ob(v,t):
     return fcl.CollisionObject(m)
 def scene(name):
     tmpfile=tmp/name
-    fetch(base+'a616755711580e2e4ade0cb1a1c5a4adcf2ab605/'+name,tmpfile,refs[name])
+    fetch(base+'41ffd1305ca8e10e0f654426a10697c01d6b7666/'+name,tmpfile,refs[name])
     models=[]
     for keys,s in readstep(tmpfile):
         label=next((k for k in reversed(keys) if k.startswith(('SF_','A1','A2','A3','S4','BASE'))),keys[-1])
         v,t=s.tessellate(.02,.08)
         models.append((label,ob([p.toTuple() for p in v],t)))
     return models
-refs={"part-REVIEW-ONLY.stp":"1c04a9ccf91c09e93adfe17dd88072c8adac83e88f19dd8299be9951574ce307","seat-REVIEW-ONLY.stp":"ca2ce97511740733c472adb1269b276b0b13cdbac5fd67fbc7c09a4ad6f455bb"}
+refs={"part-REVIEW-ONLY.stp":"72fe7d61f6eb92283cb3482ddbd7b5438b6543ec3d79beb7c2a3f29b07bee133","seat-REVIEW-ONLY.stp":"fb748df12345ab940d35ae8dcd4c45fcec8c08b67b68ea5eee84a69abc255265"}
 measure=[]
 for name in refs:
     group=scene(name)
-    assert len(group)==(248 if name.startswith('seat') else 208)
+    checklist=name.split('-')[0]+'-inspection.json'
+    fetch(base+'41ffd1305ca8e10e0f654426a10697c01d6b7666/' + checklist,tmp/checklist,{"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"3322c4c9248622e9c65b6232e60ffc6c318298c1c8b89ac5220e04762b3a2e2f","part-REVIEW-ONLY.stp":"72fe7d61f6eb92283cb3482ddbd7b5438b6543ec3d79beb7c2a3f29b07bee133","part-inspection.json":"c3592eaae1a05c872a1f5cafe3f442c330962cdadd1c258bff9c0d7877949eba","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"fb748df12345ab940d35ae8dcd4c45fcec8c08b67b68ea5eee84a69abc255265","seat-inspection.json":"eac5a9bcbc61d6d4fcbada679b98420e8bbeeb43cbadbb2d11c1203e12802266","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"9105fbfcbcad2136884c45c5c7b72884a53d41222f726aad41db1060b2955873","staged-REVIEW-ONLY.stp":"c11bd8de83ee827c17fac8654bca1519db40508b55f64d432dbbf4aa19ec3208","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"796f73f7a0704baf9ebcf828db32f3a643d0745880097263531578acb6b7e401","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}[checklist])
+    assert len(group)==json.loads((tmp/checklist).read_text())['count']
     for link in rows:
         if link['tag']!='part' or link['max_surface_gap']<=.10:continue
         for k,i in [('part',link['source_id']),('seat',link['seat_id'])]:
             obj=ob(*raw[k][i])
             results=sorted((float(fcl.distance(obj,n,fcl.DistanceRequest(),fcl.DistanceResult())),label) for label,n in group)
             measure.append(dict(fixture=name,variant=k,index=i,closest=results[:3],hits=[name for d,name in results if d<=0]))
-save('variant-fit.json',dict(release=False,ref=refs,scope='Static triangle-surface distance to R20c closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.',checks=measure))
+save('variant-fit.json',dict(release=False,ref=refs,scope='Static triangle-surface distance to R21 closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.',checks=measure))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
