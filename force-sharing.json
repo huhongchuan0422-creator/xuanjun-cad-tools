@@ -1,0 +1,925 @@
+{
+  "nominal": {
+    "points": [
+      [
+        0,
+        0,
+        1.0
+      ]
+    ],
+    "share_bounds": [
+      0.24815800189758366,
+      0.48183771190753666
+    ],
+    "ratio_bounds": [
+      0.44790184781234565,
+      1.2618744249403406
+    ],
+    "feasible": true,
+    "equal_force": {
+      "force_ratio": 1.0,
+      "relative_each": 0.0,
+      "moment_interval": [
+        0.42426740366419896,
+        0.42426740366419896
+      ],
+      "min_N": 17.161332505890556,
+      "max_N": 568.579336459745,
+      "critical": "36",
+      "station": [
+        0,
+        0,
+        1.0
+      ],
+      "face": "near+",
+      "fails_any_vertex": 0,
+      "distinct_loads": []
+    },
+    "best": [
+      {
+        "force_ratio": 0.8241215279148453,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.37784230592379087,
+          0.37784230592379087
+        ],
+        "min_N": 31.00034901450026,
+        "max_N": 579.5603199176672,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8141064829480527,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.3518249722041826,
+          0.39870591918876996
+        ],
+        "min_N": 24.78104258577784,
+        "max_N": 585.714230735298,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8021266863452703,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.32597669398705253,
+          0.4194339747530753
+        ],
+        "min_N": 18.602146064448775,
+        "max_N": 591.8281546543212,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "near+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      }
+    ],
+    "fixed": [
+      {
+        "force_ratio": 1.0,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.42426740366419896,
+          0.42426740366419896
+        ],
+        "min_N": 17.161332505890556,
+        "max_N": 568.579336459745,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "near+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 1.0,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.4000245437513556,
+          0.44888026060536246
+        ],
+        "min_N": 9.824400764933557,
+        "max_N": 574.313528882219,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "near+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 1.0,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.3761434000418304,
+          0.4738716501091583
+        ],
+        "min_N": 2.3746309418147575,
+        "max_N": 579.9621641418989,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "near+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.37088478815737436,
+          0.37088478815737436
+        ],
+        "min_N": 29.33719108144838,
+        "max_N": 581.2059898509525,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.347849285332998,
+          0.3945229185862465
+        ],
+        "min_N": 23.830675604171645,
+        "max_N": 586.654604668606,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.3253936551970346,
+          0.4187876378897535
+        ],
+        "min_N": 18.462775635223053,
+        "max_N": 591.9660615111751,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.75,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3559556473257786,
+          0.3559556473257786
+        ],
+        "min_N": 25.768458691346893,
+        "max_N": 584.7371972472065,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.75,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.33335605918397115,
+          0.3792158194152165
+        ],
+        "min_N": 20.366146320233625,
+        "max_N": 590.0827046477227,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.75,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.31138930832376666,
+          0.40316596824148043
+        ],
+        "min_N": 15.11511036415294,
+        "max_N": 595.2785262950782,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.7,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3403007354078971,
+          0.3403007354078971
+        ],
+        "min_N": 22.02623455027033,
+        "max_N": 588.440072139721,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.7,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.318204004093109,
+          0.3631146870263622
+        ],
+        "min_N": 16.74412745194607,
+        "max_N": 593.6666382182377,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.7,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.2967911947590219,
+          0.3866813545389568
+        ],
+        "min_N": 11.625508296589345,
+        "max_N": 598.7314354190972,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.65,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3238658095328694,
+          0.3238658095328694
+        ],
+        "min_N": 18.097552185977875,
+        "max_N": 592.3274446591066,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.65,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.30234715197098083,
+          0.346156092319102
+        ],
+        "min_N": 12.953630569933637,
+        "max_N": 597.4172782668908,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.65,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.28156073418305,
+          0.3692602619481396
+        ],
+        "min_N": 7.984747010541184,
+        "max_N": 602.3339143320434,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.6,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3065910833696543,
+          0.3065910833696543
+        ],
+        "min_N": 13.968119991304832,
+        "max_N": 596.413456137189,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.6,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.28573515649508,
+          0.32826966557630904
+        ],
+        "min_N": 8.982620651291853,
+        "max_N": 601.3465332690869,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.6,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.26565592991252707,
+          0.3508205564578534
+        ],
+        "min_N": 4.182787420320565,
+        "max_N": 606.0958965592577,
+        "critical": "36",
+        "station": [
+          0,
+          0,
+          1.0
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      }
+    ]
+  },
+  "combined": {
+    "points": [
+      [
+        -1.0,
+        -1.0,
+        0.9
+      ],
+      [
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      [
+        -1.0,
+        1.0,
+        0.9
+      ],
+      [
+        -1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        -1.0,
+        0.9
+      ],
+      [
+        1.0,
+        -1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.9
+      ],
+      [
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "share_bounds": [
+      0.2811974032030829,
+      0.45521195390839087
+    ],
+    "ratio_bounds": [
+      0.5308634445298239,
+      1.1338803808141622
+    ],
+    "feasible": true,
+    "equal_force": {
+      "force_ratio": 1.0,
+      "relative_each": 0.0,
+      "moment_interval": [
+        0.42426740366419896,
+        0.42426740366419896
+      ],
+      "min_N": 9.231315786974179,
+      "max_N": 569.0280276016551,
+      "critical": "36",
+      "station": [
+        1.0,
+        1.0,
+        0.9
+      ],
+      "face": "near+",
+      "fails_any_vertex": 0,
+      "distinct_loads": []
+    },
+    "best": [
+      {
+        "force_ratio": 0.8241215279148453,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.37784230592379087,
+          0.37784230592379087
+        ],
+        "min_N": 23.080755654207408,
+        "max_N": 580.0172817856959,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8140384869254307,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.3518059248781536,
+          0.3986858949335923
+        ],
+        "min_N": 16.862739851500407,
+        "max_N": 586.1803363244915,
+        "critical": "36",
+        "station": [
+          1.0,
+          1.0,
+          0.9
+        ],
+        "face": "near+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8019921425945629,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.325939838192674,
+          0.41939312717199057
+        ],
+        "min_N": 10.68539757708028,
+        "max_N": 592.3195077035311,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      }
+    ],
+    "fixed": [
+      {
+        "force_ratio": 1.0,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.42426740366419896,
+          0.42426740366419896
+        ],
+        "min_N": 9.231315786974179,
+        "max_N": 569.0280276016551,
+        "critical": "36",
+        "station": [
+          1.0,
+          1.0,
+          0.9
+        ],
+        "face": "near+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 1.0,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.4000245437513556,
+          0.44888026060536246
+        ],
+        "min_N": 1.8888579696677255,
+        "max_N": 574.766538939208,
+        "critical": "36",
+        "station": [
+          1.0,
+          1.0,
+          0.9
+        ],
+        "face": "near+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 1.0,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.3761434000418304,
+          0.4738716501091583
+        ],
+        "min_N": -5.566522917896265,
+        "max_N": 580.4194286734854,
+        "critical": "36",
+        "station": [
+          1.0,
+          1.0,
+          0.9
+        ],
+        "face": "near+",
+        "fails_any_vertex": 32,
+        "distinct_loads": [
+          36,
+          40
+        ]
+      },
+      {
+        "force_ratio": 0.8,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.37088478815737436,
+          0.37088478815737436
+        ],
+        "min_N": 21.419159822396836,
+        "max_N": 581.6641912150019,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.347849285332998,
+          0.3945229185862465
+        ],
+        "min_N": 15.917816274070077,
+        "max_N": 587.1169098545995,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.8,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.3253936551970346,
+          0.4187876378897535
+        ],
+        "min_N": 10.554958041109444,
+        "max_N": 592.4495889227816,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.75,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3559556473257786,
+          0.3559556473257786
+        ],
+        "min_N": 17.853779321605245,
+        "max_N": 585.1980582682306,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.75,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.33335605918397115,
+          0.3792158194152165
+        ],
+        "min_N": 12.456541007918005,
+        "max_N": 590.5532295943997,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.75,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.31138930832376666,
+          0.40316596824148043
+        ],
+        "min_N": 7.210437024695793,
+        "max_N": 595.7849225575214,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.7,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3403007354078971,
+          0.3403007354078971
+        ],
+        "min_N": 14.115070019895327,
+        "max_N": 588.9037221153231,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.7,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.318204004093109,
+          0.3631146870263622
+        ],
+        "min_N": 8.837924077629097,
+        "max_N": 594.1619062029785,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.7,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.2967911947590219,
+          0.3866813545389568
+        ],
+        "min_N": 3.7241125242309465,
+        "max_N": 599.2616701428864,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.65,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3238658095328694,
+          0.3238658095328694
+        ],
+        "min_N": 10.190077623630572,
+        "max_N": 592.8134670156692,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.65,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.30234715197098083,
+          0.346156092319102
+        ],
+        "min_N": 5.050987374579151,
+        "max_N": 597.9384402107862,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.65,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.28156073418305,
+          0.3692602619481396
+        ],
+        "min_N": 0.08677077977364434,
+        "max_N": 602.8890201286673,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.6,
+        "relative_each": 0.0,
+        "moment_interval": [
+          0.3065910833696543,
+          0.3065910833696543
+        ],
+        "min_N": 6.064523948867745,
+        "max_N": 596.9276878161462,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.6,
+        "relative_each": 0.05,
+        "moment_interval": [
+          0.28573515649508,
+          0.32826966557630904
+        ],
+        "min_N": 1.0837071796153737,
+        "max_N": 601.8948223078821,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 0,
+        "distinct_loads": []
+      },
+      {
+        "force_ratio": 0.6,
+        "relative_each": 0.1,
+        "moment_interval": [
+          0.26565592991252707,
+          0.3508205564578534
+        ],
+        "min_N": -3.711617865272572,
+        "max_N": 606.6769746200468,
+        "critical": "36",
+        "station": [
+          -1.0,
+          -1.0,
+          0.9
+        ],
+        "face": "far+",
+        "fails_any_vertex": 32,
+        "distinct_loads": [
+          36,
+          44
+        ]
+      }
+    ]
+  },
+  "release": false,
+  "warning": "Concept study. Master/follow force ratio, not moment ratio. Joint compliance, stroke, friction, material, other loads and measured sharing still unknown. Compare against the independently measured ideal pivot in balance19.json."
+}

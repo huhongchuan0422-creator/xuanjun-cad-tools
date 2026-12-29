@@ -1,0 +1,96 @@
+{
+  "release": false,
+  "E_MPa": 200000,
+  "nu": 0.3,
+  "steps": [
+    {
+      "h_mm": 5.0,
+      "nodes": 5260,
+      "elements": 20291,
+      "fixed": 122,
+      "loads": [
+        111.40341058140605,
+        139.25426322670884
+      ],
+      "applied_N": 250.6576738081149,
+      "solver_imbalance_N": 9.981534906730479e-10,
+      "moment_error_Nmm": 2.8598776395607925e-07,
+      "pad_mean_z_mm": [
+        -0.0356430900070073,
+        -0.01637038448539036
+      ],
+      "relative_tip_mm": 0.019272705521616938,
+      "peak_vector_deflection_mm": 0.04043650239233064,
+      "volume_p95_MPa": 4.1340761958268395,
+      "mesh_peak_MPa": 7.988751099358838
+    },
+    {
+      "h_mm": 3.75,
+      "nodes": 9830,
+      "elements": 41220,
+      "fixed": 204,
+      "loads": [
+        111.40341058140605,
+        139.25426322670884
+      ],
+      "applied_N": 250.65767380811496,
+      "solver_imbalance_N": 1.1963932760651773e-09,
+      "moment_error_Nmm": 2.4885103755402706e-07,
+      "pad_mean_z_mm": [
+        -0.03701638490863815,
+        -0.01689416138112854
+      ],
+      "relative_tip_mm": 0.02012222352750961,
+      "peak_vector_deflection_mm": 0.042050151925675974,
+      "volume_p95_MPa": 4.27849086524778,
+      "mesh_peak_MPa": 8.706647148387361
+    },
+    {
+      "h_mm": 3.0,
+      "nodes": 16939,
+      "elements": 75805,
+      "fixed": 282,
+      "loads": [
+        111.40341058140605,
+        139.25426322670884
+      ],
+      "applied_N": 250.65767380811488,
+      "solver_imbalance_N": 8.362156334292103e-10,
+      "moment_error_Nmm": 2.1845584302641122e-07,
+      "pad_mean_z_mm": [
+        -0.03790462366492051,
+        -0.017314266664119164
+      ],
+      "relative_tip_mm": 0.02059035700080135,
+      "peak_vector_deflection_mm": 0.043091251745408544,
+      "volume_p95_MPa": 4.345566555526553,
+      "mesh_peak_MPa": 9.403310176380208
+    },
+    {
+      "h_mm": 2.5,
+      "nodes": 26864,
+      "elements": 125938,
+      "fixed": 431,
+      "loads": [
+        111.40341058140605,
+        139.25426322670884
+      ],
+      "applied_N": 250.65767380811488,
+      "solver_imbalance_N": 1.720023170421372e-10,
+      "moment_error_Nmm": 3.0026189560711373e-07,
+      "pad_mean_z_mm": [
+        -0.03836893236671406,
+        -0.017501052152532837
+      ],
+      "relative_tip_mm": 0.020867880214181227,
+      "peak_vector_deflection_mm": 0.04365033606072438,
+      "volume_p95_MPa": 4.392028917662945,
+      "mesh_peak_MPa": 9.805974464455447
+    }
+  ],
+  "relative_last_step": [
+    0.012101162924104458,
+    0.01067281479911708
+  ],
+  "assumption": "Single linear elastic rocker. Two sleeve bands radially and tangentially fixed. Applied axial forces at tapped holes from max neutral static reactions including eccentricity. Self weight omitted in beam solve. Not a strength decision. No fit, weld heat, nonlinear contact or pivot compliance."
+}
