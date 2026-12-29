@@ -1,0 +1,138 @@
+{
+ "sha256": "7fd2ceae74687d7963ce6d39c130b80932f4c64ee57def01c3a421e36cea0040",
+ "bytes": 200454144,
+ "verifiedInNX": false,
+ "directoryCount": 7,
+ "streams": [
+  [
+   "UG_PART.UG_PART",
+   161702620
+  ],
+  [
+   "UG_PART.JT",
+   20549952
+  ],
+  [
+   "UG_PART.DisplayJT",
+   17961573
+  ],
+  [
+   "images.preview",
+   7448
+  ],
+  [
+   "UG_PART.ExternalReferences",
+   4840
+  ]
+ ],
+ "xtinfo": {
+  "status": 124,
+  "size": 0,
+  "note": "timeout"
+ },
+ "cad": {
+  "status": 0,
+  "size": 4895,
+  "note": "",
+  "keys": [
+   "ir_version",
+   "command",
+   "generator",
+   "status",
+   "refusal",
+   "selection",
+   "summary"
+  ],
+  "fields": {
+   "ir_version": "11",
+   "status": "ok"
+  },
+  "layerLines": []
+ },
+ "xtvalidate": {
+  "status": 0,
+  "size": 1917,
+  "note": "",
+  "keys": [
+   "valid",
+   "errors",
+   "warnings",
+   "stats"
+  ],
+  "info": {
+   "valid": true,
+   "errors": [],
+   "stats": {
+    "header": {
+     "format_kind": "nx-prt-ole2",
+     "modeler": ": TRANSMIT FILE created by modeller version 2700178",
+     "schema_name": "SCH_2700178_26105_13006",
+     "max_node": 196,
+     "user_field_size": 0,
+     "form2": true,
+     "common_header": {
+      "<": ">?@[\\]^_`{|}~0123456789****************************PART1",
+      "MC": "x64/Windows NT",
+      "MC_MODEL": "genuineintel family 6 model 7 stepping 2, 12th gen intel(r) core(tm) i7-12700kf",
+      "MC_ID": "desktop-10p6t2r",
+      "OS": "windows nt (x64)",
+      "OS_RELEASE": "6.3 windows 10 pro (build 22631)",
+      "FRU": "mdc_ugii_v7.0_djl_can_vrh",
+      "APPL": "unigraphics",
+      "SITE": "unknown",
+      "USER": "Administrator",
+      "FORMAT": "binary",
+      "GUISE": "transmit",
+      "KEY": "part_file",
+      "FILE": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\part_file.x_b",
+      "DATE": "12-dec-2026",
+      "SCH": "SCH_2700178_26105",
+      "USFLD_SIZE": "0"
+     }
+    },
+    "bodies": [
+     {
+      "index": 1,
+      "node_id": 0,
+      "body_type": 1,
+      "shell_indices": [
+       4
+      ],
+      "face_count": 8,
+      "name": null,
+      "appearance": "Appearance(color_rgb=None, transparency=None, name=None, layer=None, density=7830.64)"
+     }
+    ],
+    "counts": {
+     "nodes": null,
+     "assemblies": 0,
+     "instances": 0,
+     "faces": 8,
+     "edges": 18,
+     "vertices": 12,
+     "attributes": 104
+    },
+    "euler": 2,
+    "bbox": [
+     [
+      0.9077943570808725,
+      0.6671186528172108,
+      0.03739447208647166
+     ],
+     [
+      0.9668923147375017,
+      0.7242476442998516,
+      0.09201682974850833
+     ]
+    ],
+    "surface_types": {
+     "plane": 8
+    },
+    "curve_types": {
+     "line": 18
+    },
+    "node_types": {}
+   }
+  }
+ }
+}
