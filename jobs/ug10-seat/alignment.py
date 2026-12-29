@@ -32,8 +32,8 @@ def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap,tx,sides,sweep):
     radius=np.linalg.norm(vx-pivot,axis=1).max()
     # Gauge corrections: reseat the primary, then remove angular mismatch
     # using the difference of the two stations. Finite setting increments.
-    def correction(z):
-        z=np.round(z/.01)*.01
+    def correction(z,step=.01):
+        z=np.round(z/step)*step
         slopes=(z[0]-z[1])/(stations[0]-stations[1])
         shift=z[0]-(stations[0]-380.)*slopes
         vector=-np.cross([0.,1.,0.],slopes@uv)
@@ -44,12 +44,18 @@ def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap,tx,sides,sweep):
         # Rigid displacement bound for all vertices AND all translated
         # triangles swept along the same insertion vector.
         return float(reference_gap-np.linalg.norm(Q@t+d)-radius*np.linalg.norm(Q@R-np.eye(3),ord=2))
+    errors=[]
     final=[];cache={};direct=[]
     for row in joint:
         deg,mm,x,y,i,k,base,_=row
         R=Rotation.from_rotvec(np.deg2rad(deg)*(x*u+y*w)).as_matrix()
         t=mm*(i*u+k*w)
         z=read(R,t)-zero
+        for pitch,bias in [(.01,.01),(.005,.005),(.002,.002),(.002,.005)]:
+            for sign in corners:
+                rot,move=correction(z+sign*bias,pitch)
+                A=rot@R;B=centre+rot@t+move-A@centre
+                errors.append([pitch,bias,len(final),*A.ravel(),*B,limit(rot,move,R,t)])
         gaps=[]
         for err in bounds:
             series=corners if err else corners[:1]
@@ -73,6 +79,7 @@ def study(tmp,out,geom,uv,vx,pivot,delta,joint,reference_gap,tx,sides,sweep):
     for i,err in enumerate(bounds):
         b=data[:,11+i]
         summary['scenarios'].append(dict(error=err,clear_bound=int((b>0).sum()),prior_risks_clear_bound=int((b[failed]>0).sum()),min_bound=float(b.min())))
+    np.save(tmp/"errors.npy",np.array(errors))
     np.savez(tmp/'alignment.npz',R=np.array([x[0] for x in final]),T=np.array([x[1] for x in final]),vv=vx+delta,tt=tx)
     summary['sweep_check']=dict(min_mm=min(direct),collisions=sum(g<=0 for g in direct),original_risk_collisions=sum(g<=0 and fail for g,fail in zip(direct,failed.tolist())),rows=len(direct))
     assert all(g>=b-1.e-5 for g,b in zip(direct,data[:,11]))

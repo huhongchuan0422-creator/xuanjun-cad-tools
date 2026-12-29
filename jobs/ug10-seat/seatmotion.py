@@ -41,12 +41,40 @@ def run(solids,pv,pt,out,mesh,axes):
         operation('gage_turn_deg',guide,range(0,91,2),origin=np.array([1163.,310.,0.]),interfaces=bearing)
         operation('guide_lift_off',guide,range(0,321),axis=np.array([0.,0.,1.]),interfaces=bearing)
         for key in guide:del pose[key]
+    options={}
+    def spin_clearance(keys,origin,angle,lift):
+        def combine(selected,offset):
+            pts=[];faces=[];num=0
+            for k in selected:
+                vs,ts=solids[k].tessellate(.04,.1)
+                R,d=pose[k]
+                verts=np.array([v.toTuple() for v in vs])@R.T+d+offset
+                pts.append(verts);faces.append(np.array(ts)+num);num+=len(verts)
+            return np.vstack(pts),np.vstack(faces)
+        moving,t=combine(keys,np.array([0.,0.,float(lift)]))
+        other=fcl.CollisionObject(mesh(*combine([k for k in pose if k not in keys],zero)))
+        model=mesh(moving,t)
+        radius=np.linalg.norm((moving-origin)[:,:2],axis=1).max()
+        distances=[]
+        for a in np.linspace(0,angle,91):
+            R=Rotation.from_euler('z',a,degrees=True).as_matrix()
+            probe=fcl.CollisionObject(model,fcl.Transform(R,origin-R@origin))
+            distances.append(min(float(fcl.distance(probe,b,fcl.DistanceRequest(),fcl.DistanceResult())) for b in (stock,other)))
+            if distances[-1]<=0:break
+        return dict(lift=lift,checked=len(distances),min_sample=min(distances),bound=min(distances)-2*radius*np.sin(np.deg2rad(.25)))
     for n,x,y,angle,lift in [(1,1713.868,246,90,78),(2,1713.868,470,-90,78),(3,1094.17,487,90,32)]:
         prefix='SF_A'+str(n)+'P_'
         group=[prefix+s for s in ['ARM','AXLE','RETAINER','ADJUSTER','JAM','LOCK']]+['SF_A'+str(n)+'_JAW']
+        trials=[]
+        for h in ([16,24,32,40,48,56,64,72,78] if n<3 else [8,12,16,20,24,28,32]):
+            trials.append(spin_clearance(group,np.array([x,y,0.]),angle,h))
+        usable=[s for s in trials if s['bound']>=3 and s['checked']==91]
+        if usable:lift=usable[0]['lift']
+        options[prefix]=dict(chosen=lift,tests=trials)
         touch={(prefix+k,prefix+'ROD') for k in ('ARM','AXLE')}
         operation(prefix+'lift_mm',group,range(lift+1),np.array([0.,0.,1.]),interfaces=touch)
         operation(prefix+'turn_deg',group,range(0,angle+(1 if angle>0 else -1),2 if angle>0 else -2),origin=np.array([x,y,0.]))
+    (out/'lift-study.json').write_text(json.dumps(options))
     fixed={k:at(k,t) for k,t in pose.items()}
     blocked={}
     for h in range(301):

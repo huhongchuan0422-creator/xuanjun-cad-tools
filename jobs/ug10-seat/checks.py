@@ -130,6 +130,17 @@ def make_fixture(module,tag,pv,pt,out,mesh):
             if fcl.collide(combined,body,fcl.CollisionRequest(),fcl.CollisionResult()):
                 contacts[ii]=[name for name,fixture_obj in fixture if fcl.collide(fixture_obj,body,fcl.CollisionRequest(),fcl.CollisionResult())]
         (out/'closed-fit.json').write_text(json.dumps(dict(total=len(test['R']),collisions=contacts)))
+        errors=np.load(__import__('pathlib').Path(sys.argv[1])/'errors.npy')
+        stats={}
+        for row in errors:
+            key=str(row[0])+'/'+str(row[1])
+            entry=stats.setdefault(key,dict(n=0,contact=0,affected=set(),bound_mm=1))
+            entry['n']+=1;entry['bound_mm']=min(entry['bound_mm'],float(row[-1]))
+            body=fcl.CollisionObject(rail_model,fcl.Transform(row[3:12].reshape(3,3),row[12:15]))
+            if fcl.collide(combined,body,fcl.CollisionRequest(),fcl.CollisionResult()):
+                entry['contact']+=1;entry['affected'].add(int(row[2]))
+        for e in stats.values():e['affected']=len(e['affected'])
+        (out/'readout-study.json').write_text(json.dumps(stats))
         import seatmotion
         seatmotion.run(solids,pv,pt,out,mesh,axes)
     elif tag=='staged':
