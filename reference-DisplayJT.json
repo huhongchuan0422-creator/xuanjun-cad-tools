@@ -1,0 +1,158 @@
+[
+ {
+  "idx": 0,
+  "version": "Version 9.4 JT  ",
+  "bytes": 41005,
+  "returncode": 0,
+  "output_bytes": 2891892,
+  "roots": [
+   "ir_version",
+   "fragment",
+   "scope",
+   "source",
+   "units",
+   "tolerances",
+   "geometry",
+   "model",
+   "design",
+   "process",
+   "native"
+  ],
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 7407,
+   ".model.tessellations[].mesh.triangles": 2469,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 1,
+  "version": "Version 9.4 JT  ",
+  "bytes": 6074,
+  "returncode": 0,
+  "output_bytes": 501688,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 1266,
+   ".model.tessellations[].mesh.triangles": 422,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 5,
+  "version": "Version 9.4 JT  ",
+  "bytes": 9396,
+  "returncode": 0,
+  "output_bytes": 759218,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 1944,
+   ".model.tessellations[].mesh.triangles": 648,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 18,
+  "version": "Version 9.4 JT  ",
+  "bytes": 4173,
+  "returncode": 0,
+  "output_bytes": 308995,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 780,
+   ".model.tessellations[].mesh.triangles": 260,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 19,
+  "version": "Version 9.4 JT  ",
+  "bytes": 9001,
+  "returncode": 0,
+  "output_bytes": 555864,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 1413,
+   ".model.tessellations[].mesh.triangles": 471,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 20,
+  "version": "Version 9.4 JT  ",
+  "bytes": 8932,
+  "returncode": 0,
+  "output_bytes": 554363,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 1413,
+   ".model.tessellations[].mesh.triangles": 471,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 36,
+  "version": "Version 9.4 JT  ",
+  "bytes": 8544,
+  "returncode": 0,
+  "output_bytes": 679689,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 1734,
+   ".model.tessellations[].mesh.triangles": 578,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 40,
+  "version": "Version 9.4 JT  ",
+  "bytes": 3495,
+  "returncode": 0,
+  "output_bytes": 127992,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 321,
+   ".model.tessellations[].mesh.triangles": 107,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 64,
+  "version": "Version 9.4 JT  ",
+  "bytes": 8234,
+  "returncode": 0,
+  "output_bytes": 711338,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 1815,
+   ".model.tessellations[].mesh.triangles": 605,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 65,
+  "version": "Version 9.4 JT  ",
+  "bytes": 8927,
+  "returncode": 0,
+  "output_bytes": 792778,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 2007,
+   ".model.tessellations[].mesh.triangles": 669,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ },
+ {
+  "idx": 757,
+  "version": "Version 9.4 JT  ",
+  "bytes": 7170,
+  "returncode": 0,
+  "output_bytes": 687793,
+  "counts": {
+   ".model.tessellations": 1,
+   ".model.tessellations[].mesh.vertices": 1740,
+   ".model.tessellations[].mesh.triangles": 580,
+   ".model.tessellations[].mesh.triangles[]": 3
+  }
+ }
+]
