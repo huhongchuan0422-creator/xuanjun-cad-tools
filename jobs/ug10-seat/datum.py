@@ -158,7 +158,7 @@ pivot=np.linalg.solve(np.vstack([uv,[0.,1.,0.]]),np.r_[center,380.])
 def center_at(y):
     return np.linalg.solve(np.vstack([uv,[0.,1.,0.]]),np.r_[center,y])+delta
 (out/'rail-basis.json').write_text(json.dumps(dict(origin=ar(center_at(0)),end=ar(center_at(600)),u=ar(u),w=ar(w))))
-angles=[]
+angles=[];joint=[]
 for deg in [.01,.025,.05,.075,.1]:
     rows=[]
     for s1,s2 in itertools.product([-1,0,1],repeat=2):
@@ -168,7 +168,15 @@ for deg in [.01,.025,.05,.075,.1]:
         objects={d:sweep(vv,tx,np.array([0.,100*d,0.])) for d in [-1,1]}
         gaps=[float(fcl.distance(other,objects[d],fcl.DistanceRequest(),fcl.DistanceResult())) for i,other,d in sides]
         rows.append([s1,s2,min(gaps)])
+        if deg<=.05:
+            for error in (.05,.1,.15,.2):
+                for sign_u,sign_w in itertools.product([-1,1],repeat=2):
+                    off=error*(sign_u*u+sign_w*w)
+                    for model in objects.values():model.setTranslation(off)
+                    distances=[float(fcl.distance(other,objects[d],fcl.DistanceRequest(),fcl.DistanceResult())) for i,other,d in sides]
+                    joint.append([deg,error,s1,s2,sign_u,sign_w,min(distances),sides[int(np.argmin(distances))][0]])
     angles.append([deg,sum(1 for r in rows if r[2]<=0),min(r[2] for r in rows),rows])
+(out/'joint.json').write_text(json.dumps(joint))
 (out/'skew.json').write_text(json.dumps(angles))
 inds=np.unique(tri[np.isin(o,list(rail))])
 assert not np.intersect1d(inds,tri[~np.isin(o,list(rail))]).size
