@@ -91,7 +91,7 @@ for k,index,sign in [(2,194,-1),(188,37,1)]:
     points=points[sel];outcomes=[]
     side=obj(*geom(index))
     vv,tt=geom(158)
-    for du,dw in [(0,0),(.005,.005),(.01,.01),(.025,.025),(.05,.05),(.1,.1),(.15,.1),(.2,.15),(.25,.2)]:
+    for du,dw in [(0,0),(.005,.005),(.01,.01),(.025,.025),(.05,.05),(.1,.1),(.15,.1),(.2,.15),(.25,.2),(.25,.25)]:
         delta=uv.T@np.array([du,dw])
         pts2=shapely.points(points-[du,dw])
         dist=shapely.distance(pts2,hull.exterior)
@@ -117,7 +117,7 @@ sides=[]
 for i in [6,124,142,194,13,41,66,180,37]:
     sides.append((i,obj(*geom(i)),1 if i in [6,124,142,194] else -1))
 tests=[]
-for shift in [0,.005,.01,.025,.05,.1,.15,.2,.25]:
+for shift in [0,.005,.01,.025,.05,.1,.15,.2,.225,.24,.245,.25,.255,.26,.275,.3,.35,.4,.45,.5]:
     offset=uv.T@np.array([shift,shift])
     trial=obj(vx+offset,tx)
     sweeps={d:sweep(vx+offset,tx,np.array([0.,100*d,0.])) for d in [-1,1]}
@@ -127,8 +127,31 @@ for shift in [0,.005,.01,.025,.05,.1,.15,.2,.25]:
     tests.append(dict(shift=shift,offset=ar(offset),pairs=checks))
 (out/'sensitivity.json').write_text(json.dumps(tests))
 valid=[row for row in tests if row['shift']>0 and all(h[0]==0 and h[1]==0 for h in row['pairs'].values())]
-chosen=valid[0] if valid else tests[0]
+assert valid
+# Maximize the lower of the nine static mesh gaps on the diagonal grid.
+chosen=max(valid,key=lambda x:min(pair[2] for pair in x['pairs'].values()))
+print("DATUM",chosen,flush=True)
 delta=uv.T@np.array([chosen['shift']]*2)
+import itertools
+nominal=chosen['shift']
+base=obj(vx,tx)
+sweepbase={d:sweep(vx,tx,np.array([0.,100*d,0.])) for d in [-1,1]}
+checks=[]
+for du,dw in itertools.product([-.25,-.2,-.15,-.1,0,.1,.15,.2,.25],repeat=2):
+    offset=uv.T@np.array([nominal+du,nominal+dw])
+    for model in [base,*sweepbase.values()]:model.setTranslation(offset)
+    gaps={}
+    for i,other,d in sides:
+        req=fcl.DistanceRequest()
+        gap=min(float(fcl.distance(other,pr,req,fcl.DistanceResult())) for pr in (base,sweepbase[d]))
+        gaps[i]=gap
+    checks.append([du,dw,min(gaps.values()),min(gaps,key=gaps.get),gaps])
+summary=[]
+for band in [0,.1,.15,.2,.25]:
+    rows=[row for row in checks if max(abs(row[0]),abs(row[1]))<=band]
+    worst=min(rows,key=lambda row:row[2])
+    summary.append(dict(band=band,total=len(rows),intersections=sum(row[2]<=0 for row in rows),minimum=worst[2],at=worst[:2],id=worst[3]))
+(out/'stress.json').write_text(json.dumps(dict(nominal=nominal,summary=summary,rows=checks)))
 inds=np.unique(tri[np.isin(o,list(rail))])
 assert not np.intersect1d(inds,tri[~np.isin(o,list(rail))]).size
 v=v.astype('float64');v[inds]+=delta
