@@ -5,15 +5,15 @@ def build(cq,points,add):
     bores=[]
     def mount(k,x,y,z):
         holes=[]
-        for dx in [-17,17]:
-            for dy in [-13,13]:
+        for dx in ([-12,12] if k=="Gauge" else [-17,17]):
+            for dy in ([-18,18] if k=="Gauge" else [-13,13]):
                 a,b=x+dx,y+dy
                 holes.append(cyl(a,b,-1,3.4,14))
                 bores.append(cyl(a,b,-21,3.4,23))
                 name=k+'_'+str(dx+20)+'_'+str(dy+20)
                 add(name+'_bolt',cyl(a,b,-28,3,40).fuse(cyl(a,b,12,5,6)))
                 add(name+'_nut',cq.Workplane('XY',origin=(a,b,-26)).polygon(6,11.54).extrude(6).val().cut(cyl(a,b,-27,3,8)))
-        add(k+'_foot',box(x,y,0,50,42,12).cut(*holes))
+        add(k+'_foot',box(x,y,0,40 if k=='Gauge' else 50,52 if k=='Gauge' else 42,12).cut(*holes))
         add(k+'_tower',box(x,y,12,21,22,z-12))
     # Suspended pressure head, contact envelope fitted to as-supplied display stock.
     for i,y in enumerate([280,466]):
@@ -46,7 +46,9 @@ def build(cq,points,add):
     zone=points[(points[:,0]>=1211)&(points[:,0]<=1223)&(points[:,1]>345)&(points[:,1]<=423)&(points[:,2]>160)]
     assert len(zone)
     gx,gy,gz=map(float,zone[zone[:,1].argmax()])
-    mount('Gauge',gx,455,gz+12)
+    mx=1206.17
+    mount('Gauge',mx,455,gz-11)
+    add('Gauge_head',box((mx+gx)/2,455,gz-11,gx-mx+20,22,22))
     add('Gauge_stop',add.fit(lambda d:cyl(gx,444,gz,5,10+d,(0,-1,0)),100))
     for x in [1110,1420]:
         for y in [259,566]:

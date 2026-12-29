@@ -25,5 +25,6 @@ report={'manufacturing_release':False,'route_intersections':events,'samples':sum
 for k in [*full,'staged']:
     data=read(k+'-inspection')
     report['checks'][k]={n:data[n] for n in ['count','internal','product_contacts','vertex_depth','detached','max_descriptor_delta_mm']}
+report['independent_end_contact_pairs']=read('independent')
 report['open_items']=['stage grouping and process approval','real datum and tolerance study','original layers and candidate ring classification','insertion and unloading','opening and release sequence','gun TCP and WPS angles','robot, services and transfer movements','load, clamp force and thermal distortion','weld trial and dimensional inspection']
 (out/'review-status.json').write_text(json.dumps(report,indent=2))
