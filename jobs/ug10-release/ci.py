@@ -10,8 +10,8 @@ def sha(f):
 def fetch(url,where,checksum):
     sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
     if sha(where)!=checksum:raise ValueError('invalid source hash')
-origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/ce15caef6bfb8a5ec59af904f125d7ff3457a423/'
-inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"1baebecc35d8e57cb3d39382636ac5619953d7716c2063c471a5f7da672954c4","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","seat-REVIEW-ONLY.stp":"87df54491d81cc2366e5904ab46f05017c1c3a81fe911587ac9449e95db7ffd3","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"9354e4678e9799f69e0a6146f589afc9c5513f752174e823f19f33a2ed5269bf","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"945c0fcd52aa441e89c90a2dec3c5e3a7cc3f1baf0d96f2e29e01e5998a4ecc5","tube-inspection.json":"9af46a41d97bcc8c6fe00b52df395932129a39e223752aeaa8cd5b4ce3c71ea2","tube-loads.json":"2f71d990d3c79db5b27329baaa94f97a5a40fdb1d66f0bc9c8b676e6426f108a"}
+origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/98377bc81ec817c3f38a991c9cf05ad21b93f567/'
+inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"469d15a206da5b8b6040090805553063e96a02dd7fb5fa3d7dcbf2d31bab64ea","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"059d30fd3ea7fd68b60db5c28fa73faf29b9382927a7d4e157ea99fc1f5b4ca3","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"acc3cd837c2436fc493be7a27436d69368409f722625bef72c9385a5548a4216","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"5a417e3e1f2e94615480531262360814c18082fa8ae58d3a57bbd9fd2404b015","tube-inspection.json":"c4af4f1b049ba1edc53bb87c4343adf03c59d96d46b576e270dbdaf02d791203","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
 sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
@@ -119,8 +119,7 @@ def shifted(a,b,top):
     u=r+np.linalg.solve(A,np.array([0.*M,x1+x2,0.*M,x1*l1['jack_Y_fraction']+x2*l2['jack_Y_fraction']]))
     v=np.linalg.solve(A,np.array([0.*M,q2-q1,0.*M,q2*l2['jack_Y_fraction']-q1*l1['jack_Y_fraction']]))
     return u,v
-# Independent force-ratio variation for a candidate equalizer. This is
-# an extra concept; no equalizer is installed in the reference STEP.
+# Independent force-ratio variation for a candidate equalizer. Compare with the free rocker.
 def robust(points):
     uv=[shifted(*p) for p in points]
     u,v=[np.array(k) for k in zip(*uv)]
@@ -154,8 +153,106 @@ def robust(points):
             else:right=n
         return summary((left+right)/2,tol)
     return dict(points=points,share_bounds=[l,h],ratio_bounds=[ratio(l),ratio(h)],feasible=l<h,equal_force=summary(1.,0.),best=[optimize(t) for t in (0.,.05,.1)],fixed=[summary(r,t) for r in (1.,.8,.75,.7,.65,.6) for t in (0.,.05,.10)])
-opt={'nominal':robust([(0,0,1.)]),'combined':robust(list(itertools.product([-1.,1.],[-1.,1.],[.9,1.]))),'release':False,'warning':'Concept study. Master/follow force ratio, not moment ratio. Joint compliance, stroke, friction, material, other loads and measured sharing still unknown. Candidate equalizing hardware not contained in the fixture.'}
+opt={'nominal':robust([(0,0,1.)]),'combined':robust(list(itertools.product([-1.,1.],[-1.,1.],[.9,1.]))),'release':False,'warning':'Concept study. Master/follow force ratio, not moment ratio. Joint compliance, stroke, friction, material, other loads and measured sharing still unknown. Compare against the independently measured ideal pivot in balance19.json.'}
 (out/'force-sharing.json').write_text(json.dumps(opt,indent=2))
+
+# Read the two contact centres and pivot from the archived STEP, not a second layout.
+def equalizer_audit(parts, boxes):
+    c,s=math.cos(math.radians(47)),math.sin(math.radians(47))
+    b=boxes['Tube_EQ_axle'];pivot=(b[1]+b[4])/2;z=(b[2]+b[5])/2
+    ref=json.loads((tmp/'rocker.json').read_text())
+    assert abs(pivot-ref['pivot_y'])<.0001
+    def contact(id):
+        p=boxes['Tube_'+id+'_rest_button']
+        return (p[0]+p[3])/2,(p[1]+p[4])/2,p[5]-z
+    xm,ym,hm=contact('master');xf,yf,hf=contact('follow')
+    a=pivot-ym;b=yf-pivot
+    assert abs(b/a-.8)<1e-6
+    um=l1['roll_lever_X_mm'];uf=l2['roll_lever_X_mm']
+    assert abs(xm+um-xf-uf)<1.e-4
+    g=9.80665
+    def weight(key):return parts[key].Volume()*7.85e-6*g
+    W=sum(weight(k) for k in ref['moving'])
+    gravity=sum(weight(k)*(parts[k].Center().y-pivot) for k in ref['moving'])
+    assert abs(W-ref['mass_kg']*g)<.01 and abs(gravity-ref['gravity_Nmm'])<.02
+    # A frictionless free pivot supplies the sixth equation. The four V normals,
+    # two jack reactions, horizontal and vertical force, two lever projections,
+    # roll balance on the part, then torque balance on the transverse rocker.
+    def solve6(s1,s2,top,keep=(1,1),tops=(1,1)):
+        J=np.array([[0.,0.],[1.,1.],[0.,0.],[(ym-Y[0])/span,(yf-Y[0])/span]])
+        S=np.vstack((N,N*np.repeat([s1/span,1+s2/span],2)))
+        K=np.block([[S,J],[np.zeros((2,4)),np.array([[um,uf],[a,-b]])]])
+        rhs=np.vstack((np.array([-H*(col('h1')+col('h2')),np.zeros_like(H),-H*(col('h1')*l1['side_Y_fraction']+col('h2')*l2['side_Y_fraction']),np.zeros_like(H)]),M,np.zeros_like(H)+gravity))
+        D=np.maximum(0.,.79*H/c-.12/(1/kd+48/(102.57*13*1.4)))
+        for j,t in enumerate([s1/span,1.+s2/span]):
+            T=np.maximum(0.,P*col('p'+str(j+1))*top*tops[j]-.02/(1/kt+16/(102.57*13*1.4)))
+            rhs[:4]+=baseline(keep[j]*D*c,T+keep[j]*D*s,t)
+        r=np.linalg.solve(K,rhs)
+        de=np.linalg.solve(K,np.array([0.,0.,0.,0.,0.,1000.]))
+        assert abs(K@r-rhs).max()<1.e-6
+        return r,de
+    base,der=solve6(0,0,1.)
+    assert abs(der).min()>1.e-10
+    d0=base[:4]-R0-gradient*(base[4]*um/M)
+    assert np.max(abs(d0))<.001
+    combos=list(itertools.product((-1.,1.),(-1.,1.),(.9,1.)))
+    Rall,Dall=zip(*(solve6(*point) for point in combos))
+    nominal=np.array(Rall);delta=np.array(Dall)[:,:,None]
+    root=-nominal/delta
+    lo=np.where(delta>0.,root,-np.inf).max(axis=(0,1));hi=np.where(delta<0.,root,np.inf).min(axis=(0,1))
+    def assess(moment):
+        v=np.minimum(nominal+delta*moment,nominal-delta*moment)
+        n=np.any(v<=0,axis=(0,1))
+        idx=np.unravel_index(v.argmin(),v.shape)
+        return dict(minimum_V_N=float(v[:,:4].min()),minimum_pad_N=float(v[:,4:].min()),worst_case=cases[idx[-1]]['case'],fails=int(n.sum()),loads=sorted({int(cases[i]['case']) for i in np.flatnonzero(n)}))
+    checks=[dict(Nm=m,**assess(m)) for m in (0.,1.,2.,3.,4.,5.,6.,8.,10.,12.)]
+    # Journal friction estimate only; pressure distribution, contact slip
+    # and static drag are not known. Use the maximum of two affine endpoints.
+    # Independent tangential forces would also affect the part directly.
+    # Do not misrepresent this as a coupled frictional contact analysis.
+    friction=[]
+    for mu in (.05,.1,.2,.3):
+        coeff=mu*8.*abs(der[4]+der[5])/1000.
+        envelope=mu*8.*(W+base[4]+base[5])/1000./(1-coeff)
+        friction.append(dict(mu=mu,max_Nm=float(envelope.max()),**assess(envelope)))
+    # Two bearings at 1499, 1533 mm and two ears at 1484.5, 1547.5.
+    WX=sum(weight(k)*parts[k].Center().x for k in ref['moving'])
+    resultant=base[4]+base[5]+W;mx=base[4]*xm+base[5]*xf+WX
+    left=(1533.*resultant-mx)/34.;right=resultant-left
+    e1=(1547.5*resultant-mx)/63.;e2=resultant-e1
+    bending=np.maximum(abs(e1),abs(e2))*14.5
+    pin=dict(max_bending_Nmm=float(bending.max()),gross_bending_MPa=float(bending.max()*32/math.pi/16**3),
+             ear_avg_MPa=float(max(e1.max(),e2.max())/(11*16)),bearing_avg_MPa=float(max(left.max(),right.max())/(16*16)),
+             min_bearing_N=float(min(left.min(),right.min())),min_ear_N=float(min(e1.min(),e2.min())),max_vertical_N=float(resultant.max()))
+    limit=dict(lower_Nm=float(lo.max()),upper_Nm=float(hi.min()),lower_case=cases[lo.argmax()]['case'],upper_case=cases[hi.argmin()]['case'])
+    fault=[]
+    for label,k,t in [('near_off',(0,1),(1,1)),('far_off',(1,0),(1,1)),('both_off',(0,0),(1,1)),('near_top_off',(1,1),(0,1)),('far_top_off',(1,1),(1,0)),('tops_off',(1,1),(0,0))]:
+        rs,dd=solve6(0,0,1.,keep=k,tops=t)
+        fault.append(dict(fault=label,total=len(cases),failed=int((rs.min(axis=0)<=0).sum()),worst_N=float(rs.min()),distinct_loads=len({cases[j]['case'] for j in np.flatnonzero(rs.min(axis=0)<=0)})))
+    # Quantify the deficiency without assuming that a larger cylinder will fix it.
+    required=[]
+    for j in (0,1):
+        def threshold(which):
+            ll=np.zeros(len(cases));hh=np.ones(len(cases))
+            for _ in range(22):
+                t=(ll+hh)/2
+                pair=[1,1];pair[j]=t
+                rr,_=solve6(0,0,1.,**{which:pair})
+                ok=rr.min(axis=0)>0.
+                hh=np.where(ok,t,hh);ll=np.where(ok,ll,t)
+            return dict(maximum=float(hh.max()),case=cases[hh.argmax()]['case'])
+        required.append(dict(j=j,diagonal_post_transfer=threshold('keep'),top_pre_transfer=threshold('tops')))
+    info=dict(faults=fault,requirements=required,master_arm=a,follow_arm=b,ratio=b/a,weight_N=W,gravity_Nmm=gravity,loads=len(cases),
+              nominal_min_V=float(base[:4].min()),min_pad_N=float(base[4:].min()),max_pad_N=base[4:].max(axis=1).tolist(),
+              independent_max_error_N=float(abs(d0).max()),nominal_failures=int((base.min(axis=0)<=0).sum()),
+              extremes=combos,torque_limit=limit,torque_cases=checks,pin=pin,journal_only=friction,release=False,
+              limits='Neutral orientation. Nominal component dimensions and centre lines. Free pivot with both buttons touching and no stop load. Excludes axial friction, pad slip, dynamics, lost preload, elastic redistribution, heat and wear. No production ratings.')
+    (out/'balance19.json').write_text(json.dumps(info,indent=2))
+    with (out/'balance19.csv').open('w',newline='') as file:
+        w=csv.writer(file);w.writerow(['load','kd','kt','near_pos','near_neg','far_pos','far_neg','master_N','follow_N','lower_Nm','upper_Nm'])
+        for i,line in enumerate(cases):w.writerow([line['case'],line['kd'],line['kt'],*base[:,i],lo[i],hi[i]])
+    cq.exporters.export(parts['Tube_EQ_beam'],str(tmp/'beam.step'))
+    (tmp/'record.json').write_text(json.dumps(dict(xm=xm,ym=ym,xf=xf,yf=yf,pivot_y=pivot,pivot_z=z,pads=info['max_pad_N'])))
 
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TDocStd import TDocStd_Document
@@ -315,6 +412,7 @@ for tag in ['part','seat','staged','tube']:
         low=min(box(p)[2] for p in rotated.values())+320
         (out/'release-path.json').write_text(json.dumps(dict(poses=checks,peak_lift_mm3=max(lift),lift_to_fixed_mm=low-high,release=False,limits='Fixture only. Discrete sliding states with manual support and deliberate re-centering before turn. Post-lift parking, gravity, tip force, thread engagement, angular registration, product and robot are not proven.'),indent=2))
         (out/'guide-locks.json').write_text(json.dumps(locks))
+    if tag=='tube':equalizer_audit(shapes,boxes)
     plate[tag]=pattern(tag,anchor,shapes)
     # A graph bridge means the entire subtree relies on only one interface.
     def component(omit):
@@ -345,3 +443,7 @@ for file,header,records in [('mounting-review.csv',['工位','顺序','底板','
     with (out/file).open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(header);w.writerows(records)
 (out/'reference.json').write_text(json.dumps(dict(source=origin,inputs=inputs,release=False,warning='Geometric proximity within 0.005 mm is not proof of fastening or load transfer. Categories require engineering review.'),indent=2))
+
+sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','gmsh==4.13.1','scikit-fem==11.0.0'],check=True)
+sp.run([sys.executable,str(__import__('pathlib').Path(__file__).with_name('beam.py')),tmp,out.resolve()],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
