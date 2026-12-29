@@ -267,7 +267,7 @@ def build(cq, points, add):
         # The piston ends at 108 when retracted, 4 short of the rear cap.
         cartridge(add,k,lambda s,r,h:along(24+s,r,h))
         piston=along(42,4,38).fuse(along(80,9,6),along(86,4,59))
-        add(k+"rod",piston.cut(crosspin(-6,2.05,12)).clean())
+        add(k+"rod",piston.cut(crosspin(-6,2.02,12)).clean())
         # 22 wide by 18 high fork, open between s=141 and 171. Side
         # webs are each 4 mm. The rear bridge has 20 mm of M12x1 thread.
         fork=station(115).rect(22,18).extrude(76).val()
@@ -283,8 +283,8 @@ def build(cq, points, add):
         drive=station(203).polygon(6,8./math.cos(math.pi/6)).extrude(7).val()
         add(k+"lock_screw",stop.cut(drive).clean())
         # Double shear at the two sides of the D8 tail. Nominal D4 in D4
-        # guide bores, D4.10 tail hole. With the stop released, the ideal
-        # centered pin catches after 0.05 mm, not a retained force claim.
+        # guide bores, D4.04 tail hole. Ideal centered catch 0.02 mm,
+        # full diametral take-up 0.04 mm before tolerances and wear.
         pin=crosspin(-11,2,22).fuse(crosspin(11,5,5),crosspin(-18,1.32,7)).clean()
         add(k+"lock_pin",pin)
         keeper=cq.Workplane("XZ",origin=(cx+ca*129,yy-11,cz+sa*129)).polygon(6,6.35).extrude(3).val()
@@ -312,4 +312,5 @@ def cartridge(add,key,cylinder):
     add(key+"plunger",plunger)
     add(key+"jacket",jacket)
     add(key+"pack_envelope",pack)
-    add(key+"endcap",cylinder(16,9,2))
+    # Pilot runs inside the spring pack; verify remaining axial space.
+    add(key+"endcap",cylinder(16,9,2).fuse(cylinder(7.6,2.35,8.4)).clean())

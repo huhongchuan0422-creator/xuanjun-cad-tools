@@ -15,6 +15,8 @@ def pack(d):
     x=(13*.90-9-d)/13
     assert .06<=x<=.30
     return float(np.interp(x,[.06,.12,.18,.24,.30],[96,176,243,300,350]))
+probe=json.loads((out/'cartridge-motion.json').read_text())
+assert len(probe)==4
 rows=[];baseline=json.loads((out/'unbalance.json').read_text())
 for case in baseline:
     for r in case['rows']:
@@ -24,8 +26,9 @@ for case in baseline:
         assert abs(calc(r[4:],A,0.)-float(ref['both_80_min_N']))<.001
         rows.append((r[4:],A,case['top'],case['side'],r[:4]))
 studies=[];detail=[]
+prior=json.loads((out/'R12-holding.json').read_text())['shared_loss_stiffness']
 for travel in (.02,.05,.1):
-    for slip in (0.,.05,.1):
+    for slip in (0.,.02,.04,.05,.1):
         for kd,kt in itertools.product([100,500,1000,5000],repeat=2):
             raw=[];series=[]
             for i,(v,F,P,H,factors) in enumerate(rows):
@@ -36,13 +39,16 @@ for travel in (.02,.05,.1):
                 # Stiffness target is not the catalogue spring certification.
                 series.append(minimum((travel+slip)/(1/kd+1/102.57),travel/(1/kt+1/102.57)))
                 if travel==.02:detail.append([i+1,slip,kd,kt,raw[-1],series[-1]])
+            if slip in (0.,.05) and travel<=.05:
+                before=next(x for x in prior if x[:4]==[kd,kt,travel,slip])
+                assert before[4]==sum(x<=0 for x in raw)
             studies.append(dict(retreat=travel,backup=slip,kd=kd,kt=kt,old_risk=sum(x<=0 for x in raw),new_risk=sum(x<=0 for x in series),worst=min(series)))
 with (out/'R13-compare.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['case','backup','kd','kt','old_min_N','series_target_min_N']);w.writerows(detail)
 # A fixed stack cannot realize every hypothetical force in the original dataset.
 # Test it separately; substitute the forces instead of double counting them.
 trials=[]
-for slip in (0.,.05,.10):
+for slip in (0.,.02,.04,.05,.10):
     for loss in (0.,.1,.2):
         D=pack(.02+slip)*(1-loss);T=pack(.02)*(1-loss)
         vals=[]

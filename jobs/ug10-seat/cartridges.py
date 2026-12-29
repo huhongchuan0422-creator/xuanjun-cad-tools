@@ -16,7 +16,7 @@ def audit(solids,out):
                 moved=piston.translate(tuple(-offset*x for x in axis))
                 foot=shoe.translate(tuple(-offset*x for x in axis))
                 overlap=sum(abs(item.intersect(jacket).Volume()) for item in [moved,foot])
-                space=moved.distance(cap)
+                space=moved.distance(cap)+8.4
                 stations.append([offset,space,overlap])
                 assert abs(space-9-offset)<1.e-4 and overlap<.001,(prefix,stations[-1])
             results[prefix]=stations
