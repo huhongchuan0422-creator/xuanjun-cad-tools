@@ -245,87 +245,16 @@ def check(tag):
         axial=direct(tip,A)
         straight_status=[collision(sweeper(u,axial+(u-tip))) for u in ends]
         branches=[[np.array(v['end']) for v in ls] for ls in original['legs']]
-        score=original['min_body'];initial_score=score
-        best=(M,A,V,mn,mx,branches,method,0.,0.)
-        tests=0
-        # Try alternate fixed rotations about the tip. Keep the seam, the start
-        # and end weld locations and the normalized transverse projection fixed.
-        if tag=='seat' and p['id'] in ('S01','S06','S17','S18','S07'):
-            perp=unit(A-A.dot(T)*T);E=unit(np.cross(perp,T))
-            inc=math.degrees(math.asin(A.dot(T)))
-            steps=[0.,1.,-1.,2.,-2.,3.,-3.,5.,-5.,10.,-10.]
-            rolls=[0.,3.,-3.,6.,-6.,10.,-10.,15.,-15.,30.,-30.,45.,-45.,90.,-90.,180.]
-            pairs=sorted(itertools.product(steps,rolls),key=lambda p:abs(p[0])+abs(p[1])*.4)
-            for lean,spin in pairs:
-                if abs(inc+lean)>45.001 or not (lean or spin):continue
-                if monotonic()-start_time>75:break
-                tests+=1
-                tilt=Rot.from_rotvec(np.radians(lean)*E).as_matrix()
-                A=tilt@A0
-                M=Rot.from_rotvec(np.radians(spin)*A).as_matrix()@tilt@M0
-                assert np.linalg.norm(M@axis-A)<.00001 and np.linalg.norm(unit(A-A.dot(T)*T)-perp)<.00001
-                if not all(clear(q) for q in ends):continue
-                V=gv@M.T;mn=V.min(0);mx=V.max(0)
-                front=upper+30-mn;back=lower-30-mx
-                obj=sweeper(ends[0],ends[2])
-                if collision(obj):continue
-                # Never trade existing full-tool clearance for body clearance.
-                limit=original['min_full']-.00001
-                if min(gap(obj,stock),gap(obj,fixture))<limit:continue
-                bn=sweeper(ends[0],ends[2],True)
-                cap=min(gap(bn,stock),gap(bn,fixture))
-                if cap<=score+.01:continue
-                cand=[[np.array(v['end']) for v in ls] for ls in original['legs']]
-                end=direct(tip,A)
-                paths=[('axial',[[end+u-tip] for u in ends]),('retarget',cand)]
-                winner=None
-                for kind,trial in paths:
-                    if not all(outside(ls[-1])>20. for ls in trial):continue
-                    bound=cap
-                    for from0,ls in zip(ends,trial):
-                        u=from0
-                        for v1 in ls:
-                            obj=sweeper(u,v1)
-                            if collision(obj) or min(gap(obj,stock),gap(obj,fixture))<limit:
-                                bound=-1;break
-                            bareobj=sweeper(u,v1,True)
-                            bound=min(bound,gap(bareobj,stock),gap(bareobj,fixture))
-                            if bound<=score+.01:break
-                            u=v1
-                        if bound<=score+.01:break
-                    if bound>score+.01:
-                        best=(M,A,V,mn,mx,trial,kind,lean,spin);score=bound
-                        break
-                if score>=5. and score>=initial_score+1.:break
-        M,A,V,mn,mx,branches,method,lean,spin=best
-        front=upper+30-mn;back=lower-30-mx
-        if p['id'] in ('S01','S04','S06','S18'):
-            # Withdraw in a second direction when extended axial travel skims tooling.
-            for alpha in [0.,.03,-.03,.06,-.06,.1,-.1,.15,-.15,.25,-.25,.4,-.4]:
-                for e in (T,unit(np.cross(T,A))):
-                    if score>=4.0:break
-                    ax=unit(A+alpha*e)
-                    end=direct(tip,ax)
-                    trial=[[end+u-tip] for u in ends]
-                    if not all(outside(ls[-1])>20. for ls in trial):continue
-                    minimum=original['min_full']-.00001
-                    curr=999.
-                    for u,pts in zip(ends,trial):
-                        z=pts[0]
-                        obj=sweeper(u,z)
-                        if collision(obj) or min(gap(obj,stock),gap(obj,fixture))<minimum:
-                            curr=-1;break
-                        probe=sweeper(u,z,True)
-                        curr=min(curr,gap(probe,stock),gap(probe,fixture))
-                        if curr<=score+.0001:break
-                    if curr>score+.0001:
-                        sv=sweeper(ends[0],ends[2],True)
-                        curr=min(curr,gap(sv,stock),gap(sv,fixture))
-                        if curr>score+.0001:
-                            score=curr;branches=trial;method='lateral' if alpha else 'axial'
-        assert np.linalg.norm(unit(A-A.dot(T)*T)-work0)<.00001
-        axial=direct(tip,A)
-        straight_status=[collision(sweeper(u,axial+(u-tip))) for u in ends]
+        initial_score=original['prior_body']
+        tests=original['tested'];lean=original['tilt_delta'];spin=original['roll_delta']
+        if p['id']=='S16':
+            assert method=='axial'
+            # Include the individual seam-end offset when leaving the box.
+            for j,u in enumerate(ends):
+                dest=direct(u,A)
+                if outside(branches[j][-1])<30.:
+                    branches[j]=[dest]
+        assert np.linalg.norm(unit(A-A.dot(T)*T)-work0)<1e-5
         def report(u,z):
             full=sweeper(u,z);rigid=sweeper(u,z,True)
             return dict(start=u.tolist(),end=z.tolist(),mask=collision(full),product=gap(full,stock),fixture=gap(full,fixture),body_product=gap(rigid,stock),body_fixture=gap(rigid,fixture))
@@ -340,14 +269,14 @@ def check(tag):
                 and all(np.isfinite(l[k]) and l[k]>0. for k in ('body_product','body_fixture','product','fixture') for l in flat))
         worst=min([(min(l['body_product'],l['body_fixture']),index,'product' if l['body_product']<=l['body_fixture'] else 'fixture') for index,l in enumerate(flat)])
         transfers=[join_outside(pts[-1],M) for pts in branches]
-        return dict(zone=p['id'],worst_nonwire=worst,transfers=transfers,seed_tilt=original['tilt_delta'],seed_roll=original['roll_delta'],tested=tests,prior_body=initial_score,tilt_delta=lean,roll_delta=spin,angle=p['work_angle'],workstation=tag,pass_mesh=ok,direct_masks=straight_status,method=method,exterior=rests,
+        return dict(zone=p['id'],worst_nonwire=worst,transfers=transfers,seed_tilt=original['seed_tilt'],seed_roll=original['seed_roll'],tested=tests,prior_body=initial_score,tilt_delta=lean,roll_delta=spin,angle=p['work_angle'],workstation=tag,pass_mesh=ok,direct_masks=straight_status,method=method,exterior=rests,
                     min_body=min(min(l['body_product'],l['body_fixture']) for l in flat),
                     min_full=min(min(l['product'],l['fixture']) for l in flat),seam=weld,legs=legs,matrix=M.tolist(),axis=A.tolist(),tip=tip.tolist())
     for pose in poses:
         q=pathfor(pose);results.append(q)
         print('EXTERIOR',tag,q['zone'],q['method'],q['pass_mesh'],flush=True)
         save('exterior.json',results)
-fetch(base+'260ecbcb9bccfd54b0ea2e60753409ca1e4d49ac/exterior.json',tmp/'first.json','eb3936e3ff795b8e57db9c657abc1976bdcf4c1ec979d3957270187111e534f0')
+fetch(base+'bbdf36955e22234413a7630e638107ae12ad12fd/exterior.json',tmp/'first.json','2572745602ef729a5f1af27f71ec35510a9339f4e95851a998debecc12b2a293')
 originals={q['zone']:q for q in load('first')}
 results=[]
 for name in ('part','tube','staged','seat'):check(name)
@@ -372,3 +301,6 @@ with (out/'gun-review.csv').open('w',newline='') as f:
             stage='in' if i<len(entry) else ('start' if i==len(entry) else ('finish' if i==len(entry)+1 else 'out'))
             w.writerow([q['workstation'],q['zone'],i,stage,*position,*np.array(q['matrix']).reshape(-1)])
 save('transfer.json',dict(release=False,connected=sum(q['pass_mesh'] and len(q['transfers'])==3 and all(v['geometric_only'] for v in q['transfers']) for q in results),source=origin,scope='Empty exterior-space proof only. Common centres are per station. Unmodeled cell, table support, operator areas, wrist limits and robot reach may invalidate the transfer. Gun-review.csv is not a controller file.'))
+
+assert len(results)==40 and all(r['pass_mesh'] for r in results)
+assert all(v['geometric_only'] for row in results for v in row['transfers'])
