@@ -83,7 +83,7 @@ for tag in ('part','seat','tube'):
                 # Simplified end of wire: project from geometric centre to nearest visible envelope.
                 tip=c+target*(max((pts-c)@target)+.3)
                 hits=[]
-                for lift in (0.,25.,60.):
+                for lift in (0.,5.,10.,15.,20.,25.,60.):
                     probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+lift*target))
                     hits.append(int(fcl.collide(fixed,probe,fcl.CollisionRequest(num_max_contacts=1),fcl.CollisionResult())>0))
                 score=(sum(hits),hits[0],abs(roll),abs(side),-side)
@@ -95,7 +95,7 @@ for tag in ('part','seat','tube'):
     result[tag]=product
 (out/'pose-screen.json').write_text(json.dumps(diagnostics,indent=2))
 with (out/'poses.csv').open('w',encoding='utf-8-sig',newline='') as f:
-    w=csv.writer(f);w.writerow(['model','zone','box_x','box_y','box_z','tip_x_est','tip_y_est','tip_z_est','axis_x','axis_y','axis_z','roll','mesh_at_zero','mesh_at_25','mesh_at_60','actual_work_angle']);w.writerows(rows)
+    w=csv.writer(f);w.writerow(['model','zone','box_x','box_y','box_z','tip_x_est','tip_y_est','tip_z_est','axis_x','axis_y','axis_z','roll','mesh_at_zero','at5','at10','at15','at20','mesh_at_25','mesh_at_60','actual_work_angle']);w.writerows(rows)
 (tmp/'data.js').write_text(json.dumps(result,separators=(',',':')))
 view=Path(__file__).with_name('review.html')
 if view.exists():(out/'UG10-weld-review.html').write_text(view.read_text().replace('/*MODEL*/{}',(tmp/'data.js').read_text()))

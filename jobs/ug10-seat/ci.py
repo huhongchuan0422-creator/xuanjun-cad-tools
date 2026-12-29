@@ -132,10 +132,10 @@ with sync_playwright() as pw:
         assert p.locator('#grid button').count()==n
         p.wait_for_function('document.querySelector("#reference").naturalWidth>100')
         p.evaluate('''()=>{for(let btn of document.querySelectorAll('#grid button')){btn.click();if(!document.getElementById('caption').textContent.includes(btn.textContent))throw Error('selection')}}''')
-        for i in [-1,25,60,0]:p.click('.pose[data-pos="'+str(i)+'"]')
-        p.screenshot(path=out/('proof-'+k+'.jpg'),quality=82)
+        for i in [-1,5,10,15,20,25,60,0]:p.click('.pose[data-pos="'+str(i)+'"]')
+        p.screenshot(type='jpeg',path=out/('proof-'+k+'.jpg'),quality=82)
     p.set_viewport_size({'width':390,'height':844})
     p.click('#focus')
-    p.screenshot(path=out/'proof-phone.jpg',quality=78)
+    p.screenshot(type='jpeg',path=out/'proof-phone.jpg',quality=78)
     assert not errors,errors
     b.close()

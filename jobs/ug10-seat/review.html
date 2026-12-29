@@ -9,7 +9,7 @@
 <main><article><nav id="nav"><button data-key="part">2 号产品</button><button data-key="seat">座框分总成</button><button data-key="tube">衡管</button></nav>
 <div id="scene"><div id="caption"></div><div id="legend"><span style="color:#c84000">●</span> 当前候选区　<span style="color:#915009">●</span> 其他候选区　<span style="color:#702599">●</span> 待辨环件　<span style="color:#007971">●</span> 原件枪体</div></div><div id="err"></div>
 <div class="bar"><button id="iso">轴测</button><button id="front">正视</button><button id="top">俯视</button><button id="focus">定位当前区</button><button id="full">全图</button><button id="zin">＋</button><button id="zout">－</button><label><input type="checkbox" checked id="gun">显示枪体</label></div>
-<div class="bar" id="brief"><b>单一时刻</b><button class="pose" data-pos="-1">原枪位</button><button class="pose" data-pos="0">候选位</button><button class="pose" data-pos="25">退 25 mm</button><button class="pose" data-pos="60">退 60 mm</button></div>
+<div class="bar" id="brief"><b>单一时刻</b><button class="pose" data-pos="-1">原枪位</button><button class="pose" data-pos="0">候选位</button><button class="pose" data-pos="5">退 5 mm</button><button class="pose" data-pos="10">退 10 mm</button><button class="pose" data-pos="15">退 15 mm</button><button class="pose" data-pos="20">退 20 mm</button><button class="pose" data-pos="25">退 25 mm</button><button class="pose" data-pos="60">退 60 mm</button></div>
 <small>拖动旋转，滚轮缩放，右键拖动平移。单击右侧编号可换位。不同编号是同一支枪的不同时间位置。</small></article>
 <aside><h2 id="count"></h2><small id="summary"></small><div id="grid"></div><div id="result"></div>
 <div class="line"></div><h2>图层核对</h2><div id="data"></div><p id="ring"></p><div class="line"></div>
@@ -18,7 +18,7 @@
 <h2>初检范围与限制</h2>
 <p>区域按来图 JT 显示几何分组，编号并非焊接顺序。座框中与前序件包围盒匹配的 88 个网格单列，需核对是否为相同工序。紫色环形件暂未判定为焊缝。</p>
 <p>枪体取自对应产品。枪尖和末端方向按网格估算，使用候选区域附近的面作暂定参考，按 45° 构造横截面方向，对比四个横截面方向和四种滚转。没有确认焊丝伸出量、实际工作角 40°～50° 或行进角。</p>
-<p>只检查候选位和沿估计枪轴退出 25、60 mm 时，枪体与产品网格是否相交。三个离散点未交不保证沿程无碰撞。未覆盖夹具、线缆、机器人、焊缝全长或转场。不提供现场操作参数。</p>
+<p>候选位将估算枪尖置于候选焊区沿枪轴投影外 0.3 mm，供比较相交变化，不能据此设定实际焊接距离。只检查候选位和沿估计枪轴退出 5、10、15、20、25、60 mm 时，枪体与产品网格是否相交。七个离散点未交不保证沿程无碰撞。未覆盖夹具、线缆、机器人、焊缝全长或转场。不提供现场操作参数。</p>
 <h2>请协助核对</h2><p>如方便，请用 UG 10.0 按零件、焊缝、焊枪分别显示原层，反馈每层截图和实际焊缝条数。若能分层导出保留原坐标的 STEP 或在本地核验可编辑 PRT，请一并说明。</p></div></section>
 <script>/*THREE*/</script>
 <script>
@@ -43,7 +43,7 @@ function select(i){
  idx=i;let z=m.zones[i];let palette=[0x789bb9,...m.zones.map((_,j)=>j===i?0xe24212:0xe3a035)];palette[251]=0x9638b4;palette[252]=0x8a9ca9;
  let cols=palette.map(h=>new THREE.Color(h));for(let j=0;j<groups.length;j++){let c=cols[groups[j]];for(let t=0;t<3;t++)buffer.setXYZ(3*j+t,c.r,c.g,c.b)}buffer.needsUpdate=true;
  ring.position.fromArray(z.center);document.querySelectorAll('#grid button').forEach((b,j)=>b.classList.toggle('on',i===j));
- $('result').innerHTML='<b>'+z.id+' · 枪体与产品网格</b>'+z.hits.map((n,j)=>'<p>'+['候选位','退 25 mm','退 60 mm'][j]+'　<span class="'+(n?'hit':'pass')+'">'+(n?'存在相交':'未检出相交')+'</span></p>').join('')+'<small>仅离散姿态。枪尖及参考面待确认。</small>';
+ $('result').innerHTML='<b>'+z.id+' · 枪体与产品网格</b>'+z.hits.map((n,j)=>'<p>'+['候选位','退 5 mm','退 10 mm','退 15 mm','退 20 mm','退 25 mm','退 60 mm'][j]+'　<span class="'+(n?'hit':'pass')+'">'+(n?'存在相交':'未检出相交')+'</span></p>').join('')+'<small>仅离散姿态。枪尖及参考面待确认。</small>';
  if(zoom>1.5)offset.fromArray(z.center);move(0)
 }
 function load(k){
