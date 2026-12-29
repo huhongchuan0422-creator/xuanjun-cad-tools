@@ -152,6 +152,24 @@ for band in [0,.1,.15,.2,.25]:
     worst=min(rows,key=lambda row:row[2])
     summary.append(dict(band=band,total=len(rows),intersections=sum(row[2]<=0 for row in rows),minimum=worst[2],at=worst[:2],id=worst[3]))
 (out/'stress.json').write_text(json.dumps(dict(nominal=nominal,summary=summary,rows=checks)))
+# Draw-in skew scenarios about preassembly centre. Hold nominal centre fixed.
+from scipy.spatial.transform import Rotation
+pivot=np.linalg.solve(np.vstack([uv,[0.,1.,0.]]),np.r_[center,380.])
+def center_at(y):
+    return np.linalg.solve(np.vstack([uv,[0.,1.,0.]]),np.r_[center,y])+delta
+(out/'rail-basis.json').write_text(json.dumps(dict(origin=ar(center_at(0)),end=ar(center_at(600)),u=ar(u),w=ar(w))))
+angles=[]
+for deg in [.01,.025,.05,.075,.1]:
+    rows=[]
+    for s1,s2 in itertools.product([-1,0,1],repeat=2):
+        if not(s1 or s2):continue
+        matrix=Rotation.from_rotvec(np.deg2rad(deg)*(s1*u+s2*w)).as_matrix()
+        vv=(vx-pivot)@matrix.T+pivot+delta
+        objects={d:sweep(vv,tx,np.array([0.,100*d,0.])) for d in [-1,1]}
+        gaps=[float(fcl.distance(other,objects[d],fcl.DistanceRequest(),fcl.DistanceResult())) for i,other,d in sides]
+        rows.append([s1,s2,min(gaps)])
+    angles.append([deg,sum(1 for r in rows if r[2]<=0),min(r[2] for r in rows),rows])
+(out/'skew.json').write_text(json.dumps(angles))
 inds=np.unique(tri[np.isin(o,list(rail))])
 assert not np.intersect1d(inds,tri[~np.isin(o,list(rail))]).size
 v=v.astype('float64');v[inds]+=delta

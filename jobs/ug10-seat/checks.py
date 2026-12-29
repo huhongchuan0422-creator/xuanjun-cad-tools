@@ -21,6 +21,12 @@ def make_fixture(module,tag,pv,pt,out,mesh):
             if contact(mid):hi=mid
             else:lo=mid
         return factory(max(0.,lo-.015))
+    if tag=='seat':
+        basis=json.loads((out/'rail-basis.json').read_text())
+        def center_at(y):
+            p=np.array(basis['origin'])+(np.array(basis['end'])-np.array(basis['origin']))*(y/600.)
+            return float(p[0]),float(p[2])
+        add.rail_center=center_at
     add.product_faces=pt
     add.fit=fit
     module.build(cq,pv,add)

@@ -132,8 +132,24 @@ def build(cq, points, add):
         store(key+"_BRIDGE",box(x,(low+566)/2,80,102,width,566-low))
     store("A3_COLUMN",post(lx,ly,102,181,26))
     store("A3_STEM",post(lx,ly,181,194,16))
-    store("A3_PAD",add.fit(lambda s:box(lx,ly,194,203.0+s,26,15),1))
-    store("A3_JAW",add.fit(lambda s:box(lx,ly,231.55-s,242,26,15),1))
+    # Opposing planar lands and retractable side gauge. Use the same section
+    # basis as the rail B-rep and fit to the trial pose, not a global Z extreme.
+    import math
+    theta=math.atan2(.22848761445,.97354681965)
+    co,si=math.cos(theta),math.sin(theta)
+    # Section centre at Y487 from native wall offsets and the trial transform.
+    cx,cz=add.rail_center(ly)
+    def local(u,h,du,dh,depth=14):
+        return box(u,0,h,h+dh,du,depth).rotate((0,0,0),(0,1,0),math.degrees(theta)).translate((cx,ly,cz))
+    store("A3_PAD",add.fit(lambda s:local(0,-31,13,18+s).intersect(box(cx,ly,194,212,38,20)),1))
+    store("A3_JAW",add.fit(lambda s:local(0,13-s,13,20).intersect(box(cx,ly,225,242,38,20)),1))
+    # Lateral body on the existing bridge. The stem moves along the section U axis.
+    tail=box(lx+17,ly,160,172,49,18).cut(post(lx,ly,159,173,26))
+    store("A3_LINK",tail)
+    upright=box(cx+34,ly,172,222,14,18)
+    bore=local(34,-5,39,10,10)
+    store("A3_GUIDE",upright.cut(bore))
+    store("A3_SIDE",add.fit(lambda s:local(31-s/2,-5,41+s,10,10),1))
     press("A3P",lx-160,ly,lx,242)
 
     # One longitudinal limit. No reliance on weld models for locating.
