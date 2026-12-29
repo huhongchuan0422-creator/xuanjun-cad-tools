@@ -1,0 +1,111 @@
+{
+  "manufacturing_release": false,
+  "route_intersections": [],
+  "samples": 8013,
+  "sweeps": 160,
+  "assembly_insertion": {
+    "low": {
+      "count": 4,
+      "blocked": [
+        [
+          194,
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            3,
+            2,
+            1,
+            0.5,
+            0.1,
+            0
+          ]
+        ]
+      ]
+    },
+    "high": {
+      "count": 69,
+      "blocked": [
+        [
+          37,
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            3,
+            2,
+            1,
+            0.5,
+            0.1,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "part": {
+      "count": 192,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.004973187987161509
+    },
+    "seat": {
+      "count": 224,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.008392185978252087
+    },
+    "tube": {
+      "count": 111,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.007459731980659967
+    },
+    "staged": {
+      "count": 122,
+      "internal": [
+        [
+          "Rail1_3_7_bolt",
+          "Gauge_foot",
+          339.1192
+        ],
+        [
+          "Rail1_foot",
+          "Gauge_37_33_bolt",
+          339.1192
+        ],
+        [
+          "Rail1_foot",
+          "Gauge_foot",
+          3212.4833
+        ]
+      ],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [],
+      "max_descriptor_delta_mm": 0.004662369988015058
+    }
+  },
+  "open_items": [
+    "stage grouping and process approval",
+    "real datum and tolerance study",
+    "original layers and candidate ring classification",
+    "insertion and unloading",
+    "opening and release sequence",
+    "gun TCP and WPS angles",
+    "robot, services and transfer movements",
+    "load, clamp force and thermal distortion",
+    "weld trial and dimensional inspection"
+  ]
+}
