@@ -1,0 +1,552 @@
+{
+  "release": false,
+  "tag": "seat",
+  "notes": "Nominal pitch interfaces only. Hex tool envelopes represent straight access, not torque or manual handspace. Pull-through probes test geometric obstacles only, not strengths or actual fit.",
+  "spindles": [
+    {
+      "stem": "SF_A1P_",
+      "radius": 112.36799999999994,
+      "nominal_turn": [
+        {
+          "drop": 0.0,
+          "sign": -1.0,
+          "limit_deg": 1.329833984375,
+          "station_displacement": 2.6080006647964087,
+          "arm_block": 2.0159520075506108,
+          "stem_block": 0.0
+        },
+        {
+          "drop": 0.0,
+          "sign": 1.0,
+          "limit_deg": 1.864501953125,
+          "station_displacement": 3.656484178378727,
+          "arm_block": 2.015945197872229,
+          "stem_block": 0.0
+        },
+        {
+          "drop": 0.1,
+          "sign": -1.0,
+          "limit_deg": 0.01123046875,
+          "station_displacement": 0.022025100647975786,
+          "arm_block": 1.8507497989234594,
+          "stem_block": 0.581191964624054
+        },
+        {
+          "drop": 0.1,
+          "sign": 1.0,
+          "limit_deg": 0.01123046875,
+          "station_displacement": 0.022025100647975786,
+          "arm_block": 1.8507499475495592,
+          "stem_block": 0.5811924596145133
+        },
+        {
+          "drop": 0.5,
+          "sign": -1.0,
+          "limit_deg": 0.0537109375,
+          "station_displacement": 0.10533743419322998,
+          "arm_block": 1.2568670963539716,
+          "stem_block": 0.20764972873554655
+        },
+        {
+          "drop": 0.5,
+          "sign": 1.0,
+          "limit_deg": 0.0537109375,
+          "station_displacement": 0.10533743419322998,
+          "arm_block": 1.2568692360324576,
+          "stem_block": 0.20765121519018592
+        },
+        {
+          "drop": 1.0,
+          "sign": -1.0,
+          "limit_deg": 0.10693359375,
+          "station_displacement": 0.2097172325900227,
+          "arm_block": 0.6644962066787201,
+          "stem_block": 0.024594858202187098
+        },
+        {
+          "drop": 1.0,
+          "sign": 1.0,
+          "limit_deg": 0.10693359375,
+          "station_displacement": 0.2097172325900227,
+          "arm_block": 0.6644961370670828,
+          "stem_block": 0.024594606987518475
+        }
+      ],
+      "small_end_recess": 0.8000000000000114,
+      "cap_recess": 0.4999998999999775,
+      "nominal_cap_bearing_mm2": 207.06914987086776,
+      "washer_bearing_mm2": 76.78052445375236,
+      "tail_nut_length": 5.0,
+      "unit_torsion": {
+        "moment_Nm": 1.0,
+        "bearing_separation_mm": 24.000000049999997,
+        "each_tangential_N": 41.666666579861115,
+        "pin_shear_MPa": 1.3908628320227048,
+        "wall_bearing_MPa": 0.9637922440723349,
+        "pin_gross_flexure_MPa": 14.413086391912536
+      },
+      "capture_mm3": 207.06914987082067,
+      "reverse_pin_hits": [],
+      "positive_hits": [],
+      "nut_access": [],
+      "cap_access": [],
+      "scope": "Coaxial volume threshold sensitivity only; no actual load, wear, thread retention, taper preload or torque validation."
+    },
+    {
+      "stem": "SF_A2P_",
+      "radius": 112.36799999999994,
+      "nominal_turn": [
+        {
+          "drop": 0.0,
+          "sign": -1.0,
+          "limit_deg": 1.329833984375,
+          "station_displacement": 2.6080006647964087,
+          "arm_block": 2.015952007569099,
+          "stem_block": 0.0
+        },
+        {
+          "drop": 0.0,
+          "sign": 1.0,
+          "limit_deg": 1.86474609375,
+          "station_displacement": 3.6569629215286703,
+          "arm_block": 2.015955302769566,
+          "stem_block": 0.0
+        },
+        {
+          "drop": 0.1,
+          "sign": -1.0,
+          "limit_deg": 0.01123046875,
+          "station_displacement": 0.022025100647975786,
+          "arm_block": 1.8507497973932772,
+          "stem_block": 0.5811919571063768
+        },
+        {
+          "drop": 0.1,
+          "sign": 1.0,
+          "limit_deg": 0.01123046875,
+          "station_displacement": 0.022025100647975786,
+          "arm_block": 1.8507499577540756,
+          "stem_block": 0.5811923587582726
+        },
+        {
+          "drop": 0.5,
+          "sign": -1.0,
+          "limit_deg": 0.0537109375,
+          "station_displacement": 0.10533743419322998,
+          "arm_block": 1.2568670878903063,
+          "stem_block": 0.2076495322019838
+        },
+        {
+          "drop": 0.5,
+          "sign": 1.0,
+          "limit_deg": 0.0537109375,
+          "station_displacement": 0.10533743419322998,
+          "arm_block": 1.2568692253238183,
+          "stem_block": 0.2076512873468097
+        },
+        {
+          "drop": 1.0,
+          "sign": -1.0,
+          "limit_deg": 0.10693359375,
+          "station_displacement": 0.2097172325900227,
+          "arm_block": 0.6644961978063293,
+          "stem_block": 0.02459484515637822
+        },
+        {
+          "drop": 1.0,
+          "sign": 1.0,
+          "limit_deg": 0.10693359375,
+          "station_displacement": 0.2097172325900227,
+          "arm_block": 0.664496130134566,
+          "stem_block": 0.02459460716348616
+        }
+      ],
+      "small_end_recess": 0.8000000000000114,
+      "cap_recess": 0.4999998999999775,
+      "nominal_cap_bearing_mm2": 207.06914987086748,
+      "washer_bearing_mm2": 76.78052445375238,
+      "tail_nut_length": 5.0,
+      "unit_torsion": {
+        "moment_Nm": 1.0,
+        "bearing_separation_mm": 24.00000005000001,
+        "each_tangential_N": 41.666666579861094,
+        "pin_shear_MPa": 1.3908628320227046,
+        "wall_bearing_MPa": 0.9637922440723324,
+        "pin_gross_flexure_MPa": 14.413086391912548
+      },
+      "capture_mm3": 207.06914987082047,
+      "reverse_pin_hits": [],
+      "positive_hits": [],
+      "nut_access": [],
+      "cap_access": [],
+      "scope": "Coaxial volume threshold sensitivity only; no actual load, wear, thread retention, taper preload or torque validation."
+    },
+    {
+      "stem": "SF_A3P_",
+      "radius": 160.0,
+      "nominal_turn": [
+        {
+          "drop": 0.0,
+          "sign": -1.0,
+          "limit_deg": 1.649169921875,
+          "station_displacement": 4.605192233487337,
+          "arm_block": 2.7513800142275615,
+          "stem_block": 0.0
+        },
+        {
+          "drop": 0.0,
+          "sign": 1.0,
+          "limit_deg": 1.49169921875,
+          "station_displacement": 4.165492403632956,
+          "arm_block": 2.7513833742864535,
+          "stem_block": 0.0
+        },
+        {
+          "drop": 0.1,
+          "sign": -1.0,
+          "limit_deg": 0.0107421875,
+          "station_displacement": 0.029997846474716688,
+          "arm_block": 2.5450320717311,
+          "stem_block": 0.5780828869497086
+        },
+        {
+          "drop": 0.1,
+          "sign": 1.0,
+          "limit_deg": 0.0107421875,
+          "station_displacement": 0.029997846474716688,
+          "arm_block": 2.545033428807571,
+          "stem_block": 0.5780819875306875
+        },
+        {
+          "drop": 0.5,
+          "sign": -1.0,
+          "limit_deg": 0.0517578125,
+          "station_displacement": 0.14453507376640218,
+          "arm_block": 1.7952525182250412,
+          "stem_block": 0.20667749735370933
+        },
+        {
+          "drop": 0.5,
+          "sign": 1.0,
+          "limit_deg": 0.0517578125,
+          "station_displacement": 0.14453507376640218,
+          "arm_block": 1.7952531203303437,
+          "stem_block": 0.2066788820339589
+        },
+        {
+          "drop": 1.0,
+          "sign": -1.0,
+          "limit_deg": 0.1025390625,
+          "station_displacement": 0.2863430421925204,
+          "arm_block": 1.0285839621287636,
+          "stem_block": 0.024558175253974746
+        },
+        {
+          "drop": 1.0,
+          "sign": 1.0,
+          "limit_deg": 0.1025390625,
+          "station_displacement": 0.2863430421925204,
+          "arm_block": 1.028583900310025,
+          "stem_block": 0.02455787956439348
+        }
+      ],
+      "small_end_recess": 0.8000000000000114,
+      "cap_recess": 0.4999998999999775,
+      "nominal_cap_bearing_mm2": 207.06914987086725,
+      "washer_bearing_mm2": 76.78052445375239,
+      "tail_nut_length": 5.0,
+      "unit_torsion": {
+        "moment_Nm": 1.0,
+        "bearing_separation_mm": 26.00000005000001,
+        "each_tangential_N": 38.461538387573945,
+        "pin_shear_MPa": 1.3177919597287047,
+        "wall_bearing_MPa": 0.7010341605883149,
+        "pin_gross_flexure_MPa": 15.56447201364077
+      },
+      "capture_mm3": 207.06914987082024,
+      "reverse_pin_hits": [],
+      "positive_hits": [],
+      "nut_access": [],
+      "cap_access": [],
+      "scope": "Coaxial volume threshold sensitivity only; no actual load, wear, thread retention, taper preload or torque validation."
+    }
+  ],
+  "base_fasteners": [
+    {
+      "fastener": "SF_A1_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B1_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B2_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B3_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A1P_B4_PIN",
+      "above": [
+        "SF_A1P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B1_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B1_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B2_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B3_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A2P_B4_PIN",
+      "above": [
+        "SF_A2P_FLANGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_B2_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B1_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B2_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B3_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_A3P_B4_PIN",
+      "above": [
+        "SF_A3P_BRIDGE"
+      ],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B1_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B2_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B3_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    },
+    {
+      "fastener": "SF_C1_B4_PIN",
+      "above": [],
+      "short_bit": [],
+      "below": [],
+      "insertion_overlap": 0.0
+    }
+  ]
+}

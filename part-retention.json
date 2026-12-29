@@ -1,0 +1,85 @@
+{
+  "release": false,
+  "tag": "part",
+  "notes": "Nominal pitch interfaces only. Hex tool envelopes represent straight access, not torque or manual handspace. Pull-through probes test geometric obstacles only, not strengths or actual fit.",
+  "pin_stops": [
+    {
+      "pin": "A1_HINGE",
+      "positive_block": 6.450114697426783,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A1_LOCKPIN",
+      "positive_block": 6.450114697433613,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A2_HINGE",
+      "positive_block": 6.450114697426788,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A2_LOCKPIN",
+      "positive_block": 6.450114697433613,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A3_HINGE",
+      "positive_block": 6.450114697426787,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "A3_LOCKPIN",
+      "positive_block": 6.4501146974336105,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "S4_HINGE",
+      "positive_block": 6.450114697426783,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    },
+    {
+      "pin": "S4_LOCKPIN",
+      "positive_block": 6.450114697433612,
+      "negative_block": 34.55751918948846,
+      "left_access": [],
+      "right_access": []
+    }
+  ],
+  "shoulders": {
+    "A1": {
+      "lock_end_to_left_web": 0.0,
+      "shoulder_projection": 0.20000000000004547,
+      "parked_Y_max": 412.0
+    },
+    "A2": {
+      "lock_end_to_left_web": 0.0,
+      "shoulder_projection": 0.20000000000004547,
+      "parked_Y_max": 412.0
+    },
+    "A3": {
+      "lock_end_to_left_web": 0.0,
+      "shoulder_projection": 0.20000000000004547,
+      "parked_Y_max": 412.0
+    },
+    "S4": {
+      "lock_end_to_left_web": 0.0,
+      "shoulder_projection": 0.20000000000004547,
+      "parked_Y_max": 412.0
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "release": false,
+  "tag": "staged",
+  "notes": "Nominal pitch interfaces only. Hex tool envelopes represent straight access, not torque or manual handspace. Pull-through probes test geometric obstacles only, not strengths or actual fit.",
+  "positions": [
+    {
+      "stop": "Rail0",
+      "block_4deg_mm3": 142.3365383279238,
+      "hex_access": []
+    },
+    {
+      "stop": "Rail1",
+      "block_4deg_mm3": 142.33653832791632,
+      "hex_access": []
+    }
+  ],
+  "base_tools": [
+    {
+      "bolt": "Gauge_32_2_bolt",
+      "long": [
+        "Gauge_stop"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Gauge_32_38_bolt",
+      "long": [
+        "Rail1_bar",
+        "SideL_stop",
+        "Gauge_stop"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Gauge_8_2_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Gauge_8_38_bolt",
+      "long": [
+        "Rail1_bar",
+        "SideL_stop"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail0P_37_33_bolt",
+      "long": [
+        "Rail0P_tower",
+        "Rail0_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail0P_37_7_bolt",
+      "long": [
+        "Rail0P_tower",
+        "Rail0_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail0P_3_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail0P_3_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail0_37_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail0_37_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail0_3_33_bolt",
+      "long": [
+        "Rail0_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail0_3_7_bolt",
+      "long": [
+        "Rail0_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail1P_37_33_bolt",
+      "long": [
+        "Rail1P_tower",
+        "Rail1_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail1P_37_7_bolt",
+      "long": [
+        "Rail1P_tower",
+        "Rail1_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail1P_3_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail1P_3_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail1_37_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail1_37_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "Rail1_3_33_bolt",
+      "long": [
+        "Rail1_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "Rail1_3_7_bolt",
+      "long": [
+        "Rail1_bar"
+      ],
+      "short": []
+    },
+    {
+      "bolt": "ShortL_37_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "ShortL_37_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "ShortL_3_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "ShortL_3_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "ShortR_37_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "ShortR_37_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "ShortR_3_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "ShortR_3_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "SideR_37_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "SideR_37_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "SideR_3_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "SideR_3_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideL_37_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideL_37_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideL_3_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideL_3_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideR_37_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideR_37_7_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideR_3_33_bolt",
+      "long": [],
+      "short": []
+    },
+    {
+      "bolt": "WideR_3_7_bolt",
+      "long": [],
+      "short": []
+    }
+  ],
+  "screw_subassembly": [
+    {
+      "station": "Rail0",
+      "insertion_mm3": 0.0,
+      "lock_mm3": 0.0,
+      "lower_stop_mm3": 150.79644737231314
+    },
+    {
+      "station": "Rail1",
+      "insertion_mm3": 0.0,
+      "lock_mm3": 0.0,
+      "lower_stop_mm3": 150.79644737231314
+    }
+  ]
+}

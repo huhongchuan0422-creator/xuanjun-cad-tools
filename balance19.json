@@ -1,0 +1,438 @@
+{
+  "excludes_passive_bank": true,
+  "faults": [
+    {
+      "fault": "near_off",
+      "total": 2304,
+      "failed": 728,
+      "worst_N": -195.18268972402473,
+      "distinct_loads": 46
+    },
+    {
+      "fault": "far_off",
+      "total": 2304,
+      "failed": 704,
+      "worst_N": -198.91985363820538,
+      "distinct_loads": 44
+    },
+    {
+      "fault": "both_off",
+      "total": 2304,
+      "failed": 848,
+      "worst_N": -198.91985363820538,
+      "distinct_loads": 53
+    },
+    {
+      "fault": "near_top_off",
+      "total": 2304,
+      "failed": 1152,
+      "worst_N": -25.000818094588638,
+      "distinct_loads": 72
+    },
+    {
+      "fault": "far_top_off",
+      "total": 2304,
+      "failed": 1152,
+      "worst_N": -28.737982008769293,
+      "distinct_loads": 72
+    },
+    {
+      "fault": "tops_off",
+      "total": 2304,
+      "failed": 1728,
+      "worst_N": -28.737982008769293,
+      "distinct_loads": 108
+    }
+  ],
+  "requirements": [
+    {
+      "j": 0,
+      "diagonal_post_transfer": {
+        "maximum": 0.8551006317138672,
+        "case": "36"
+      },
+      "top_pre_transfer": {
+        "maximum": 0.44672369956970215,
+        "case": "36"
+      }
+    },
+    {
+      "j": 1,
+      "diagonal_post_transfer": {
+        "maximum": 0.8714730739593506,
+        "case": "36"
+      },
+      "top_pre_transfer": {
+        "maximum": 0.509239912033081,
+        "case": "36"
+      }
+    }
+  ],
+  "master_arm": 200.55553151501996,
+  "follow_arm": 160.44442521201006,
+  "ratio": 0.7999999999999705,
+  "weight_N": 30.9513113902943,
+  "gravity_Nmm": 8.635737458462245e-09,
+  "loads": 2304,
+  "nominal_min_V": 29.337184176231148,
+  "min_pad_N": 18.567235096923582,
+  "max_pad_N": [
+    111.40341058140605,
+    139.25426322670884
+  ],
+  "independent_max_error_N": 6.905237029286582e-06,
+  "nominal_failures": 0,
+  "extremes": [
+    [
+      -1.0,
+      -1.0,
+      0.9
+    ],
+    [
+      -1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0,
+      0.9
+    ],
+    [
+      -1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      -1.0,
+      0.9
+    ],
+    [
+      1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.9
+    ],
+    [
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "torque_limit": {
+    "lower_Nm": -5.919045722517511,
+    "upper_Nm": 8.074795782399175,
+    "lower_case": "1",
+    "upper_case": "36"
+  },
+  "torque_cases": [
+    {
+      "Nm": 0.0,
+      "minimum_V_N": 21.419152917179566,
+      "minimum_pad_N": 18.567235096923582,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "Nm": 1.0,
+      "minimum_V_N": 18.925091490748898,
+      "minimum_pad_N": 15.430372168784805,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "Nm": 2.0,
+      "minimum_V_N": 16.43103006431823,
+      "minimum_pad_N": 12.293509240646028,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "Nm": 3.0,
+      "minimum_V_N": 13.936968637887562,
+      "minimum_pad_N": 9.156646312507252,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "Nm": 4.0,
+      "minimum_V_N": 11.442907211456893,
+      "minimum_pad_N": 6.019783384368475,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "Nm": 5.0,
+      "minimum_V_N": 8.948845785026224,
+      "minimum_pad_N": 2.882920456229698,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "Nm": 6.0,
+      "minimum_V_N": 6.454784358595557,
+      "minimum_pad_N": -0.2539424719090775,
+      "worst_case": "1",
+      "fails": 192,
+      "loads": [
+        1,
+        5,
+        9,
+        13,
+        49,
+        53,
+        57,
+        61,
+        97,
+        101,
+        105,
+        109
+      ]
+    },
+    {
+      "Nm": 8.0,
+      "minimum_V_N": 0.2330196887188727,
+      "minimum_pad_N": -6.527668328186632,
+      "worst_case": "1",
+      "fails": 576,
+      "loads": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        61,
+        62,
+        63,
+        97,
+        98,
+        99,
+        101,
+        102,
+        103,
+        105,
+        106,
+        107,
+        109,
+        110,
+        111
+      ]
+    },
+    {
+      "Nm": 10.0,
+      "minimum_V_N": -5.99780459694146,
+      "minimum_pad_N": -12.801394184464186,
+      "worst_case": "1",
+      "fails": 844,
+      "loads": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        34,
+        36,
+        40,
+        42,
+        44,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ]
+    },
+    {
+      "Nm": 12.0,
+      "minimum_V_N": -12.22862888260179,
+      "minimum_pad_N": -19.075120040741737,
+      "worst_case": "1",
+      "fails": 1094,
+      "loads": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        29,
+        34,
+        35,
+        36,
+        39,
+        40,
+        42,
+        44,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        69,
+        73,
+        77,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        117,
+        121,
+        125
+      ]
+    }
+  ],
+  "pin": {
+    "max_bending_Nmm": 2143.9681061699894,
+    "gross_bending_MPa": 5.331611280130051,
+    "ear_avg_MPa": 0.8401128942672372,
+    "bearing_avg_MPa": 0.6010847295792968,
+    "min_bearing_N": 19.279936028931836,
+    "min_ear_N": 27.14393468538595,
+    "max_vertical_N": 281.6089851984092
+  },
+  "journal_only": [
+    {
+      "mu": 0.05,
+      "max_Nm": 0.11268079018220867,
+      "minimum_V_N": 21.138120104886394,
+      "minimum_pad_N": 18.4759503708754,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "mu": 0.1,
+      "max_Nm": 0.22543602171651786,
+      "minimum_V_N": 20.856901631288412,
+      "minimum_pad_N": 18.38460533855476,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "mu": 0.2,
+      "max_Nm": 0.45117010410977537,
+      "minimum_V_N": 20.293906963760666,
+      "minimum_pad_N": 18.20173411589395,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    },
+    {
+      "mu": 0.3,
+      "max_Nm": 0.6772028386930673,
+      "minimum_V_N": 19.730167439325836,
+      "minimum_pad_N": 18.01862094974564,
+      "worst_case": "1",
+      "fails": 0,
+      "loads": []
+    }
+  ],
+  "release": false,
+  "limits": "Neutral orientation. Nominal component dimensions and centre lines. Free pivot with both buttons touching and no stop load. Excludes axial friction, pad slip, dynamics, lost preload, elastic redistribution, heat and wear. No production ratings."
+}

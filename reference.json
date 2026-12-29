@@ -1,0 +1,25 @@
+{
+  "source": "https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/1d7ba9ff226fa69e0855ee18d0eaa722812da017/",
+  "inputs": {
+    "R16-compare.csv": "d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61",
+    "S13-full.json": "c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408",
+    "evaluation.json": "5c5e17687b7653a8295c49f1a362632d7094f6250324732ff2728cef4281a42c",
+    "part-REVIEW-ONLY.stp": "c09ec44ff37f82d83f3527205dc02d35c9abefb9ce1f03deca8801370c3fcf8f",
+    "part-inspection.json": "25c88c94df064b75898d733916cdf079cbbec9e4b32efa3e82fe16d0c125b12a",
+    "passive.json": "dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462",
+    "regions.json": "1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5",
+    "rocker.json": "66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b",
+    "seat-REVIEW-ONLY.stp": "f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d",
+    "seat-inspection.json": "7a3c913efcc4617313186f0708d6dedf335a622771ec36bd8676dc186b50896a",
+    "sequence.json": "afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf",
+    "stage-evaluation.json": "4827ea8294b4352094298f6ed97d58ae4232f1a5c76c4e2083fe9e1f22270861",
+    "staged-REVIEW-ONLY.stp": "df153539be2211984f182eda440dad151ca1c5e8b047820adde919dc582e48c6",
+    "staged-inspection.json": "177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c",
+    "trial-datum.json": "32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8",
+    "tube-REVIEW-ONLY.stp": "d281b8dd3ad6756fcbbbc6340e3736db2b314d789d6a95bb51225837c91dd636",
+    "tube-inspection.json": "713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2",
+    "tube-loads.json": "4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"
+  },
+  "release": false,
+  "warning": "Geometric proximity within 0.005 mm is not proof of fastening or load transfer. Categories require engineering review."
+}
