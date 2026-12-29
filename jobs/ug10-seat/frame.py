@@ -122,7 +122,7 @@ def build(cq, points, add):
     for key,x,width in (("A3",lx,36),("A3P",lx-112,56)):
         anchor(key,x,548.)
         store(key+"_TOWER",box(x,548,14,80,32,32))
-        low=ly-(16 if key=="A3" else 28)
+        low=ly-(16 if key=="A3" else 12)
         store(key+"_BRIDGE",box(x,(low+566)/2,80,102,width,566-low))
     store("A3_COLUMN",post(lx,ly,102,181,26))
     store("A3_STEM",post(lx,ly,181,194,16))

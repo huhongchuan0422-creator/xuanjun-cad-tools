@@ -1,0 +1,191 @@
+"""Fixture layout for the cross tube. All coordinates in drawing millimetres.
+
+The orientation and the six exclusion bands refer to the archived source
+tube.prt (1dd61ff5...). JT vertices supply layout datums, not machining
+dimensions. Axial and clock stops are shown deployed. No gun is duplicated.
+"""
+import math
+import numpy as np
+
+
+def build(cq, points, add):
+    p = np.asarray(points, dtype=float)
+    if p.ndim != 2 or p.shape[1] != 3 or not np.isfinite(p).all():
+        raise ValueError("Expected finite N x 3 cross-tube points")
+    # Mesh 3 end flanges define the approximate common Y axis. Its end
+    # shoulders are wider than the shaft. Do not size the V to the flange.
+    cx, cz = 1613.866, 168.945
+    ymin, ymax = float(p[:, 1].min()), float(p[:, 1].max())
+    if max(abs(ymin - 156.1), abs(ymax - 603.9)) > .2:
+        raise ValueError("Unexpected cross-tube envelope or tool included")
+    core = p[(p[:, 1] > 231) & (p[:, 1] < 529)]
+    radii = np.hypot(core[:, 0] - cx, core[:, 2] - cz)
+    # Straight stretch can have no tessellation nodes except at the formed
+    # grooves. The two circumferential weld candidates give an independent
+    # provisional nominal if the outer skin cannot be recovered here.
+    r_hint = math.hypot(1608.00707 - cx, 183.29369 - cz)
+    r = float(radii.max()) if len(radii) else r_hint
+    if not (13.0 <= r <= 17.0):
+        r = r_hint
+        method = "zone_hint"
+    else:
+        method = "span_envelope" if len(radii) else "zone_hint"
+    # Keep a small display-fit allowance for polygonal source references.
+    # This is not a fabrication tolerance, stop clearance or force setting.
+    gap = .015
+    fit = getattr(add, 'fit', None)
+    print("Cross tube review: XZ", cx, cz, "R", round(r, 4), method,
+          "span vertices", len(core), "shaft Y", ymin, ymax)
+    Z, X = (0, 0, 1), (1, 0, 0)
+    z0 = 24.0
+    feet = []
+
+    def box(x, y, z, dx, dy, h):
+        return cq.Solid.makeBox(dx, dy, h, (x - dx/2, y - dy/2, z))
+
+    def rod(x, y, z, radius, length, axis=Z):
+        return cq.Solid.makeCylinder(radius, length, (x, y, z), axis)
+
+    def drill(body, cutters):
+        return body.cut(*cutters).clean() if cutters else body
+
+    def foot(name, x, y, dx, dy):
+        # Four flush counterbores, with the screws registered in the table.
+        # Thread forms are not represented. Each foot is separately removable.
+        top = z0 + 15
+        holes = []
+        for i, (sx, sy) in enumerate(((-1,-1),(-1,1),(1,-1),(1,1)), 1):
+            u = x + sx * (dx/2 - 7.5)
+            v = y + sy * (dy/2 - 7.5)
+            feet.append((u, v))
+            holes.extend((rod(u,v,z0-1,3.4,17),rod(u,v,top-7,5.8,8)))
+            stud = rod(u,v,z0-12,3,20).fuse(rod(u,v,top-7,5,6))
+            hexkey = (cq.Workplane("XY", origin=(u,v,top-4))
+                      .polygon(6, 5.774).extrude(4).val())
+            add(name + "_M6_" + str(i), stud.cut(hexkey).clean())
+        add(name + "_foot", drill(box(x,y,z0,dx,dy,15),holes))
+        return top
+
+    def socket(name, x, y, z, rad, h, bore):
+        annulus = rod(x,y,z,rad,h).cut(rod(x,y,z-1,bore,h+2))
+        add(name, annulus.clean())
+
+    # Both station centre lines lie on straight sections, between the
+    # lateral formed reliefs and the weld packs. The pressure stroke is +Z
+    # when opening, then the arm is free to swing about its post.
+    for ident, y in (("Near", 252.), ("Far", 508.)):
+        a = "Tube_" + ident + "_V"
+        level = foot(a, cx, y, 66, 40)
+        add(a + "_pedestal", box(cx,y,level,40,24,112-level))
+        head = box(cx,y,112,64,24,12)
+        shim = box(cx,y,124,64,24,2)
+        pins = []
+        valley = cz - math.sqrt(2) * (r + gap)
+        crest = cz - 2.
+        half = crest - valley
+        def saddle(delta):
+            top = crest + delta
+            profile = [(-32,126),(32,126),(32,top),(half,top),
+                       (0,valley+delta),(-half,top),(-32,top)]
+            return (cq.Workplane("XZ", origin=(cx,y+12,0))
+                    .polyline(profile).close().extrude(24).val())
+        # Translate only the V lands. The base interface remains fixed.
+        block = fit(lambda s: saddle(s-6),12) if fit else saddle(0.)
+        crest = float(block.BoundingBox().zmax)
+        holes = []
+        for k, sign in enumerate((-1, 1), 1):
+            u = cx + sign*(half + 32)*.5
+            holes.append(rod(u,y,125,2.75,crest-124))
+            holes.append(rod(u,y,crest-6,4.5,7))
+            pins.append(rod(u,y,113,2.7,14))
+            screw = rod(u,y,114,2.5,crest-120).fuse(rod(u,y,crest-6,4,5))
+            add(a + "_retainer_" + str(k), screw.clean())
+        add(a + "_head",drill(head,pins))
+        add(a + "_shim",drill(shim,pins))
+        add(a + "_saddle",drill(block,holes))
+
+        a = "Tube_" + ident + "_clamp"
+        x = cx-78
+        level = foot(a,x,y,60,48)
+        add(a+"_column", box(x,y,level,34,32,99-level))
+        add(a+"_flange", rod(x,y,99,24,9))
+        add(a+"_actuator", rod(x,y,108,20,80))
+        add(a+"_gland", rod(x,y,188,16,8))
+        # One-piece stepped spindle passes through the pivot end of the arm.
+        stem = rod(x,y,196,10,19).fuse(rod(x,y,215,8,16))
+        add(a+"_spindle",stem.clean())
+        arm = box((x+cx)/2,y,215,cx-x+24,22,16)
+        add(a+"_arm",drill(arm,[rod(x,y,214,8.1,18),rod(cx,y,214,5.1,18)]))
+        add(a+"_cap",rod(x,y,231,10,5))
+        shoe = (fit(lambda s: rod(cx,y,cz+r+6-s,7,5),12)
+                if fit else rod(cx,y,cz+r+gap,7,5))
+        seat = float(shoe.BoundingBox().zmin)
+        add(a+"_shoe",shoe)
+        add(a+"_adjuster",rod(cx,y,seat+5,5,242-seat-5))
+        socket(a+"_lock",cx,y,231,8.5,8,5)
+
+    # End abutments approach the annular wall from outside the assembly,
+    # on its +X side. The curved T01/T06 zones lie on the opposite side.
+    # Only the low-Y shoe is a fixed axial datum. The other shoe advances.
+    for side, end, label in ((-1, ymin, "axial_stop"), (1, ymax, "axial_clamp")):
+        a = "Tube_" + label
+        x, y = cx + r - 1.5, end + side*43.
+        axis = (0,side,0)
+        h = foot(a,x,y,44,42)
+        post = box(x,y,h,25,22,cz+15-h)
+        add(a+"_post", post.cut(rod(x,y-13,cz,6.1,26,(0,1,0))).clean())
+        add(a+"_button",rod(x,end+side*gap,cz,8,6,axis))
+        add(a+"_stem",rod(x,end+side*(6+gap),cz,6,57-gap,axis))
+        add(a+"_knob",rod(x,end+side*63,cz,11,8,axis))
+        ring = rod(x,end+side*54,cz,9,8,axis)
+        add(a+"_nut",ring.cut(rod(x,end+side*53,cz,6,10,axis)).clean())
+
+    # Two distinct side plates are not assumed to have the same outline.
+    # The first is the clocking master; the second rest follows the far arm.
+    # No positioning pin is inferred from the unresolved rings 18 and 22.
+    for name,ylo,yhi in (("master",180.,230.5), ("follow",529.5,580.)):
+        edge = p[(p[:,1]>=ylo)&(p[:,1]<=yhi)&(p[:,0]<1575)]
+        if len(edge)<3:
+            raise ValueError("Missing bracket vertices: "+name)
+        xmin = float(edge[:,0].min())
+        zmin = float(edge[:,2].min())
+        # On a planar extremal edge use a measured vertex near the middle,
+        # never an interpolated point in a possible void between lobes.
+        def land(k, val):
+            band = edge[edge[:,k]<=val+.005]
+            mid = np.median(band,axis=0)
+            return band[np.argmin(np.linalg.norm(band-mid,axis=1))]
+        u,v,_ = map(float,land(2,zmin))
+        _,w,z = map(float,land(0,xmin))
+        a = "Tube_" + name + "_rest"
+        h = foot(a,u,v,40,40)
+        add(a+"_barrel",rod(u,v,h,13,zmin-19-h))
+        add(a+"_lock",rod(u,v,zmin-19,12,6))
+        add(a+"_jack",rod(u,v,zmin-13,6,9))
+        # Keep this pad fully behind the X-facing pressure shoe.
+        pad_r = max(3.,min(8.,u-xmin-1.))
+        add(a+"_button",rod(u,v,zmin-4,pad_r,4-gap))
+        a = "Tube_" + name + "_clock_clamp"
+        x = xmin - 54
+        h = foot(a,x,w,42,42)
+        post = box(x,w,h,22,24,z+14-h)
+        bore = rod(x-12,w,z,5.1,24,X)
+        add(a+"_post",post.cut(bore).clean())
+        add(a+"_screw",rod(x-22,w,z,5,70-gap,X))
+        add(a+"_shoe",rod(xmin-6-gap,w,z,5.5,6,X))
+        add(a+"_knob",rod(x-30,w,z,10,8,X))
+        nut = rod(x-19,w,z,9,8,X).cut(rod(x-20,w,z,5,10,X))
+        add(a+"_lock",nut.clean())
+        print("Clock rest and side shoe",name,(u,v,zmin),(xmin,w,z))
+
+    # Main table at Z=0..24. Foot holes are minor-layout envelopes only,
+    # with no threads asserted. Six counterbored machine mounting holes and
+    # two registration bores are separate from the pedestal patterns.
+    table = box(1550,380,0,320,640,z0)
+    cutters = [rod(u,v,z0-15,3.2,16) for u,v in feet]
+    for u in (1410,1690):
+        for v in (80,380,680):
+            cutters.extend((rod(u,v,-1,7,26),rod(u,v,11,11,14)))
+    for u,v in ((1445,80),(1655,680)):
+        cutters.append(rod(u,v,-1,5,26))
+    add("Tube_base_table",drill(table,cutters))

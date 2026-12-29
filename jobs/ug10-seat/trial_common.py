@@ -20,7 +20,7 @@ def build_common(cq,p,add,tube):
         feet=[(1530,202),(1530,558)]
     else:
         x,y,w,d=1410,610,760,420
-        clamps=[(1218,608,1),(1390,610,1),(1560,605,1)]
+        clamps=[(1218,608,1),(1390,593,1),(1560,605,1)]
         feet=[]
     for i,(u,v,side) in enumerate(clamps):
         k='C'+str(i)
@@ -58,9 +58,11 @@ def build_common(cq,p,add,tube):
         stop('angular',1420,205,143,(1,0,0),60)
     else:
         stop('end',1084,606,160,(1,0,0),34)
-        stop('side1',1275,477,148,(0,1,0),72)
+        stop('side1',1275,477,162,(0,1,0),72)
         stop('side2',1482,477,148,(0,1,0),72)
     for i in (-1,1):
         for j in (-1,1):
-            bores.append((x+i*(w/2-20),y+j*(d/2-20),9))
-    add('base',box(x,y,-20,w,d,20).cut(*[pin(u,v,-21,r,22) for u,v,r in bores]))
+            bores.append((x+i*(w/2-20)+(195 if not tube and i<0 and j>0 else 0),y+j*(d/2-20),9))
+    plate=box(x,y,-20,w,d,20).cut(*[pin(u,v,-21,r,22) for u,v,r in bores])
+    if not tube:plate=plate.cut(box(1100,746,-21,178,170,22))
+    add('base',plate)

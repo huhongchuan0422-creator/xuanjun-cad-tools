@@ -63,7 +63,7 @@ for tag in ('part','seat','tube'):
     from checks import make_fixture
     name={'part':'part','seat':'frame','tube':'tube'}[tag]
     fixtures=[]
-    if name in ['part','tube'] and not Path(__file__).with_name(name+'.py').exists():name='trial_'+name
+    if name=='part' and not Path(__file__).with_name(name+'.py').exists():name='trial_part'
     if Path(__file__).with_name(name+'.py').is_file():
         try:
             fixtures=make_fixture(importlib.import_module(name),tag,pv,pt,out,mesh)
@@ -90,7 +90,7 @@ for tag in ('part','seat','tube'):
         if (c-centers[pick])@n<0:n=-n
         transverse=norm(np.cross(tangent,n))
         best=None; lower=zone['id']=='S13'
-        tricky=zone['id'] in ['S01','S04','S05','S06','S08','S09','S13','S14','S15','S27']
+        tricky=zone['id'] in ['P01','P02','S01','S04','S05','S06','S08','S09','S13','S14','S15','S27']
         for side in ([-1,1,-2,2] if lower else [1,-1,2,-2]):
           for angle in ([45,40,50,42.5,47.5] if tag=='seat' else [45]):
            for tilt in ([0,10,-10,20,-20,30,-30] if tricky else [0]):
