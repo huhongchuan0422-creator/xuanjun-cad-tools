@@ -1,0 +1,174 @@
+{
+  "release": false,
+  "E_MPa": 200000.0,
+  "nu": 0.3,
+  "load_N": 1000,
+  "scope": "Isolated linear tetrahedra. Fixed bore or fixed bridge rear face. No joint, contact, yield or strength certification.",
+  "members": {
+    "part-bridge": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 1982,
+          "elements": 7367,
+          "load_nodes": 41,
+          "fixed_nodes": 52,
+          "span_mm": 272.0,
+          "force_relative_error": 3.5281586702971917e-12,
+          "moment_error_Nmm": 1.579123829587258e-07,
+          "compliance_mm_per_kN": 0.5544739401674528,
+          "peak_displacement_mm": 0.6434519721003902,
+          "volume_p95_mpa": 42.61366635354404,
+          "raw_peak_mpa": 96.91229278108273
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 4590,
+          "elements": 19252,
+          "load_nodes": 77,
+          "fixed_nodes": 84,
+          "span_mm": 272.0,
+          "force_relative_error": 7.263746771928633e-12,
+          "moment_error_Nmm": 4.464103528357679e-07,
+          "compliance_mm_per_kN": 0.587182040113077,
+          "peak_displacement_mm": 0.6857211287787344,
+          "volume_p95_mpa": 44.258118887669795,
+          "raw_peak_mpa": 97.44632764147177
+        }
+      ],
+      "relative_compliance_change": 0.05570350881189312
+    },
+    "seat-long": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 1087,
+          "elements": 3592,
+          "load_nodes": 40,
+          "fixed_nodes": 72,
+          "span_mm": 160.0,
+          "force_relative_error": 4.101938076228926e-12,
+          "moment_error_Nmm": 1.27630808200875e-07,
+          "compliance_mm_per_kN": 0.41506136526156595,
+          "peak_displacement_mm": 0.4714321846646344,
+          "volume_p95_mpa": 70.07074999987795,
+          "raw_peak_mpa": 113.95404194201589
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 2489,
+          "elements": 9294,
+          "load_nodes": 83,
+          "fixed_nodes": 126,
+          "span_mm": 160.0,
+          "force_relative_error": 1.0477353731185575e-11,
+          "moment_error_Nmm": 2.5626249603244474e-07,
+          "compliance_mm_per_kN": 0.4579765078134354,
+          "peak_displacement_mm": 0.5206192935513041,
+          "volume_p95_mpa": 73.41192632534245,
+          "raw_peak_mpa": 139.07858103544132
+        }
+      ],
+      "relative_compliance_change": 0.09370599107094746
+    },
+    "seat-near": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 843,
+          "elements": 2679,
+          "load_nodes": 40,
+          "fixed_nodes": 72,
+          "span_mm": 112.36799999999994,
+          "force_relative_error": 3.144881073681286e-13,
+          "moment_error_Nmm": 3.000988011526239e-08,
+          "compliance_mm_per_kN": 0.13549276413038364,
+          "peak_displacement_mm": 0.16404860698821364,
+          "volume_p95_mpa": 47.11898796954309,
+          "raw_peak_mpa": 82.20186293307324
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 1924,
+          "elements": 6995,
+          "load_nodes": 80,
+          "fixed_nodes": 126,
+          "span_mm": 112.36799999999994,
+          "force_relative_error": 8.682250662997626e-13,
+          "moment_error_Nmm": 1.826782074587507e-08,
+          "compliance_mm_per_kN": 0.14897835961189396,
+          "peak_displacement_mm": 0.18009806558950936,
+          "volume_p95_mpa": 48.856802375456994,
+          "raw_peak_mpa": 89.61544149758882
+        }
+      ],
+      "relative_compliance_change": 0.0905204991962717
+    },
+    "staged-arm": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 647,
+          "elements": 2038,
+          "load_nodes": 43,
+          "fixed_nodes": 46,
+          "span_mm": 96.0,
+          "force_relative_error": 9.951930889410028e-13,
+          "moment_error_Nmm": 2.999064694752258e-08,
+          "compliance_mm_per_kN": 0.15244926972333517,
+          "peak_displacement_mm": 0.182532123452852,
+          "volume_p95_mpa": 62.58327256974755,
+          "raw_peak_mpa": 104.64241427469238
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 1397,
+          "elements": 4913,
+          "load_nodes": 65,
+          "fixed_nodes": 79,
+          "span_mm": 96.0,
+          "force_relative_error": 1.0560866395777786e-12,
+          "moment_error_Nmm": 3.046831040417826e-08,
+          "compliance_mm_per_kN": 0.16692751371590323,
+          "peak_displacement_mm": 0.20006220466474461,
+          "volume_p95_mpa": 63.832367506048115,
+          "raw_peak_mpa": 113.05483716856328
+        }
+      ],
+      "relative_compliance_change": 0.08673371854809286
+    },
+    "tube-arm": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 622,
+          "elements": 1955,
+          "load_nodes": 41,
+          "fixed_nodes": 61,
+          "span_mm": 78.0,
+          "force_relative_error": 7.845515652863884e-13,
+          "moment_error_Nmm": 1.3395932343653255e-08,
+          "compliance_mm_per_kN": 0.06717883437939338,
+          "peak_displacement_mm": 0.08396789139523363,
+          "volume_p95_mpa": 43.58080252203588,
+          "raw_peak_mpa": 74.30085697376335
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 1311,
+          "elements": 4576,
+          "load_nodes": 74,
+          "fixed_nodes": 107,
+          "span_mm": 78.0,
+          "force_relative_error": 2.9881402406377323e-13,
+          "moment_error_Nmm": 2.2195956162910685e-08,
+          "compliance_mm_per_kN": 0.07312644336211127,
+          "peak_displacement_mm": 0.09189926186820396,
+          "volume_p95_mpa": 45.864150389277334,
+          "raw_peak_mpa": 82.67242378459838
+        }
+      ],
+      "relative_compliance_change": 0.08133321831702123
+    }
+  }
+}
