@@ -53,7 +53,7 @@ def xyz(v):
     raise ValueError('vertex keys '+','.join(v.keys()))
 def gather(src,tag):
     with olefile.OleFileIO(str(src)) as doc:
-        for stream in ('DisplayJT','JT'):
+        for stream in ('JT',):
             if not doc.exists(['UG_PART',stream]):continue
             blob=doc.openstream(['UG_PART',stream]).read()
             starts=[m.start() for m in re.finditer(rb'Version \d+\.\d+',blob)]+[len(blob)]
@@ -93,22 +93,15 @@ def gather(src,tag):
                 report['bounds']=[pts.min(axis=0).tolist(),pts.max(axis=0).tolist()]
                 np.savez(tmp/(name+'.npz'),xyz=pts,tri=np.vstack(tri),owner=np.asarray(owners))
             save(name+'-mesh.json',report)
-ref=tmp/'seat-reference.prt'
-with ThreadPoolExecutor(max_workers=2) as pool:
-    a=pool.submit(gather,frame,'seat') if frame.is_file() else None
-    fetch('https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/releases/download/ug10-seat-source-v1/seat-reference.prt',ref,'1d66f13943c97b9ef43e70508b049cbe0863cb8f7619822adeeb386834b56a85')
-    if a:a.result()
-gather(ref,'seat-reference')
-sp.run([sys.executable,'-m','pip','install','-q','vtk==9.5.2','scipy==1.16.3'],check=True)
-
-viewer=P(__file__).with_name('views.py')
-for path in sorted(tmp.glob('*.npz')):
-    proc=sp.run(['xvfb-run','-a',sys.executable,str(viewer),str(path),str(out.resolve())],capture_output=True,timeout=180)
-    if proc.returncode:print('VIEW_ERROR',path.stem,safe(proc.stderr.decode('utf8','replace')[-335:]))
-
-def inspect2(source,name):
-    dest=out/(name+'-streams.json')
-    r=sp.run([sys.executable,str(P(__file__).with_name('inventory.py')),str(source),str(dest)],capture_output=True,timeout=390)
-    if r.returncode:print('inventory unavailable',name,r.returncode)
-if frame.exists():inspect2(frame,'seat')
-inspect2(ref,'seat-reference')
+root=P(__file__).resolve().parent
+base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
+fetch(base+'ad244c874f4b26c8397b4b70e71860ffc09cd70a/inputs/2.prt',tmp/'2.prt','a913ab4d392e04229a7c8d19123501b35dd1339d711c04490ae89665fc1f1414')
+fetch(base+'5f4ab54deab8a1749823926917ed561b19d0eeaf/inputs/tube.prt',tmp/'tube.prt','1dd61ff5cb81af17807ec2e80861a8aba82785976df39cba8b285d69cbe27bb0')
+fetch(base+'29d9a73d9b0b8b641380e08d7b200365bfd965e9/part-DisplayJT-mesh.json',tmp/'part-display.json','9f5d2595e422598d01b33d1601ff4ad8a80b70575bbc3b17a1a45e849d6be060')
+for name,path in [('part',tmp/'2.prt'),('tube',tmp/'tube.prt'),('seat',frame)]:gather(path,name)
+sp.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','vtk==9.5.2'],check=True)
+sp.run([sys.executable,root/'regions.py',tmp,out.resolve()],check=True)
+sp.run(['sudo','apt-get','update','-qq'],check=False,timeout=150)
+sp.run(['sudo','apt-get','install','-y','-qq','fonts-noto-cjk'],check=False,timeout=150)
+for src in tmp.glob('*.npz'):
+    sp.run(['xvfb-run','-a',sys.executable,root/'map.py',src,out.resolve()],check=True,timeout=155)
