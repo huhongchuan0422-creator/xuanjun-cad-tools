@@ -70,3 +70,20 @@ gmsh.finalize()
 drift=[abs(x/y-1) for x,y in zip(history[-2]['pad_mean_z_mm'],history[-1]['pad_mean_z_mm'])]
 (out/'beam-estimate.json').write_text(json.dumps(dict(release=False,E_MPa=200000,nu=.3,steps=history,relative_last_step=drift,
     assumption='Single linear elastic rocker. Two sleeve bands radially and tangentially fixed. Applied axial forces at tapped holes from max neutral static reactions including eccentricity. Self weight omitted in beam solve. Not a strength decision. No fit, weld heat, nonlinear contact or pivot compliance.'),indent=2))
+
+# Linearized compatibility of the two *trial* unloaded gaps, using the
+# same axial reactions for which flexure was solved. Clearances are not
+# a measured contact model. Validate each end displacement separately.
+cfg=json.loads((tmp/'record.json').read_text())
+a,b,u,v=[cfg[k] for k in ('a','b','u','v')]
+gm,gf=cfg['gaps']
+d,ff=history[-1]['pad_mean_z_mm']
+results=[]
+for scale in (0.,1.):
+    for err in (0.,-.1,.1):
+        dm=gm-scale*d+err;df=gf-scale*ff-err
+        roll=(b*dm+a*df)/(b*u+a*v)
+        tip=(u*df-v*dm)/(b*u+a*v)
+        assert abs(roll*u-tip*a-dm)<1e-8 and abs(roll*v+tip*b-df)<1e-8
+        results.append(dict(peak_load_fraction=scale,opposed_height_error_mm=err,rigid_product_roll_deg=float(np.degrees(roll)),rocker_deg=float(np.degrees(tip)),end_shifts_y_mm=[float(-cfg[k]*tip) for k in ('hm','hf')],within_free_stops=bool(cfg['limits'][1]<np.degrees(tip)<cfg['limits'][0])))
+(out/'closure.json').write_text(json.dumps(dict(release=False,rows=results,assumption='Small-angle free product roll against the two buttons with no side constraint. Beam bending from the isolated fixed-journal calculation. Uses original closed-pose gaps. No actual simultaneous seating, pressure, weld quality, side-screw movement or guarding proven.'),indent=2))

@@ -12,7 +12,7 @@ def fetch(url,where,checksum):
     if sha(where)!=checksum:raise ValueError('invalid source hash')
 origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/98377bc81ec817c3f38a991c9cf05ad21b93f567/'
 inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"469d15a206da5b8b6040090805553063e96a02dd7fb5fa3d7dcbf2d31bab64ea","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"059d30fd3ea7fd68b60db5c28fa73faf29b9382927a7d4e157ea99fc1f5b4ca3","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"acc3cd837c2436fc493be7a27436d69368409f722625bef72c9385a5548a4216","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"5a417e3e1f2e94615480531262360814c18082fa8ae58d3a57bbd9fd2404b015","tube-inspection.json":"c4af4f1b049ba1edc53bb87c4343adf03c59d96d46b576e270dbdaf02d791203","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
-sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1'],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','shapely==2.1.2'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
 import csv,itertools,math
@@ -251,8 +251,42 @@ def equalizer_audit(parts, boxes):
     with (out/'balance19.csv').open('w',newline='') as file:
         w=csv.writer(file);w.writerow(['load','kd','kt','near_pos','near_neg','far_pos','far_neg','master_N','follow_N','lower_Nm','upper_Nm'])
         for i,line in enumerate(cases):w.writerow([line['case'],line['kd'],line['kt'],*base[:,i],lo[i],hi[i]])
+    # Height-aware vertical separation proof. Only matter above the lowest
+    # moving point can block vertical egress. Keep both protruding fork ears.
+    import shapely as sh
+    from shapely.affinity import translate
+    def shadow(solid):
+        vs,tr=solid.tessellate(.01,.06)
+        xy=np.array([v.toTuple()[:2] for v in vs])
+        poly=sh.polygons(xy[np.array(tr)])
+        return sh.union_all(poly[sh.area(poly)>1e-10],grid_size=.000001)
+    moving=ref['moving']
+    floor=min(boxes[k][2] for k in moving)
+    above=cq.Solid.makeBox(1600.,1600.,900.,(800.,-300.,floor-.001))
+    outline=sh.union_all([shadow(parts[n]) for n in moving])
+    stationary={};unclipped={}
+    for n,item in parts.items():
+        if n in moving or n in ('Tube_EQ_axle','Tube_EQ_nut','Tube_EQ_washer') or boxes[n][5]<floor-.001:continue
+        part=item if boxes[n][2]>=floor-.001 else item.intersect(above)
+        if not part.Solids():continue
+        stationary[n]=shadow(part)
+        if n=='Tube_EQ_foot':
+            unclipped[n]=dict(full_distance=float(outline.distance(shadow(item))),high_distance=float(outline.distance(stationary[n])),pieces=len(part.Solids()))
+    steps=[]
+    for r in [0.,12.,20.,22.,25.]:
+        gaps=[]
+        for k,f in stationary.items():
+            if '_clock_clamp_' in k and k.endswith(('_screw','_shoe','_knob')):f=translate(f,xoff=-r)
+            gaps.append((float(outline.distance(f)),k))
+        steps.append(dict(shift=r,closest=sorted(gaps)[:5],shadow_contacts=[k for g,k in gaps if g<=.00001]))
+    fixed_foot=parts['Tube_EQ_foot']
+    brief=[]
+    for h in range(31):
+        parts_up=[parts[n].translate((0,0,h)) for n in moving if boxes[n][2]+h<=boxes['Tube_EQ_foot'][5]]
+        brief.append([h,sum(abs(item.intersect(fixed_foot).Volume()) for item in parts_up),min((item.distance(fixed_foot) for item in parts_up),default=None)])
+    (out/'service-height.json').write_text(json.dumps(dict(release=False,lowest_z=floor,raw_and_clipped=unclipped,steps=steps,peak_overlap=max(x[1] for x in brief),exact_steps=brief,limits='Maintenance only, empty fixture with nut, washer and pivot pin removed and rocker supported. Assumes 25 mm lateral maintenance travel in addition to checking 12 mm operating release. Face projection is tessellated. No tool mass, human access, guarding or tolerance proof.'),indent=2))
     cq.exporters.export(parts['Tube_EQ_beam'],str(tmp/'beam.step'))
-    (tmp/'record.json').write_text(json.dumps(dict(xm=xm,ym=ym,xf=xf,yf=yf,pivot_y=pivot,pivot_z=z,pads=info['max_pad_N'])))
+    (tmp/'record.json').write_text(json.dumps(dict(xm=xm,ym=ym,xf=xf,yf=yf,pivot_y=pivot,pivot_z=z,pads=info['max_pad_N'],u=um,v=uf,a=a,b=b,hm=hm,hf=hf,limits=ref['end_angles_deg'],gaps=[t[1] for t in reversed(ref['fixed_product_first_contact_brackets_deg'])])))
 
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TDocStd import TDocStd_Document
