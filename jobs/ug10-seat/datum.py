@@ -156,7 +156,7 @@ for band in [0,.1,.15,.2,.25]:
 from scipy.spatial.transform import Rotation
 pivot=np.linalg.solve(np.vstack([uv,[0.,1.,0.]]),np.r_[center,380.])
 def center_at(y):
-    return np.linalg.solve(np.vstack([uv,[0.,1.,0.]]),np.r_[center,y])+delta
+    return np.linalg.solve(np.vstack([uv,[0.,1.,0.]]),np.r_[center,y])
 (out/'rail-basis.json').write_text(json.dumps(dict(origin=ar(center_at(0)),end=ar(center_at(600)),u=ar(u),w=ar(w))))
 angles=[];joint=[]
 for deg in [.01,.025,.05,.075,.1]:
@@ -179,12 +179,19 @@ for deg in [.01,.025,.05,.075,.1]:
 (out/'joint.json').write_text(json.dumps(joint))
 (out/'skew.json').write_text(json.dumps(angles))
 from alignment import study
-study(tmp,out,geom,uv,vx,pivot,delta,joint,summary[0]['minimum'],tx,sides,sweep)
-inds=np.unique(tri[np.isin(o,list(rail))])
-assert not np.intersect1d(inds,tri[~np.isin(o,list(rail))]).size
-v=v.astype('float64');v[inds]+=delta
-np.savez(tmp/'seat-JT.npz',xyz=v,tri=tri,owner=o)
-for zone in groups:
-    if zone['id'] in joint_ids:zone['center']=ar(np.array(zone['center'])+delta)
-(out/'regions.json').write_text(json.dumps(r))
-(out/'trial-datum.json').write_text(json.dumps(dict(local_shift=chosen['shift'],world_mm=delta.tolist(),release=False,source_modified=False)))
+# R22 retains the product as supplied. Keep R21c displacement only in an
+# explicitly separate sensitivity study; it is not an approved drawing datum.
+pilot=tmp/'pilot';pilot.mkdir(exist_ok=True)
+study(tmp,pilot,geom,uv,vx,pivot,delta,joint,summary[0]['minimum'],tx,sides,sweep)
+(out/'pilot-alignment.json').write_bytes((pilot/'alignment.json').read_bytes())
+# Re-run the exact same 384 input angles/translations with no transverse
+# correction of the workpiece datum. Historical risk labels remain for pairing.
+study(tmp,out,geom,uv,vx,pivot,np.zeros(3),joint,0.,tx,sides,sweep)
+comparison=json.loads((out/'alignment.json').read_text())
+comparison['scope']='Source coordinates; zero bound at seating. R07 baseline IDs retained only for matching the 384 cases. Pilot-alignment is a distinct trial.'
+(out/'alignment.json').write_text(json.dumps(comparison,indent=2))
+original=np.load(tmp/'seat-JT.npz')
+assert np.array_equal(original['xyz'],v) and np.array_equal(original['tri'],tri)
+(out/'trial-datum.json').write_text(json.dumps(dict(local_shift=0.,world_mm=[0.,0.,0.],
+    pilot_only_local=chosen['shift'],pilot_only_mm=delta.tolist(),
+    source_modified=False,release=False,scope='R22: raw JT for all registration, fixture fitting and final gun checks. Pilot coordinates are not applied. Unresolved two-end contact remains a release blocker.')))
