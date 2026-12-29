@@ -1,0 +1,12 @@
+{
+ "part": {
+  "triangles": 30,
+  "boundary_edges": 26,
+  "free_edge_length": 139.62795527032324
+ },
+ "seat": {
+  "triangles": 41,
+  "boundary_edges": 25,
+  "free_edge_length": 147.25791962405907
+ }
+}
