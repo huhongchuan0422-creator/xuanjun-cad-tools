@@ -80,7 +80,7 @@ deflection=(influence*weights)@basis.T
 C=deflection[ix]+arm*np.eye(4)
 assert np.linalg.eigvalsh(C).min()>0
 audit=json.loads((out/'R20.json').read_text())
-gap=np.array([q['initial_gap'] for q in json.loads((tmp/'passive.json').read_text())['heads']])
+gap=np.array([q['contact_approach_mm'] for q in json.loads((tmp/'passive.json').read_text())['heads']])
 k=audit['coil']['rate']
 states=[]
 for mask in itertools.product((0,1),repeat=4):

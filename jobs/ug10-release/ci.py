@@ -10,8 +10,8 @@ def sha(f):
 def fetch(url,where,checksum):
     sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
     if sha(where)!=checksum:raise ValueError('invalid source hash')
-origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/caa1594af334f13e4886feed22307bc40892b037/'
-inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"b2e0e87bf01262b7dfc3e9c0c90883aa48c18d7c5e7dca54dc2e2d497691899e","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","passive.json":"92d37c75bef1c33abe6835be303f170135dc5170f81c9ba56d244ecc4acd2a51","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"7561912db9b26937bd4378080678de285c7ce96528384267aaecb5916e2e5207","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"80c863ea45a587e4909672fda0d4f942b56b85fafb56da69334902f4528c9266","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"ac8531d540685f953f36e90b8e7f83e42c3416b7739de96c37c45376b7073630","tube-inspection.json":"6acd555f50428c911a6c9024bfbc777369fa00e8ea5aed833eae91e002ee5060","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
+origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/a616755711580e2e4ade0cb1a1c5a4adcf2ab605/'
+inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"1c04a9ccf91c09e93adfe17dd88072c8adac83e88f19dd8299be9951574ce307","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"ca2ce97511740733c472adb1269b276b0b13cdbac5fd67fbc7c09a4ad6f455bb","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"8fab2b152719682cb6a248473d5dc71a27f62353e623571c0034170fa462e9d1","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"924b522bd85b274b62ca50d8931d6ed7528819fe707313cfd043dea249223c6d","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
 sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','shapely==2.1.2'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
@@ -188,14 +188,43 @@ def spring_bank(cqparts,solve6,loads_data,kmatrix):
         dimensions.append(dict(position=float(pt[1]),angle=math.degrees(ang),radial_error=err,installed_length=installed,pad_diameter=pr*2))
         locations.append((float(pt[1]),ang))
     assert [round(y) for y,ang in locations]==[307,357,410,460]
+    # Recheck assembly at the exposed plunger end. Nominal pitches have
+    # no helical flanks, so withdrawal without the pin is a geometry check only.
+    pin_checks=[]
+    for j in range(1,5):
+        key=f'Tube_R{j}_'
+        pin=cqparts[key+'retainer'];nose=cqparts[key+'piston'];pad=cqparts[key+'pad']
+        _,line,_=axis(key+'pad')
+        step=np.array([0.,1.,0.])
+        def plane_coords(item):
+            return [float(np.dot(f.Center().toTuple(),line)) for f in item.Faces() if f.geomType()=='PLANE' and abs(np.dot(line,f.normalAt().toTuple()))>.999999]
+        edge=max(plane_coords(cqparts[key+'gland']))
+        shoulder=min(t for t in plane_coords(nose) if t>edge+.001)
+        assert abs(shoulder-edge-.8)<.0001
+        # Separate bench assembly check. No instruction to dismantle a loaded head.
+        pull=[]
+        for mm in (.1,.5,1.,2.):
+            pull.append([mm,abs(pad.translate(tuple(-line*mm)).intersect(pin).Volume()),abs(nose.translate(tuple(line*mm)).intersect(pin).Volume())])
+        transverse=[]
+        for h in (-13.,-9.,-6.,-3.,0.,3.,6.,9.,13.):
+            test=pin.translate(tuple(step*h))
+            transverse.append([h,abs(test.intersect(pad).Volume()),abs(test.intersect(nose).Volume())])
+        front=cqparts[key+'gland'];mmmax=0.
+        # Slide the gland from in front over the bare stem, pad not yet present.
+        for h in range(27):
+            mmmax=max(mmmax,abs(front.translate(tuple(-line*h)).intersect(nose).Volume()))
+        pin_checks.append(dict(label=key,axial_clearance=shoulder-edge,withdrawal=pull,insertion=transverse,gland_pass_volume=mmmax,
+            pass_geometry=bool(min(min(t[1:]) for t in pull)>.001 and max(max(t[1:]) for t in transverse)<.001 and mmmax<.001)))
+    (out/'pin-test.json').write_text(json.dumps(dict(release=False,parts=pin_checks,
+        scope='Ideal coincident bores only. A positive overlap in blocked separation is intended. Strength, transverse retention, mating fits, thread flank loads and backdrive require validation.'),indent=2))
     # Independent linear coil approximation, not a purchased part specification.
     G=78500.;wire=4.;D=18.;n=8;C=D/wire
     k=G*wire**4/(8*D**3*n)
     Kw=(4*C-1)/(4*C-4)+.615/C
-    fmid=k*6.4;flo=.80*k*(6.1-.25);fhi=1.20*k*6.7
+    fmid=k*6.4;flo=.80*k*(6.1-.35);fhi=1.20*k*6.7
     coil=dict(rate=k,low=flo,mid=fmid,high=fhi,shear_MPa_estimate=8*Kw*fhi*D/(math.pi*wire**3),
         closed_energy_J=.5*k*6.4**2/1000,open_energy_J=.5*k*5.6**2/1000,nominal_solid_length=40,
-        trial='G=78500 MPa, wire 4, mean D18, 8 active + 2 end turns. Rate factors 0.8 to 1.2 and assembled compression 6.1 to 6.7 plus a separate 0.25 mm reduction of the minimum working compression for tube bending. No spring data verified.')
+        trial='G=78500 MPa, wire 4, mean D18, 8 active + 2 end turns. Rate factors 0.8 to 1.2 and assembled compression 6.1 to 6.7 plus a separate 0.35 mm reduction of minimum working compression including initial gap, stand compliance and tube bending. No spring data verified.')
     def F(y,alpha):
         t=(y-Y[0])/span
         return np.array([math.cos(alpha),math.sin(alpha),math.cos(alpha)*t,math.sin(alpha)*t,0.,0.])
@@ -634,9 +663,42 @@ for file,header,records in [('mounting-review.csv',['工位','顺序','底板','
         w=csv.writer(f);w.writerow(header);w.writerows(records)
 (out/'reference.json').write_text(json.dumps(dict(source=origin,inputs=inputs,release=False,warning='Geometric proximity within 0.005 mm is not proof of fastening or load transfer. Categories require engineering review.'),indent=2))
 
+# Verify the corrected kinematic run on exactly the bound source hashes.
+motion=json.loads((tmp/'passive.json').read_text())
+checks=[]
+for q in motion['heads']:
+    key=q['prefix']
+    samples=q['states']
+    growth=max(abs(t[2]-49.6-t[1]) for t in samples)
+    max_gap=max(max(t[3:5]) for t in samples)
+    lip=max(abs(min(.1,.8-t[1])-t[5]) for t in samples)
+    issues=len(q['internal_hits'])+len(q['opened_intersections'])+len(q['motion_hits'])+sum(len(x) for x in q['lower_access'])+sum(len(t[1])+(t[2]<=0) for t in q['tools'])
+    bounds=q['contact_bounds_mm']
+    travel=q['contact_approach_mm']
+    blocked=min(min(t[1:]) for t in q['pin_block'])
+    freed=max(q['pad_without_pin'])
+    if not (0.<travel<=bounds[0]<=bounds[1]<.8 and bounds[1]-bounds[0]<.000002 and blocked>.001 and freed<.001):issues+=1
+    checks.append(dict(key=key,bracket=bounds,pin_min_block_mm3=blocked,pad_slide_without_pin_mm3=freed,samples=len(samples),issues=issues,internal=q['internal_checks'],external=q['pair_checks'],
+                       length_error=growth,max_spring_gap=max_gap,lip_error=lip))
+summary_motion=dict(steps=checks,release=False,kinematic_ok=all(r['samples']==38 and not r['issues'] and max(r['length_error'],r['max_spring_gap'],r['lip_error'])<.0001 for r in checks))
+with (out/'R20-states.csv').open() as f:
+    allm=list(csv.reader(f))[1:]
+assert len(allm)==256 and len(set((r[0],r[1]) for r in allm))==256
+aggregates=[]
+for n in range(5):
+    selected=[r for r in allm if r[1].count('1')==n]
+    aggregates.append(dict(passive_count=n,states=len(selected),nominal_risk_rows=sum(int(r[2]) for r in selected),rows=len(selected)*2304,
+        combinations_at_risk=sum(int(r[2])>0 for r in selected)))
+summary_motion.update(states=aggregates,readback_ok=all(not info['overlaps'] and not info['disconnected'] for info in summary.values()))
+(out/'kinematics.json').write_text(json.dumps(summary_motion,indent=2))
 sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)
 sp.run([sys.executable,'-m','pip','install','-q','gmsh==4.13.1','scikit-fem==11.0.0'],check=True)
 sp.run([sys.executable,str(__import__('pathlib').Path(__file__).with_name('beam.py')),tmp,out.resolve()],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
 
 fetch('https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/8cf8f48fb0d0c6512cff9bcf6cb7431ff235bcd5/section-inertia.csv',tmp/'section-inertia.csv','f06c6c954f67a8979bc9d92930cfd13d24afb87422efb445d97865f95dd584a7')
 sp.run([sys.executable,str(__import__('pathlib').Path(__file__).with_name('support.py')),tmp,out.resolve()],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
+
+flex=json.loads((out/'support-flex.json').read_text())
+bound=json.loads((out/'R20.json').read_text())['coil']
+assert min(v['min_force_N'] for v in flex['conditions'])>=bound['low']
+assert max(v['max_force_N'] for v in flex['conditions'])<=bound['high']
