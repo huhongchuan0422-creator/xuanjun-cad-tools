@@ -1,0 +1,167 @@
+{
+  "release": false,
+  "mesh": [
+    {
+      "h_mm": 5.0,
+      "elements": 9777,
+      "mm_per_kN": 0.17995848066598663,
+      "p95_MPa_per_kN": 32.30582815211561,
+      "max_MPa_per_kN": 192.94938353976252,
+      "force_error_N": 7.828711114546723e-09,
+      "moment_error_Nmm": 6.096740805989514e-07
+    },
+    {
+      "h_mm": 3.7,
+      "elements": 18066,
+      "mm_per_kN": 0.1949604846713133,
+      "p95_MPa_per_kN": 33.16280695205739,
+      "max_MPa_per_kN": 225.22732012323553,
+      "force_error_N": 1.0718812365381268e-08,
+      "moment_error_Nmm": 4.826965272863292e-07
+    },
+    {
+      "h_mm": 3.0,
+      "elements": 30505,
+      "mm_per_kN": 0.20582949700477252,
+      "p95_MPa_per_kN": 33.96744219797935,
+      "max_MPa_per_kN": 301.8295337589736,
+      "force_error_N": 1.422816217197118e-08,
+      "moment_error_Nmm": 1.2270631255091537e-06
+    },
+    {
+      "h_mm": 2.4,
+      "elements": 53595,
+      "mm_per_kN": 0.2127756207358292,
+      "p95_MPa_per_kN": 34.59468082049858,
+      "max_MPa_per_kN": 331.6620828699032,
+      "force_error_N": 7.3324131312575515e-09,
+      "moment_error_Nmm": 1.0117908018529086e-06
+    }
+  ],
+  "C_mm_per_N": [
+    [
+      0.0002895221482436196,
+      0.00010386180217979487,
+      9.266130495410167e-05,
+      5.594796135118471e-05
+    ],
+    [
+      0.00010386180217979485,
+      0.00037146848588916973,
+      0.0001505898707038953,
+      9.302884790755973e-05
+    ],
+    [
+      9.266130495410167e-05,
+      0.0001505898707038953,
+      0.00037334563381501184,
+      0.00010539813477567763
+    ],
+    [
+      5.594796135118471e-05,
+      9.302884790755973e-05,
+      0.00010539813477567763,
+      0.0002908358123958151
+    ]
+  ],
+  "conditions": [
+    {
+      "active": 1,
+      "rows": 1024,
+      "min_force_N": 257.93952353597064,
+      "max_force_N": 423.96532733659114,
+      "worst": {
+        "remaining": 1,
+        "mask": "0010",
+        "F": [
+          0.0,
+          0.0,
+          421.72398910165526,
+          0.0
+        ],
+        "force_min": 421.72398910165526,
+        "force_max": 421.72398910165526,
+        "to_lip_mm": 0.6273203408727537,
+        "beam_max_mm": 0.06951344608664649,
+        "tube_stress_MPa": 36.79234202261386,
+        "support_flex_mm": 0.08973258356029477
+      },
+      "max_sag_mm": 0.06951344608664649,
+      "stop_count": 0
+    },
+    {
+      "active": 2,
+      "rows": 1536,
+      "min_force_N": 255.262546954038,
+      "max_force_N": 423.0504241915741,
+      "worst": {
+        "remaining": 2,
+        "mask": "0110",
+        "F": [
+          0.0,
+          417.8045246811135,
+          417.7547177365645,
+          0.0
+        ],
+        "force_min": 417.7547177365645,
+        "force_max": 417.8045246811135,
+        "to_lip_mm": 0.565885121655106,
+        "beam_max_mm": 0.13654888514894054,
+        "tube_stress_MPa": 61.201706128884574,
+        "support_flex_mm": 0.08889861708526199
+      },
+      "max_sag_mm": 0.13654888514894054,
+      "stop_count": 0
+    },
+    {
+      "active": 3,
+      "rows": 1024,
+      "min_force_N": 253.40262855308987,
+      "max_force_N": 421.55507571262683,
+      "worst": {
+        "remaining": 3,
+        "mask": "0111",
+        "F": [
+          0.0,
+          415.37310944823906,
+          414.9937245631864,
+          418.70565100489705
+        ],
+        "force_min": 414.9937245631864,
+        "force_max": 418.70565100489705,
+        "to_lip_mm": 0.5231512782709737,
+        "beam_max_mm": 0.17935377620601095,
+        "tube_stress_MPa": 79.42181832295813,
+        "support_flex_mm": 0.08909035479816643
+      },
+      "max_sag_mm": 0.17935377620601095,
+      "stop_count": 0
+    },
+    {
+      "active": 4,
+      "rows": 256,
+      "min_force_N": 251.78350512676903,
+      "max_force_N": 419.89829248170315,
+      "worst": {
+        "remaining": 4,
+        "mask": "1111",
+        "F": [
+          417.3416938483057,
+          412.66956098628737,
+          412.58936660121066,
+          417.25691256552307
+        ],
+        "force_min": 412.58936660121066,
+        "force_max": 417.3416938483057,
+        "to_lip_mm": 0.48593733019708146,
+        "beam_max_mm": 0.22090661775862183,
+        "tube_stress_MPa": 92.46846605354169,
+        "support_flex_mm": 0.08880013796751564
+      },
+      "max_sag_mm": 0.22090661775862183,
+      "stop_count": 0
+    }
+  ],
+  "total": 3840,
+  "limits": "Incremental normal forces only on tube sections sampled from display mesh. Assumes common linear material E=200 GPa and rigid table underside. No thread compliance, bolt stretch, contact crushing, gravity, heat or base distortion. Rate and compression corners only. Stop engagement invalidates the free spring solution."
+}

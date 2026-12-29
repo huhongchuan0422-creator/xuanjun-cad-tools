@@ -1,0 +1,108 @@
+{
+  "steps": [
+    {
+      "key": "Tube_R1_",
+      "bracket": [
+        0.0152435302734375,
+        0.015244293212890624
+      ],
+      "pin_min_block_mm3": 1.0441146963657975,
+      "pad_slide_without_pin_mm3": 0.0,
+      "samples": 38,
+      "issues": 0,
+      "internal": 798,
+      "external": 234,
+      "length_error": 1.0946799022804043e-13,
+      "max_spring_gap": 1.1368683772161603e-13,
+      "lip_error": 2.0848600623679658e-13
+    },
+    {
+      "key": "Tube_R2_",
+      "bracket": [
+        0.015235137939453126,
+        0.01523590087890625
+      ],
+      "pin_min_block_mm3": 1.044114696365606,
+      "pad_slide_without_pin_mm3": 0.0,
+      "samples": 38,
+      "issues": 0,
+      "internal": 798,
+      "external": 234,
+      "length_error": 1.0946799022804043e-13,
+      "max_spring_gap": 1.1368683772161603e-13,
+      "lip_error": 1.9682866447823244e-13
+    },
+    {
+      "key": "Tube_R3_",
+      "bracket": [
+        0.01523284912109375,
+        0.015233612060546874
+      ],
+      "pin_min_block_mm3": 1.044114696365471,
+      "pad_slide_without_pin_mm3": 0.0,
+      "samples": 38,
+      "issues": 0,
+      "internal": 798,
+      "external": 234,
+      "length_error": 1.0946799022804043e-13,
+      "max_spring_gap": 1.1368683772161603e-13,
+      "lip_error": 2.56475396476219e-13
+    },
+    {
+      "key": "Tube_R4_",
+      "bracket": [
+        0.015242767333984376,
+        0.0152435302734375
+      ],
+      "pin_min_block_mm3": 1.0441146963655359,
+      "pad_slide_without_pin_mm3": 0.0,
+      "samples": 38,
+      "issues": 0,
+      "internal": 798,
+      "external": 234,
+      "length_error": 1.0946799022804043e-13,
+      "max_spring_gap": 1.1368683772161603e-13,
+      "lip_error": 2.0848600623679658e-13
+    }
+  ],
+  "release": false,
+  "kinematic_ok": true,
+  "states": [
+    {
+      "passive_count": 0,
+      "states": 16,
+      "nominal_risk_rows": 25448,
+      "rows": 36864,
+      "combinations_at_risk": 15
+    },
+    {
+      "passive_count": 1,
+      "states": 64,
+      "nominal_risk_rows": 24192,
+      "rows": 147456,
+      "combinations_at_risk": 36
+    },
+    {
+      "passive_count": 2,
+      "states": 96,
+      "nominal_risk_rows": 3072,
+      "rows": 221184,
+      "combinations_at_risk": 8
+    },
+    {
+      "passive_count": 3,
+      "states": 64,
+      "nominal_risk_rows": 0,
+      "rows": 147456,
+      "combinations_at_risk": 0
+    },
+    {
+      "passive_count": 4,
+      "states": 16,
+      "nominal_risk_rows": 0,
+      "rows": 36864,
+      "combinations_at_risk": 0
+    }
+  ],
+  "readback_ok": true
+}
