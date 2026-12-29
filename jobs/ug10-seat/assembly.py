@@ -70,6 +70,9 @@ for tag in ('part','seat','tube'):
             traceback.print_exc()
             diagnostics[tag]={'build_error':str(e)}
             continue
+    if fixtures:
+        whole=np.load(tmp/(tag+'-layout.npz'))
+        combined=obj(mesh(whole['xyz'][len(pv):],whole['tri'][len(pt):]-len(pv)))
     approach={}
     for zone in zones:
         pts=v[np.unique(tri[np.isin(owner,zone['pieces'])])]
@@ -98,17 +101,23 @@ for tag in ('part','seat','tube'):
             rotation=Rotation.from_rotvec(norm(np.cross(axis,target))*ang)
             tip=c+target*(max((pts-c)@target)+.3)
             label=str(side)+'_'+str(angle)+'_'+str(tilt)
-            if lower:approach[label]={'axis':arr(target),'clear':0,'best_hits':61}
+            if lower:approach[label]={'axis':arr(target),'clear':0,'best_hits':9999}
             for roll in [0]+[i for i in range(-165,181,15) if i]:
                 mat=(Rotation.from_rotvec(target*np.deg2rad(roll))*rotation).as_matrix()
                 hits=[];onparts=set()
-                for lift in range(61):
-                    probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+lift*target))
+                trace=(pts-c)@tangent
+                lo,hi=trace.min(),trace.max()
+                travel=np.linspace(lo,hi,int(np.ceil(hi-lo))+1)
+                shifts=[lift*target for lift in range(61)]
+                shifts.extend(v*tangent for v in travel)
+                shifts.extend(v*tangent+lift*target for v in (lo,hi) for lift in range(1,61))
+                for shift in shifts:
+                    probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))
                     h=int(fcl.collide(fixed,probe,fcl.CollisionRequest(),fcl.CollisionResult())>0)
-                    for key,ob in fixtures:
-                        if fcl.collide(ob,probe,fcl.CollisionRequest(),fcl.CollisionResult()):
-                            h|=2;onparts.add(key)
+                    if fixtures and fcl.collide(combined,probe,fcl.CollisionRequest(),fcl.CollisionResult()):h|=2
                     hits.append(h)
+                    if best and h and (bool(hits[0]),np.count_nonzero(hits))>best[0][:2]:break
+                if len(hits)!=len(shifts):continue
                 count=np.count_nonzero(hits)
                 if lower:
                     entry=approach[label]
@@ -119,8 +128,17 @@ for tag in ('part','seat','tube'):
                 if count==0:break
           if not lower and best[0][1]==0 and best[0][3]==0:break
         _,tip,target,mat,hits,roll,touched,angle,tilt=best
-        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),hits=hits,fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
+        touched=set()
+        shifts=[lift*target for lift in range(61)]+[v*tangent for v in travel]+[v*tangent+lift*target for v in (lo,hi) for lift in range(1,61)]
+        for shift,h in zip(shifts,hits):
+            if h&2:
+                probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))
+                for key,ob in fixtures:
+                    if fcl.collide(ob,probe,fcl.CollisionRequest(),fcl.CollisionResult()):touched.add(key)
+        touched=sorted(touched)
+        print('ZONE',zone['id'],len(hits),sum(h>0 for h in hits),touched,flush=True)
+        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
     (out/'evaluation.json').write_text(json.dumps(diagnostics))
 (out/'evaluation.json').write_text(json.dumps(diagnostics))
-assert not any('build_error' in v for v in diagnostics.values())
+assert len(diagnostics)==3 and all(v.get('fixture_solids',0)>0 for v in diagnostics.values()),'incomplete fixture set'

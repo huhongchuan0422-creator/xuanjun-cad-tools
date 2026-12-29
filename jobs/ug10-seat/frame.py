@@ -1,0 +1,140 @@
+"""Seat, closed position. Source JT world axes and millimetres throughout.
+
+Review geometry for a preassembled frame. Small clearances separate the
+nominal contact envelopes from the triangulated work. Threads, swing-drive
+internals, hoses, and interface details are not manufacturing definitions.
+"""
+import numpy as np
+
+
+def build(cq, points, add):
+    p = np.asarray(points, dtype=float)
+    if p.ndim != 2 or p.shape[1] != 3 or not np.isfinite(p).all():
+        raise ValueError("Seat product vertices required in world coordinates")
+
+    def box(x, y, low, high, sx, sy):
+        return cq.Solid.makeBox(sx, sy, high-low, (x-sx/2, y-sy/2, low))
+
+    def post(x, y, low, high, diameter):
+        return cq.Solid.makeCylinder(diameter/2, high-low, (x, y, low))
+
+    def cross(x, y, z, length, diameter, axis):
+        return cq.Solid.makeCylinder(diameter/2, length, (x, y, z), axis)
+
+    def store(name, item):
+        bodies = item.Solids()
+        if len(bodies) != 1:
+            raise ValueError("Disconnected seat item " + name)
+        add("SF_" + name, bodies[0])
+
+    def ring(name, x, y, low, high, od, bore):
+        store(name, post(x,y,low,high,od).cut(post(x,y,low-1,high+1,bore)))
+
+    # #27 is the long transverse tube. The skin of the faceted cylinder
+    # spans X1595.145..1632.592, Z150.221..187.668. Use the common centre
+    # for upper and lower contoured shoes, not a bounding-box corner.
+    tx, tz = 1613.868, 168.944
+    lx, ly = 1254.17, 473.5
+    # A front-facing limit against the #194 side pressing, between S23
+    # and S26. Choose the exposed front patch from actual product vertices.
+    band = p[(p[:,0] > 1468) & (p[:,0] < 1545) &
+             (p[:,1] < 181) & (p[:,2] > 150) & (p[:,2] < 208)]
+    if not len(band):
+        raise ValueError("Missing seat front rail in the original coordinate frame")
+    front = band[band[:,1] <= band[:,1].min()+0.4]
+    hit = front[np.argmin((front[:,0]-1506)**2 + (front[:,2]-180)**2)]
+    sx, sz = float(hit[0]), float(hit[2])
+    # Keep the shoulder clear of protrusions within the full contact width.
+    near = p[(np.abs(p[:,0]-sx)<14) & (np.abs(p[:,2]-sz)<14) & (p[:,1]<181)]
+    stop_y = float(near[:,1].min())-0.5
+
+    # A through-opening, open at the left edge, under the S13 approach.
+    # Nominal TCP near (1263.25,423.55,210). No crossbar below this point.
+    base = box(1440,380,-24,0,800,700)
+    opening = box(1248,372,-26,2,432,256)
+    base = base.cut(opening)
+    # Mounting holes around the perimeter, outside the open bay.
+    holes = [(x,y,20) for x in (1070,1360,1660,1810) for y in (60,700)]
+    holes += [(1810,262,20),(1810,498,20)]
+
+    def anchor(key,x,y):
+        shoe = box(x,y,0,14,62,58)
+        for i,(dx,dy) in enumerate(((-22,-20),(-22,20),(22,-20),(22,20)),1):
+            a,b=x+dx,y+dy
+            holes.append((a,b,9))
+            shoe=shoe.cut(post(a,b,-1,15,9))
+            k=key+"_B"+str(i)
+            store(k+"_PIN",post(a,b,-36,14,8))
+            store(k+"_CAP",post(a,b,14,22,13))
+            ring(k+"_WS",a,b,-25.6,-24,16,8.4)
+            ring(k+"_NUT",a,b,-32.4,-25.6,15.02,8)
+        store(key+"_FOOT",shoe)
+
+    def press(key, x, y, tip, pad_top):
+        # Lift clear before rotating. The two right drives open away
+        # from one another. The left drive opens toward decreasing Y.
+        store(key+"_FLANGE",post(x,y,102,110,54))
+        store(key+"_BARREL",post(x,y,110,216,44))
+        store(key+"_GLAND",post(x,y,216,230,34))
+        store(key+"_ROD",post(x,y,230,264,22))
+        arm=box((x+tip)/2,y,264,282,abs(x-tip)+28,24)
+        arm=arm.cut(post(x,y,263,283,18)).cut(post(tip,y,263,283,11))
+        store(key+"_ARM",arm)
+        store(key+"_AXLE",post(x,y,264,282,17.8))
+        store(key+"_RETAINER",post(x,y,282,290,23))
+        store(key+"_ADJUSTER",post(tip,y,pad_top,293,10))
+        ring(key+"_JAM",tip,y,256,264,18.5,10)
+        ring(key+"_LOCK",tip,y,282,290,18.5,10)
+
+    # Two cradles on #27. The first section is between the end bracket
+    # (Y <= 230) and the ancillary rod (#140 starts at Y=262.916).
+    # The second avoids the opposite end fitting starting at Y=530.3.
+    for index,y in enumerate((246.,470.),1):
+        a="A"+str(index)
+        anchor(a,tx,y)
+        store(a+"_COLUMN",post(tx,y,14,118,36))
+        store(a+"_TOP",box(tx,y,118,130,58,24))
+        cutter=cross(tx,y-18,tz,36,38.3,(0,1,0))
+        seat=box(tx,y,130,154.5,58,22).cut(cutter)
+        store(a+"_CRADLE",seat)
+        # #140 projects to X>=1608.22. Put the upper shoe on the
+        # inboard arc only, below the swing arm, clear of that bracket.
+        tip=1601.5
+        jaw=box(tip,y,173,205,10,16).cut(cutter)
+        store(a+"_JAW",jaw)
+        pivot=tx+100
+        anchor(a+"P",pivot,y)
+        store(a+"P_RISER",post(pivot,y,14,102,42))
+        press(a+"P",pivot,y,tip,205)
+        # Inboard radial stops, ground independently of the two cradles.
+        b="B"+str(index)
+        px=tx-73
+        anchor(b,px,y)
+        store(b+"_COLUMN",box(px,y,14,154,28,24))
+        store(b+"_HEAD",box(px,y,154,184,28,24))
+        store(b+"_STEM",cross(px+14,y,tz,30,14,(1,0,0)))
+        store(b+"_BUTTON",cross(px+44,y,tz,9.85,12,(1,0,0)))
+
+    # The left transverse member #158 is exposed between Y=426.55 and
+    # 497.5. Offset both feet behind the opening so no pedestal stands
+    # below S13. The arm can rise above all product vertices.
+    for key,x,width in (("A3",lx,36),("A3P",lx-112,56)):
+        anchor(key,x,548.)
+        store(key+"_TOWER",box(x,548,14,80,32,32))
+        low=ly-(16 if key=="A3" else 28)
+        store(key+"_BRIDGE",box(x,(low+566)/2,80,102,width,566-low))
+    store("A3_COLUMN",post(lx,ly,102,181,26))
+    store("A3_STEM",post(lx,ly,181,194,16))
+    store("A3_PAD",box(lx,ly,194,203.0,26,15))
+    store("A3_JAW",box(lx,ly,231.55,242,26,15))
+    press("A3P",lx-112,ly,lx,242)
+
+    # One longitudinal limit. No reliance on weld models for locating.
+    anchor("C1",sx,85)
+    store("C1_COLUMN",box(sx,85,14,sz-15,30,28))
+    store("C1_HEAD",box(sx,85,sz-15,sz+15,30,28))
+    store("C1_PLUNGER",cross(sx,99,sz,stop_y-107,14,(0,1,0)))
+    store("C1_STOP",cross(sx,stop_y-8,sz,8,12,(0,1,0)))
+
+    bores=[post(x,y,-25,1,d) for x,y,d in holes]
+    store("TABLE",base.cut(*bores))
