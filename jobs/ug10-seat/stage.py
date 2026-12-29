@@ -75,19 +75,35 @@ for tag in ('seat',):
         product['pieceIndex']=pack([subs.get(int(i),255) for i in ids],'u1')
     import importlib, cadquery as cq,traceback
     from checks import make_fixture
-    name={'part':'part','seat':'frame','tube':'tube'}[tag]
+    name={'part':'part','seat':'preop','tube':'tube'}[tag]
     fixtures=[]
     if name=='part' and not Path(__file__).with_name(name+'.py').exists():name='trial_part'
     if Path(__file__).with_name(name+'.py').is_file():
         try:
-            fixtures=make_fixture(importlib.import_module(name),'staged',ap,at,out,mesh)
+            fixtures=make_fixture(importlib.import_module(name),'staged',pv,pt,out,mesh)
         except Exception as e:
             traceback.print_exc()
             diagnostics[tag]={'build_error':str(e)}
             continue
     if fixtures:
         whole=np.load(tmp/('staged-layout.npz'))
-        combined=obj(mesh(whole['xyz'][len(ap):],whole['tri'][len(at):]-len(ap)))
+        combined=obj(mesh(whole['xyz'][len(pv):],whole['tri'][len(pt):]-len(pv)))
+    # With the rail released from its first station, test closing the two ends along Y. Keep the entire subassembly and omit only final-operation weld beads from the insertion probe.
+    insertion={}
+    earlier={i['seat'] for i in r['links']['part']}
+    for side,direction,extra in [('low',-1,[124,194,6,142]),('high',1,[41,37,13,66,180])]:
+        comps=set(extra)|{i for i in earlier if (v[tri[owner==i].ravel(),1].mean()-380)*direction>0}
+        result=[]
+        for i in sorted(comps-retained):
+            xyz,tt=subset(owner==i)
+            carrier=mesh(xyz,tt)
+            blocked=[]
+            for travel_y in [100,60,40,30,20,15,12,10,8,6,4,3,2,1,.5,.1,0]:
+                part=fcl.CollisionObject(carrier,fcl.Transform(np.eye(3),np.array([0.,direction*travel_y,0.])))
+                if fcl.collide(fixed,part,fcl.CollisionRequest(),fcl.CollisionResult()):blocked.append(travel_y)
+            if blocked:result.append([i,blocked])
+        insertion[side]=dict(count=len(comps-retained),blocked=result)
+    (out/'insertion.json').write_text(json.dumps(insertion))
     approach={}
     for zone in zones:
         pts=v[np.unique(tri[np.isin(owner,zone['pieces'])])]
