@@ -14,7 +14,7 @@ PIVOT = (1163.0, FLOAT_Y, 151.0)
 OPEN_DEG = 90.0
 RETRACT = 16.0
 SETTING = (-1.0, 1.0)  # free adjustment, not guaranteed part correction
-MOUNTS = [(x, FLOAT_Y+d) for x in (1478.,1508.) for d in (-24.,24.)]
+MOUNTS = [(x, FLOAT_Y+d) for x in (1478.,1508.) for d in (-19.,19.)]
 LOCATORS = [(1478.,FLOAT_Y),(1508.,FLOAT_Y)]
 
 
@@ -51,7 +51,8 @@ def build(cq, points, add):
                 .translate((cx,0,cz)))
 
     # Continuous fixed bracket, through-fastened to the fixture only.
-    saddle=block(1430,1522,0,18,76)
+    # At the B1 side Y=275 is occupied by the support foot.
+    saddle=block(1430,1522,0,18,64)
     for i,(x,yy) in enumerate(MOUNTS,1):
         saddle=saddle.cut(pin(x,yy,-1,19,9))
         body=pin(x,yy,-37,18,8).fuse(pin(x,yy,18,26,13))
@@ -90,13 +91,17 @@ def build(cq, points, add):
             ("U",px,uz,y-16,y-4.06,4.),
             ("W",wx,262.,y-12,y-4.06,5.)):
         pitch_d={6.:5.350,4.:3.545,5.:4.480}[diam]
-        hole = bolt(xx,zz,front-1,back+.1,pitch_d)
+        # Clear the curved pivot socket to its centreline. On a tangent
+        # cut the edges of the shank would still foul the socket wall.
+        hole = bolt(xx,zz,front-1,y,pitch_d)
         if axis == "W":
             beam = beam.cut(hole)
         else:
             tower = tower.cut(hole)
-        screw=bolt(xx,zz,front,back,pitch_d).fuse(bolt(xx,zz,front-5,front,diam+4))
-        recess=cq.Workplane("XZ",origin=(xx,front-2,zz)).polygon(6,.866*diam).extrude(4).val()
+        # Hold the head off the carrier even after taking up the radial gap.
+        face=back-(14. if axis=="U" else 10.)
+        screw=bolt(xx,zz,face,back,pitch_d).fuse(bolt(xx,zz,face-5,face,diam+4))
+        recess=cq.Workplane("XZ",origin=(xx,face-2,zz)).polygon(6,.866*diam).extrude(4).val()
         save("G2_"+axis+"_LOCK",screw.cut(recess).clean())
     save("G2_CARRIER",tower.fuse(beam).clean())
 

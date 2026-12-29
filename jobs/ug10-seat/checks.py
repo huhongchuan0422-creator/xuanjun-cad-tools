@@ -38,6 +38,21 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     if tag=='seat':
         import guide
         guide.build(cq,pv,add)
+        locks={}
+        for axis,target in [('P','SF_GB_SHOULDER'),('U','SF_G2_U_SLIDE'),('W','SF_G2_W_SLIDE')]:
+            key='SF_G2_'+axis+'_LOCK'
+            screw=solids[key];carrier=solids['SF_G2_CARRIER'];mate=solids[target]
+            gap=screw.distance(mate)
+            b=screw.BoundingBox()
+            driver=cq.Solid.makeCylinder(3.,70,((b.xmin+b.xmax)/2,b.ymin-70,(b.zmin+b.zmax)/2),(0,1,0))
+            hits=[k for k,v in solids.items() if k!=key and v.intersect(driver).Volume()>.001]
+            if surface_gap(driver)<.001:hits.append('product')
+            trial=[]
+            for j in range(5):
+                moved=screw.translate((0,gap*j/4,0))
+                trial.append([gap*j/4,moved.distance(mate),abs(moved.intersect(carrier).Volume()),abs(moved.intersect(mate).Volume())])
+            locks[axis]=dict(travel_mm=gap,driver_hits=hits,step_gap_carrierVol_mateVol=trial)
+        (out/'locks18.json').write_text(json.dumps(locks))
         access=[]
         for x,y in guide.MOUNTS:
             for side,tool in [('top',cq.Solid.makeCylinder(5.,310,(x,y,26.01))),
