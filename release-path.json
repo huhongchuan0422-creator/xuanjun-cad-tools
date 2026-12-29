@@ -1,0 +1,350 @@
+{
+  "poses": [
+    {
+      "state": "edge_contact",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_released",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_1",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_2",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_3",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_4",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_5",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_6",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_7",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_8",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_9",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_10",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_11",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_12",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_13",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_14",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_15",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_withdraw_16",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.060000000000002274,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "U_held_back",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "W_released",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_1",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_2",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_3",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_4",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_5",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_6",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_7",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_8",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_9",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_10",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_11",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_12",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_13",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_14",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_15",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_withdraw_16",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.060000000000002274
+      }
+    },
+    {
+      "state": "W_held_back",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.0,
+        "U": 0.0,
+        "W": 0.0
+      }
+    },
+    {
+      "state": "pivot_centered",
+      "conflicts": [],
+      "tip_clearance": {
+        "P": 0.10000000000002274,
+        "U": 0.0,
+        "W": 0.0
+      }
+    }
+  ],
+  "peak_lift_mm3": 0.0,
+  "lift_to_fixed_mm": 177.99999990000003,
+  "release": false,
+  "limits": "Fixture only. Discrete sliding states with manual support and deliberate re-centering before turn. Post-lift parking, gravity, tip force, thread engagement, angular registration, product and robot are not proven."
+}
