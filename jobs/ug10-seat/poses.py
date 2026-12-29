@@ -29,22 +29,17 @@ for tag in ('part','seat','tube'):
     raw=cKDTree(pv)
     nearest=raw.query(gv)[0]
     start=gv[nearest.argmin()]
-    def axisc(p):
-        d=np.linalg.norm(gv-p,axis=1)
-        short=gv[d<=12]
-        if len(short)<5:short=gv[np.argsort(d)[:10]]
-        n=norm(short.mean(axis=0)-p)
-        if (gv.mean(axis=0)-p)@n<0:n=-n
-        return n
-    axis=axisc(start)
-    # Refine the local tip axis using the narrow end of the wire.
-    local=gv[np.linalg.norm(gv-start,axis=1)<16]
-    if len(local)>5:
-        principal=np.linalg.svd(local-local.mean(axis=0),full_matrices=False)[2][0]
-        if principal@axis<0:principal=-principal
-        if principal@axis>.75:axis=principal
-    end=local[(local-start)@axis<.4]
-    if len(end):start=end.mean(axis=0)
+    local=gv[np.linalg.norm(gv-start,axis=1)<2]
+    assert len(local)==17
+    start=local.mean(axis=0)
+    basis=np.linalg.svd(local-start,full_matrices=False)[2]
+    axis=basis[-1]
+    if axis@(gv.mean(axis=0)-start)<0:axis=-axis
+    radii=np.linalg.norm(local-start,axis=1)
+    plane=float(np.abs((local-start)@axis).max())
+    print('END',tag,plane,radii.min(),radii.max(),np.degrees(np.arccos(abs(axis))),flush=True)
+    assert plane<.01 and .7<radii.max()<.8
+    source_angles=np.degrees(np.arccos(np.abs(axis)))
     fixed=obj(mesh(pv,pt))
     tool=mesh(gv-start,gt)
     world=anchor
@@ -59,6 +54,11 @@ for tag in ('part','seat','tube'):
       'groups':pack([keys.get(int(i),251 if i in q['circular_candidates_pending'] else 252 if i in prior else 0) for i in ids],'u1'),
       'gun':pack(gv-start,'<f4'),'gunIndex':pack(gt,'<u4'),'orig':arr(start-anchor),'axis':arr(axis),'radius':float(radius),'zones':[],
       'rings':[arr(np.array(p)-anchor) for p in q['candidate_ring_centers']]}
+    product['angles']=arr(source_angles)
+    if tag=='part':
+        product['details']=json.loads((out/'detail.json').read_text())[tag]['items']
+        subs={i:j for z in zones for j,i in enumerate(z['pieces'])}
+        product['pieceIndex']=pack([subs.get(int(i),255) for i in ids],'u1')
     for zone in zones:
         pts=v[np.unique(tri[np.isin(owner,zone['pieces'])])]
         c=np.array(zone['center'])
@@ -91,7 +91,7 @@ for tag in ('part','seat','tube'):
         _,tip,target,mat,hits,roll=best
         product['zones'].append({'id':zone['id'],'center':arr(c-anchor),'tip':arr(tip-anchor),'axis':arr(target),'matrix':arr(mat),'hits':hits,'roll':roll,'face':int(ids[pick]),'fit':round(float(rr[pick]),3)})
         rows.append([tag,zone['id'],*arr(c),*arr(tip),*arr(target),roll,*hits,'NOT_VERIFIED'])
-    diagnostics[tag]={'screened':len(zones),'possible_hits':[e['id'] for e in product['zones'] if any(e['hits'])],'rings':len(product['rings']),'origin':arr(anchor),'source_tip_estimate':arr(start),'source_axis_estimate':arr(axis),'tip_vertices':len(local),'source_angular_approval':False}
+    diagnostics[tag]={'screened':len(zones),'possible_hits':[e['id'] for e in product['zones'] if any(e['hits'])],'rings':len(product['rings']),'origin':arr(anchor),'source_tip_estimate':arr(start),'source_axis_estimate':arr(axis),'tip_vertices':len(local),'angle_to_global_axes':arr(source_angles),'plane_residual':plane,'source_angular_approval':False}
     result[tag]=product
 (out/'pose-screen.json').write_text(json.dumps(diagnostics,indent=2))
 with (out/'poses.csv').open('w',encoding='utf-8-sig',newline='') as f:

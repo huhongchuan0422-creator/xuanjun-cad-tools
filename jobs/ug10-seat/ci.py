@@ -134,6 +134,13 @@ with sync_playwright() as pw:
         assert p.locator('#grid button').count()==n
         p.wait_for_function('document.querySelector("#reference").naturalWidth>100')
         p.evaluate('''()=>{for(let btn of document.querySelectorAll('#grid button')){btn.click();if(!document.getElementById('caption').textContent.includes(btn.textContent))throw Error('selection')}}''')
+        if k=='part':
+            p.evaluate("""()=>{for(let btn of document.querySelectorAll('#grid button')){btn.click();for(let j=1;j<=3;j++){document.querySelectorAll('#pieces button')[j].click();if(!document.querySelector('#pieceinfo').textContent.includes('mm'))throw Error('missing piece')}}}""")
+            p.click('#grid button:nth-child(5)')
+            p.click('.pose[data-pos="-1"]')
+            p.click('#focus')
+            p.screenshot(type='jpeg',path=out/'proof-tip.jpg',quality=88)
+            p.click('#iso')
         for i in [-1,5,10,15,20,25,60,0]:p.click('.pose[data-pos="'+str(i)+'"]')
         p.screenshot(type='jpeg',path=out/('proof-'+k+'.jpg'),quality=82)
     p.set_viewport_size({'width':390,'height':844})
