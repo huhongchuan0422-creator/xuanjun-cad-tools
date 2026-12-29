@@ -59,7 +59,7 @@ def build(cq, points, add):
     def drill(body, cutters):
         return body.cut(*cutters).clean() if cutters else body
 
-    def foot(name, x, y, dx, dy):
+    def foot(name, x, y, dx, dy,stop=None,ears=False):
         # M6x1, 20 under the head: 8 plain through the foot, 12 engaged
         # in the table. The screw does not bottom in the blind tap.
         top = z0 + 15
@@ -74,7 +74,14 @@ def build(cq, points, add):
             hexkey = (cq.Workplane("XY", origin=(u,v,top-4))
                       .polygon(6, 5.774).extrude(4).val())
             add(name + "_M6_" + str(i), stud.cut(hexkey).clean())
-        add(name + "_foot", drill(box(x,y,z0,dx,dy,15),holes))
+        casting=box(x,y,z0,dx,dy,15)
+        if stop is not None:
+            casting=casting.fuse(rod(x,y,top,8,stop-top))
+        if ears:
+            casting=casting.fuse(box(1484.5,y,top,11,28,33),
+                                 box(1547.5,y,top,11,28,33))
+            holes.append(rod(1477,y,57,8,78,X))
+        add(name + "_foot", drill(casting,holes))
         return top
 
     def socket(name, x, y, z, rad, h, bore):
@@ -201,6 +208,7 @@ def build(cq, points, add):
     # Two distinct side plates are not assumed to have the same outline.
     # The first is the clocking master; the second rest follows the far arm.
     # No positioning pin is inferred from the unresolved rings 18 and 22.
+    heads=[]
     for name,ylo,yhi in (("master",180.,230.5), ("follow",529.5,580.)):
         edge = p[(p[:,1]>=ylo)&(p[:,1]<=yhi)&(p[:,0]<1575)]
         if len(edge)<3:
@@ -216,13 +224,10 @@ def build(cq, points, add):
         u,v,_ = map(float,land(2,zmin))
         _,w,z = map(float,land(0,xmin))
         a = "Tube_" + name + "_rest"
-        h = foot(a,u,v,40,40)
-        add(a+"_barrel",rod(u,v,h,13,zmin-19-h))
-        add(a+"_lock",rod(u,v,zmin-19,12,6))
-        add(a+"_jack",rod(u,v,zmin-13,6,9))
+        foot(a,u,v,40,40,stop=43-(.8 if name=='master' else .64))
         # Keep this pad fully behind the X-facing pressure shoe.
         pad_r = max(3.,min(8.,u-xmin-1.))
-        add(a+"_button",rod(u,v,zmin-4,pad_r,4-gap))
+        heads.append((a,u,v,zmin,pad_r))
         a = "Tube_" + name + "_clock_clamp"
         x = xmin - 54
         h = foot(a,x,w,42,42)
@@ -235,6 +240,9 @@ def build(cq, points, add):
         nut = rod(x-19,w,z,9,8,X).cut(rod(x-20,w,z,5,10,X))
         add(a+"_lock",nut.clean())
         print("Clock rest and side shoe",name,(u,v,zmin),(xmin,w,z))
+
+    import equalizer
+    equalizer.build(cq,add,heads,box,rod,foot,gap)
 
     # R12. One independent screw-backed, cross-pinned lock at each V.
     # s increases from the tube centre towards the rear of the actuator.

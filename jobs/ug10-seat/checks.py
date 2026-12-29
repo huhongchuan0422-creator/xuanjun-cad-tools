@@ -61,6 +61,8 @@ def make_fixture(module,tag,pv,pt,out,mesh):
                 access.append([x,y,side,hits])
         (out/'bracket-fit.json').write_text(json.dumps(dict(mounts=guide.MOUNTS,pins=guide.LOCATORS,access=access,nominal_base_clearance_mm=11,approval=False)))
     if tag=='tube':
+        import equalizer
+        equalizer.assess(cq,add,solids,out)
         from landcheck import verify
         access=[]
         for name,bolt in solids.items():
