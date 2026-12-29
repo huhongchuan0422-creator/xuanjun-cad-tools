@@ -172,7 +172,7 @@ def labelbox(e):
 def mk_linear(p,q,axis,base):
     return M.add_linear_dim(base=base,p1=p,p2=q,angle=axis*90,dimstyle='SC-1$0',override=dict(ov),dxfattribs={'layer':DLY})
 def mk_diam(c,r,base,count):
-    return M.add_diameter_dim(center=c,radius=r,location=base,text=('%dx<>'%count if count>1 else '<>'),dimstyle='SC-1',override={**ov,'dimtoh':1,'dimtad':0},dxfattribs={'layer':DLY})
+    return M.add_diameter_dim(center=c,radius=r,location=base,text=('%dx<>'%count if count>1 else '<>'),dimstyle='SC-1',override={**ov,'dimtoh':1,'dimtad':0,'dimtmove':1,'dimtofl':0,'dimcen':0.0},dxfattribs={'layer':DLY})
 def dimparts(o):
     o.render()
     d=o.dimension
@@ -388,7 +388,13 @@ def backcheck():
             a=e.dxf;t=e.dxftype()
             if a.layer==DLY:continue
             detail=()
-            if t=='INSERT':detail=(pt(a.insert),a.name)
+            if t=='INSERT':detail=(pt(a.insert),a.name,round(a.rotation,5),round(a.xscale,5),round(a.yscale,5),round(a.zscale,5))
+            elif t=='SPLINE':detail=(a.degree,tuple(pt(p) for p in e.control_points),tuple(pt(p) for p in e.fit_points),tuple(round(v,5) for v in e.knots),tuple(round(v,5) for v in e.weights))
+            elif t=='ELLIPSE':detail=(pt(a.center),pt(a.major_axis),round(a.ratio,6),round(a.start_param,6),round(a.end_param,6))
+            elif t=='LWPOLYLINE':detail=tuple(tuple(round(w,5) for w in p) for p in e.get_points('xyseb'))
+            elif t=='POLYLINE':detail=tuple(pt(v.dxf.location) for v in e.vertices)
+            elif t=='LEADER':detail=tuple(pt(p) for p in e.vertices)
+            elif t=='POINT':detail=pt(a.location)
             elif t=='LINE':detail=(pt(a.start),pt(a.end))
             elif t in ('TEXT','MTEXT'):detail=(pt(a.insert),e.plain_text().strip())
             elif t=='CIRCLE':detail=(pt(a.center),round(a.radius,5))
@@ -407,7 +413,9 @@ def backcheck():
             assert k==3
             p,q=Vec2(a.defpoint),Vec2(a.defpoint4)
             p=p.lerp(q);q=p;axis=2
-        return axis,*(tuple(sorted((pt(p),pt(q)))))
+        g=e.get_geometry_block()
+        label=''.join(m.plain_text() for m in g.query('TEXT MTEXT')).replace('%%c','Ø').replace('%%C','Ø').replace(' ','').replace(',','.')
+        return axis,tuple(sorted((pt(p),pt(q)))),a.dimstyle,round(e.get_measurement(),5),round(a.angle%180,6) if k==0 else 0,label
     a=Counter(signature(e) for e in M if e.dxf.layer==DLY)
     b=Counter(signature(e) for e in newd)
     bad=Counter()
@@ -419,6 +427,10 @@ def backcheck():
         t=ts[0].plain_text().replace('%%c','').replace('%%C','')
         nums=re.findall(r'\d+(?:[.,]\d+)?',t)
         measure=e.get_measurement()
+        if (e.dxf.dimtype&15)==3:
+            if not any(s in ts[0].plain_text() for s in ('%%c','%%C','Ø','⌀')):bad['diameter sign']+=1
+            if len(g.query('LINE'))<2:bad['leader']+=1
+        elif abs((e.dxf.angle+45)%90-45)>.0001:bad['angle']+=1
         if not nums or abs(float(nums[-1].replace(',','.'))-measure)>.0006:bad['display']+=1
         if abs(e.override().get('dimlfac',1.)-1.)>1e-7:bad['scale']+=1
         if e.dxf.dimstyle not in ('SC-1','SC-1$0'):bad['style']+=1
@@ -465,7 +477,7 @@ def render_detail(key):
     plt.close(fig)
 for sample in ('01-01','01-03','03-09','07-03','02-12','09-01'):
     try:render_detail(sample)
-    except Exception as e: print('Rendering error',str(e)[:160]);break
+    except Exception as e: print('Rendering error',str(e)[:160]);raise
 
 # Publish the single exchange file after the geometry and text checks.
 assert qa['existing']==419 and qa['original']==104546
