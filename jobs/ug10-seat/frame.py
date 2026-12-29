@@ -88,16 +88,24 @@ def build(cq, points, add):
         store(key+"_ROD",post(x,y,230,264,22))
         arm=box((x+tip)/2,y,264,282,abs(x-tip)+28,36 if key=='A3P' else 32)
         # The shoulder and D spigot are manufactured as part of the rod.
-        # Extra axial retention is provided by the removable flange screw.
+        # D profile for assembly; matched cross-taper for angular registration.
         bore=post(x,y,263,283,18).cut(box(x,y+12.6,262,284,24,10))
         arm=arm.cut(bore).cut(post(tip,y,263,283,11))
-        store(key+"_ARM",arm)
+        half=18. if key=='A3P' else 16.
+        # 1:50 diameter taper, threaded tail outside both bearing lands.
+        taper=cq.Solid.makeCone(3.4,3.4-.02*half,2*half,(x,y-half,273),(0,1,0))
+        thread=cross(x,y+half,273,9.,4.48,(0,1,0))
+        store(key+"_INDEX",taper.fuse(thread).clean())
+        nut=cq.Workplane('XZ',origin=(x,y+half+6,273)).polygon(6,9.2376).extrude(5).val()
+        store(key+"_INDEX_NUT",nut.cut(thread).clean())
+        washer=cross(x,y+half,273,1.,10,(0,1,0)).cut(cross(x,y+half-.1,273,1.2,5.4,(0,1,0)))
+        store(key+"_INDEX_WASHER",washer.clean())
+        store(key+"_ARM",arm.cut(taper).clean())
         axle=post(x,y,264,282,17.8).cut(box(x,y+12.5,263,283,24,10))
-        axle=axle.cut(post(x,y,270,283,7.188),post(x,y,268,271,6.8))
+        axle=axle.cut(taper).fuse(post(x,y,282,294,11.026))
         store(key+"_AXLE",axle.clean())
-        cap=post(x,y,282,290,23).fuse(post(x,y,272,282,7.188))
-        socket=cq.Workplane('XY',origin=(x,y,285)).polygon(6,6.928203).extrude(6).val()
-        store(key+"_RETAINER",cap.cut(socket).clean())
+        cap=cq.Workplane('XY',origin=(x,y,282)).polygon(6,20.78461).extrude(10).val()
+        store(key+"_RETAINER",cap.cut(post(x,y,281,293,11.026)).clean())
         shaft=post(tip,y,pad_top,293,10)
         tool=cq.Workplane('XY',origin=(tip,y,288)).polygon(6,5.7735).extrude(6).val()
         store(key+"_ADJUSTER",shaft.cut(tool).clean())

@@ -64,7 +64,7 @@ def run(solids,pv,pt,out,mesh,axes):
         return dict(lift=lift,checked=len(distances),min_sample=min(distances),bound=min(distances)-2*radius*np.sin(np.deg2rad(.25)))
     for n,x,y,angle,lift in [(1,1713.868,246,90,78),(2,1713.868,470,-90,78),(3,1094.17,487,90,32)]:
         prefix='SF_A'+str(n)+'P_'
-        group=[prefix+s for s in ['ARM','AXLE','RETAINER','ADJUSTER','JAM','LOCK']]+['SF_A'+str(n)+'_JAW']
+        group=[prefix+s for s in ['ARM','AXLE','RETAINER','ADJUSTER','JAM','LOCK','INDEX','INDEX_NUT','INDEX_WASHER']]+['SF_A'+str(n)+'_JAW']
         trials=[]
         for h in ([16,24,32,40,48,56,64,72,78] if n<3 else [8,12,16,20,24,28,32]):
             trials.append(spin_clearance(group,np.array([x,y,0.]),angle,h))

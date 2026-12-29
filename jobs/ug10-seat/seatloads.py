@@ -94,6 +94,12 @@ def run(solids, tag):
         else:
             radius=bore/2
             expected+=h*(radius**2*math.acos(7.6/radius)-7.6*math.sqrt(radius**2-7.6**2))
+            import cadquery as cq
+            oldhole=cq.Solid.makeCylinder(9.,20.,(x,y,263)).cut(cq.Solid.makeBox(24.,10.,22.,(x-12.,y+7.6,262.)))
+            ref=cq.Solid.makeBox(length,w,h,(min(x,tx)-14.,y-w/2,264.)).cut(oldhole)
+            removed=ref.intersect(solids[prefix+'P_INDEX']).Volume()
+            assert removed>100.
+            expected-=removed
         if abs(expected-solids[a].Volume())>.1 or min(w-bore,w-tip)<=0:
             raise ValueError("New arm profile needs separate analysis " + a)
         gross = w*h**3/12.
@@ -108,6 +114,8 @@ def run(solids, tag):
             pos = (i+.5)*ds
             remain = w-chord(bore,pos)-chord(tip,L-pos)
             if staged:remain-=chord(8.2,pos-18.)
+            # Bound the material removed by a transverse bore centred at mid-depth.
+            if not staged and pos<3.4:remain*=1.-(6.8/h)**3
             bend += F*(L-pos)**2*ds/(E*remain*h**3/12.)
         ax,ay = dims(tower)[:2]
         sx,sy = dims(support)[:2]
