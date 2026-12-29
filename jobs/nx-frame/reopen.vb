@@ -10,15 +10,50 @@ Module CheckB561
   Private Function N(s As String) As Double
     Return Double.Parse(s,CultureInfo.InvariantCulture)
   End Function
+  Private Sub CheckHoles(uf As UFSession, b As Body, lines As System.Collections.Generic.List(Of String()))
+    For Each f As String() In lines
+      Dim origin(2), axis(2), mid(2) As Double
+      Dim along As Integer = -1
+      For i As Integer=0 To 2
+        origin(i)=N(f(2+i))
+        axis(i)=N(f(7+i))
+        mid(i)=origin(i)+axis(i)*N(f(6))/2.0
+        If Math.Abs(axis(i))>0.99 Then along=i
+      Next
+      If along<0 Then Throw New InvalidDataException("Unknown drilling axis.")
+      For Each dir As Integer In New Integer(){-1,1}
+        For which As Integer=0 To 2
+          If which=along Then Continue For
+          For Each delta As Double In New Double(){-0.04,0.04}
+            Dim probe() As Double = DirectCast(mid.Clone(),Double())
+            probe(which)+=CDbl(dir)*(N(f(5))*0.5+delta)
+            Dim containment As Integer=0
+            uf.Modl.AskPointContainment(probe,b.Tag,containment)
+            If containment<>If(delta<0.0,2,1) Then Throw New InvalidDataException("Bore wall: " & f(1))
+          Next
+        Next
+      Next
+      Dim state As Integer=0
+      uf.Modl.AskPointContainment(mid,b.Tag,state)
+      If state<>2 Then Throw New InvalidDataException("Blocked bore: " & f(1))
+    Next
+  End Sub
   Public Sub Main()
     Dim ses As Session = Session.GetSession()
     Dim uf As UFSession = UFSession.GetUFSession()
     Dim folder As String = Path.GetDirectoryName(ses.ExecutingJournal)
     Dim dst As String = Path.Combine(folder,"B561_FIX_R03_REVIEW.prt")
     Dim expected As New Dictionary(Of String,Double())(StringComparer.Ordinal)
+    Dim holes As New Dictionary(Of String,List(Of String()))(StringComparer.Ordinal)
+    Dim boreCount As Integer=0
     For Each line As String In File.ReadAllLines(Path.Combine(folder,"B561_R03.csv"))
       Dim f As String() = line.Split(","c)
-      If f(0)="H" Then Continue For
+      If f(0)="H" Then
+        holes(f(1)).Add(f)
+        boreCount+=1
+        Continue For
+      End If
+      holes.Add(f(1),New List(Of String())())
       Dim val(5) As Double
       For i As Integer = 0 To 2
         Dim a As Double = N(f(2+i))
@@ -35,6 +70,7 @@ Module CheckB561
       expected.Add(f(1),val)
     Next
     Dim total As Integer=expected.Count
+    If total<>411 OrElse boreCount<>306 Then Throw New InvalidDataException("R03 inventory mismatch.")
     Dim status As PartLoadStatus = Nothing
     Dim wp As Part
     Try
@@ -59,6 +95,7 @@ Module CheckB561
         Next
         If Math.Abs(lo-predicted(i))>0.01 OrElse Math.Abs(hi-predicted(3+i))>0.01 Then Throw New Exception("Bounds mismatch: " & b.Name)
       Next
+      CheckHoles(uf,b,holes(b.Name))
       expected.Remove(b.Name)
     Next
     If total=0 OrElse expected.Count<>0 Then Throw New Exception("Missing bodies.")

@@ -12,7 +12,7 @@ assert digest('inputs/layout.html')=='38542312dbaa985d0cd3981547fc4012b3a32632ab
 subprocess.run(['node',str(root/'stations.cjs')],check=True)
 for name in ('build.vb','reopen.vb','run-nx.ps1','NOTES.md'):
     shutil.copyfile(root/name,out/name)
-subprocess.run([sys.executable,'-m','pip','install','-q','--disable-pip-version-check','cadquery==2.6.1'],check=True)
+subprocess.run([sys.executable,'-m','pip','install','-q','--disable-pip-version-check','cadquery==2.6.1','shapely==2.1.2'],check=True)
 import cadquery as cq
 j=json.loads((out/'review.json').read_text())
 raw=cq.importers.importStep('inputs/frame.stp').solids().vals()
@@ -98,6 +98,22 @@ for p in j['closed']:
             if x>0.001:report['productOverlap'].append([p['name'],k,round(x,4)])
     built.append((p['name'],item,bb))
 report['parts']=len(built)
+# Exercise all 306 hole axis and radial probe locations on the actual cut bodies.
+drills=0
+for (name,part,_),p in zip(built,j['closed']):
+    assert p['name']==name
+    for mid,dia,h,axis in p['holes']:
+        drills+=1
+        assert not part.isInside(tuple(mid),.0001),name
+        for k in range(3):
+            if abs(axis[k])>.5:continue
+            for sign in [-1,1]:
+                for delta in (-.04,.04):
+                    pt=mid[:]
+                    pt[k]+=sign*(dia*.5+delta)
+                    assert part.isInside(tuple(pt),.0001)==(delta>0),name
+assert drills==306
+report['kernelBoresChecked']=drills
 record()
 # The vertex/face comparison is a nominal setup check, not a functional datum approval.
 for n in j['nodes']:
@@ -111,11 +127,36 @@ record()
 assert max(e[3] for k,s,e in src)<2597.492+61
 report['fullRotationMinimumVerticalMargin']=2597.492+61-max(e[3] for k,s,e in src)
 record()
+# Each moving upper assembly fits in a 110 x 26 rectangle including its bolts.
+# Between grid angles the displacement at the outermost point is bounded by
+# r*theta/2. Take no credit for synchronisation of different stations.
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+from math import sin,cos,pi,hypot
+moving={};samples=180
+for n in j['nodes']:
+    if not n['turn']:continue
+    du,dv=n['du'],n['dv']
+    x=n['u']+82*du;y=n['v']+82*dv
+    def polygon_at(alpha):
+        a=-du*cos(alpha)+dv*sin(alpha); b=-du*sin(alpha)-dv*cos(alpha)
+        return Polygon([(x+a*t-b*w,y+b*t+a*w) for t,w in ((-14,-13),(96,-13),(96,13),(-14,13))])
+    moving[n['id']]=unary_union([polygon_at(n['turn']*pi*i/(2*samples)) for i in range(samples+1)])
+error_bound=hypot(96,13)*pi/(4*samples)
+pairs=sorted((round(moving[left].distance(moving[right])-2*error_bound,4),left,right)
+        for left in moving for right in moving if left<right)
+assert len(moving)==7 and len(pairs)==21
+report['rotationPairsChecked']=len(pairs)
+report['closestProjectedArmGapsLowerBounds']=pairs[:5]
+report['angularStepDeg']=90/samples
+report['minimumFootSpacing']=min(round(a.distance(b),5) for i,(na,a,_) in enumerate(built)
+       if na.endswith('_FOOT') for nb,b,_ in built[:i] if nb.endswith('_FOOT'))
+record()
+assert pairs[0][0]>0 and report['minimumFootSpacing']>=6.99
 if report['fixtureOverlap'] or report['productOverlap'] or report['openRisks'] or any(x[-1]>.02 for x in report['closures']):
     raise RuntimeError('Candidate requires revision. See geometric findings.')
 # Independently reopen a neutral transfer candidate for an approved evaluation system.
 stage=out/'B561_R03_EVALUATION.stp'
-import os as _os
 fixture=cq.Compound.makeCompound([s for name,s,bb in built])
 fixture.exportStep(str(stage))
 again=cq.importers.importStep(str(stage)).solids().vals()
