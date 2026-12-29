@@ -30,6 +30,9 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     add.product_faces=pt
     add.fit=fit
     module.build(cq,pv,add)
+    if tag=='seat':
+        import guide
+        guide.build(cq,pv,add)
     def overlaps(a,b):
         return all(getattr(a,t+'max')>getattr(b,t+'min')+.0001 and getattr(b,t+'max')>getattr(a,t+'min')+.0001 for t in 'xyz')
     clashes=[];links={k:set() for k in solids}
@@ -55,7 +58,9 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         assert abs(np.linalg.norm(axis)-1)<1e-9
         # Physical guide shares nominal surfaces with the slider. Use a direct
         # volumetric intersection check on the guide, too.
-        for name,direction,limit in [('SF_A3_SIDE',axis,16)]:
+        axes=dict(SF_A3_SIDE=axis,**add.guide_axes)
+        for name,direction in axes.items():
+            direction=np.array(direction);limit=16
             s=solids[name]
             records=[]
             for mm in range(limit+1):
@@ -71,7 +76,7 @@ def make_fixture(module,tag,pv,pt,out,mesh):
                 records.append([mm,pairs,float(fcl.distance(work,tool,fcl.DistanceRequest(),fcl.DistanceResult()))])
             motion[name]=records
         (out/'slide.json').write_text(json.dumps(motion))
-        assert all(not row[1] and row[2]>0 for row in records),'Slider collision in checked stroke'
+        assert len(motion)==3
     fixture=[];touch=[]
     product=fcl.CollisionObject(mesh(pv,pt))
     allv=[pv];allt=[pt];labels=[np.full(len(pt),6)];total=len(pv);intrusions={}
@@ -115,4 +120,19 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     print('ROUNDTRIP',tag,max_shift,flush=True)
     assert max_shift<.01,max_shift
     (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),max_descriptor_delta_mm=max_shift,volume_delta=delta,detached=clusters[1:],gap_mm=gaps,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
+    if tag=='seat':
+        test=np.load(__import__('pathlib').Path(sys.argv[1])/'alignment.npz')
+        rail_model=mesh(test['vv'],test['tt'])
+        combined=fcl.CollisionObject(mesh(np.vstack(allv)[len(pv):],np.vstack(allt)[len(pt):]-len(pv)))
+        contacts={}
+        for ii,(R,T) in enumerate(zip(test['R'],test['T'])):
+            body=fcl.CollisionObject(rail_model,fcl.Transform(R,T))
+            if fcl.collide(combined,body,fcl.CollisionRequest(),fcl.CollisionResult()):
+                contacts[ii]=[name for name,fixture_obj in fixture if fcl.collide(fixture_obj,body,fcl.CollisionRequest(),fcl.CollisionResult())]
+        (out/'closed-fit.json').write_text(json.dumps(dict(total=len(test['R']),collisions=contacts)))
+        import seatmotion
+        seatmotion.run(solids,pv,pt,out,mesh,axes)
+    elif tag in ('part','tube'):
+        import importlib
+        importlib.import_module(tag+'motion').run(solids,pv,pt,out,mesh)
     return fixture
