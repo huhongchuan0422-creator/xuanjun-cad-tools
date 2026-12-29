@@ -25,13 +25,6 @@ def safe(s):
     return s.replace('\x00','')[:600]
 frame=P('inputs/seat.prt').resolve()
 if frame.is_file():assert sha(frame)==P('inputs/seat.sha256').read_text().strip()
-tool=tmp/'cadmpeg.tar.xz'
-fetch('https://github.com/cadmpeg/cadmpeg/releases/download/v0.7.18/cadmpeg-x86_64-unknown-linux-gnu.tar.xz',tool,'acf80de78bcf58bc7c953d5e0e7f23372062341a6c3d1871b3b991d2866c09a4')
-with tarfile.open(tool) as archive:
-    exact=next(a for a in archive if P(a.name).name=='cadmpeg' and a.isfile())
-    cad=tmp/'cadmpeg'
-    with cad.open('wb') as fh:shutil.copyfileobj(archive.extractfile(exact),fh)
-    cad.chmod(0o700)
 (tmp/'deps.txt').write_text('xtopen==0.4.0 --hash=sha256:832456dd65ea0c9bf52e10f62805e8f1d98cace138627e85637343fa26a2f4cb\n')
 sp.run([sys.executable,'-m','pip','install','-q','--no-deps','--require-hashes','-r',tmp/'deps.txt'],check=True)
 sp.run([sys.executable,'-m','pip','install','-q','olefile==0.47','pillow==11.3.0'],check=True)
@@ -40,71 +33,17 @@ from PIL import Image
 import io
 
 sp.run([sys.executable,'-m','pip','install','-q','ijson==3.4.0.post0','numpy==2.3.4'],check=True)
-import ijson,collections
-
-
-from concurrent.futures import ThreadPoolExecutor
-import numpy as np
-def xyz(v):
-    if isinstance(v,list):return v[:3]
-    if 'x' in v:return [v[z] for z in ('x','y','z')]
-    for s in ('position','point','xyz','value','coordinates','coords'):
-        if s in v:return xyz(v[s])
-    raise ValueError('vertex keys '+','.join(v.keys()))
-def gather(src,tag):
-    with olefile.OleFileIO(str(src)) as doc:
-        for stream in ('JT',):
-            if not doc.exists(['UG_PART',stream]):continue
-            blob=doc.openstream(['UG_PART',stream]).read()
-            starts=[m.start() for m in re.finditer(rb'Version \d+\.\d+',blob)]+[len(blob)]
-            def extract(i):
-                prefix=tag+stream+str(i);f=tmp/(prefix+'.jt');dest=tmp/(prefix+'.cadir.json')
-                try:
-                    f.write_bytes(blob[starts[i]:starts[i+1]])
-                    code,txt,err=call([cad,'dump',f,'-o',dest],40)
-                    if code or not dest.exists():return [],'decoder '+str(code)
-                    ir=json.loads(dest.read_bytes())
-                    built=[]
-                    for item in ir.get('model',{}).get('tessellations',[]):
-                        m=item['mesh']
-                        if not m.get('vertices') or not m.get('triangles'):continue
-                        pts=np.asarray([xyz(v) for v in m['vertices']],dtype='f8')
-                        idx=np.asarray(m['triangles'],dtype='i8')
-                        if idx.ndim!=2 or idx.shape[1]!=3 or idx.min()<0 or idx.max()>=len(pts) or not np.isfinite(pts).all():raise ValueError('invalid mesh')
-                        built.append((pts,idx))
-                    return built,'ok' if built else 'no triangles'
-                except Exception as ex:return [],type(ex).__name__+':'+str(ex)[:95]
-                finally:
-                    if f.is_file():f.unlink()
-                    if dest.is_file():dest.unlink()
-            with ThreadPoolExecutor(max_workers=3) as pool:
-                results=list(pool.map(extract,range(len(starts)-1)))
-            status=collections.Counter();arr=[];tri=[];owners=[];desc=[];count=0
-            for i,(objects,code) in enumerate(results):
-                status[code]+=1
-                for points,idx in objects:
-                    arr.append(points);tri.append(idx+count);owners.extend([i]*len(idx));count+=len(points)
-                    desc.append([i,len(idx)]+[round(float(v),6) for v in np.concatenate((points.min(axis=0),points.max(axis=0)))])
-            name=tag+'-'+stream
-            report={'document_count':len(starts)-1,'status':dict(status),'meshes':len(desc),'faces':len(owners),'parts':desc}
-            print(name,len(desc),len(owners),flush=True)
-            if arr:
-                pts=np.vstack(arr)
-                report['bounds']=[pts.min(axis=0).tolist(),pts.max(axis=0).tolist()]
-                np.savez(tmp/(name+'.npz'),xyz=pts,tri=np.vstack(tri),owner=np.asarray(owners))
-            save(name+'-mesh.json',report)
-root=P(__file__).resolve().parent
-base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
-fetch(base+'ad244c874f4b26c8397b4b70e71860ffc09cd70a/inputs/2.prt',tmp/'2.prt','a913ab4d392e04229a7c8d19123501b35dd1339d711c04490ae89665fc1f1414')
-fetch(base+'5f4ab54deab8a1749823926917ed561b19d0eeaf/inputs/tube.prt',tmp/'tube.prt','1dd61ff5cb81af17807ec2e80861a8aba82785976df39cba8b285d69cbe27bb0')
-fetch(base+'29d9a73d9b0b8b641380e08d7b200365bfd965e9/part-DisplayJT-mesh.json',tmp/'part-display.json','9f5d2595e422598d01b33d1601ff4ad8a80b70575bbc3b17a1a45e849d6be060')
-for name,path in [('part',tmp/'2.prt'),('tube',tmp/'tube.prt'),('seat',frame)]:gather(path,name)
-sp.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','vtk==9.5.2'],check=True)
-sp.run([sys.executable,root/'regions.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,root/'detail.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10'],check=True)
-sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1'],check=True)
-fetch(base+'dadf28d22a9b87bff42efe05f516a0b2559e4a68/evaluation.json',tmp/'prior.json','e0b7ae20c1dc2f4f7121bb049f05a13453e730ca15024763a46f94efa9ccf703')
-sp.run([sys.executable,root/'assembly.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,root/'stage.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,root/'report.py',out.resolve()],check=True)
+import xtopen as xt
+from xtopen.prt import extract_prt
+archive=extract_prt(frame.read_bytes())
+for s in archive.streams:
+    if s.index not in (2,12,188):continue
+    m=xt.extract_brep(xt.parse_xb(s.raw_xb))
+    def info(x):
+        if isinstance(x,dict):return x
+        return {k:getattr(x,k) for k in dir(x) if not k.startswith('_') and not callable(getattr(x,k))}
+    data={k:info(next(iter(getattr(m,k).values()))) for k in ['faces','vertices','edges','curves']}
+    data['cyl']=info(next(x for x in m.faces.values() if x.surface_type=='cylinder'))
+    data['plane']=info(next(x for x in m.faces.values() if x.surface_type=='plane'))
+    data['points']=[str(x) for x in m.vertices.values()][:70]
+    (out/f'probe{s.index}.json').write_text(json.dumps(data,default=str))
