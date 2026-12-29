@@ -1,0 +1,136 @@
+{
+  "sourceSolids": 49,
+  "revision": "R02",
+  "nxVerified": false,
+  "productionRelease": false,
+  "priorOpenRisks": [
+    [
+      "A1_ARM",
+      31,
+      68.04388
+    ],
+    [
+      "S7_ARM",
+      1,
+      3332.39309
+    ],
+    [
+      "S7_THRUST",
+      1,
+      226.22911
+    ],
+    [
+      "S7_SCREW",
+      1,
+      157.10355
+    ],
+    [
+      "S7_LOCK",
+      1,
+      454.02926
+    ]
+  ],
+  "openRisks": [],
+  "fixtureOverlap": [
+    [
+      "B1_REST_FOOT",
+      "A2_CLAMP_FOOT",
+      1113.0
+    ],
+    [
+      "B2_REST_FOOT",
+      "S4_CLAMP_FOOT",
+      1113.0
+    ]
+  ],
+  "productOverlap": [],
+  "closures": [
+    [
+      "A1_CONTACT",
+      24,
+      0.00107
+    ],
+    [
+      "A1_THRUST",
+      24,
+      0.0
+    ],
+    [
+      "A2_CONTACT",
+      38,
+      0.0
+    ],
+    [
+      "A2_THRUST",
+      38,
+      0.001103
+    ],
+    [
+      "A3_CONTACT",
+      15,
+      0.002081
+    ],
+    [
+      "A3_THRUST",
+      15,
+      0.0
+    ],
+    [
+      "S4_CONTACT",
+      38,
+      0.0
+    ],
+    [
+      "S4_THRUST",
+      38,
+      0.000777
+    ],
+    [
+      "S5_CONTACT",
+      46,
+      0.000423
+    ],
+    [
+      "S5_THRUST",
+      46,
+      0.0
+    ],
+    [
+      "S6_CONTACT",
+      39,
+      0.000348
+    ],
+    [
+      "S6_THRUST",
+      39,
+      0.0
+    ],
+    [
+      "S7_CONTACT",
+      41,
+      8.9e-05
+    ],
+    [
+      "S7_THRUST",
+      41,
+      0.0
+    ],
+    [
+      "B1_BUTTON",
+      38,
+      1.3e-05
+    ],
+    [
+      "B2_BUTTON",
+      38,
+      3e-05
+    ],
+    [
+      "C1_BUTTON",
+      46,
+      0.0
+    ]
+  ],
+  "parts": 411,
+  "fullRotationMinimumVerticalMargin": 29.500861422889557
+}
