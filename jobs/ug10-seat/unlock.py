@@ -30,5 +30,22 @@ def remove(solids,pv,pt,out,mesh):
         withdraw(diag+'keeper',-12,[diag+'lock_pin',diag+'lock_yoke'])
         withdraw(clamp+'keeper',-14,[clamp+'catch_pin',clamp+'catch_L'])
         withdraw(clamp+'catch_pin',46,[clamp+'catch_R',clamp+'catch_L',clamp+'spindle'])
+    axis=np.array([np.cos(np.deg2rad(47)),0.,np.sin(np.deg2rad(47))])
+    for g in ('Near','Far'):
+        diag='Tube_'+g+'_diag_'
+        key=diag+'lock_screw';part=remaining[key]
+        problems={};peak=0.
+        for mm in np.linspace(0,25,51):
+            vector=mm*axis;obj1=fcl.CollisionObject(shapes[key],fcl.Transform(np.eye(3),vector))
+            for k,b in fixed.items():
+                if k==key:continue
+                if k in (diag+'lock_yoke',diag+'rod'):
+                    common=part.translate(tuple(vector)).intersect(solids[k]).Volume()
+                    peak=max(peak,common)
+                    if common>.001:problems.setdefault(k,float(mm))
+                elif fcl.collide(obj1,b,fcl.CollisionRequest(),fcl.CollisionResult()):problems.setdefault(k,float(mm))
+        records[key]=dict(clear=not problems,withdrawal_mm=25,first_hits=problems,peak_mate_overlap_mm3=peak)
+        remaining[key]=part.translate(tuple(axis*25));fixed[key]=fcl.CollisionObject(obj(remaining[key]))
+        withdraw(diag+'lock_pin',34,[diag+'lock_yoke',diag+'rod'])
     (out/'lock-clearance.json').write_text(json.dumps(records))
     return remaining
