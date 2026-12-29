@@ -95,107 +95,18 @@ def gather(src,tag):
             save(name+'-mesh.json',report)
 root=P(__file__).resolve().parent
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
-gather(frame,'seat')
-sp.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','shapely==2.1.2','python-fcl==0.7.0.10'],check=True)
-import xtopen as xt,numpy as np
-from xtopen.prt import extract_prt
-a=extract_prt(frame.read_bytes())
-models={s.index:xt.extract_brep(xt.parse_xb(s.raw_xb)) for s in a.streams if s.index in (2,12,188)}
-def ar(x):return np.round(x,7).tolist()
-def pts(m):return {k:np.array(v.point)*1000 for k,v in m.vertices.items()}
-def edges(m):
-    d=pts(m);res={}
-    for f in m.faces.values():
-        for loop in f.loops:
-            for e in loop.coedges:
-                if e.start_vertex in d and e.end_vertex in d:
-                    res[e.edge_index]=(d[e.start_vertex],d[e.end_vertex],m.edges[e.edge_index].curve_type)
-    return res
-tube=models[12];pe=edges(tube);planes=[]
-for f in tube.faces.values():
-    if f.surface_type!='plane':continue
-    n=np.array(f.surface['normal']);d=n@(np.array(f.surface['origin'])*1000)
-    if abs(n[1])>.01:continue
-    ids=[e.edge_index for loop in f.loops for e in loop.coedges]
-    surf=np.vstack([pe[i][:2] for i in ids if i in pe])
-    w=np.cross(n,[0,1,0]);w=w/np.linalg.norm(w)
-    planes.append([f.index,n,d,w,(surf@w).min(),(surf@w).max(),surf[:,1].min(),surf[:,1].max()])
-from scipy.interpolate import BSpline
-from scipy.optimize import minimize_scalar
-from shapely.geometry import MultiPoint
-import shapely, fcl
-def curve(n):
-    poles=np.array(n.poles)*1000
-    w=np.array(n.weights if n.weights is not None and len(n.weights) else np.ones(len(poles)))
-    knots=np.repeat(n.knots,n.multiplicities)
-    bs=BSpline(knots,np.c_[poles*w[:,None],w],n.degree)
-    def at(x):
-        h=bs(x);return h[...,:3]/h[...,3:4]
-    return at,knots[n.degree],knots[-n.degree-1]
-u=next(x[1] for x in planes if x[0]==243)
-w=next(x[1] for x in planes if x[0]==589)
-uv=np.vstack([u,w]);center=np.array([1171.352093755,498.082390124])
-def proj(p):return np.array(p)@uv.T-center
-profiles=[]
-for f in tube.faces.values():
-    if f.surface_type=='swept':
-        d=f.surface['profile']
-        if 'nurbs' in d:
-            fn,lo,hi=curve(d['nurbs'])
-            vals=proj(fn(np.linspace(lo,hi,257)))
-            if np.max(np.abs(vals))<13:profiles.extend(vals)
-edgeset=proj(list(pts(tube).values()))
-hull=MultiPoint(np.vstack([profiles,edgeset])).convex_hull
-print('PROFILE',len(profiles),hull.bounds,hull.area,flush=True)
-assert abs(hull.area-495.46)<4
-def sample(e,p,q,t):
-    d=e.curve
-    if t=='line':return np.linspace(p,q,257)
-    if t=='nurbs':
-        fn,a,b=curve(d['nurbs'])
-        def param(point):
-            xx=np.linspace(a,b,129);i=np.linalg.norm(fn(xx)-point,axis=1).argmin()
-            s=minimize_scalar(lambda z:np.linalg.norm(fn(z)-point),bounds=(xx[max(0,i-1)],xx[min(128,i+1)]),method='bounded',options={'xatol':1e-14})
-            return min([a,b,s.x],key=lambda z:np.linalg.norm(fn(z)-point))
-        x,y=param(p),param(q)
-        if max(np.linalg.norm(fn(x)-p),np.linalg.norm(fn(y)-q))<.001:return fn(np.linspace(x,y,257))
-    return np.array([p,q])
-data=np.load(tmp/'seat-JT.npz')
-v,tri,o=data['xyz'],data['tri'],data['owner']
-def geom(i):
-    ind,ix=np.unique(tri[o==i].ravel(),return_inverse=True)
-    return v[ind],ix.reshape(-1,3)
-def obj(v,t):
-    b=fcl.BVHModel();b.beginModel(len(t),len(v));b.addSubModel(np.ascontiguousarray(v,dtype='float64'),np.ascontiguousarray(t,dtype='int32'));b.endModel()
-    return fcl.CollisionObject(b)
-def sweep(v,t,delta):
-    e=np.unique(np.sort(t[:,[0,1,1,2,2,0]].reshape(-1,2),axis=1),axis=0)
-    i,j=e.T;nn=len(v)
-    return obj(np.vstack([v,v+delta]),np.vstack([t,t+nn,np.c_[i,j,j+nn],np.c_[i,i+nn,j+nn]]))
-output={}
-for k,index,sign in [(2,194,-1),(188,37,1)]:
-    m=models[k];values=[];missed={};samples=0
-    for idx,(p,q,t) in edges(m).items():
-        if min(p[0],q[0])>1275 or max(p[0],q[0])<1235 or max(p[2],q[2])<198:continue
-        try:xyz=sample(m.edges[idx],p,q,t)
-        except (ValueError,IndexError,TypeError,KeyError):xyz=np.array([p,q])
-        if len(xyz)==2:missed[idx]=t
-        samples+=1
-        values.extend(proj(xyz))
-    points=np.array(values)
-    sel=(np.abs(points[:,0])<12)&(np.abs(points[:,1])<15)
-    points=points[sel];outcomes=[]
-    side=obj(*geom(index))
-    vv,tt=geom(158)
-    for du,dw in [(0,0),(.005,.005),(.01,.01),(.025,.025),(.05,.05),(.1,.1),(.15,.1),(.2,.15),(.25,.2)]:
-        delta=uv.T@np.array([du,dw])
-        pts2=shapely.points(points-[du,dw])
-        dist=shapely.distance(pts2,hull.exterior)
-        dist[shapely.contains(hull,pts2)]*=-1
-        at=obj(vv+delta,tt)
-        swept=sweep(vv+delta,tt,np.array([0.,-sign*100,0.]))
-        gap=fcl.distance(side,at,fcl.DistanceRequest(),fcl.DistanceResult())
-        clash=fcl.collide(side,swept,fcl.CollisionRequest(),fcl.CollisionResult())
-        outcomes.append([du,dw,ar(delta),float(dist.min()),ar(points[dist.argmin()]),gap,int(clash)])
-    output[k]=dict(edges=samples,unresolved=missed,points=len(points),cases=outcomes)
-(out/'fit.json').write_text(json.dumps(dict(hull=hull.bounds,area=hull.area,ends=output)))
+fetch(base+'ad244c874f4b26c8397b4b70e71860ffc09cd70a/inputs/2.prt',tmp/'2.prt','a913ab4d392e04229a7c8d19123501b35dd1339d711c04490ae89665fc1f1414')
+fetch(base+'5f4ab54deab8a1749823926917ed561b19d0eeaf/inputs/tube.prt',tmp/'tube.prt','1dd61ff5cb81af17807ec2e80861a8aba82785976df39cba8b285d69cbe27bb0')
+fetch(base+'29d9a73d9b0b8b641380e08d7b200365bfd965e9/part-DisplayJT-mesh.json',tmp/'part-display.json','9f5d2595e422598d01b33d1601ff4ad8a80b70575bbc3b17a1a45e849d6be060')
+for name,path in [('part',tmp/'2.prt'),('tube',tmp/'tube.prt'),('seat',frame)]:gather(path,name)
+sp.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','vtk==9.5.2'],check=True)
+sp.run([sys.executable,root/'regions.py',tmp,out.resolve()],check=True)
+sp.run([sys.executable,root/'detail.py',tmp,out.resolve()],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10'],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1'],check=True)
+fetch(base+'dadf28d22a9b87bff42efe05f516a0b2559e4a68/evaluation.json',tmp/'prior.json','e0b7ae20c1dc2f4f7121bb049f05a13453e730ca15024763a46f94efa9ccf703')
+sp.run([sys.executable,'-m','pip','install','-q','shapely==2.1.2'],check=True)
+sp.run([sys.executable,root/'datum.py',tmp,out.resolve()],check=True)
+sp.run([sys.executable,root/'assembly.py',tmp,out.resolve()],check=True)
+sp.run([sys.executable,root/'stage.py',tmp,out.resolve()],check=True)
+sp.run([sys.executable,root/'report.py',out.resolve()],check=True)
