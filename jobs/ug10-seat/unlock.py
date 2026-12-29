@@ -18,7 +18,6 @@ def remove(solids,pv,pt,out,mesh):
             item=fcl.CollisionObject(shapes[key],fcl.Transform(np.eye(3),vector))
             for other,body in fixed.items():
                 if other in mates:
-                    if abs(pos)>36:continue
                     common=moving.translate(tuple(vector)).intersect(solids[other]).Volume()
                     peak=max(peak,common)
                     if common>.001:problems.setdefault(other,float(pos))

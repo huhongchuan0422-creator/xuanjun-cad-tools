@@ -69,11 +69,28 @@ def run(solids,pv,pt,out,mesh,axes):
         for h in ([16,24,32,40,48,56,64,72,78] if n<3 else [8,12,16,20,24,28,32]):
             trials.append(spin_clearance(group,np.array([x,y,0.]),angle,h))
         usable=[s for s in trials if s['bound']>=3 and s['checked']==91]
-        if usable:lift=usable[0]['lift']
+        if not usable:raise RuntimeError('No qualified lift for '+prefix)
+        lift=usable[0]['lift']
         options[prefix]=dict(chosen=lift,tests=trials)
         touch={(prefix+k,prefix+'ROD') for k in ('ARM','AXLE')}
         operation(prefix+'lift_mm',group,range(lift+1),np.array([0.,0.,1.]),interfaces=touch)
-        operation(prefix+'turn_deg',group,range(0,angle+(1 if angle>0 else -1),2 if angle>0 else -2),origin=np.array([x,y,0.]))
+        # Include the full extending cylinder for all subsequent poses.
+        # During lift this is the union of the added occupied volumes.
+        import cadquery as cq
+        name=prefix+'EXTENSION'
+        b=solids[prefix+'ROD'].BoundingBox()
+        ext=cq.Solid.makeCylinder(b.xlen/2,lift,(x,y,b.zmax))
+        vertices,faces=ext.tessellate(.04,.1)
+        models[name]=mesh(np.array([v.toTuple() for v in vertices]),np.array(faces))
+        solids=dict(solids);solids[name]=ext;pose[name]=(ident,zero)
+        body=at(name,pose[name]);obstacles={}
+        if hit(body,stock):obstacles['product']=True
+        for j,t0 in pose.items():
+            if j in (name,prefix+'ROD') or j in group:continue
+            if hit(body,at(j,t0)):obstacles[j]=True
+        trace.append(dict(step=name,count=1,contacts=obstacles))
+        pivot_pairs={(prefix+s,name) for s in ('ARM','AXLE')}
+        operation(prefix+'turn_deg',group,range(0,angle+(1 if angle>0 else -1),2 if angle>0 else -2),origin=np.array([x,y,0.]),interfaces=pivot_pairs)
     (out/'lift-study.json').write_text(json.dumps(options))
     fixed={k:at(k,t) for k,t in pose.items()}
     blocked={}
@@ -81,5 +98,5 @@ def run(solids,pv,pt,out,mesh,axes):
         stock.setTranslation(np.array([0.,0.,float(h)]))
         for k,b in fixed.items():
             if hit(stock,b):blocked.setdefault(k,[]).append(h)
-    result=dict(operations=trace,vertical_unload={k:[min(v),max(v),len(v)] for k,v in blocked.items()},assumptions='Actuator extension idealized; head envelope only; fixed guide bearing contacts need volume review. Retraction independently checked. 1 mm lift / 2 degree rotation / 300 mm vertical removal. No hardware qualification.',release=False)
+    result=dict(operations=trace,vertical_unload={k:[min(v),max(v),len(v)] for k,v in blocked.items()},assumptions='Added coaxial extension envelope; piston internals unverified; fixed guide bearing contacts need volume review. Retraction independently checked. 1 mm lift / 2 degree rotation / 300 mm vertical removal. No hardware qualification.',release=False)
     (out/'seat-motion.json').write_text(json.dumps(result))

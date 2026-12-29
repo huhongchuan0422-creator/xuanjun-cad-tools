@@ -105,8 +105,14 @@ def run(solids, pv, pt, out, mesh):
         pivot=np.array(solids[k+'_HINGE'].Center().toTuple())
         pin=k+'_LOCKPIN'
         pinhits=[]
+        overlap_pin=0.
+        overlap_hinge=0.
         for mm in range(50):
             pr=obj(geom[pin],np.array([float(mm),0.,0.]))
+            if hit(pr,product):pinhits.append('product')
+            translated=solids[pin].translate((float(mm),0.,0.))
+            for mate in (k+'_LEFT',k+'_RIGHT',k+'_SLIDE'):
+                overlap_pin=max(overlap_pin,abs(translated.intersect(solids[mate]).Volume()))
             for n,b in op.items():
                 if n not in (pin,k+'_LEFT',k+'_RIGHT',k+'_SLIDE') and hit(pr,b):pinhits.append(n)
         op.pop(pin);obox.pop(pin)
@@ -114,6 +120,8 @@ def run(solids, pv, pt, out, mesh):
         failures={}
         for angle in range(97):
             R=Rotation.from_euler('x',-angle,degrees=True).as_matrix()
+            linked=solids[k+'_SLIDE'].rotate(tuple(pivot),tuple(pivot+[1.,0.,0.]),-angle)
+            overlap_hinge=max(overlap_hinge,abs(linked.intersect(solids[k+'_HINGE']).Volume()))
             for name in group:
                 d=pivot-R@pivot+R@offsets[name]
                 pr=fcl.CollisionObject(geom[name],fcl.Transform(R,d))
@@ -127,7 +135,9 @@ def run(solids, pv, pt, out, mesh):
                     obox[name]=(verts.min(0),verts.max(0))
                     tris[name]=(verts,tris[name][1])
                     offsets[name]=np.zeros(3)
-        turns[k]=dict(pin_hits=sorted(set(pinhits)),turn_contacts=failures)
+        if overlap_pin>.001:pinhits.append('pin interference')
+        if overlap_hinge>.001:failures['hinge interference']=overlap_hinge
+        turns[k]=dict(pin_hits=sorted(set(pinhits)),turn_contacts=failures,pin_common_mm3=overlap_pin,hinge_common_mm3=overlap_hinge)
     frame_min = np.min([a for a,b in obox.values()],axis=0)
     frame_max = np.max([b for a,b in obox.values()],axis=0)
 

@@ -76,3 +76,16 @@ for slip in (0.,.02,.04,.05,.10):
             vals.append(min(calc(v[:2]*2,D,fac[0]*P-T),calc(v[2:]*2,D,fac[1]*P-T)))
         trials.append(dict(backup=slip,hypothetical_derating=loss,D=D,T=T,minimum_N=min(vals),risk=sum(x<=0 for x in vals)))
 (out/'R14-study.json').write_text(json.dumps(dict(release=False,conditional=studies,alternate_fixed_stack=trials,warning='Conditional series model; diagonal 44.447 and top 102.57 N/mm at assumed transfer loads. Separate catalogue interpolation only; loading curve not guaranteed rebound. No spring selected for production.')))
+
+# Residual load still held by the retaining shoulder after unloading.
+# Thin tube, shock and cap-thread capacities require independent acceptance.
+hardware={}
+for key,n in [('top',13),('diag',30)]:
+    h=n*9/13
+    pressure=pack(.4,n)
+    hardware[key]=dict(discs=n,free_mm=n*.9,installed_mm=h,solid_height_ideal_mm=n*.50,
+        average_stop_MPa_loading_proxy=pressure/(math.pi*(6.8**2-3.4**2)),
+        at_stop_loading_proxy_N=pressure,retained_deflection_mm=n*.90-h-.4,
+        minimum_ideal_stack_clearance_mm=h-.12-n*.50,
+        release=False)
+(out/'captured.json').write_text(json.dumps(hardware,indent=2))
