@@ -42,48 +42,65 @@ import io
 sp.run([sys.executable,'-m','pip','install','-q','ijson==3.4.0.post0','numpy==2.3.4'],check=True)
 import ijson,collections
 
-def jtread(src,tag):
+
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+def xyz(v):
+    if isinstance(v,list):return v[:3]
+    if 'x' in v:return [v[z] for z in ('x','y','z')]
+    for s in ('position','point','xyz','value','coordinates','coords'):
+        if s in v:return xyz(v[s])
+    raise ValueError('vertex keys '+','.join(v.keys()))
+def gather(src,tag):
     with olefile.OleFileIO(str(src)) as doc:
-        for stream in ['DisplayJT','JT']:
+        for stream in ('DisplayJT','JT'):
             if not doc.exists(['UG_PART',stream]):continue
             blob=doc.openstream(['UG_PART',stream]).read()
             starts=[m.start() for m in re.finditer(rb'Version \d+\.\d+',blob)]+[len(blob)]
-            reports=[]
-            for i,b in enumerate(starts[:-1]):
-                if i not in [0,1,5,18,19,20,36,40,64,65,len(starts)-2]:continue
-                f=tmp/(tag+str(i)+'.jt')
-                f.write_bytes(blob[b:starts[i+1]])
-                j=f.with_suffix('.cadir.json')
-                if j.exists():j.unlink()
-                code,txt,err=call([cad,'dump',f,'-o',j],25)
-                result={'idx':i,'version':blob[b:b+16].decode('ascii',errors='replace'),'bytes':f.stat().st_size,'returncode':code}
-                if not j.exists():result['error']=safe(err[-180:])
-                else:
-                    result['output_bytes']=j.stat().st_size
-                    store=json.loads(j.read_bytes())
-                    if i==0: result['roots']=list(store)[:35]
-                    def stats(o,path=''):
-                        if isinstance(o,dict):
-                            for k,v in o.items():
-                                if isinstance(v,(list,dict)):stats(v,path+'.'+k)
-                                if 'layer' in k.lower() and isinstance(v,(int,float)):result['layer']=v
-                        if isinstance(o,list) and len(o)>0:
-                            if len(o)>5 or any(k in path for k in ('tessell','position','mesh','indice','triangl','vertice','coord')):
-                                result.setdefault('counts',{})[path]=len(o)
-                            if isinstance(o[0],(dict,list)) and len(path)<135:stats(o[0],path+'[]')
-                    stats(store)
-                reports.append(result)
-            save(tag+'-'+stream+'.json',reports)
-root=P(__file__).resolve().parent
-def analyze(f,tag):
-    dest=(out/(tag+'-streams.json')).resolve()
-    ret,txt,msg=call([sys.executable,root/'inventory.py',f,dest],260)
-    if ret!=0:save(tag+'-error.json',{'returncode':ret,'note':safe(msg[-280:])})
-    print(tag,ret,flush=True)
+            def extract(i):
+                prefix=tag+stream+str(i);f=tmp/(prefix+'.jt');dest=tmp/(prefix+'.cadir.json')
+                try:
+                    f.write_bytes(blob[starts[i]:starts[i+1]])
+                    code,txt,err=call([cad,'dump',f,'-o',dest],40)
+                    if code or not dest.exists():return [],'decoder '+str(code)
+                    ir=json.loads(dest.read_bytes())
+                    built=[]
+                    for item in ir.get('model',{}).get('tessellations',[]):
+                        m=item['mesh']
+                        if not m.get('vertices') or not m.get('triangles'):continue
+                        pts=np.asarray([xyz(v) for v in m['vertices']],dtype='f8')
+                        idx=np.asarray(m['triangles'],dtype='i8')
+                        if idx.ndim!=2 or idx.shape[1]!=3 or idx.min()<0 or idx.max()>=len(pts) or not np.isfinite(pts).all():raise ValueError('invalid mesh')
+                        built.append((pts,idx))
+                    return built,'ok' if built else 'no triangles'
+                except Exception as ex:return [],type(ex).__name__+':'+str(ex)[:95]
+                finally:
+                    if f.is_file():f.unlink()
+                    if dest.is_file():dest.unlink()
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                results=list(pool.map(extract,range(len(starts)-1)))
+            status=collections.Counter();arr=[];tri=[];owners=[];desc=[];count=0
+            for i,(objects,code) in enumerate(results):
+                status[code]+=1
+                for points,idx in objects:
+                    arr.append(points);tri.append(idx+count);owners.extend([i]*len(idx));count+=len(points)
+                    desc.append([i,len(idx)]+[round(float(v),6) for v in np.concatenate((points.min(axis=0),points.max(axis=0)))])
+            name=tag+'-'+stream
+            report={'document_count':len(starts)-1,'status':dict(status),'meshes':len(desc),'faces':len(owners),'parts':desc}
+            print(name,len(desc),len(owners),flush=True)
+            if arr:
+                pts=np.vstack(arr)
+                report['bounds']=[pts.min(axis=0).tolist(),pts.max(axis=0).tolist()]
+                np.savez(tmp/(name+'.npz'),xyz=pts,tri=np.vstack(tri),owner=np.asarray(owners))
+            save(name+'-mesh.json',report)
 ref=tmp/'2-reference.prt'
-from concurrent.futures import ThreadPoolExecutor
-with ThreadPoolExecutor(max_workers=3) as pool:
-    a=pool.submit(jtread,frame,'part');b=pool.submit(analyze,frame,'part')
+with ThreadPoolExecutor(max_workers=2) as pool:
+    a=pool.submit(gather,frame,'part')
     fetch('https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/releases/download/ug10-2-source-v1/2-reference.prt',ref,'7fd2ceae74687d7963ce6d39c130b80932f4c64ee57def01c3a421e36cea0040')
-    c=pool.submit(analyze,ref,'reference');d=pool.submit(jtread,ref,'reference')
-    for t in (a,b,c,d):t.result()
+    a.result()
+gather(ref,'reference')
+sp.run([sys.executable,'-m','pip','install','-q','vtk==9.5.2'],check=True)
+viewer=P(__file__).with_name('views.py')
+for path in sorted(tmp.glob('*.npz')):
+    proc=sp.run(['xvfb-run','-a',sys.executable,str(viewer),str(path),str(out.resolve())],capture_output=True,timeout=180)
+    if proc.returncode:print('VIEW_ERROR',path.stem,safe(proc.stderr.decode('utf8','replace')[-335:]))
