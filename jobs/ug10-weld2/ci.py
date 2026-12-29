@@ -41,48 +41,49 @@ import io
 
 sp.run([sys.executable,'-m','pip','install','-q','ijson==3.4.0.post0','numpy==2.3.4'],check=True)
 import ijson,collections
-def profile(path,tag):
-    data={}
-    def record():save(tag+'-profile.json',data)
-    with olefile.OleFileIO(str(path)) as ole:
-        for k in ('JT','DisplayJT'):
-            n=['UG_PART',k]
-            if ole.exists(n):
-                blob=ole.openstream(n).read()
-                data[k]={'bytes':len(blob),'version_headers':len(re.findall(rb'Version\s+\d+\.\d+',blob))}
-                if k=='JT' and blob.startswith(b'Version'):
-                    (tmp/(tag+'.jt')).write_bytes(blob)
-    record()
-    for t,src in [('prt',path),('jt',tmp/(tag+'.jt'))]:
-        if not src.exists():continue
-        diag={};data[t]=diag
-        output=tmp/(tag+'-'+t+'.cadir.json')
-        code,txt,err=call([cad,'dump',src,'-o',output],180)
-        diag['decode']=code
-        diag['size']=output.stat().st_size if output.exists() else 0
-        record()
-        if code!=0:continue
-        keycounts=collections.Counter()
-        nested=collections.Counter()
-        arrays=collections.Counter()
-        layers=collections.Counter()
-        with output.open('rb') as stream:
-            for p,e,v in ijson.parse(stream):
-                if e=='map_key':
-                    if not p:keycounts[v]+=1
-                    if (v in ('tessellations','bodies','curves','vertices','faces','points','triangles','positions','meshes','instances','layers','wires','solids','surface','layer','layer_index','layer_number','layer_id','geometries','shells','edges','items','representation_items','measurements','parts','components') and p.count('.')<=10):
-                        nested[p+'.'+v]+=1
-                    continue
-                if 'layer' in p.lower() and e in ('number','string') and str(v).isdigit():layers[(p[:90]+'='+str(v)[:8])]+=1
-                if p.endswith('.item') and e in ('start_map','start_array','number') and p.count('.')<=6:
-                    arrays[p]+=1
-        diag.update(keys=list(keycounts)[:65],interesting=dict(nested.most_common(42)),collections=dict(arrays.most_common(35)),layerfields=dict(layers.most_common(30)))
-        record()
-    print('Inspection complete:',tag,flush=True)
+
+def jtread(src,tag):
+    with olefile.OleFileIO(str(src)) as doc:
+        for stream in ['DisplayJT','JT']:
+            if not doc.exists(['UG_PART',stream]):continue
+            blob=doc.openstream(['UG_PART',stream]).read()
+            starts=[m.start() for m in re.finditer(rb'Version \d+\.\d+',blob)]+[len(blob)]
+            reports=[]
+            for i,b in enumerate(starts[:-1]):
+                if i not in [0,1,5,18,19,20,36,40,64,65,len(starts)-2]:continue
+                f=tmp/(tag+str(i)+'.jt')
+                f.write_bytes(blob[b:starts[i+1]])
+                j=f.with_suffix('.cadir.json')
+                if j.exists():j.unlink()
+                code,txt,err=call([cad,'dump',f,'-o',j],25)
+                result={'idx':i,'version':blob[b:b+16].decode('ascii',errors='replace'),'bytes':f.stat().st_size,'returncode':code}
+                if not j.exists():result['error']=safe(err[-180:])
+                else:
+                    result['output_bytes']=j.stat().st_size
+                    store=json.loads(j.read_bytes())
+                    if i==0: result['roots']=list(store)[:35]
+                    def stats(o,path=''):
+                        if isinstance(o,dict):
+                            for k,v in o.items():
+                                if isinstance(v,(list,dict)):stats(v,path+'.'+k)
+                                if 'layer' in k.lower() and isinstance(v,(int,float)):result['layer']=v
+                        if isinstance(o,list) and len(o)>0:
+                            if len(o)>5 or any(k in path for k in ('tessell','position','mesh','indice','triangl','vertice','coord')):
+                                result.setdefault('counts',{})[path]=len(o)
+                            if isinstance(o[0],(dict,list)) and len(path)<135:stats(o[0],path+'[]')
+                    stats(store)
+                reports.append(result)
+            save(tag+'-'+stream+'.json',reports)
+root=P(__file__).resolve().parent
+def analyze(f,tag):
+    dest=(out/(tag+'-streams.json')).resolve()
+    ret,txt,msg=call([sys.executable,root/'inventory.py',f,dest],260)
+    if ret!=0:save(tag+'-error.json',{'returncode':ret,'note':safe(msg[-280:])})
+    print(tag,ret,flush=True)
 ref=tmp/'2-reference.prt'
 from concurrent.futures import ThreadPoolExecutor
-with ThreadPoolExecutor(max_workers=2) as pool:
-    p=pool.submit(profile,frame,'part')
+with ThreadPoolExecutor(max_workers=3) as pool:
+    a=pool.submit(jtread,frame,'part');b=pool.submit(analyze,frame,'part')
     fetch('https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/releases/download/ug10-2-source-v1/2-reference.prt',ref,'7fd2ceae74687d7963ce6d39c130b80932f4c64ee57def01c3a421e36cea0040')
-    q=pool.submit(profile,ref,'reference')
-    p.result();q.result()
+    c=pool.submit(analyze,ref,'reference');d=pool.submit(jtread,ref,'reference')
+    for t in (a,b,c,d):t.result()
