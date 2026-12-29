@@ -223,14 +223,14 @@ def ob(v,t):
     return fcl.CollisionObject(m)
 def scene(name):
     tmpfile=tmp/name
-    fetch(base+'ce15caef6bfb8a5ec59af904f125d7ff3457a423/'+name,tmpfile,refs[name])
+    fetch(base+'98377bc81ec817c3f38a991c9cf05ad21b93f567/'+name,tmpfile,refs[name])
     models=[]
     for keys,s in readstep(tmpfile):
         label=next((k for k in reversed(keys) if k.startswith(('SF_','A1','A2','A3','S4','BASE'))),keys[-1])
         v,t=s.tessellate(.02,.08)
         models.append((label,ob([p.toTuple() for p in v],t)))
     return models
-refs={"part-REVIEW-ONLY.stp":"1baebecc35d8e57cb3d39382636ac5619953d7716c2063c471a5f7da672954c4","seat-REVIEW-ONLY.stp":"87df54491d81cc2366e5904ab46f05017c1c3a81fe911587ac9449e95db7ffd3"}
+refs={"part-REVIEW-ONLY.stp":"469d15a206da5b8b6040090805553063e96a02dd7fb5fa3d7dcbf2d31bab64ea","seat-REVIEW-ONLY.stp":"059d30fd3ea7fd68b60db5c28fa73faf29b9382927a7d4e157ea99fc1f5b4ca3"}
 measure=[]
 for name in refs:
     group=scene(name)
@@ -241,7 +241,7 @@ for name in refs:
             obj=ob(*raw[k][i])
             results=sorted((float(fcl.distance(obj,n,fcl.DistanceRequest(),fcl.DistanceResult())),label) for label,n in group)
             measure.append(dict(fixture=name,variant=k,index=i,closest=results[:3],hits=[name for d,name in results if d<=0]))
-save('variant-fit.json',dict(release=False,ref=refs,scope='Static triangle-surface distance to R18 closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.',checks=measure))
+save('variant-fit.json',dict(release=False,ref=refs,scope='Static triangle-surface distance to R19b closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.',checks=measure))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
