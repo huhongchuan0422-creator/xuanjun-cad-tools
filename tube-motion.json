@@ -1,0 +1,304 @@
+{
+  "status": "no_intersection_at_sampled_poses",
+  "release": false,
+  "units": "mm, deg",
+  "order": [
+    "closed",
+    "release_screws_mm",
+    "unload_diagonal_mm",
+    "raise_clamps_mm",
+    "swing_inward_deg",
+    "remove_vertical_mm"
+  ],
+  "phases": {
+    "closed": {
+      "samples": 1,
+      "parameter": [
+        0.0,
+        0.0
+      ],
+      "active": [
+        "Near",
+        "Far",
+        "axial",
+        "master",
+        "follow",
+        "Near_diag",
+        "Far_diag",
+        "assembled_product"
+      ],
+      "minimum_mm": {
+        "product": {
+          "value": 0.015,
+          "step": 0.0,
+          "pair": [
+            "Tube_Far_V_saddle",
+            "assembled_product"
+          ]
+        },
+        "fixture": {
+          "value": 0.099969,
+          "step": 0.0,
+          "pair": [
+            "Tube_axial_clamp_post",
+            "Tube_axial_clamp_stem"
+          ]
+        }
+      },
+      "contacts": [],
+      "narrow_pairs": 36,
+      "sample_contacts": 0
+    },
+    "release_screws_mm": {
+      "samples": 17,
+      "parameter": [
+        0.0,
+        12.0
+      ],
+      "active": [
+        "axial",
+        "master",
+        "follow"
+      ],
+      "minimum_mm": {
+        "fixture": {
+          "value": 0.099969,
+          "step": 0.0,
+          "pair": [
+            "Tube_axial_clamp_post",
+            "Tube_axial_clamp_stem"
+          ]
+        },
+        "product": {
+          "value": 0.015,
+          "step": 0.0,
+          "pair": [
+            "Tube_axial_clamp_button",
+            "assembled_product"
+          ]
+        }
+      },
+      "contacts": [],
+      "narrow_pairs": 87,
+      "sample_contacts": 0
+    },
+    "unload_diagonal_mm": {
+      "samples": 27,
+      "parameter": [
+        0.0,
+        22.0
+      ],
+      "active": [
+        "Near_diag",
+        "Far_diag"
+      ],
+      "minimum_mm": {
+        "product": {
+          "value": 0.015187,
+          "step": 0.0,
+          "pair": [
+            "Tube_Near_diag_tip",
+            "assembled_product"
+          ]
+        },
+        "fixture": {
+          "value": 2.493744,
+          "step": 0.0,
+          "pair": [
+            "Tube_Near_clamp_shoe",
+            "Tube_Near_diag_tip"
+          ]
+        }
+      },
+      "contacts": [],
+      "narrow_pairs": 156,
+      "sample_contacts": 0
+    },
+    "raise_clamps_mm": {
+      "samples": 15,
+      "parameter": [
+        0.0,
+        10.0
+      ],
+      "active": [
+        "Near",
+        "Far"
+      ],
+      "minimum_mm": {
+        "product": {
+          "value": 0.01544,
+          "step": 0.0,
+          "pair": [
+            "Tube_Near_clamp_shoe",
+            "assembled_product"
+          ]
+        },
+        "fixture": {
+          "value": 8.0,
+          "step": 0.0,
+          "pair": [
+            "Tube_Far_clamp_actuator",
+            "Tube_Far_clamp_spindle"
+          ]
+        }
+      },
+      "contacts": [],
+      "narrow_pairs": 18,
+      "sample_contacts": 0
+    },
+    "swing_inward_deg": {
+      "samples": 91,
+      "parameter": [
+        0.0,
+        90.0
+      ],
+      "active": [
+        "Near",
+        "Far"
+      ],
+      "minimum_mm": {
+        "product": {
+          "value": 9.991867,
+          "step": 11.0,
+          "pair": [
+            "Tube_Far_clamp_shoe",
+            "assembled_product"
+          ]
+        },
+        "fixture": {
+          "value": 16.10788,
+          "step": 0.0,
+          "pair": [
+            "Tube_Far_clamp_shoe",
+            "Tube_Far_diag_tip"
+          ]
+        }
+      },
+      "contacts": [],
+      "narrow_pairs": 275,
+      "sample_contacts": 0
+    },
+    "remove_vertical_mm": {
+      "samples": 197,
+      "parameter": [
+        0.0,
+        192.0
+      ],
+      "active": [
+        "assembled_product"
+      ],
+      "minimum_mm": {
+        "product": {
+          "value": 0.015,
+          "step": 0.0,
+          "pair": [
+            "Tube_Far_V_saddle",
+            "assembled_product"
+          ]
+        }
+      },
+      "contacts": [],
+      "narrow_pairs": 2722,
+      "sample_contacts": 0
+    }
+  },
+  "clamped_fixture_solid_count": 129,
+  "moving_solids": {
+    "Near": [
+      "Tube_Near_clamp_arm",
+      "Tube_Near_clamp_cap",
+      "Tube_Near_clamp_spindle",
+      "Tube_Near_clamp_shoe",
+      "Tube_Near_clamp_adjuster",
+      "Tube_Near_clamp_lock"
+    ],
+    "Far": [
+      "Tube_Far_clamp_arm",
+      "Tube_Far_clamp_cap",
+      "Tube_Far_clamp_spindle",
+      "Tube_Far_clamp_shoe",
+      "Tube_Far_clamp_adjuster",
+      "Tube_Far_clamp_lock"
+    ],
+    "axial": [
+      "Tube_axial_clamp_stem",
+      "Tube_axial_clamp_button",
+      "Tube_axial_clamp_knob"
+    ],
+    "master": [
+      "Tube_master_clock_clamp_screw",
+      "Tube_master_clock_clamp_shoe",
+      "Tube_master_clock_clamp_knob"
+    ],
+    "follow": [
+      "Tube_follow_clock_clamp_screw",
+      "Tube_follow_clock_clamp_shoe",
+      "Tube_follow_clock_clamp_knob"
+    ],
+    "Near_diag": [
+      "Tube_Near_diag_tip",
+      "Tube_Near_diag_rod"
+    ],
+    "Far_diag": [
+      "Tube_Far_diag_tip",
+      "Tube_Far_diag_rod"
+    ],
+    "assembled_product": [
+      "assembled_product"
+    ]
+  },
+  "assumed_motion": {
+    "pivot_xy": {
+      "Near": [
+        1535.866,
+        252.0
+      ],
+      "Far": [
+        1535.866,
+        508.0
+      ]
+    },
+    "arm_lift": 10.0,
+    "near_far_deg": [
+      90.0,
+      -90.0
+    ],
+    "axial_plus_y": 12.0,
+    "clock_minus_x": 12.0,
+    "fixed_low_y_stop": true,
+    "product_plus_z": 192,
+    "final_vertical_gap_mm": 25.72781
+  },
+  "nominal_mates": {
+    "Tube_Near_clamp_spindle": "Tube_Near_clamp_gland",
+    "Tube_Far_clamp_spindle": "Tube_Far_clamp_gland",
+    "Tube_axial_clamp_stem": "Tube_axial_clamp_nut",
+    "Tube_master_clock_clamp_screw": "Tube_master_clock_clamp_lock",
+    "Tube_follow_clock_clamp_screw": "Tube_follow_clock_clamp_lock",
+    "Tube_Near_diag_rod": "Tube_Near_diag_housing",
+    "Tube_Far_diag_rod": "Tube_Far_diag_housing"
+  },
+  "occ_mate_checks": 135,
+  "max_mate_overlap_mm3": 0.0,
+  "mate_intrusions_above_0_001_mm3": [],
+  "button_to_post_travel_remaining_mm": {
+    "axial": 13.980617266211198,
+    "master": 24.98170512920842,
+    "follow": 24.98170512920842,
+    "Near_diag": 7,
+    "Far_diag": 7
+  },
+  "contact_pair_samples": 0,
+  "assumptions": [
+    "Closed CAD B-reps tessellated at 0.04 / 0.1. Product is the JT mesh.",
+    "A cylinder continuing each raised spindle is included as an envelope.",
+    "Screw pairs translate through nominal pitch bores. Nuts stay fixed.",
+    "The workpiece is one rigid assembly. Loading and closing retrace the same static samples."
+  ],
+  "not_verified": [
+    "Discrete samples only, not continuous sweep or a safety clearance certification.",
+    "No actual actuator specification, attachment strength, thread rotation, locking or synchronization verified.",
+    "No loose-part loading, weld distortion, torch, robot, gripper, hose or personnel envelope tested.",
+    "No application-specific gap tolerance, UG10 editability or physical trial verified."
+  ]
+}
