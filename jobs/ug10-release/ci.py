@@ -343,6 +343,9 @@ def equalizer_audit(parts, boxes):
         de=np.linalg.solve(K,np.array([0.,0.,0.,0.,0.,1000.]))
         assert abs(K@r-rhs).max()<1.e-6
         return r,de
+    eqstands=[parts[f'Tube_R{i}_stand'] for i in range(1,5)]
+    assert max(s.Volume() for s in eqstands)-min(s.Volume() for s in eqstands)<.01
+    cq.exporters.export(eqstands[0],str(tmp/'stand.step'))
     spring_bank(parts,solve6,data,kmatrix)
     base,der=solve6(0,0,1.)
     assert abs(der).min()>1.e-10
@@ -634,3 +637,6 @@ for file,header,records in [('mounting-review.csv',['工位','顺序','底板','
 sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)
 sp.run([sys.executable,'-m','pip','install','-q','gmsh==4.13.1','scikit-fem==11.0.0'],check=True)
 sp.run([sys.executable,str(__import__('pathlib').Path(__file__).with_name('beam.py')),tmp,out.resolve()],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
+
+fetch('https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/8cf8f48fb0d0c6512cff9bcf6cb7431ff235bcd5/section-inertia.csv',tmp/'section-inertia.csv','f06c6c954f67a8979bc9d92930cfd13d24afb87422efb445d97865f95dd584a7')
+sp.run([sys.executable,str(__import__('pathlib').Path(__file__).with_name('support.py')),tmp,out.resolve()],check=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'))
