@@ -78,24 +78,25 @@ for tag in ('part','seat','tube'):
             target=norm((1 if abs(side)==1 else -1)*n+np.sign(side)*transverse)
             ang=np.arccos(np.clip(axis@target,-1,1))
             rotation=Rotation.from_rotvec(norm(np.cross(axis,target))*ang)
-            for roll in (0,90,-90,180):
+            for roll in range(-165,181,15):
                 mat=(Rotation.from_rotvec(target*np.deg2rad(roll))*rotation).as_matrix()
                 # Simplified end of wire: project from geometric centre to nearest visible envelope.
                 tip=c+target*(max((pts-c)@target)+.3)
                 hits=[]
-                for lift in (0.,5.,10.,15.,20.,25.,60.):
+                for lift in range(61):
                     probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+lift*target))
                     hits.append(int(fcl.collide(fixed,probe,fcl.CollisionRequest(num_max_contacts=1),fcl.CollisionResult())>0))
-                score=(sum(hits),hits[0],abs(roll),abs(side),-side)
+                score=(hits[0],sum(hits),abs(roll),abs(side),-side)
                 if best is None or score<best[0]:best=(score,tip,target,mat,hits,roll)
         _,tip,target,mat,hits,roll=best
-        product['zones'].append({'id':zone['id'],'center':arr(c-anchor),'tip':arr(tip-anchor),'axis':arr(target),'matrix':arr(mat),'hits':hits,'roll':roll,'face':int(ids[pick]),'fit':round(float(rr[pick]),3)})
-        rows.append([tag,zone['id'],*arr(c),*arr(tip),*arr(target),roll,*hits,'NOT_VERIFIED'])
-    diagnostics[tag]={'screened':len(zones),'possible_hits':[e['id'] for e in product['zones'] if any(e['hits'])],'rings':len(product['rings']),'origin':arr(anchor),'source_tip_estimate':arr(start),'source_axis_estimate':arr(axis),'tip_vertices':len(local),'angle_to_global_axes':arr(source_angles),'plane_residual':plane,'source_angular_approval':False}
+        full=hits;hits=[full[j] for j in (0,5,10,15,20,25,60)]
+        product['zones'].append({'id':zone['id'],'center':arr(c-anchor),'tip':arr(tip-anchor),'axis':arr(target),'matrix':arr(mat),'full':full,'hits':hits,'roll':roll,'face':int(ids[pick]),'fit':round(float(rr[pick]),3)})
+        rows.append([tag,zone['id'],*arr(c),*arr(tip),*arr(target),roll,*full,'NOT_VERIFIED'])
+    diagnostics[tag]={'screened':len(zones),'possible_hits':[e['id'] for e in product['zones'] if any(e['full'])],'rings':len(product['rings']),'origin':arr(anchor),'source_tip_estimate':arr(start),'source_axis_estimate':arr(axis),'tip_vertices':len(local),'angle_to_global_axes':arr(source_angles),'plane_residual':plane,'source_angular_approval':False}
     result[tag]=product
 (out/'pose-screen.json').write_text(json.dumps(diagnostics,indent=2))
 with (out/'poses.csv').open('w',encoding='utf-8-sig',newline='') as f:
-    w=csv.writer(f);w.writerow(['model','zone','box_x','box_y','box_z','tip_x_est','tip_y_est','tip_z_est','axis_x','axis_y','axis_z','roll','mesh_at_zero','at5','at10','at15','at20','mesh_at_25','mesh_at_60','actual_work_angle']);w.writerows(rows)
+    w=csv.writer(f);w.writerow(['model','zone','box_x','box_y','box_z','tip_x_est','tip_y_est','tip_z_est','axis_x','axis_y','axis_z','roll',*['mm'+str(i) for i in range(61)],'actual_work_angle']);w.writerows(rows)
 (tmp/'data.js').write_text(json.dumps(result,separators=(',',':')))
 view=Path(__file__).with_name('review.html')
 if view.exists():(out/'UG10-weld-review.html').write_text(view.read_text().replace('/*MODEL*/{}',(tmp/'data.js').read_text()))

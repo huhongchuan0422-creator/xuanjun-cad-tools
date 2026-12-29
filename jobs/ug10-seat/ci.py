@@ -141,6 +141,8 @@ with sync_playwright() as pw:
             p.click('#focus')
             p.screenshot(type='jpeg',path=out/'proof-tip.jpg',quality=88)
             p.click('#iso')
+        p.locator('#step').fill('36')
+        assert '36 mm' in p.inner_text('#sample')
         for i in [-1,5,10,15,20,25,60,0]:p.click('.pose[data-pos="'+str(i)+'"]')
         p.screenshot(type='jpeg',path=out/('proof-'+k+'.jpg'),quality=82)
     p.set_viewport_size({'width':390,'height':844})
