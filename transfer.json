@@ -1,0 +1,6 @@
+{
+ "release": false,
+ "connected": 40,
+ "source": "https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/4d604332c1bfae6f14b0eeedb3630e6584a35d22/",
+ "scope": "Empty exterior-space proof only. Common centres are per station. Unmodeled cell, table support, operator areas, wrist limits and robot reach may invalidate the transfer. Gun-review.csv is not a controller file."
+}
