@@ -188,6 +188,15 @@ def run(solids, pv, pt, out, mesh):
             end=shift.copy()
             end[i]=candidates[ax][0][i]
             candidates['offset_'+str(int(d))+'_'+ax]=[shift,end]
+    # Separate the part from its rear buttons first, then check small
+    # misalignment excursions during withdrawal rather than only diagonal exits.
+    for distance in (5.,15.):
+        for dx,dz in [(-1.,0.),(1.,0.),(0.,1.),(0.,-1.)]:
+            s0=np.array([0.,-distance,0.])
+            s1=s0+np.array([dx,0.,dz])
+            s2=s1.copy()
+            s2[1]=candidates['-Y'][0][1]
+            candidates['step_%g_%g_%g'%(distance,dx,dz)]=[s0,s1,s2]
     paths={}
     for label,pts in candidates.items():
         paths[label]=dict(waypoints_mm=[xyz(p) for p in pts],**path(pts))

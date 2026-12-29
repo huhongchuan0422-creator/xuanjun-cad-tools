@@ -91,3 +91,11 @@ for a,b in itertools.product([-1.,0.,1.],repeat=2):
     x=run(balance(y0+a,y1+b,data))
     errors.append([a,b,min(x),sum(v<=0 for v in x)])
 (out/'R16.json').write_text(json.dumps(dict(release=False,Y=[y0,y1],critical=details,grid=result,force_sensitivity=sweep,loss=side_loss,station_tolerance=errors,limits='Conditional 79 percent initial transfer. Not proof of actual preload, stiffness, service stroke or strength.'),indent=2))
+
+# A paired comparison without reliance on a controller clamping harder.
+aggregate=[]
+for label,case_set in [('R15',prior),('R16',actual)]:
+    for ratio in (.79,.8):
+        vals=run(case_set,r=ratio)
+        aggregate.append(dict(version=label,ratio=ratio,critical_ids=[i+1 for i,v in enumerate(vals) if v<=0],minimum=min(vals)))
+(out/'retention16.json').write_text(json.dumps(aggregate))

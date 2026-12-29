@@ -94,9 +94,13 @@ def run(solids,pv,pt,out,mesh,axes):
     (out/'lift-study.json').write_text(json.dumps(options))
     fixed={k:at(k,t) for k,t in pose.items()}
     blocked={}
-    for h in range(301):
+    fixture_top=max(solids[k].BoundingBox().zmax+d[2] for k,(R,d) in pose.items())
+    height=max(300,int(np.ceil(fixture_top-pv[:,2].min()+25)))
+    clearance=float(pv[:,2].min()+height-fixture_top)
+    assert clearance>=25.
+    for h in range(height+1):
         stock.setTranslation(np.array([0.,0.,float(h)]))
         for k,b in fixed.items():
             if hit(stock,b):blocked.setdefault(k,[]).append(h)
-    result=dict(operations=trace,vertical_unload={k:[min(v),max(v),len(v)] for k,v in blocked.items()},assumptions='Added coaxial extension envelope; piston internals unverified; fixed guide bearing contacts need volume review. Retraction independently checked. 1 mm lift / 2 degree rotation / 300 mm vertical removal. No hardware qualification.',release=False)
+    result=dict(unload_height_mm=height,final_z_gap_mm=clearance,operations=trace,vertical_unload={k:[min(v),max(v),len(v)] for k,v in blocked.items()},assumptions='Added coaxial extension envelope; piston internals unverified; fixed guide bearing contacts need volume review. Retraction independently checked. 1 mm lift / 2 degree rotation / at least 300 mm vertical removal. No hardware qualification.',release=False)
     (out/'seat-motion.json').write_text(json.dumps(result))
