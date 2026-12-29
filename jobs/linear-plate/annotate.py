@@ -86,10 +86,282 @@ for key,(rect,vs,ms,rs) in sheets.items():
     diag[key]=[localbb(r,rect)+[dict(Counter(e.dxftype() for e,_ in g))] for r,g in vs]
 (out/'groups.json').write_text(json.dumps(diag,separators=(',',':')))
 
-probe=work/'preserve.dxf'
-doc.saveas(probe)
-dwg=convert(probe,work/'copy','DWG')
+# All geometry retained on its source layers. New dimensions are switchable.
+DLY='D-PLATE-2007'
+if DLY not in doc.layers:doc.layers.add(DLY,color=4)
+def circles(rows,r):
+    rings=defaultdict(list)
+    for e in rows:
+        if e.dxftype() not in ('CIRCLE','ARC') or e.dxf.layer not in ('DRAWING','HIDDEN'):continue
+        a=e.dxf;p=Vec2(a.center)
+        if not(r[0]-.1<=p.x<=r[2]+.1 and r[1]-.1<=p.y<=r[3]+.1):continue
+        k=(round(p.x,3),round(p.y,3),round(a.radius,4))
+        rings[k].append(e)
+    found=[]
+    for k,ee in rings.items():
+        arcs=[];closed=False
+        for e in ee:
+            if e.dxftype()=='CIRCLE':closed=True;break
+            a=e.dxf.start_angle%360;b=e.dxf.end_angle%360
+            if b<a:arcs.extend([(a,360),(0,b)])
+            else:arcs.append((a,b))
+        last=-1;total=0
+        for a,b in sorted(arcs):
+            total+=max(0,b-max(last,a));last=max(last,b)
+        if closed or total>359.98:
+            e=ee[0];p=Vec2(e.dxf.center)
+            vis=any(e.dxf.layer=='DRAWING' for e in ee)
+            if e.dxf.radius>.08:found.append((p,e.dxf.radius,vis))
+    return sorted(found,key=lambda a:(a[0].x,a[0].y,a[1]))
+def unique(vals,eps=.035):
+    a=[]
+    for x in sorted(vals):
+        if not a or x-a[-1]>eps:a.append(x)
+    return a
+def inrect(p,r,g=0):
+    return r[0]-g<=p.x<=r[2]+g and r[1]-g<=p.y<=r[3]+g
+def vswap(p,axis):
+    return (p.x,p.y) if axis==0 else (p.y,p.x)
+def vpt(x,y,axis):
+    return Vec2(x,y) if axis==0 else Vec2(y,x)
+def sides(r,axis):
+    return (r[0],r[2],r[1],r[3]) if not axis else (r[1],r[3],r[0],r[2])
+def f2(x):
+    return ('%.3f'%x).rstrip('0').rstrip('.')
+
+import itertools, math, copy, re
+from ezdxf.math import Vec2
+from collections import defaultdict
+# Local annotation layout in sheet coordinates. Use 2.5 high text at 1:1.
+TOL=.02
+ov={'dimlfac':1.,'dimscale':1.,'dimdec':3,'dimtxt':2.5,'dimexo':.9,'dimexe':1.35,'dimgap':.72,'dimasz':1.85,'dimtad':1,'dimzin':8,'dimpost':'','dimtih':0,'dimtoh':0,'dimdsep':46}
+def vect(v):
+    return [round(v.x,5),round(v.y,5)]
+def bbcent(x,y,dx,dy):
+    return (x-dx/2,y-dy/2,x+dx/2,y+dy/2)
+def centerof(r):
+    return Vec2((r[0]+r[2])/2,(r[1]+r[3])/2)
+def bbline(a,b):
+    return bboxpts([a,b])
+def xline(p,q,r,slack=0):
+    return hit(bbline(p,q),r,slack)
+def segment_cross(p,q,r,g=0):
+    # Liang-Barsky against expanded label bounds
+    if not hit(bbline(p,q),r,g):return False
+    lo=0.;hi=1.
+    for i in range(2):
+        d=q[i]-p[i]
+        if abs(d)<1e-9:
+            if p[i]<r[i]-g or p[i]>r[i+2]+g:return False
+        else:
+            u,v=(r[i]-g-p[i])/d,(r[i+2]+g-p[i])/d
+            lo=max(lo,min(u,v));hi=min(hi,max(u,v))
+    return lo<hi
+records=[];reviews=[];stats=defaultdict(Counter);details={};gaps=[];seenmarkers=[]
+def labelbox(e):
+    # Geometry-block text uses middle-center anchoring on the dimensions rendered here.
+    a=e.dxf
+    p=Vec2(a.insert)
+    if e.dxftype()=='TEXT' and a.hasattr('align_point'):p=Vec2(a.align_point)
+    h=a.char_height if e.dxftype()=='MTEXT' else a.height
+    text=e.plain_text().replace('%%c','Ø').replace('%%C','Ø')
+    w=max(h,h*sum(.35 if c in ('.',',') else .94 if c in ('Ø','⌀','Φ','∅') else .71 for c in text))
+    deg=e.get_rotation() if e.dxftype()=='MTEXT' else a.rotation
+    c=abs(math.cos(math.radians(deg)));s=abs(math.sin(math.radians(deg)))
+    return bbcent(p.x,p.y,w*c+h*s,h*c+w*s),text
+def mk_linear(p,q,axis,base):
+    return M.add_linear_dim(base=base,p1=p,p2=q,angle=axis*90,dimstyle='SC-1$0',override=dict(ov),dxfattribs={'layer':DLY})
+def mk_diam(c,r,base):
+    return M.add_diameter_dim(center=c,radius=r,location=base,dimstyle='SC-1',override={**ov,'dimtoh':1,'dimtad':0},dxfattribs={'layer':DLY})
+def dimparts(o):
+    o.render()
+    d=o.dimension
+    g=d.get_geometry_block()
+    assert g is not None
+    txt=list(g.query('MTEXT TEXT'))
+    assert len(txt)==1,(d.dxf.handle,len(txt))
+    return d,labelbox(txt[0])
+def register(d,kind,slot,p,q,ax,val,lab,txt):
+    rects.append(lab)
+    stats[key][kind]+=1
+    records.append([key,kind,slot,d.dxf.handle,vect(p),vect(q),ax,round(val,6),txt,localbb(lab,rect)])
+def anchor(gr,axis,end,sgn):
+    pts=[p for e,ps in gr if e.dxftype()!='CIRCLE' for p in ps]
+    pts=[p for p in pts if abs(p[axis]-end)<.001]
+    if not pts:pts=[p for e,ps in gr for p in ps if abs(p[axis]-end)<.001]
+    return max(pts,key=lambda p:p[1-axis]*sgn) if pts else None
+def usable(box,g=.25):
+    return (box[0]>page[0] and box[1]>page[1] and box[2]<page[2] and box[3]<page[3]
+            and not any(hit(box,r,g) for r in obstacles))
+def nearby(box,margin=.75):
+    return any(hit(r,box,margin) for r in rects)
+def pathscore(paths,lab):
+    return sum(segment_cross(p,q,r,.4) for p,q in paths for r in rects)*38+sum(segment_cross(p,q,lab,.32) for p,q in paths_so_far)*34
+def linear(slot,kind,axis,start,finish,pref,dist,replaceends=(False,False)):
+    r,g=views[slot]
+    a,b,y0,y1=sides(r,axis)
+    val=abs(finish[axis]-start[axis])
+    if val<.15:return False
+    best=None
+    for sign in (pref,-pref):
+        p=anchor(g,axis,start[axis],sign) if replaceends[0] else start
+        q=anchor(g,axis,finish[axis],sign) if replaceends[1] else finish
+        if p is None or q is None:continue
+        if q[axis]<p[axis]:p,q=q,p
+        for i,off in enumerate(dict.fromkeys([dist,dist+7,dist+14,dist+21,dist+28,10,17,24,31,38,45,52])):
+            v=(y1 if sign>0 else y0)+off*sign
+            t,u=vpt(p[axis],v,axis),vpt(q[axis],v,axis)
+            c=(p[axis]+q[axis])/2
+            w=2.5*sum(.35 if s=='.' else .71 for s in f2(val))+.4
+            # Small dimensions are offset automatically. Select an uncluttered side.
+            small=val<w+2*ov['dimasz']+1.2
+            if small and val<max(w+1,4.8) and kind=='step':continue
+            loc=vpt(c,v+(1 if axis==0 else -1)*1.97,axis)
+            box=bbcent(loc.x,loc.y,3.0 if axis else w, w if axis else 3.0)
+            lane=bbline(t,u)
+            if not usable(box,1.1) or not usable(lane,1.1) or nearby(box,1):continue
+            if any(hit(lane,bx,.3) and (abs(bx[axis]-lane[axis+2])>.12 and abs(bx[axis+2]-lane[axis])>.12) for bx in lanes):continue
+            paths=[(t,u),(p,t),(q,u)]
+            score=i*1.6+(13 if sign!=pref else 0)+pathscore(paths,box)
+            if any(segment_cross(z,w0,rr,.35) for z,w0 in paths for rr in others[slot]):score+=100
+            if best is None or score<best[0]:best=(score,p,q,t,paths,lane)
+            if score==0:break
+        if best is not None and best[0]==0:break
+    if best is None:
+        gaps.append([key,slot,kind,axis,round(val,4)])
+        return False
+    _,p,q,t,paths,lane=best
+    d,(lab,txt)=dimparts(mk_linear(p,q,axis,t))
+    register(d,kind,slot,p,q,axis,val,lab,txt)
+    lanes.append(lane);paths_so_far.extend(paths)
+    return True
+def overall(slot,axis,sgn,dist):
+    r,g=views[slot];a,b,v,w=sides(r,axis)
+    linear(slot,'overall',axis,vpt(a,v,axis),vpt(b,w,axis),sgn,dist,(True,True))
+def holechain(slot,axis,points,sign):
+    r,g=views[slot];a,b,y0,y1=sides(r,axis)
+    vv=unique(p[axis] for p in points if a+1.9<p[axis]<b-1.9)
+    if not vv:return
+    low=vv[0]-a;high=b-vv[-1]
+    reverse=low<6 and high>=6
+    vals=vv[::-1] if reverse else vv
+    ref=vpt(b if reverse else a,y0,axis)
+    for j,x in enumerate(vals):
+        dest=max((p for p in points if abs(p[axis]-x)<.036),key=lambda p:p[1-axis]*sign)
+        if abs(ref[axis]-x)<5.6 and len(vv)>1:
+            # For close hole spacing place a separate ordinate from an outer edge.
+            near=vpt(a if x-a>b-x else b,y0,axis)
+            linear(slot,'location',axis,near,dest,sign,19,(True,False))
+        else:
+            linear(slot,'location',axis,ref,dest,sign,11,(j==0,False))
+        ref=dest
+def diameter(slot,group):
+    # One measured callout for identical circles in a projection.
+    r,g=views[slot]
+    best=None
+    for p,rad,vis in group:
+        for orient in [1,-1]:
+            for sy in [1,-1]:
+                for delta in [9,16,23,30]:
+                    for mode in (0,1):
+                        if not mode:
+                            x=p.x+orient*(rad+delta*.77)
+                            y=r[3]+delta if sy>0 else r[1]-delta
+                        else:
+                            x=r[2]+delta if orient>0 else r[0]-delta
+                            y=p.y+sy*(rad+delta*.55)
+                        q=Vec2(x,y);v=q-p
+                        if v.magnitude<=rad+2:continue
+                        tip=p+v.normalize(rad)
+                        span=(len(f2(2*rad))+1)*1.95+3
+                        box=bbcent(x+orient*(span/2+.8),y,span+3,4.3)
+                        if not usable(box,1.3) or nearby(box,1.1):continue
+                        if any(segment_cross(tip,q,a,.65) for a in others[slot]):continue
+                        score=pathscore([(tip,q)],box)+v.magnitude*.27+delta*.06+(4 if not vis else 0)
+                        if any(hit(box,b,.8) for b in lanes):score+=30
+                        for z,rr in allrings[slot]:
+                            if z.distance(p)<.03:continue
+                            if segment_cross(tip,q,bbcent(z.x,z.y,2*rr,2*rr),.2):score+=18
+                        if best is None or score<best[0]:best=(score,p,q,rad,tip)
+    if best is None:
+        gaps.append([key,slot,'diameter',2,round(group[0][1]*2,4)])
+        return
+    _,p,q,rad,tip=best
+    d,(lab,txt)=dimparts(mk_diam(p,rad,q))
+    register(d,'diameter',slot,p,q,2,rad*2,lab,txt)
+    paths_so_far.append((tip,q))
+
+for key,(rect,vs,ms,rs) in sheets.items():
+    assert len(vs)==3
+    s=sorted(vs,key=lambda z:centerof(z[0]).x)
+    front,lower=sorted(s[:2],key=lambda z:-centerof(z[0]).y)
+    views=[front,lower,s[2]]
+    rects=[];paths_so_far=[];lanes=[]
+    page=(rect[0]+27,rect[1]+7,rect[2]-7,rect[3]-7)
+    obstacles=[a for a,g in views]+[(rect[0]+233,rect[1],rect[2],rect[1]+70)]
+    others=[[a for j,(a,g) in enumerate(views) if j!=k]+[obstacles[-1]] for k in range(3)]
+    allrings=[];todos=[];extra=[]
+    for slot,(r,group) in enumerate(views):
+        rings=circles(rs,r)
+        allrings.append([(p,d) for p,d,v in rings])
+        holelist=[];diams=defaultdict(list)
+        for p,d,vis in rings:
+            if not (r[0]-.01<=p.x-d and r[1]-.01<=p.y-d and r[2]+.01>=p.x+d and r[3]+.01>=p.y+d):continue
+            holelist.append(p)
+            diams[round(2*d,3)].append((p,d,vis))
+        for pos,mark in ms:
+            if inrect(pos,r,.1):
+                hitmark=any(pos.distance(z)<.03 for z in holelist)
+                seenmarkers.append([key,'背面' in mark,hitmark])
+                if not hitmark:holelist.append(pos)
+        if holelist:
+            todos.append((slot,holelist,diams))
+        for ax in (0,1):
+            a,b,y0,y1=sides(r,ax)
+            if slot==1 and ax==0 or slot==2 and ax==1:continue
+            for e,pts in group:
+                if e.dxftype()!='LINE':continue
+                p,q=pts
+                if abs(p[ax]-q[ax])>.002 or min(p[ax]-a,b-p[ax])<4.95:continue
+                length=p.distance(q)
+                if length<4:continue
+                gaplow=min(p[1-ax],q[1-ax])-y0
+                gaphigh=y1-max(p[1-ax],q[1-ax])
+                if min(gaplow,gaphigh)>.15 and length<.32*(y1-y0):continue
+                sign=1 if gaphigh<gaplow else -1
+                point=max(pts,key=lambda p:sign*p[1-ax])
+                extra.append((slot,ax,point,sign,length))
+    # Overall projection sizes are stated only once.
+    overall(0,0,1,23)
+    overall(0,1,-1,23)
+    overall(2,0,1,22)
+    for slot,points,diams in todos:
+        holechain(slot,0,points,-1 if slot in (0,1) else 1)
+        holechain(slot,1,points,1 if slot!=1 else -1)
+    used=set()
+    for slot,ax,point,sign,length in sorted(extra,key=lambda item:-item[-1]):
+        r,g=views[slot];a,b,y0,y1=sides(r,ax)
+        target=a if point[ax]-a<b-point[ax] else b
+        tag=(slot,ax,round(point[ax],2))
+        if tag in used or sum(t[:2]==tag[:2] for t in used)>=3:continue
+        if min(point[ax]-a,b-point[ax])<5.3:continue
+        if any(abs(point[ax]-p[ax])<.03 for p,_ in allrings[slot]):continue
+        if linear(slot,'step',ax,vpt(target,y0,ax),point,sign,10,(True,False)):used.add(tag)
+    for slot,points,diams in todos:
+        for d,group in sorted(diams.items(),reverse=True):diameter(slot,group)
+    for n,bb in enumerate(rects):
+        if not usable(bb,-.2):reviews.append([key,n,'zone'])
+        for k,other in enumerate(rects[:n]):
+            if hit(bb,other,.08):reviews.append([key,k,n,'overlap'])
+    details[key]=[localbb(r,rect) for r,g in views]
+(out/'newdims.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
+(out/'check.json').write_text(json.dumps({'counts':stats,'unplaced':gaps,'check':reviews,'marks':len(seenmarkers),'reverse':sum(v[1] for v in seenmarkers),'missing':[z for z in seenmarkers if not z[2]]},ensure_ascii=False))
+print('Dimensioned',len(records),'missing',len(gaps),'review',len(reviews),'markers',len(seenmarkers))
+
+candidate=work/'HB-V27-7S-5S-HJGZ-011_023-DIM-R01.dxf'
+doc.saveas(candidate)
+dwg=convert(candidate,work/'final','DWG')
 assert dwg.read_bytes()[:6]==b'AC1021'
-reopened=ezdxf.readfile(convert(dwg,work/'round','DXF'))
-print('Unedited roundtrip',len(reopened.modelspace()),len(reopened.blocks))
-(out/'roundtrip.json').write_text(json.dumps([summary(M),summary(reopened.modelspace())]))
+opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
+print('Readback',len(opened.modelspace()),len(opened.blocks))
+(out/'roundtrip.json').write_text(json.dumps([summary(M),summary(opened.modelspace())]))
