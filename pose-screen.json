@@ -1,0 +1,111 @@
+{
+  "part": {
+    "screened": 6,
+    "possible_hits": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ],
+    "rings": 0,
+    "origin": [
+      1406.727076,
+      607.523501,
+      175.085194
+    ],
+    "source_tip_estimate": [
+      1536.274298,
+      603.386266,
+      185.725792
+    ],
+    "source_axis_estimate": [
+      0.006064,
+      -0.310908,
+      -0.950421
+    ],
+    "tip_vertices": 660,
+    "source_angular_approval": false
+  },
+  "seat": {
+    "screened": 28,
+    "possible_hits": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28"
+    ],
+    "rings": 4,
+    "origin": [
+      1406.727076,
+      390.723526,
+      171.644028
+    ],
+    "source_tip_estimate": [
+      1238.326018,
+      167.173337,
+      223.007361
+    ],
+    "source_axis_estimate": [
+      0.263281,
+      0.523444,
+      0.810364
+    ],
+    "tip_vertices": 660,
+    "source_angular_approval": false
+  },
+  "tube": {
+    "screened": 6,
+    "possible_hits": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06"
+    ],
+    "rings": 2,
+    "origin": [
+      1562.117994,
+      380.00001,
+      141.317088
+    ],
+    "source_tip_estimate": [
+      1611.813537,
+      204.85155,
+      192.909214
+    ],
+    "source_axis_estimate": [
+      0.904688,
+      0.081335,
+      -0.41824
+    ],
+    "tip_vertices": 660,
+    "source_angular_approval": false
+  }
+}
