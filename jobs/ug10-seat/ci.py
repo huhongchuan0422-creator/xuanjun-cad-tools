@@ -97,7 +97,7 @@ root=P(__file__).resolve().parent
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
 fetch(base+'5f4ab54deab8a1749823926917ed561b19d0eeaf/inputs/tube.prt',tmp/'tube.prt','1dd61ff5cb81af17807ec2e80861a8aba82785976df39cba8b285d69cbe27bb0')
 gather(tmp/'tube.prt','tube')
-sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','python-fcl==0.7.0.10'],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','cadquery==2.6.1','python-fcl==0.7.0.10'],check=True)
 sp.run([sys.executable,root/'quicktube.py',tmp,out.resolve()],check=True)
 sp.run([sys.executable,root/'backstop.py'],check=True)
 fetch(base+'9a2cd6d5cc080db5a5c69230b83164002ea57f22/unbalance.json',tmp/'r10.json','b515c6f71ecf5690a5934389eaaff1c96102bac42e2b41bc11cb66502a1c388c')
