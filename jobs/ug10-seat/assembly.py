@@ -63,6 +63,7 @@ for tag in ('part','seat','tube'):
     from checks import make_fixture
     name={'part':'part','seat':'frame','tube':'tube'}[tag]
     fixtures=[]
+    if name in ['part','tube'] and not Path(__file__).with_name(name+'.py').exists():name='trial_'+name
     if Path(__file__).with_name(name+'.py').is_file():
         try:
             fixtures=make_fixture(importlib.import_module(name),tag,pv,pt,out,mesh)

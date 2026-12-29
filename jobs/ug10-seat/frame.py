@@ -34,7 +34,7 @@ def build(cq, points, add):
     # spans X1595.145..1632.592, Z150.221..187.668. Use the common centre
     # for upper and lower contoured shoes, not a bounding-box corner.
     tx, tz = 1613.868, 168.944
-    lx, ly = 1254.17, 473.5
+    lx, ly = 1254.17, 487.0
     # A front-facing limit against the #194 side pressing, between S23
     # and S26. Choose the exposed front patch from actual product vertices.
     band = p[(p[:,0] > 1468) & (p[:,0] < 1545) &
@@ -114,7 +114,7 @@ def build(cq, points, add):
         store(b+"_COLUMN",box(px,y,14,154,28,24))
         store(b+"_HEAD",box(px,y,154,184,28,24))
         store(b+"_STEM",cross(px+14,y,tz,30,14,(1,0,0)))
-        store(b+"_BUTTON",add.fit(lambda s:cross(px+44,y,tz,9.85+s,12,(1,0,0)),6))
+        store(b+"_BUTTON",add.fit(lambda s:cross(px+44,y,tz,9.85+s,7,(1,0,0)),6))
 
     # The left transverse member #158 is exposed between Y=426.55 and
     # 497.5. Offset both feet behind the opening so no pedestal stands

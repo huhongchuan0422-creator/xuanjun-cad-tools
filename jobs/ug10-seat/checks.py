@@ -25,11 +25,23 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     module.build(cq,pv,add)
     def overlaps(a,b):
         return all(getattr(a,t+'max')>getattr(b,t+'min')+.0001 and getattr(b,t+'max')>getattr(a,t+'min')+.0001 for t in 'xyz')
-    clashes=[]
+    clashes=[];links={k:set() for k in solids}
     for (n,a),(m,b) in itertools.combinations(solids.items(),2):
-        if overlaps(a.BoundingBox(),b.BoundingBox()):
+        ab=a.BoundingBox();bb=b.BoundingBox()
+        if all(getattr(ab,t+'max')>=getattr(bb,t+'min')-.001 and getattr(bb,t+'max')>=getattr(ab,t+'min')-.001 for t in 'xyz'):
+            if a.distance(b)<.001:
+                links[n].add(m);links[m].add(n)
+        if overlaps(ab,bb):
             vol=a.intersect(b).Volume()
             if vol>.001:clashes.append([n,m,round(vol,4)])
+    free=set(solids);clusters=[]
+    while free:
+        group={free.pop()};pending=list(group)
+        while pending:
+            for node in links[pending.pop()]&free:
+                group.add(node);pending.append(node);free.remove(node)
+        clusters.append(sorted(group))
+    clusters.sort(key=len,reverse=True)
     fixture=[];touch=[]
     product=fcl.CollisionObject(mesh(pv,pt))
     allv=[pv];allt=[pt];labels=[np.full(len(pt),6)];total=len(pv);intrusions={}
@@ -62,5 +74,5 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     assert len(read)==len(solids) and all(s.isValid() for s in read),(tag,len(read),len(solids))
     delta=abs(sum(s.Volume() for s in read)-sum(s.Volume() for s in solids.values()))
     assert delta<.1,delta
-    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),volume_delta=delta,gap_mm=gaps,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
+    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),volume_delta=delta,detached=clusters[1:],gap_mm=gaps,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
     return fixture
