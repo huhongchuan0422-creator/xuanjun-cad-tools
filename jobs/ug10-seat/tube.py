@@ -239,17 +239,20 @@ def build(cq, points, add):
     # thread backdrive, pin retention, interlocks and strength require tests.
     ca=math.cos(math.radians(47));sa=math.sin(math.radians(47))
     axis=(ca,0,sa)
+    # R14: retain per-disc installed deflection. All actuator dimensions
+    # after the nose use a station origin shifted by the stack increment.
+    extension=9*(30/13-1)
     for g,yy in (("Near",252.),("Far",508.)):
         k="Tube_"+g+"_diag_"
         def along(start,radius,length):
-            return rod(cx+ca*start,yy,cz+sa*start,radius,length,axis)
+            return rod(cx+ca*(start+extension),yy,cz+sa*(start+extension),radius,length,axis)
         def crosspin(start,radius,length):
-            return rod(cx+ca*129.,yy+start,cz+sa*129.,radius,length,(0,1,0))
+            return rod(cx+ca*(129.+extension),yy+start,cz+sa*(129.+extension),radius,length,(0,1,0))
         def station(s):
-            return cq.Workplane(cq.Plane(origin=(cx+ca*s,yy,cz+sa*s),
+            return cq.Workplane(cq.Plane(origin=(cx+ca*(s+extension),yy,cz+sa*(s+extension)),
                                         xDir=(0,1,0),normal=axis))
-        h=foot(k+"base",cx+56,yy,42,40)
-        clevis=box(cx+56,yy,h,24,30,cz+86-h)
+        h=foot(k+"base",cx+56+ca*extension,yy,42,40)
+        clevis=box(cx+56+ca*extension,yy,h,24,30,cz+86+sa*extension-h)
         # A front counterbore stops the housing at s=81. The 28/24 mm
         # shoulder bears on the stand in +s, independent of bore friction.
         bore=along(25,12,120).fuse(along(24,14.15,57)).clean()
@@ -261,11 +264,11 @@ def build(cq, points, add):
         housing=along(66,12,49).fuse(along(74,14,7),along(115,6.675,8))
         housing= housing.cut(along(52,4.15,72),along(71,9,41)).clean()
         add(k+"housing",housing)
-        nose=add.fit(lambda d:along(18-d,2.6,6+d),6.)
+        nose=add.fit(lambda d:along(18-d-extension,2.6,6+d),6.)
         add(k+"tip",nose)
         # The cross-hole is in the tail, never in the original seal land.
         # The piston ends at 108 when retracted, 4 short of the rear cap.
-        cartridge(add,k,lambda s,r,h:along(24+s,r,h))
+        cartridge(add,k,lambda s,r,h:along(24+s-extension,r,h),extension)
         piston=along(42,4,38).fuse(along(80,9,6),along(86,4,59))
         add(k+"rod",piston.cut(crosspin(-6,2.02,12)).clean())
         # 22 wide by 18 high fork, open between s=141 and 171. Side
@@ -287,7 +290,7 @@ def build(cq, points, add):
         # full diametral take-up 0.04 mm before tolerances and wear.
         pin=crosspin(-11,2,22).fuse(crosspin(11,5,5),crosspin(-18,1.32,7)).clean()
         add(k+"lock_pin",pin)
-        keeper=cq.Workplane("XZ",origin=(cx+ca*129,yy-11,cz+sa*129)).polygon(6,6.35).extrude(3).val()
+        keeper=cq.Workplane("XZ",origin=(cx+ca*(129+extension),yy-11,cz+sa*(129+extension))).polygon(6,6.35).extrude(3).val()
         add(k+"keeper",keeper.cut(crosspin(-15,1.32,5)).clean())
 
     # Table top Z24: tapped M6x1 down to Z9, D5.0 tap-drill relief down
@@ -303,14 +306,14 @@ def build(cq, points, add):
     add("Tube_base_table",drill(table,cutters))
 
 
-def cartridge(add,key,cylinder):
+def cartridge(add,key,cylinder,extra=0.):
     # Nominal installed travel to the captive lip = 0.4 mm.
     # A removable cap and retainer require supplier joint specifications.
     plunger=cylinder(0,3.25,4.4).fuse(cylinder(4.4,6.8,2.6)).clean()
-    jacket=cylinder(2,9,14).cut(cylinder(1,3.4,4),cylinder(4,7.1,13)).clean()
-    pack=cylinder(7,6.6,9).cut(cylinder(6,2.5,11)).clean()
+    jacket=cylinder(2,9,14+extra).cut(cylinder(1,3.4,4),cylinder(4,7.1,13+extra)).clean()
+    pack=cylinder(7,6.6,9+extra).cut(cylinder(6,2.5,11+extra)).clean()
     add(key+"plunger",plunger)
     add(key+"jacket",jacket)
     add(key+"pack_envelope",pack)
     # Pilot runs inside the spring pack; verify remaining axial space.
-    add(key+"endcap",cylinder(16,9,2).fuse(cylinder(7.6,2.35,8.4)).clean())
+    add(key+"endcap",cylinder(16+extra,9,2).fuse(cylinder(7.6,2.35,8.4+extra)).clean())
