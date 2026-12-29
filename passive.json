@@ -1,0 +1,211 @@
+{
+  "release": false,
+  "heads": [
+    {
+      "prefix": "Tube_R1_",
+      "y": 307.0,
+      "angle": 58.0,
+      "center": [
+        1613.866,
+        307.0,
+        168.945
+      ],
+      "stroke": 32.0,
+      "face_s": 15.012070312500017,
+      "initial_gap": 0.015243998818857357,
+      "pair_checks": 205,
+      "motion_hits": [],
+      "opened_intersections": [
+        [
+          "Tube_R1_sleeve",
+          "Tube_R1_spring_envelope",
+          180.95573684675637
+        ]
+      ],
+      "tools": [
+        [
+          "nut_rotation",
+          [],
+          105.00317123747588
+        ],
+        [
+          "hex_rotation",
+          [],
+          124.0031726323666
+        ],
+        [
+          "socket",
+          [],
+          124.00317228145065
+        ],
+        [
+          "jam_access",
+          [],
+          105.01317087778713
+        ]
+      ],
+      "lower_access": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_mesh_gap": 0.015243998818857357
+    },
+    {
+      "prefix": "Tube_R2_",
+      "y": 357.0,
+      "angle": 58.0,
+      "center": [
+        1613.866,
+        357.0,
+        168.945
+      ],
+      "stroke": 32.0,
+      "face_s": 15.012070312500017,
+      "initial_gap": 0.01523522319255106,
+      "pair_checks": 205,
+      "motion_hits": [],
+      "opened_intersections": [
+        [
+          "Tube_R2_sleeve",
+          "Tube_R2_spring_envelope",
+          180.95573684675637
+        ]
+      ],
+      "tools": [
+        [
+          "nut_rotation",
+          [],
+          105.00316246184957
+        ],
+        [
+          "hex_rotation",
+          [],
+          124.00316385674022
+        ],
+        [
+          "socket",
+          [],
+          124.00316350582428
+        ],
+        [
+          "jam_access",
+          [],
+          105.01316227636653
+        ]
+      ],
+      "lower_access": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_mesh_gap": 0.01523522319255106
+    },
+    {
+      "prefix": "Tube_R3_",
+      "y": 410.0,
+      "angle": 58.0,
+      "center": [
+        1613.866,
+        410.0,
+        168.945
+      ],
+      "stroke": 32.0,
+      "face_s": 15.012070312500017,
+      "initial_gap": 0.015232998410643088,
+      "pair_checks": 205,
+      "motion_hits": [],
+      "opened_intersections": [
+        [
+          "Tube_R3_sleeve",
+          "Tube_R3_spring_envelope",
+          180.95573684675637
+        ]
+      ],
+      "tools": [
+        [
+          "nut_rotation",
+          [],
+          105.0031622763664
+        ],
+        [
+          "hex_rotation",
+          [],
+          124.00316227636651
+        ],
+        [
+          "socket",
+          [],
+          124.00316227636651
+        ],
+        [
+          "jam_access",
+          [],
+          105.01316227636661
+        ]
+      ],
+      "lower_access": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_mesh_gap": 0.015232998410643088
+    },
+    {
+      "prefix": "Tube_R4_",
+      "y": 460.0,
+      "angle": 58.0,
+      "center": [
+        1613.866,
+        460.0,
+        168.945
+      ],
+      "stroke": 32.0,
+      "face_s": 15.012070312500017,
+      "initial_gap": 0.015243189461450594,
+      "pair_checks": 205,
+      "motion_hits": [],
+      "opened_intersections": [
+        [
+          "Tube_R4_sleeve",
+          "Tube_R4_spring_envelope",
+          180.95573684675637
+        ]
+      ],
+      "tools": [
+        [
+          "nut_rotation",
+          [],
+          105.0031700331434
+        ],
+        [
+          "hex_rotation",
+          [],
+          124.0031716530165
+        ],
+        [
+          "socket",
+          [],
+          124.00317124550124
+        ],
+        [
+          "jam_access",
+          [],
+          105.01316961544025
+        ]
+      ],
+      "lower_access": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_mesh_gap": 0.015243189461450594
+    }
+  ],
+  "coils": "D4 wire, mean D18, assumed eight active turns, 56 mm free, 49.6 installed, preload captured with 0.8 mm stroke. Envelope only.",
+  "scope": "Central neutral model. Sequential discrete withdrawal before removal of original locks. Threads, pad contact pressure, tooling, spring life, locking and load transfer are not certified."
+}
