@@ -74,8 +74,8 @@ for tag in ('part','seat','tube'):
         if (c-centers[pick])@n<0:n=-n
         transverse=norm(np.cross(tangent,n))
         best=None
-        for side in [1,-1]:
-            target=norm(n+side*transverse)
+        for side in [1,-1,2,-2]:
+            target=norm((1 if abs(side)==1 else -1)*n+np.sign(side)*transverse)
             ang=np.arccos(np.clip(axis@target,-1,1))
             rotation=Rotation.from_rotvec(norm(np.cross(axis,target))*ang)
             for roll in (0,90,-90,180):
@@ -86,7 +86,7 @@ for tag in ('part','seat','tube'):
                 for lift in (0.,25.,60.):
                     probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+lift*target))
                     hits.append(int(fcl.collide(fixed,probe,fcl.CollisionRequest(num_max_contacts=1),fcl.CollisionResult())>0))
-                score=(sum(hits),hits[0],abs(roll),-side)
+                score=(sum(hits),hits[0],abs(roll),abs(side),-side)
                 if best is None or score<best[0]:best=(score,tip,target,mat,hits,roll)
         _,tip,target,mat,hits,roll=best
         product['zones'].append({'id':zone['id'],'center':arr(c-anchor),'tip':arr(tip-anchor),'axis':arr(target),'matrix':arr(mat),'hits':hits,'roll':roll,'face':int(ids[pick]),'fit':round(float(rr[pick]),3)})

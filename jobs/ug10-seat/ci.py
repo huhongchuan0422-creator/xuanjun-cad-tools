@@ -103,3 +103,39 @@ sp.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','vtk==9.5.2'],c
 sp.run([sys.executable,root/'regions.py',tmp,out.resolve()],check=True)
 sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10'],check=True)
 sp.run([sys.executable,root/'poses.py',tmp,out.resolve()],check=True)
+
+import base64
+refs={}
+for key,rev,file,digest in [
+ ('part','29d9a73d9b0b8b641380e08d7b200365bfd965e9','reference-JT-ax.jpg','cc6ea7090ea94f5a57b9ddaaea05d0713aa4a2090a4608a932019c26025cd798'),
+ ('seat','d61bd6a0f6fa80c125db94b699a7d18a2a9225eb','seat-reference-JT-ax.jpg','1d220ae8a786dddd5474b7f08b52e3038e3645ae477d448a9aaf8ca524bed5fe'),
+ ('tube','16d75d5cf08c823ffed8a1b1dad16e144bb127ce','tube-reference-JT-ax.jpg','24614ee59f3249e776d6a8d04397c84af4a2b98a101aa8c6e9fe9ee3be9598c1')]:
+    fetch('https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'+rev+'/'+file,tmp/file,digest)
+    refs[key]='data:image/jpeg;base64,'+base64.b64encode((tmp/file).read_bytes()).decode()
+sp.run(['npm','install','--prefix',tmp/'ui','--ignore-scripts','--no-audit','--no-fund','three@0.159.0'],check=True)
+lib=tmp/'ui/node_modules/three'
+js='/*\n'+(lib/'LICENSE').read_text()+'\n*/\n'+(lib/'build/three.min.js').read_text()
+page=out/'UG10-weld-review.html'
+page.write_text(page.read_text().replace('/*THREE*/',js.replace('</script',r'<\/script')).replace('/*REFS*/{}',json.dumps(refs)))
+print('REVIEW',page.stat().st_size,sha(page),flush=True)
+sp.run([sys.executable,'-m','pip','install','-q','playwright==1.52.0'],check=True)
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    p=b.new_page(viewport={'width':1340,'height':920})
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(page.resolve().as_uri())
+    assert p.get_attribute('body','data-ready')=='1',(errors,p.inner_text('#err'))
+    for k,n in [('part',6),('seat',28),('tube',6)]:
+        p.click('#nav button[data-key='+k+']')
+        assert p.locator('#grid button').count()==n
+        p.wait_for_function('document.querySelector("#reference").naturalWidth>100')
+        p.evaluate('''()=>{for(let btn of document.querySelectorAll('#grid button')){btn.click();if(!document.getElementById('caption').textContent.includes(btn.textContent))throw Error('selection')}}''')
+        for i in [-1,25,60,0]:p.click('.pose[data-pos="'+str(i)+'"]')
+        p.screenshot(path=out/('proof-'+k+'.jpg'),quality=82)
+    p.set_viewport_size({'width':390,'height':844})
+    p.click('#focus')
+    p.screenshot(path=out/'proof-phone.jpg',quality=78)
+    assert not errors,errors
+    b.close()
