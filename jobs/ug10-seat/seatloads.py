@@ -97,7 +97,10 @@ def run(solids, tag):
             import cadquery as cq
             oldhole=cq.Solid.makeCylinder(9.,20.,(x,y,263)).cut(cq.Solid.makeBox(24.,10.,22.,(x-12.,y+7.6,262.)))
             ref=cq.Solid.makeBox(length,w,h,(min(x,tx)-14.,y-w/2,264.)).cut(oldhole)
-            removed=ref.intersect(solids[prefix+'P_INDEX']).Volume()
+            # The tapered head is recessed at the small end. Material removed
+            # depends on the full matched bore, not on the seated pin length.
+            bore_tool=cq.Solid.makeCone(3.4,3.4-.01*w,w,(x,y-w/2,273.),(0,1,0))
+            removed=ref.intersect(bore_tool).Volume()
             assert removed>100.
             expected-=removed
         if abs(expected-solids[a].Volume())>.1 or min(w-bore,w-tip)<=0:
