@@ -1,0 +1,56 @@
+{
+  "52603643465": {
+    "source": "7f43912ba02969f3906dff7163b057e1486b5201 52603643465 1",
+    "archive": "ccc6a37ad5f6c3927f57881dadcde55378a9246b",
+    "verified": 8,
+    "manifest_sha": "70ad96c0ab1766e4147dfa6a77b105e6cb6cec480f36fadd612320c7801b62b0"
+  },
+  "52604976832": {
+    "source": "fe739042740e69ec5b2361530741475e2afffc40 52604976832 1",
+    "archive": "f7426dc31b99b2ae3210b8b8d1a1147900423f08",
+    "verified": 5,
+    "manifest_sha": "537f7155771f0df83de031f42538d5252300653b056d710a7cddaabcd2e08a55"
+  },
+  "52604564145": {
+    "source": "03e4fce1de115d41f86ec5ce4f978df307c1c8d0 52604564145 1",
+    "archive": "4d604332c1bfae6f14b0eeedb3630e6584a35d22",
+    "verified": 91,
+    "manifest_sha": "9ca77f4c6114383e474a0997f8611e6c3e75030998257e26999f97e7d1e6cf39"
+  },
+  "52608749824": {
+    "source": "540fd13cc22cf636e285e91d310df794bbbe3af3 52608749824 1",
+    "archive": "e4b5c435a1a6a4ab011201d330f549dbcef0c548",
+    "verified": 10,
+    "manifest_sha": "2667860a6d0d4f7316e375d669b5da6749ae97b158f37035904a5b529dca4aea"
+  },
+  "52608749690": {
+    "source": "540fd13cc22cf636e285e91d310df794bbbe3af3 52608749690 1",
+    "archive": "ca84240038929384f984d745fc9feab53a84d7f4",
+    "verified": 28,
+    "manifest_sha": "5bfd78993a023625f5092f7b7c25f6ca757f37bf8033a9634e8bb75d3b992d9e"
+  },
+  "52608749866": {
+    "source": "540fd13cc22cf636e285e91d310df794bbbe3af3 52608749866 1",
+    "archive": "8e395b827cb69c457af3dd5e4e410dc225a1210f",
+    "verified": 2,
+    "manifest_sha": "6393b4d9fda8968fb046019e4f8c66c7d4812ddeff3e3f3a6d6f74e88393211f"
+  },
+  "52608749674": {
+    "source": "540fd13cc22cf636e285e91d310df794bbbe3af3 52608749674 1",
+    "archive": "88e870660b2a3078cd889239cefd75df22851950",
+    "verified": 14,
+    "manifest_sha": "d070ad559a4a6e5fd630d6333073ac4eac6617ff89b528602d79313156c67ba5"
+  },
+  "52608749934": {
+    "source": "540fd13cc22cf636e285e91d310df794bbbe3af3 52608749934 1",
+    "archive": "69ca049e89602bc3aae09c15a1730d7d96976524",
+    "verified": 6,
+    "manifest_sha": "2d75a3f7382ec6a9e9156c1872cf70e0873e775f86c99cd88c90337b0c66aa9c"
+  },
+  "52608749906": {
+    "source": "540fd13cc22cf636e285e91d310df794bbbe3af3 52608749906 1",
+    "archive": "267141ccd8f5b950d4955dc5e8c060b3820783cc",
+    "verified": 8,
+    "manifest_sha": "c9755eac059527f9ef84d48c06cc09404a65a5ba602b4aa2e3cc120315ae1ffb"
+  }
+}
