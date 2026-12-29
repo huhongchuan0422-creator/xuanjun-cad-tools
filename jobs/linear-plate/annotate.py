@@ -171,8 +171,8 @@ def labelbox(e):
     return bbcent(p.x,p.y,w*c+h*s,h*c+w*s),text
 def mk_linear(p,q,axis,base):
     return M.add_linear_dim(base=base,p1=p,p2=q,angle=axis*90,dimstyle='SC-1$0',override=dict(ov),dxfattribs={'layer':DLY})
-def mk_diam(c,r,base):
-    return M.add_diameter_dim(center=c,radius=r,location=base,dimstyle='SC-1',override={**ov,'dimtoh':1,'dimtad':0},dxfattribs={'layer':DLY})
+def mk_diam(c,r,base,count):
+    return M.add_diameter_dim(center=c,radius=r,location=base,text=('%dx<>'%count if count>1 else '<>'),dimstyle='SC-1',override={**ov,'dimtoh':1,'dimtad':0},dxfattribs={'layer':DLY})
 def dimparts(o):
     o.render()
     d=o.dimension
@@ -215,8 +215,8 @@ def linear(slot,kind,axis,start,finish,pref,dist,replaceends=(False,False)):
             w=2.5*sum(.35 if s=='.' else .71 for s in f2(val))+.4
             # Small dimensions are offset automatically. Select an uncluttered side.
             small=val<w+2*ov['dimasz']+1.2
-            if small and val<max(w+1,4.8) and kind=='step':continue
-            loc=vpt(c,v+(1 if axis==0 else -1)*1.97,axis)
+            neartext=3.34 if small else 1.97
+            loc=vpt(c,v+(1 if axis==0 else -1)*neartext,axis)
             box=bbcent(loc.x,loc.y,3.0 if axis else w, w if axis else 3.0)
             lane=bbline(t,u)
             if not usable(box,1.1) or not usable(lane,1.1) or nearby(box,1):continue
@@ -256,6 +256,7 @@ def holechain(slot,axis,points,sign):
             linear(slot,'location',axis,ref,dest,sign,11,(j==0,False))
         ref=dest
 def diameter(slot,group):
+    count=len({(round(p.x,2),round(p.y,2)) for p,d,v in group})
     # One measured callout for identical circles in a projection.
     r,g=views[slot]
     best=None
@@ -273,7 +274,7 @@ def diameter(slot,group):
                         q=Vec2(x,y);v=q-p
                         if v.magnitude<=rad+2:continue
                         tip=p+v.normalize(rad)
-                        span=(len(f2(2*rad))+1)*1.95+3
+                        span=(len(f2(2*rad))+1+(len(str(count))+1 if count>1 else 0))*1.95+3
                         box=bbcent(x+orient*(span/2+.8),y,span+3,4.3)
                         if not usable(box,1.3) or nearby(box,1.1):continue
                         if any(segment_cross(tip,q,a,.65) for a in others[slot]):continue
@@ -287,7 +288,7 @@ def diameter(slot,group):
         gaps.append([key,slot,'diameter',2,round(group[0][1]*2,4)])
         return
     _,p,q,rad,tip=best
-    d,(lab,txt)=dimparts(mk_diam(p,rad,q))
+    d,(lab,txt)=dimparts(mk_diam(p,rad,q,count))
     register(d,'diameter',slot,p,q,2,rad*2,lab,txt)
     paths_so_far.append((tip,q))
 
@@ -322,7 +323,7 @@ for key,(rect,vs,ms,rs) in sheets.items():
             for e,pts in group:
                 if e.dxftype()!='LINE':continue
                 p,q=pts
-                if abs(p[ax]-q[ax])>.002 or min(p[ax]-a,b-p[ax])<4.95:continue
+                if abs(p[ax]-q[ax])>.002 or min(p[ax]-a,b-p[ax])<2.9:continue
                 length=p.distance(q)
                 if length<4:continue
                 gaplow=min(p[1-ax],q[1-ax])-y0
@@ -344,7 +345,7 @@ for key,(rect,vs,ms,rs) in sheets.items():
         target=a if point[ax]-a<b-point[ax] else b
         tag=(slot,ax,round(point[ax],2))
         if tag in used or sum(t[:2]==tag[:2] for t in used)>=3:continue
-        if min(point[ax]-a,b-point[ax])<5.3:continue
+        if min(point[ax]-a,b-point[ax])<2.95:continue
         if any(abs(point[ax]-p[ax])<.03 for p,_ in allrings[slot]):continue
         if linear(slot,'step',ax,vpt(target,y0,ax),point,sign,10,(True,False)):used.add(tag)
     for slot,points,diams in todos:
@@ -465,3 +466,13 @@ def render_detail(key):
 for sample in ('01-01','01-03','03-09','07-03','02-12','09-01'):
     try:render_detail(sample)
     except Exception as e: print('Rendering error',str(e)[:160]);break
+
+# Publish the single exchange file after the geometry and text checks.
+assert qa['existing']==419 and qa['original']==104546
+assert not qa['invalid'] and qa['new_mismatch']==0
+assert not qa['original_change_candidates']
+assert len(stats)==167 and all(s['overall']==3 for s in stats.values())
+assert len(seenmarkers)==418 and sum(x[1] for x in seenmarkers)==20 and all(x[2] for x in seenmarkers)
+assert not gaps and not reviews
+shutil.copy2(dwg,out/dwg.name)
+print('PASS',dwg.name,qa['output_sha256'],qa['bytes'])
