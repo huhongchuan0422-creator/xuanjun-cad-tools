@@ -1,0 +1,207 @@
+﻿工位,顺序,底板,孔轴,坐标系投影,坐标1毫米,坐标2毫米,柱面直径和轴向区间(绝对值mm),同轴柱面零件,仅供复核
+part,1,BASE,Y,XZ,1075.0,55.0,"D15.0 [810.0,832.0]",BASE_STAND_1075_55,同轴不等于已紧固
+part,2,BASE,Y,XZ,1075.0,317.0,"D15.0 [810.0,832.0]",BASE_STAND_1075_317,同轴不等于已紧固
+part,3,BASE,Y,XZ,1137.0,285.0,"D7.0 [810.0,832.0]",A1_ARM_BOLT_0 | A1_ARM_FOOT | A1_ARM_HEX_0 | A1_ARM_WS_0,同轴不等于已紧固
+part,4,BASE,Y,XZ,1137.0,323.0,"D7.0 [810.0,832.0]",A1_ARM_BOLT_1 | A1_ARM_FOOT | A1_ARM_HEX_1 | A1_ARM_WS_1,同轴不等于已紧固
+part,5,BASE,Y,XZ,1139.0,169.0,"D7.0 [810.0,832.0]",A1_BOLT_0 | A1_FOOT | A1_HEX_0 | A1_WS_0,同轴不等于已紧固
+part,6,BASE,Y,XZ,1139.0,203.0,"D7.0 [810.0,832.0]",A1_BOLT_1 | A1_FOOT | A1_HEX_1 | A1_WS_1,同轴不等于已紧固
+part,7,BASE,Y,XZ,1173.0,169.0,"D7.0 [810.0,832.0]",A1_BOLT_2 | A1_FOOT | A1_HEX_2 | A1_WS_2,同轴不等于已紧固
+part,8,BASE,Y,XZ,1173.0,203.0,"D7.0 [810.0,832.0]",A1_BOLT_3 | A1_FOOT | A1_HEX_3 | A1_WS_3,同轴不等于已紧固
+part,9,BASE,Y,XZ,1175.0,285.0,"D7.0 [810.0,832.0]",A1_ARM_BOLT_2 | A1_ARM_FOOT | A1_ARM_HEX_2 | A1_ARM_WS_2,同轴不等于已紧固
+part,10,BASE,Y,XZ,1175.0,323.0,"D7.0 [810.0,832.0]",A1_ARM_BOLT_3 | A1_ARM_FOOT | A1_ARM_HEX_3 | A1_ARM_WS_3,同轴不等于已紧固
+part,11,BASE,Y,XZ,1265.0,285.0,"D7.0 [810.0,832.0]",A2_ARM_BOLT_0 | A2_ARM_FOOT | A2_ARM_HEX_0 | A2_ARM_WS_0,同轴不等于已紧固
+part,12,BASE,Y,XZ,1265.0,323.0,"D7.0 [810.0,832.0]",A2_ARM_BOLT_1 | A2_ARM_FOOT | A2_ARM_HEX_1 | A2_ARM_WS_1,同轴不等于已紧固
+part,13,BASE,Y,XZ,1266.0,56.0,"D7.0 [810.0,832.0]",B1_BOLT_0 | B1_FOOT | B1_HEX_0 | B1_WS_0,同轴不等于已紧固
+part,14,BASE,Y,XZ,1266.0,84.0,"D7.0 [810.0,832.0]",B1_BOLT_1 | B1_FOOT | B1_HEX_1 | B1_WS_1,同轴不等于已紧固
+part,15,BASE,Y,XZ,1267.0,168.0,"D7.0 [810.0,832.0]",A2_BOLT_0 | A2_FOOT | A2_HEX_0 | A2_WS_0,同轴不等于已紧固
+part,16,BASE,Y,XZ,1267.0,202.0,"D7.0 [810.0,832.0]",A2_BOLT_1 | A2_FOOT | A2_HEX_1 | A2_WS_1,同轴不等于已紧固
+part,17,BASE,Y,XZ,1294.0,56.0,"D7.0 [810.0,832.0]",B1_BOLT_2 | B1_FOOT | B1_HEX_2 | B1_WS_2,同轴不等于已紧固
+part,18,BASE,Y,XZ,1294.0,84.0,"D7.0 [810.0,832.0]",B1_BOLT_3 | B1_FOOT | B1_HEX_3 | B1_WS_3,同轴不等于已紧固
+part,19,BASE,Y,XZ,1301.0,168.0,"D7.0 [810.0,832.0]",A2_BOLT_2 | A2_FOOT | A2_HEX_2 | A2_WS_2,同轴不等于已紧固
+part,20,BASE,Y,XZ,1301.0,202.0,"D7.0 [810.0,832.0]",A2_BOLT_3 | A2_FOOT | A2_HEX_3 | A2_WS_3,同轴不等于已紧固
+part,21,BASE,Y,XZ,1303.0,285.0,"D7.0 [810.0,832.0]",A2_ARM_BOLT_2 | A2_ARM_FOOT | A2_ARM_HEX_2 | A2_ARM_WS_2,同轴不等于已紧固
+part,22,BASE,Y,XZ,1303.0,323.0,"D7.0 [810.0,832.0]",A2_ARM_BOLT_3 | A2_ARM_FOOT | A2_ARM_HEX_3 | A2_ARM_WS_3,同轴不等于已紧固
+part,23,BASE,Y,XZ,1405.0,55.0,"D15.0 [810.0,832.0]",BASE_STAND_1405_55,同轴不等于已紧固
+part,24,BASE,Y,XZ,1405.0,317.0,"D15.0 [810.0,832.0]",BASE_STAND_1405_317,同轴不等于已紧固
+part,25,BASE,Y,XZ,1446.0,285.0,"D7.0 [810.0,832.0]",A3_ARM_BOLT_0 | A3_ARM_FOOT | A3_ARM_HEX_0 | A3_ARM_WS_0,同轴不等于已紧固
+part,26,BASE,Y,XZ,1446.0,323.0,"D7.0 [810.0,832.0]",A3_ARM_BOLT_1 | A3_ARM_FOOT | A3_ARM_HEX_1 | A3_ARM_WS_1,同轴不等于已紧固
+part,27,BASE,Y,XZ,1448.0,170.0,"D7.0 [810.0,832.0]",A3_BOLT_0 | A3_FOOT | A3_HEX_0 | A3_WS_0,同轴不等于已紧固
+part,28,BASE,Y,XZ,1448.0,204.0,"D7.0 [810.0,832.0]",A3_BOLT_1 | A3_FOOT | A3_HEX_1 | A3_WS_1,同轴不等于已紧固
+part,29,BASE,Y,XZ,1476.0,56.0,"D7.0 [810.0,832.0]",B2_BOLT_0 | B2_FOOT | B2_HEX_0 | B2_WS_0,同轴不等于已紧固
+part,30,BASE,Y,XZ,1476.0,84.0,"D7.0 [810.0,832.0]",B2_BOLT_1 | B2_FOOT | B2_HEX_1 | B2_WS_1,同轴不等于已紧固
+part,31,BASE,Y,XZ,1482.0,170.0,"D7.0 [810.0,832.0]",A3_BOLT_2 | A3_FOOT | A3_HEX_2 | A3_WS_2,同轴不等于已紧固
+part,32,BASE,Y,XZ,1482.0,204.0,"D7.0 [810.0,832.0]",A3_BOLT_3 | A3_FOOT | A3_HEX_3 | A3_WS_3,同轴不等于已紧固
+part,33,BASE,Y,XZ,1484.0,285.0,"D7.0 [810.0,832.0]",A3_ARM_BOLT_2 | A3_ARM_FOOT | A3_ARM_HEX_2 | A3_ARM_WS_2,同轴不等于已紧固
+part,34,BASE,Y,XZ,1484.0,323.0,"D7.0 [810.0,832.0]",A3_ARM_BOLT_3 | A3_ARM_FOOT | A3_ARM_HEX_3 | A3_ARM_WS_3,同轴不等于已紧固
+part,35,BASE,Y,XZ,1504.0,56.0,"D7.0 [810.0,832.0]",B2_BOLT_2 | B2_FOOT | B2_HEX_2 | B2_WS_2,同轴不等于已紧固
+part,36,BASE,Y,XZ,1504.0,84.0,"D7.0 [810.0,832.0]",B2_BOLT_3 | B2_FOOT | B2_HEX_3 | B2_WS_3,同轴不等于已紧固
+part,37,BASE,Y,XZ,1629.0,285.0,"D7.0 [810.0,832.0]",S4_ARM_BOLT_0 | S4_ARM_FOOT | S4_ARM_HEX_0 | S4_ARM_WS_0,同轴不等于已紧固
+part,38,BASE,Y,XZ,1629.0,323.0,"D7.0 [810.0,832.0]",S4_ARM_BOLT_1 | S4_ARM_FOOT | S4_ARM_HEX_1 | S4_ARM_WS_1,同轴不等于已紧固
+part,39,BASE,Y,XZ,1631.0,166.0,"D7.0 [810.0,832.0]",S4_BOLT_0 | S4_FOOT | S4_HEX_0 | S4_WS_0,同轴不等于已紧固
+part,40,BASE,Y,XZ,1631.0,200.0,"D7.0 [810.0,832.0]",S4_BOLT_1 | S4_FOOT | S4_HEX_1 | S4_WS_1,同轴不等于已紧固
+part,41,BASE,Y,XZ,1665.0,166.0,"D7.0 [810.0,832.0]",S4_BOLT_2 | S4_FOOT | S4_HEX_2 | S4_WS_2,同轴不等于已紧固
+part,42,BASE,Y,XZ,1665.0,200.0,"D7.0 [810.0,832.0]",S4_BOLT_3 | S4_FOOT | S4_HEX_3 | S4_WS_3,同轴不等于已紧固
+part,43,BASE,Y,XZ,1667.0,285.0,"D7.0 [810.0,832.0]",S4_ARM_BOLT_2 | S4_ARM_FOOT | S4_ARM_HEX_2 | S4_ARM_WS_2,同轴不等于已紧固
+part,44,BASE,Y,XZ,1667.0,323.0,"D7.0 [810.0,832.0]",S4_ARM_BOLT_3 | S4_ARM_FOOT | S4_ARM_HEX_3 | S4_ARM_WS_3,同轴不等于已紧固
+part,45,BASE,Y,XZ,1688.0,163.0742,"D7.0 [810.0,832.0]",C1_BOLT_0 | C1_FOOT | C1_HEX_0 | C1_WS_0,同轴不等于已紧固
+part,46,BASE,Y,XZ,1688.0,193.0742,"D7.0 [810.0,832.0]",C1_BOLT_1 | C1_FOOT | C1_HEX_1 | C1_WS_1,同轴不等于已紧固
+part,47,BASE,Y,XZ,1718.0,163.0742,"D7.0 [810.0,832.0]",C1_BOLT_2 | C1_FOOT | C1_HEX_2 | C1_WS_2,同轴不等于已紧固
+part,48,BASE,Y,XZ,1718.0,193.0742,"D7.0 [810.0,832.0]",C1_BOLT_3 | C1_FOOT | C1_HEX_3 | C1_WS_3,同轴不等于已紧固
+part,49,BASE,Y,XZ,1735.0,55.0,"D15.0 [810.0,832.0]",BASE_STAND_1735_55,同轴不等于已紧固
+part,50,BASE,Y,XZ,1735.0,317.0,"D15.0 [810.0,832.0]",BASE_STAND_1735_317,同轴不等于已紧固
+seat,1,SF_TABLE,Z,XY,1070.0,60.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_01,同轴不等于已紧固
+seat,2,SF_TABLE,Z,XY,1070.0,700.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_02,同轴不等于已紧固
+seat,3,SF_TABLE,Z,XY,1072.17,528.0,"D9.0 [-24.0,0.0]",SF_A3P_B1_CAP | SF_A3P_B1_NUT | SF_A3P_B1_PIN | SF_A3P_B1_WS | SF_A3P_FOOT,同轴不等于已紧固
+seat,4,SF_TABLE,Z,XY,1072.17,568.0,"D9.0 [-24.0,0.0]",SF_A3P_B2_CAP | SF_A3P_B2_NUT | SF_A3P_B2_PIN | SF_A3P_B2_WS | SF_A3P_FOOT,同轴不等于已紧固
+seat,5,SF_TABLE,Z,XY,1116.17,528.0,"D9.0 [-24.0,0.0]",SF_A3P_B3_CAP | SF_A3P_B3_NUT | SF_A3P_B3_PIN | SF_A3P_B3_WS | SF_A3P_FOOT,同轴不等于已紧固
+seat,6,SF_TABLE,Z,XY,1116.17,568.0,"D9.0 [-24.0,0.0]",SF_A3P_B4_CAP | SF_A3P_B4_NUT | SF_A3P_B4_PIN | SF_A3P_B4_WS | SF_A3P_FOOT,同轴不等于已紧固
+seat,7,SF_TABLE,Z,XY,1232.17,528.0,"D9.0 [-24.0,0.0]",SF_A3_B1_CAP | SF_A3_B1_NUT | SF_A3_B1_PIN | SF_A3_B1_WS | SF_A3_FOOT,同轴不等于已紧固
+seat,8,SF_TABLE,Z,XY,1232.17,568.0,"D9.0 [-24.0,0.0]",SF_A3_B2_CAP | SF_A3_B2_NUT | SF_A3_B2_PIN | SF_A3_B2_WS | SF_A3_FOOT,同轴不等于已紧固
+seat,9,SF_TABLE,Z,XY,1276.17,528.0,"D9.0 [-24.0,0.0]",SF_A3_B3_CAP | SF_A3_B3_NUT | SF_A3_B3_PIN | SF_A3_B3_WS | SF_A3_FOOT,同轴不等于已紧固
+seat,10,SF_TABLE,Z,XY,1276.17,568.0,"D9.0 [-24.0,0.0]",SF_A3_B4_CAP | SF_A3_B4_NUT | SF_A3_B4_PIN | SF_A3_B4_WS | SF_A3_FOOT,同轴不等于已紧固
+seat,11,SF_TABLE,Z,XY,1360.0,60.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_03,同轴不等于已紧固
+seat,12,SF_TABLE,Z,XY,1360.0,700.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_04,同轴不等于已紧固
+seat,13,SF_TABLE,Z,XY,1478.0,291.0,"D9.0 [-24.0,0.0]",SF_GB_BOLT1 | SF_GB_NUT1 | SF_GB_SHOULDER | SF_GB_WASHER1,同轴不等于已紧固
+seat,14,SF_TABLE,Z,XY,1478.0,310.0,"D8.0 [-24.0,0.0]",SF_GB_DOWEL0 | SF_GB_SHOULDER,导向座定位销，孔配合待定
+seat,15,SF_TABLE,Z,XY,1478.0,329.0,"D9.0 [-24.0,0.0]",SF_GB_BOLT2 | SF_GB_NUT2 | SF_GB_SHOULDER | SF_GB_WASHER2,同轴不等于已紧固
+seat,16,SF_TABLE,Z,XY,1487.3861,65.0,"D9.0 [-24.0,0.0]",SF_C1_B1_CAP | SF_C1_B1_NUT | SF_C1_B1_PIN | SF_C1_B1_WS | SF_C1_FOOT,同轴不等于已紧固
+seat,17,SF_TABLE,Z,XY,1487.3861,105.0,"D9.0 [-24.0,0.0]",SF_C1_B2_CAP | SF_C1_B2_NUT | SF_C1_B2_PIN | SF_C1_B2_WS | SF_C1_FOOT,同轴不等于已紧固
+seat,18,SF_TABLE,Z,XY,1508.0,291.0,"D9.0 [-24.0,0.0]",SF_GB_BOLT3 | SF_GB_NUT3 | SF_GB_SHOULDER | SF_GB_WASHER3,同轴不等于已紧固
+seat,19,SF_TABLE,Z,XY,1508.0,310.0,"D8.0 [-24.0,0.0]",SF_GB_DOWEL1,导向座定位销，孔配合待定
+seat,20,SF_TABLE,Z,XY,1508.0,329.0,"D9.0 [-24.0,0.0]",SF_GB_BOLT4 | SF_GB_NUT4 | SF_GB_SHOULDER | SF_GB_WASHER4,同轴不等于已紧固
+seat,21,SF_TABLE,Z,XY,1518.868,226.0,"D9.0 [-24.0,0.0]",SF_B1_B1_CAP | SF_B1_B1_NUT | SF_B1_B1_PIN | SF_B1_B1_WS | SF_B1_FOOT,同轴不等于已紧固
+seat,22,SF_TABLE,Z,XY,1518.868,266.0,"D9.0 [-24.0,0.0]",SF_B1_B2_CAP | SF_B1_B2_NUT | SF_B1_B2_PIN | SF_B1_B2_WS | SF_B1_FOOT,同轴不等于已紧固
+seat,23,SF_TABLE,Z,XY,1518.868,450.0,"D9.0 [-24.0,0.0]",SF_B2_B1_CAP | SF_B2_B1_NUT | SF_B2_B1_PIN | SF_B2_B1_WS | SF_B2_FOOT,同轴不等于已紧固
+seat,24,SF_TABLE,Z,XY,1518.868,490.0,"D9.0 [-24.0,0.0]",SF_B2_B2_CAP | SF_B2_B2_NUT | SF_B2_B2_PIN | SF_B2_B2_WS | SF_B2_FOOT,同轴不等于已紧固
+seat,25,SF_TABLE,Z,XY,1531.3861,65.0,"D9.0 [-24.0,0.0]",SF_C1_B3_CAP | SF_C1_B3_NUT | SF_C1_B3_PIN | SF_C1_B3_WS | SF_C1_FOOT,同轴不等于已紧固
+seat,26,SF_TABLE,Z,XY,1531.3861,105.0,"D9.0 [-24.0,0.0]",SF_C1_B4_CAP | SF_C1_B4_NUT | SF_C1_B4_PIN | SF_C1_B4_WS | SF_C1_FOOT,同轴不等于已紧固
+seat,27,SF_TABLE,Z,XY,1562.868,226.0,"D9.0 [-24.0,0.0]",SF_B1_B3_CAP | SF_B1_B3_NUT | SF_B1_B3_PIN | SF_B1_B3_WS | SF_B1_FOOT,同轴不等于已紧固
+seat,28,SF_TABLE,Z,XY,1562.868,266.0,"D9.0 [-24.0,0.0]",SF_B1_B4_CAP | SF_B1_B4_NUT | SF_B1_B4_PIN | SF_B1_B4_WS | SF_B1_FOOT,同轴不等于已紧固
+seat,29,SF_TABLE,Z,XY,1562.868,450.0,"D9.0 [-24.0,0.0]",SF_B2_B3_CAP | SF_B2_B3_NUT | SF_B2_B3_PIN | SF_B2_B3_WS | SF_B2_FOOT,同轴不等于已紧固
+seat,30,SF_TABLE,Z,XY,1562.868,490.0,"D9.0 [-24.0,0.0]",SF_B2_B4_CAP | SF_B2_B4_NUT | SF_B2_B4_PIN | SF_B2_B4_WS | SF_B2_FOOT,同轴不等于已紧固
+seat,31,SF_TABLE,Z,XY,1591.868,226.0,"D9.0 [-24.0,0.0]",SF_A1_B1_CAP | SF_A1_B1_NUT | SF_A1_B1_PIN | SF_A1_B1_WS | SF_A1_FOOT,同轴不等于已紧固
+seat,32,SF_TABLE,Z,XY,1591.868,266.0,"D9.0 [-24.0,0.0]",SF_A1_B2_CAP | SF_A1_B2_NUT | SF_A1_B2_PIN | SF_A1_B2_WS | SF_A1_FOOT,同轴不等于已紧固
+seat,33,SF_TABLE,Z,XY,1591.868,450.0,"D9.0 [-24.0,0.0]",SF_A2_B1_CAP | SF_A2_B1_NUT | SF_A2_B1_PIN | SF_A2_B1_WS | SF_A2_FOOT,同轴不等于已紧固
+seat,34,SF_TABLE,Z,XY,1591.868,490.0,"D9.0 [-24.0,0.0]",SF_A2_B2_CAP | SF_A2_B2_NUT | SF_A2_B2_PIN | SF_A2_B2_WS | SF_A2_FOOT,同轴不等于已紧固
+seat,35,SF_TABLE,Z,XY,1635.868,226.0,"D9.0 [-24.0,0.0]",SF_A1_B3_CAP | SF_A1_B3_NUT | SF_A1_B3_PIN | SF_A1_B3_WS | SF_A1_FOOT,同轴不等于已紧固
+seat,36,SF_TABLE,Z,XY,1635.868,266.0,"D9.0 [-24.0,0.0]",SF_A1_B4_CAP | SF_A1_B4_NUT | SF_A1_B4_PIN | SF_A1_B4_WS | SF_A1_FOOT,同轴不等于已紧固
+seat,37,SF_TABLE,Z,XY,1635.868,450.0,"D9.0 [-24.0,0.0]",SF_A2_B3_CAP | SF_A2_B3_NUT | SF_A2_B3_PIN | SF_A2_B3_WS | SF_A2_FOOT,同轴不等于已紧固
+seat,38,SF_TABLE,Z,XY,1635.868,490.0,"D9.0 [-24.0,0.0]",SF_A2_B4_CAP | SF_A2_B4_NUT | SF_A2_B4_PIN | SF_A2_B4_WS | SF_A2_FOOT,同轴不等于已紧固
+seat,39,SF_TABLE,Z,XY,1660.0,60.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_05,同轴不等于已紧固
+seat,40,SF_TABLE,Z,XY,1660.0,700.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_06,同轴不等于已紧固
+seat,41,SF_TABLE,Z,XY,1691.868,226.0,"D9.0 [-24.0,0.0]",SF_A1P_B1_CAP | SF_A1P_B1_NUT | SF_A1P_B1_PIN | SF_A1P_B1_WS | SF_A1P_FOOT,同轴不等于已紧固
+seat,42,SF_TABLE,Z,XY,1691.868,266.0,"D9.0 [-24.0,0.0]",SF_A1P_B2_CAP | SF_A1P_B2_NUT | SF_A1P_B2_PIN | SF_A1P_B2_WS | SF_A1P_FOOT,同轴不等于已紧固
+seat,43,SF_TABLE,Z,XY,1691.868,450.0,"D9.0 [-24.0,0.0]",SF_A2P_B1_CAP | SF_A2P_B1_NUT | SF_A2P_B1_PIN | SF_A2P_B1_WS | SF_A2P_FOOT,同轴不等于已紧固
+seat,44,SF_TABLE,Z,XY,1691.868,490.0,"D9.0 [-24.0,0.0]",SF_A2P_B2_CAP | SF_A2P_B2_NUT | SF_A2P_B2_PIN | SF_A2P_B2_WS | SF_A2P_FOOT,同轴不等于已紧固
+seat,45,SF_TABLE,Z,XY,1735.868,226.0,"D9.0 [-24.0,0.0]",SF_A1P_B3_CAP | SF_A1P_B3_NUT | SF_A1P_B3_PIN | SF_A1P_B3_WS | SF_A1P_FOOT,同轴不等于已紧固
+seat,46,SF_TABLE,Z,XY,1735.868,266.0,"D9.0 [-24.0,0.0]",SF_A1P_B4_CAP | SF_A1P_B4_NUT | SF_A1P_B4_PIN | SF_A1P_B4_WS | SF_A1P_FOOT,同轴不等于已紧固
+seat,47,SF_TABLE,Z,XY,1735.868,450.0,"D9.0 [-24.0,0.0]",SF_A2P_B3_CAP | SF_A2P_B3_NUT | SF_A2P_B3_PIN | SF_A2P_B3_WS | SF_A2P_FOOT,同轴不等于已紧固
+seat,48,SF_TABLE,Z,XY,1735.868,490.0,"D9.0 [-24.0,0.0]",SF_A2P_B4_CAP | SF_A2P_B4_NUT | SF_A2P_B4_PIN | SF_A2P_B4_WS | SF_A2P_FOOT,同轴不等于已紧固
+seat,49,SF_TABLE,Z,XY,1810.0,60.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_07,同轴不等于已紧固
+seat,50,SF_TABLE,Z,XY,1810.0,262.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_09,同轴不等于已紧固
+seat,51,SF_TABLE,Z,XY,1810.0,498.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_10,同轴不等于已紧固
+seat,52,SF_TABLE,Z,XY,1810.0,700.0,"D20.0 [-24.0,0.0]",SF_TABLE_SPACER_08,同轴不等于已紧固
+staged,1,Plate,Z,XY,1110.0,259.0,"D16.0 [-20.0,0.0]",Foot1110259,同轴不等于已紧固
+staged,2,Plate,Z,XY,1110.0,566.0,"D16.0 [-20.0,0.0]",Foot1110566,同轴不等于已紧固
+staged,3,Plate,Z,XY,1115.0,329.0,"D6.8 [-20.0,0.0]",WideL_3_7_bolt | WideL_3_7_nut | WideL_foot,同轴不等于已紧固
+staged,4,Plate,Z,XY,1115.0,355.0,"D6.8 [-20.0,0.0]",WideL_3_33_bolt | WideL_3_33_nut | WideL_foot,同轴不等于已紧固
+staged,5,Plate,Z,XY,1141.17,267.0,"D6.8 [-20.0,0.0]",Rail0P_3_7_bolt | Rail0P_3_7_nut | Rail0P_foot,同轴不等于已紧固
+staged,6,Plate,Z,XY,1141.17,293.0,"D6.8 [-20.0,0.0]",Rail0P_3_33_bolt | Rail0P_3_33_nut | Rail0P_foot,同轴不等于已紧固
+staged,7,Plate,Z,XY,1141.17,453.0,"D6.8 [-20.0,0.0]",Rail1P_3_7_bolt | Rail1P_3_7_nut | Rail1P_foot,同轴不等于已紧固
+staged,8,Plate,Z,XY,1141.17,479.0,"D6.8 [-20.0,0.0]",Rail1P_3_33_bolt | Rail1P_3_33_nut | Rail1P_foot,同轴不等于已紧固
+staged,9,Plate,Z,XY,1149.0,329.0,"D6.8 [-20.0,0.0]",WideL_37_7_bolt | WideL_37_7_nut | WideL_foot,同轴不等于已紧固
+staged,10,Plate,Z,XY,1149.0,355.0,"D6.8 [-20.0,0.0]",WideL_37_33_bolt | WideL_37_33_nut | WideL_foot,同轴不等于已紧固
+staged,11,Plate,Z,XY,1158.0,527.0,"D6.8 [-20.0,0.0]",ShortL_3_7_bolt | ShortL_3_7_nut | ShortL_foot,同轴不等于已紧固
+staged,12,Plate,Z,XY,1158.0,553.0,"D6.8 [-20.0,0.0]",ShortL_3_33_bolt | ShortL_3_33_nut | ShortL_foot,同轴不等于已紧固
+staged,13,Plate,Z,XY,1175.17,267.0,"D6.8 [-20.0,0.0]",Rail0P_37_7_bolt | Rail0P_37_7_nut | Rail0P_foot,同轴不等于已紧固
+staged,14,Plate,Z,XY,1175.17,293.0,"D6.8 [-20.0,0.0]",Rail0P_37_33_bolt | Rail0P_37_33_nut | Rail0P_foot,同轴不等于已紧固
+staged,15,Plate,Z,XY,1175.17,453.0,"D6.8 [-20.0,0.0]",Rail1P_37_7_bolt | Rail1P_37_7_nut | Rail1P_foot,同轴不等于已紧固
+staged,16,Plate,Z,XY,1175.17,479.0,"D6.8 [-20.0,0.0]",Rail1P_37_33_bolt | Rail1P_37_33_nut | Rail1P_foot,同轴不等于已紧固
+staged,17,Plate,Z,XY,1192.0,527.0,"D6.8 [-20.0,0.0]",ShortL_37_7_bolt | ShortL_37_7_nut | ShortL_foot,同轴不等于已紧固
+staged,18,Plate,Z,XY,1192.0,553.0,"D6.8 [-20.0,0.0]",ShortL_37_33_bolt | ShortL_37_33_nut | ShortL_foot,同轴不等于已紧固
+staged,19,Plate,Z,XY,1194.17,437.0,"D6.8 [-20.0,0.0]",Gauge_8_2_bolt | Gauge_8_2_nut | Gauge_foot,同轴不等于已紧固
+staged,20,Plate,Z,XY,1194.17,473.0,"D6.8 [-20.0,0.0]",Gauge_8_38_bolt | Gauge_8_38_nut | Gauge_foot,同轴不等于已紧固
+staged,21,Plate,Z,XY,1218.17,437.0,"D6.8 [-20.0,0.0]",Gauge_32_2_bolt | Gauge_32_2_nut | Gauge_foot,同轴不等于已紧固
+staged,22,Plate,Z,XY,1218.17,473.0,"D6.8 [-20.0,0.0]",Gauge_32_38_bolt | Gauge_32_38_nut | Gauge_foot,同轴不等于已紧固
+staged,23,Plate,Z,XY,1237.17,267.0,"D6.8 [-20.0,0.0]",Rail0_3_7_bolt | Rail0_3_7_nut | Rail0_foot,同轴不等于已紧固
+staged,24,Plate,Z,XY,1237.17,293.0,"D6.8 [-20.0,0.0]",Rail0_3_33_bolt | Rail0_3_33_nut | Rail0_foot,同轴不等于已紧固
+staged,25,Plate,Z,XY,1237.17,453.0,"D6.8 [-20.0,0.0]",Rail1_3_7_bolt | Rail1_3_7_nut | Rail1_foot,同轴不等于已紧固
+staged,26,Plate,Z,XY,1237.17,479.0,"D6.8 [-20.0,0.0]",Rail1_3_33_bolt | Rail1_3_33_nut | Rail1_foot,同轴不等于已紧固
+staged,27,Plate,Z,XY,1271.17,267.0,"D6.8 [-20.0,0.0]",Rail0_37_7_bolt | Rail0_37_7_nut | Rail0_foot,同轴不等于已紧固
+staged,28,Plate,Z,XY,1271.17,293.0,"D6.8 [-20.0,0.0]",Rail0_37_33_bolt | Rail0_37_33_nut | Rail0_foot,同轴不等于已紧固
+staged,29,Plate,Z,XY,1271.17,453.0,"D6.8 [-20.0,0.0]",Rail1_37_7_bolt | Rail1_37_7_nut | Rail1_foot,同轴不等于已紧固
+staged,30,Plate,Z,XY,1271.17,479.0,"D6.8 [-20.0,0.0]",Rail1_37_33_bolt | Rail1_37_33_nut | Rail1_foot,同轴不等于已紧固
+staged,31,Plate,Z,XY,1275.0,329.0,"D6.8 [-20.0,0.0]",WideR_3_7_bolt | WideR_3_7_nut | WideR_foot,同轴不等于已紧固
+staged,32,Plate,Z,XY,1275.0,355.0,"D6.8 [-20.0,0.0]",WideR_3_33_bolt | WideR_3_33_nut | WideR_foot,同轴不等于已紧固
+staged,33,Plate,Z,XY,1309.0,329.0,"D6.8 [-20.0,0.0]",WideR_37_7_bolt | WideR_37_7_nut | WideR_foot,同轴不等于已紧固
+staged,34,Plate,Z,XY,1309.0,355.0,"D6.8 [-20.0,0.0]",WideR_37_33_bolt | WideR_37_33_nut | WideR_foot,同轴不等于已紧固
+staged,35,Plate,Z,XY,1323.0,453.0,"D6.8 [-20.0,0.0]",SideR_3_7_bolt | SideR_3_7_nut | SideR_foot,同轴不等于已紧固
+staged,36,Plate,Z,XY,1323.0,479.0,"D6.8 [-20.0,0.0]",SideR_3_33_bolt | SideR_3_33_nut | SideR_foot,同轴不等于已紧固
+staged,37,Plate,Z,XY,1333.0,527.0,"D6.8 [-20.0,0.0]",ShortR_3_7_bolt | ShortR_3_7_nut | ShortR_foot,同轴不等于已紧固
+staged,38,Plate,Z,XY,1333.0,553.0,"D6.8 [-20.0,0.0]",ShortR_3_33_bolt | ShortR_3_33_nut | ShortR_foot,同轴不等于已紧固
+staged,39,Plate,Z,XY,1357.0,453.0,"D6.8 [-20.0,0.0]",SideR_37_7_bolt | SideR_37_7_nut | SideR_foot,同轴不等于已紧固
+staged,40,Plate,Z,XY,1357.0,479.0,"D6.8 [-20.0,0.0]",SideR_37_33_bolt | SideR_37_33_nut | SideR_foot,同轴不等于已紧固
+staged,41,Plate,Z,XY,1367.0,527.0,"D6.8 [-20.0,0.0]",ShortR_37_7_bolt | ShortR_37_7_nut | ShortR_foot,同轴不等于已紧固
+staged,42,Plate,Z,XY,1367.0,553.0,"D6.8 [-20.0,0.0]",ShortR_37_33_bolt | ShortR_37_33_nut | ShortR_foot,同轴不等于已紧固
+staged,43,Plate,Z,XY,1420.0,259.0,"D16.0 [-20.0,0.0]",Foot1420259,同轴不等于已紧固
+staged,44,Plate,Z,XY,1420.0,566.0,"D16.0 [-20.0,0.0]",Foot1420566,同轴不等于已紧固
+tube,1,Tube_base_table,Z,XY,1410.0,80.0,"D14.0 [0.0,11.0] | D22.0 [11.0,24.0]",,核对安装界面
+tube,2,Tube_base_table,Z,XY,1410.0,380.0,"D14.0 [0.0,11.0] | D22.0 [11.0,24.0]",,核对安装界面
+tube,3,Tube_base_table,Z,XY,1410.0,680.0,"D14.0 [0.0,11.0] | D22.0 [11.0,24.0]",,核对安装界面
+tube,4,Tube_base_table,Z,XY,1424.1444,543.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_clock_clamp_M6_1 | Tube_follow_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,5,Tube_base_table,Z,XY,1424.1444,570.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_clock_clamp_M6_2 | Tube_follow_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,6,Tube_base_table,Z,XY,1444.0416,182.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_clock_clamp_M6_1 | Tube_master_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,7,Tube_base_table,Z,XY,1444.0416,209.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_clock_clamp_M6_2 | Tube_master_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,8,Tube_base_table,Z,XY,1445.0,80.0,"D10.0 [0.0,24.0]",,核对安装界面
+tube,9,Tube_base_table,Z,XY,1451.1444,543.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_clock_clamp_M6_3 | Tube_follow_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,10,Tube_base_table,Z,XY,1451.1444,570.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_clock_clamp_M6_4 | Tube_follow_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,11,Tube_base_table,Z,XY,1471.0416,182.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_clock_clamp_M6_3 | Tube_master_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,12,Tube_base_table,Z,XY,1471.0416,209.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_clock_clamp_M6_4 | Tube_master_clock_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,13,Tube_base_table,Z,XY,1477.5,372.5556,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_M6_1 | Tube_EQ_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,14,Tube_base_table,Z,XY,1477.5,425.5556,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_M6_2 | Tube_EQ_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,15,Tube_base_table,Z,XY,1491.2811,547.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_rest_M6_1 | Tube_follow_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,16,Tube_base_table,Z,XY,1491.2811,572.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_rest_M6_2 | Tube_follow_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,17,Tube_base_table,Z,XY,1513.366,235.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_beam | Tube_Near_clamp_M6_1 | Tube_Near_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,18,Tube_base_table,Z,XY,1513.366,268.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_beam | Tube_Near_clamp_M6_2 | Tube_Near_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,19,Tube_base_table,Z,XY,1513.366,498.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_beam | Tube_Far_clamp_M6_1 | Tube_Far_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,20,Tube_base_table,Z,XY,1513.366,531.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_beam | Tube_Far_clamp_M6_2 | Tube_Far_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,21,Tube_base_table,Z,XY,1516.2811,547.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_rest_M6_3 | Tube_follow_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,22,Tube_base_table,Z,XY,1516.2811,572.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_follow_rest_M6_4 | Tube_follow_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,23,Tube_base_table,Z,XY,1520.2425,186.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_rest_M6_1 | Tube_master_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,24,Tube_base_table,Z,XY,1520.2425,211.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_rest_M6_2 | Tube_master_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,25,Tube_base_table,Z,XY,1545.2425,186.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_rest_M6_3 | Tube_master_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,26,Tube_base_table,Z,XY,1545.2425,211.0,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_master_rest_M6_4 | Tube_master_rest_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,27,Tube_base_table,Z,XY,1554.5,372.5556,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_M6_3 | Tube_EQ_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,28,Tube_base_table,Z,XY,1554.5,425.5556,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_EQ_M6_4 | Tube_EQ_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,29,Tube_base_table,Z,XY,1558.366,235.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_clamp_M6_3 | Tube_Near_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,30,Tube_base_table,Z,XY,1558.366,268.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_clamp_M6_4 | Tube_Near_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,31,Tube_base_table,Z,XY,1558.366,498.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_clamp_M6_3 | Tube_Far_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,32,Tube_base_table,Z,XY,1558.366,531.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_clamp_M6_4 | Tube_Far_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,33,Tube_base_table,Z,XY,1588.366,239.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_V_M6_1 | Tube_Near_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,34,Tube_base_table,Z,XY,1588.366,264.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_V_M6_2 | Tube_Near_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,35,Tube_base_table,Z,XY,1588.366,502.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_V_M6_1 | Tube_Far_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,36,Tube_base_table,Z,XY,1588.366,527.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_V_M6_2 | Tube_Far_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,37,Tube_base_table,Z,XY,1612.8682,99.6,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_stop_M6_1 | Tube_axial_stop_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,38,Tube_base_table,Z,XY,1612.8682,126.6,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_stop_M6_2 | Tube_axial_stop_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,39,Tube_base_table,Z,XY,1612.8682,633.4,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_clamp_M6_1 | Tube_axial_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,40,Tube_base_table,Z,XY,1612.8682,660.4,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_clamp_M6_2 | Tube_axial_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,41,Tube_base_table,Z,XY,1639.366,239.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_V_M6_3 | Tube_Near_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,42,Tube_base_table,Z,XY,1639.366,264.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_V_M6_4 | Tube_Near_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,43,Tube_base_table,Z,XY,1639.366,502.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_V_M6_3 | Tube_Far_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,44,Tube_base_table,Z,XY,1639.366,527.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_V_M6_4 | Tube_Far_V_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,45,Tube_base_table,Z,XY,1641.8682,99.6,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_stop_M6_3 | Tube_axial_stop_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,46,Tube_base_table,Z,XY,1641.8682,126.6,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_stop_M6_4 | Tube_axial_stop_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,47,Tube_base_table,Z,XY,1641.8682,633.4,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_clamp_M6_3 | Tube_axial_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,48,Tube_base_table,Z,XY,1641.8682,660.4,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_axial_clamp_M6_4 | Tube_axial_clamp_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,49,Tube_base_table,Z,XY,1655.0,680.0,"D10.0 [0.0,24.0]",,核对安装界面
+tube,50,Tube_base_table,Z,XY,1668.3013,226.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_diag_base_M6_1 | Tube_Near_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,51,Tube_base_table,Z,XY,1668.3013,277.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_diag_base_M6_2 | Tube_Near_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,52,Tube_base_table,Z,XY,1668.3013,489.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_diag_base_M6_1 | Tube_Far_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,53,Tube_base_table,Z,XY,1668.3013,540.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_diag_base_M6_2 | Tube_Far_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,54,Tube_base_table,Z,XY,1690.0,80.0,"D14.0 [0.0,11.0] | D22.0 [11.0,24.0]",,核对安装界面
+tube,55,Tube_base_table,Z,XY,1690.0,380.0,"D14.0 [0.0,11.0] | D22.0 [11.0,24.0]",,核对安装界面
+tube,56,Tube_base_table,Z,XY,1690.0,680.0,"D14.0 [0.0,11.0] | D22.0 [11.0,24.0]",,核对安装界面
+tube,57,Tube_base_table,Z,XY,1695.3013,226.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_diag_base_M6_3 | Tube_Near_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,58,Tube_base_table,Z,XY,1695.3013,277.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Near_diag_base_M6_4 | Tube_Near_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,59,Tube_base_table,Z,XY,1695.3013,489.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_diag_base_M6_3 | Tube_Far_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔
+tube,60,Tube_base_table,Z,XY,1695.3013,540.5,"D5.0 [6.0,9.0] | D5.35 [9.0,24.0]",Tube_Far_diag_base_M6_4 | Tube_Far_diag_base_foot,M6×1 螺纹简化中径，不可按此钻孔

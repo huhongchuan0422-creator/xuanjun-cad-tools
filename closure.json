@@ -1,0 +1,72 @@
+{
+  "release": false,
+  "rows": [
+    {
+      "peak_load_fraction": 0.0,
+      "opposed_height_error_mm": 0.0,
+      "rigid_product_roll_deg": 0.008840742731627858,
+      "rocker_deg": -0.0007092534485822686,
+      "end_shifts_y_mm": [
+        0.0006386681368385884,
+        0.0004697905593008974
+      ],
+      "within_free_stops": true
+    },
+    {
+      "peak_load_fraction": 0.0,
+      "opposed_height_error_mm": -0.1,
+      "rigid_product_roll_deg": 0.015389441051353021,
+      "rocker_deg": 0.03050819156621635,
+      "end_shifts_y_mm": [
+        -0.027471998768364182,
+        -0.02020781204208587
+      ],
+      "within_free_stops": true
+    },
+    {
+      "peak_load_fraction": 0.0,
+      "opposed_height_error_mm": 0.1,
+      "rigid_product_roll_deg": 0.0022920444119026956,
+      "rocker_deg": -0.03192669846338089,
+      "end_shifts_y_mm": [
+        0.02874933504204136,
+        0.02114739316068767
+      ],
+      "within_free_stops": true
+    },
+    {
+      "peak_load_fraction": 1.0,
+      "opposed_height_error_mm": 0.0,
+      "rigid_product_roll_deg": 0.024621655466378265,
+      "rocker_deg": -0.0052872671347434595,
+      "end_shifts_y_mm": [
+        0.004761075263947511,
+        0.0035021446696797648
+      ],
+      "within_free_stops": true
+    },
+    {
+      "peak_load_fraction": 1.0,
+      "opposed_height_error_mm": -0.1,
+      "rigid_product_roll_deg": 0.03117035378610343,
+      "rocker_deg": 0.02593017788005516,
+      "end_shifts_y_mm": [
+        -0.023349591641255257,
+        -0.017175457931707005
+      ],
+      "within_free_stops": true
+    },
+    {
+      "peak_load_fraction": 1.0,
+      "opposed_height_error_mm": 0.1,
+      "rigid_product_roll_deg": 0.018072957146653107,
+      "rocker_deg": -0.03650471214954208,
+      "end_shifts_y_mm": [
+        0.03287174216915028,
+        0.024179747271066535
+      ],
+      "within_free_stops": true
+    }
+  ],
+  "assumption": "Small-angle free product roll against the two buttons with no side constraint. Beam bending from the isolated fixed-journal calculation. Uses original closed-pose gaps. No actual simultaneous seating, pressure, weld quality, side-screw movement or guarding proven."
+}
