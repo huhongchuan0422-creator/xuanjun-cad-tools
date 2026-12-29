@@ -75,3 +75,38 @@ for k,a in [('tech',tech),('titles',titles)]:
 l,b,r,t=np.percentile(bounds,[1,99],axis=0)[[0,0,1,1],[0,1,0,1]]
 snapshot([l-400,b-400,r+400,t+400],'overview',1450)
 (out/'scope.json').write_text(json.dumps([list(q) for q in np.percentile(bounds,[0,1,5,50,95,99,100],axis=0)]))
+
+# Model-space A3 sheet register, coordinates local to each border
+def sheetbox(i,j):
+    l,b=44893.58284624174+470*(j-1),26875.600160227337-2000*i
+    return (l,b,l+420,b+297)
+def sheetgeo(i,j):
+    l,b,r,t=sheetbox(i,j)
+    a=[]
+    for e,x,y,u,v in window((l-.001,b-.001,r+.001,t+.001)):
+        d=e.dxf;k=e.dxftype()
+        if d.layer.startswith('图框'):continue
+        item=[k,d.layer,round(x-l,4),round(y-b,4),round(u-l,4),round(v-b,4),keydata(e),d.handle]
+        if k=='ARC':item.extend([round(d.start_angle,2),round(d.end_angle,2)])
+        if k=='DIMENSION':
+            item.extend([[round(q[0]-l,3),round(q[1]-b,3)] for q in [d.defpoint,d.get('defpoint2',None),d.get('defpoint3',None)] if q is not None])
+        a.append(item)
+    return a
+def inspectsource():
+    index={}
+    for i in range(1,11):
+        for j in range(1,33):
+            rows=sheetgeo(i,j)
+            if len(rows)<5:continue
+            key='%02d-%02d'%(i,j)
+            data=[a for a in rows if a[3]>70 or (a[2]<260 and a[3]>29)]
+            index[key]={'n':dict(Counter(a[0] for a in data)),'layers':dict(Counter(a[1] for a in data)),
+             'name':[a[6] for a in rows if a[0] in ('MTEXT','TEXT') and ((300<a[2]<349 and 16<a[3]<30) or (a[2]>345 and 60<a[3]<67))],
+             'texts':[a[6] for a in data if a[0] in ('TEXT','MTEXT') and a[1]!='文字'][:12]}
+            (out/(key+'.json')).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
+    (out/'index.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':')))
+    settings={s.dxf.name:{k:s.dxf.get(k) for k in ['dimlfac','dimscale','dimtxt','dimdec','dimexe','dimexo','dimasz','dimgap','dimtad','dimdle','dimzin','dimtxsty'] if s.dxf.hasattr(k)} for s in doc.dimstyles}
+    (out/'styles.json').write_text(json.dumps(settings))
+    for i,j in [(1,1),(1,2),(1,3),(1,4),(2,15),(3,6),(7,2),(8,1),(9,1),(10,1)]:
+        snapshot(sheetbox(i,j),'p%02d-%02d'%(i,j),840)
+inspectsource()
