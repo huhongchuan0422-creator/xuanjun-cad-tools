@@ -47,10 +47,11 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     from pathlib import Path
     temp=Path(sys.argv[1])
     dest=temp/'members';dest.mkdir(exist_ok=True)
-    picks={'part':{'A1_BRIDGE':'part-bridge'},'tube':{'Tube_Near_clamp_arm':'tube-arm'},'seat':{'SF_A3P_ARM':'seat-long','SF_A1P_ARM':'seat-near'},'staged':{'Rail0_bar':'staged-arm'}}
+    picks={'part':{'A1_BRIDGE':'part-bridge','S4_BRIDGE':'part-s4'},'tube':{'Tube_Near_clamp_arm':'tube-arm'},'seat':{'SF_A3P_ARM':'seat-long','SF_A1P_ARM':'seat-near'},'staged':{'Rail0_bar':'staged-arm'}}
     for key,leaf in picks[tag].items():
         solids[key].exportStep(str(dest/(leaf+'.step')))
     if tag=='part':(temp/'load-z.txt').write_text(str(solids['A1_JAW'].Center().z))
+    if tag=='part':(temp/'load-s4.txt').write_text(str(solids['S4_JAW'].Center().z))
     module_name=('seat' if tag=='staged' else tag)+'loads'
     if Path(__file__).with_name(module_name+'.py').exists():
         fn=importlib.import_module(module_name).run

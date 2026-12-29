@@ -31,7 +31,7 @@ def solve_case(path,h):
         if np.sum(load)<5:load=(y<=y.min()+24.001)&(z<z.min()+.001)
         # Actual line of action at elevation of workpiece below the bracket;
         # equivalent eccentric force and moment are applied to the bridge.
-        zc=float((tmp/'load-z.txt').read_text())
+        zc=float((tmp/('load-s4.txt' if tag=='part-s4' else 'load-z.txt')).read_text())
         F=np.zeros((len(x),3));F[load,1]=-1000/load.sum()
         dy=y[load]-np.mean(y[load])
         F[load,2]=(zc-np.mean(z[load]))*1000*dy/(dy@dy)
@@ -64,10 +64,10 @@ def solve_case(path,h):
     return result
 results={}
 for path in sorted((tmp/'members').glob('*.step')):
-    records=[solve_case(path,h) for h in ((5.,3.5,2.8,2.2) if path.stem!="part-bridge" else (5.,3.5,2.8))]
+    records=[solve_case(path,h) for h in ((5.,3.5,2.8,2.2) if not path.stem.startswith("part-") else (5.,3.5,2.8))]
     change=abs(records[-2]['compliance_mm_per_kN']/records[-1]['compliance_mm_per_kN']-1)
     results[path.stem]=dict(meshes=records,relative_compliance_change=change)
     print('FEM',path.stem,change,flush=True)
     (out/'elastic.json').write_text(json.dumps(dict(release=False,E_MPa=200000.,nu=.3,load_N=1000,scope='Isolated linear tetrahedra. Fixed bore or fixed bridge rear face. No joint, contact, yield or strength certification.',members=results),indent=2))
 gmsh.finalize()
-assert len(results)==5
+assert len(results)==6
