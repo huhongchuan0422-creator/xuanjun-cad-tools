@@ -1,0 +1,225 @@
+"""Read the three product files on a GitHub hosted runner. Never execute file content."""
+import hashlib,os,json,sys,subprocess as sp,shutil,tarfile,re,resource
+from pathlib import Path as P
+if os.getenv("RUNNER_ENVIRONMENT")!="github-hosted":raise RuntimeError("hosted jobs only")
+out=P("out");out.mkdir(exist_ok=True)
+tmp=P(os.environ['RUNNER_TEMP'])/"weld2"
+tmp.mkdir(exist_ok=True)
+def sha(f):
+    with open(f,'rb') as fd:return hashlib.file_digest(fd,'sha256').hexdigest()
+def fetch(url,where,checksum):
+    sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
+    if sha(where)!=checksum:raise ValueError('invalid source hash')
+def limits():
+    mem=6800*1024*1024
+    resource.setrlimit(resource.RLIMIT_AS,(mem,mem))
+    resource.setrlimit(resource.RLIMIT_FSIZE,(2_000_000_000,2_000_000_000))
+def call(args,timeout=70):
+    try:r=sp.run([str(a) for a in args],capture_output=True,cwd=tmp,timeout=timeout)
+    except sp.TimeoutExpired:return 124,"","timeout"
+    return r.returncode,r.stdout.decode('utf8','replace'),r.stderr.decode('utf8','replace')
+def save(n,v):
+    (out/n).write_text(json.dumps(v,ensure_ascii=False,indent=1,default=str))
+def safe(s):
+    s=re.sub(r'(?:[A-Za-z]:[\\/]|/home/|wxid_|@)[^\n\r]+','[path]',s)
+    return s.replace('\x00','')[:600]
+frame=P('inputs/seat.prt').resolve()
+if frame.is_file():assert sha(frame)==P('inputs/seat.sha256').read_text().strip()
+tool=tmp/'cadmpeg.tar.xz'
+fetch('https://github.com/cadmpeg/cadmpeg/releases/download/v0.7.18/cadmpeg-x86_64-unknown-linux-gnu.tar.xz',tool,'acf80de78bcf58bc7c953d5e0e7f23372062341a6c3d1871b3b991d2866c09a4')
+with tarfile.open(tool) as archive:
+    exact=next(a for a in archive if P(a.name).name=='cadmpeg' and a.isfile())
+    cad=tmp/'cadmpeg'
+    with cad.open('wb') as fh:shutil.copyfileobj(archive.extractfile(exact),fh)
+    cad.chmod(0o700)
+sp.run([sys.executable,'-m','pip','install','-q','olefile==0.47','pillow==11.3.0'],check=True)
+import olefile
+from PIL import Image
+import io
+
+sp.run([sys.executable,'-m','pip','install','-q','ijson==3.4.0.post0','numpy==2.3.4'],check=True)
+import ijson,collections
+
+
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+def xyz(v):
+    if isinstance(v,list):return v[:3]
+    if 'x' in v:return [v[z] for z in ('x','y','z')]
+    for s in ('position','point','xyz','value','coordinates','coords'):
+        if s in v:return xyz(v[s])
+    raise ValueError('vertex keys '+','.join(v.keys()))
+def gather(src,tag):
+    with olefile.OleFileIO(str(src)) as doc:
+        for stream in ('JT',):
+            if not doc.exists(['UG_PART',stream]):continue
+            blob=doc.openstream(['UG_PART',stream]).read()
+            starts=[m.start() for m in re.finditer(rb'Version \d+\.\d+',blob)]+[len(blob)]
+            def extract(i):
+                prefix=tag+stream+str(i);f=tmp/(prefix+'.jt');dest=tmp/(prefix+'.cadir.json')
+                try:
+                    f.write_bytes(blob[starts[i]:starts[i+1]])
+                    code,txt,err=call([cad,'dump',f,'-o',dest],40)
+                    if code or not dest.exists():return [],'decoder '+str(code)
+                    ir=json.loads(dest.read_bytes())
+                    built=[]
+                    for item in ir.get('model',{}).get('tessellations',[]):
+                        m=item['mesh']
+                        if not m.get('vertices') or not m.get('triangles'):continue
+                        pts=np.asarray([xyz(v) for v in m['vertices']],dtype='f8')
+                        idx=np.asarray(m['triangles'],dtype='i8')
+                        if idx.ndim!=2 or idx.shape[1]!=3 or idx.min()<0 or idx.max()>=len(pts) or not np.isfinite(pts).all():raise ValueError('invalid mesh')
+                        built.append((pts,idx))
+                    return built,'ok' if built else 'no triangles'
+                except Exception as ex:return [],type(ex).__name__+':'+str(ex)[:95]
+                finally:
+                    if f.is_file():f.unlink()
+                    if dest.is_file():dest.unlink()
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                results=list(pool.map(extract,range(len(starts)-1)))
+            status=collections.Counter();arr=[];tri=[];owners=[];desc=[];count=0
+            for i,(objects,code) in enumerate(results):
+                status[code]+=1
+                for points,idx in objects:
+                    arr.append(points);tri.append(idx+count);owners.extend([i]*len(idx));count+=len(points)
+                    desc.append([i,len(idx)]+[round(float(v),6) for v in np.concatenate((points.min(axis=0),points.max(axis=0)))])
+            name=tag+'-'+stream
+            report={'document_count':len(starts)-1,'status':dict(status),'meshes':len(desc),'faces':len(owners),'parts':desc}
+            print(name,len(desc),len(owners),flush=True)
+            if arr:
+                pts=np.vstack(arr)
+                report['bounds']=[pts.min(axis=0).tolist(),pts.max(axis=0).tolist()]
+                np.savez(tmp/(name+'.npz'),xyz=pts,tri=np.vstack(tri),owner=np.asarray(owners))
+            save(name+'-mesh.json',report)
+root=P(__file__).resolve().parent
+base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
+fetch(base+'ad244c874f4b26c8397b4b70e71860ffc09cd70a/inputs/2.prt',tmp/'2.prt','a913ab4d392e04229a7c8d19123501b35dd1339d711c04490ae89665fc1f1414')
+fetch(base+'5f4ab54deab8a1749823926917ed561b19d0eeaf/inputs/tube.prt',tmp/'tube.prt','1dd61ff5cb81af17807ec2e80861a8aba82785976df39cba8b285d69cbe27bb0')
+for name,path in [('part',tmp/'2.prt'),('tube',tmp/'tube.prt'),('seat',frame)]:gather(path,name)
+sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','python-fcl==0.7.0.10'],check=True)
+import cadquery as cq,fcl,csv,math
+from OCP.STEPCAFControl import STEPCAFControl_Reader
+from OCP.TDocStd import TDocStd_Document
+from OCP.TCollection import TCollection_ExtendedString
+from OCP.XCAFDoc import XCAFDoc_DocumentTool
+from OCP.TDF import TDF_LabelSequence,TDF_Label
+from OCP.TDataStd import TDataStd_Name
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.TopLoc import TopLoc_Location
+def readstep(path):
+    doc=TDocStd_Document(TCollection_ExtendedString("MDTV-XCAF"))
+    r=STEPCAFControl_Reader();r.SetNameMode(True)
+    assert r.ReadFile(str(path))==IFSelect_RetDone and r.Transfer(doc)
+    st=XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    seq=TDF_LabelSequence();st.GetFreeShapes(seq)
+    def name(l):
+        a=TDataStd_Name()
+        if l.FindAttribute(TDataStd_Name.GetID_s(),a):return a.Get().ToExtString()
+        return ''
+    def walk(l,loc,parents):
+        if st.IsReference_s(l):
+            ref=TDF_Label();assert st.GetReferredShape_s(l,ref)
+            yield from walk(ref,loc.Multiplied(st.GetLocation_s(l)),parents+[name(l)])
+        elif st.IsAssembly_s(l):
+            sub=TDF_LabelSequence();st.GetComponents_s(l,sub,False)
+            for n in range(1,sub.Length()+1):yield from walk(sub.Value(n),loc,parents+[name(l)])
+        else:
+            s=cq.Shape.cast(st.GetShape_s(l).Moved(loc))
+            yield parents+[name(l)],s
+    for i in range(1,seq.Length()+1):yield from walk(seq.Value(i),TopLoc_Location(),[])
+
+def ob(v,t):
+    m=fcl.BVHModel();m.beginModel(len(t),len(v));m.addSubModel(np.asarray(v,dtype='float64'),np.asarray(t,dtype='int32'));m.endModel()
+    return fcl.CollisionObject(m)
+origin=base+'1d7ba9ff226fa69e0855ee18d0eaa722812da017/'
+refs={"part-REVIEW-ONLY.stp":"c09ec44ff37f82d83f3527205dc02d35c9abefb9ce1f03deca8801370c3fcf8f","part-inspection.json":"25c88c94df064b75898d733916cdf079cbbec9e4b32efa3e82fe16d0c125b12a","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","seat-REVIEW-ONLY.stp":"f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d","seat-inspection.json":"7a3c913efcc4617313186f0708d6dedf335a622771ec36bd8676dc186b50896a","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","staged-REVIEW-ONLY.stp":"df153539be2211984f182eda440dad151ca1c5e8b047820adde919dc582e48c6","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"d281b8dd3ad6756fcbbbc6340e3736db2b314d789d6a95bb51225837c91dd636","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2"}
+for n,d in refs.items():fetch(origin+n,tmp/n,d)
+def read(name):return json.loads((tmp/(name+'.json')).read_text())
+r=read('regions')
+rail=set(read('sequence')['retained'])
+offset=np.array(read('trial-datum')['world_mm'])
+def marked(tag):
+    p=r['parts'][tag]
+    return {ix:z['id'] for z in p['groups'] for ix in z['pieces']}
+def pending(tag):return set(r['parts'][tag]['circular_candidates_pending'])
+def spec(tag):
+    markers=marked(tag)
+    rings={i:tag+'-'+str(i) for i in pending(tag)}
+    if tag=='seat':
+        for ref,rows in r['links'].items():
+            for pair in rows:
+                i=pair['from'];j=pair['seat']
+                if i in marked(ref):markers[j]='sub/'+marked(ref)[i]
+                if i in pending(ref):rings[j]='sub/'+ref+'-'+str(i)
+    return markers,rings
+def probes(tag,shift):
+    kind='seat' if tag=='staged' else tag
+    sheet=r['parts'][kind]
+    marks,rings=spec(kind)
+    d=np.load(tmp/(kind+'-JT.npz'))
+    v=d['xyz'];t=d['tri'];own=d['owner']
+    scene=set(map(int,np.unique(own)))-{sheet['gun_candidate']}
+    if tag=='staged':scene&=rail
+    models={}
+    for n in sorted(scene):
+        ids,ix=np.unique(t[own==n].ravel(),return_inverse=True)
+        vv=v[ids]
+        if kind=='seat' and shift and n in rail:vv=vv+offset
+        models[n]=(ob(vv,ix.reshape(-1,3)),vv.min(0),vv.max(0))
+    return models,marks,rings
+def clearance(a,b):
+    output=fcl.DistanceResult()
+    dist=float(fcl.distance(a,b,fcl.DistanceRequest(enable_nearest_points=True),output))
+    assert math.isfinite(dist)
+    return dist,[np.round(pt,5).tolist() for pt in output.nearest_points]
+def role(k,tag):
+    return bool(re.search({'part':r'_(JAW|PAD|STOP)$','seat':r'_(CRADLE|JAW|PAD|SIDE|BUTTON|STOP|SLIDE)$','staged':r'_(stop|rest|screw)$','tube':r'(_V_saddle|_clamp_shoe|_diag_tip|_button|_clock_clamp_shoe|_R[1-4]_pad)$'}[tag],k))
+# R21c diagnostic only. Walk from the trial pose back to the unmodified
+# product without moving the closed fixture. Values are contact onsets in
+# local displacement space, not solid penetration or manufacturing tolerances.
+fetch(origin+'rail-basis.json',tmp/'rail-basis.json','c95c97dd417ad9339ec0a4d3d4ae4b8776a307cdca2e049c249d8a027dd7de0f')
+p=read('rail-basis')
+e=np.array(p['u'])+np.array(p['w'])
+assert np.linalg.norm(offset-.25*e)<1.e-6
+def first_touch(moving,fixed,first,last):
+    def touch(x):
+        moving.setTranslation(np.array(x*e))
+        return fcl.collide(moving,fixed,fcl.CollisionRequest(),fcl.CollisionResult())>0
+    # Walk from the verified open side. Bracket any state changes then refine.
+    prior=touch(first);left=first;changes=[]
+    for x in np.linspace(first,last,101)[1:]:
+        now=touch(x)
+        if now!=prior:
+            l,r=left,x
+            for _ in range(14):
+                m=.5*(l+r)
+                if touch(m)==prior:l=m
+                else:r=m
+            changes.append([float(l),float(r),bool(now)])
+        left=x;prior=now
+    moving.setTranslation(np.zeros(3))
+    return changes
+points=[];workpiece=[]
+for tag in ('seat','staged'):
+    models,marks,rings=probes(tag,False)
+    names=set(read(tag+'-inspection')['names'])
+    for labels,s in readstep(tmp/(tag+'-REVIEW-ONLY.stp')):
+        name=next(m for m in labels if m in names)
+        if not role(name,tag):continue
+        vs,ts=s.tessellate(.015,.06)
+        fixed=ob([v.toTuple() for v in vs],np.array(ts))
+        for i in sorted(rail):
+            if i not in models:continue
+            g,_=clearance(fixed,models[i][0])
+            if g>.000001:continue
+            trace=first_touch(models[i][0],fixed,.25,0.)
+            points.append(dict(station=tag,name=name,owner=i,onset=trace))
+    if tag=='seat':
+        for i in [37,194]:
+            for j in sorted(rail):
+                pr=models[j][0];fixed=models[i][0]
+                g,_=clearance(pr,fixed)
+                if g>.000001:continue
+                trace=first_touch(pr,fixed,.01,0.)
+                workpiece.append(dict(moving=j,stationary=i,onset=trace))
+save('return-to-source.json',dict(release=False,source=origin,datum='One scalar shift along both local directions. Decreasing toward original coordinate. Values in mm. First sampled transitions refined, not guaranteed continuous clearance.',fixture=points,product=workpiece))
