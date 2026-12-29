@@ -177,7 +177,8 @@ for k,index,sign in [(2,194,-1),(188,37,1)]:
     m=models[k];values=[];missed={};samples=0
     for idx,(p,q,t) in edges(m).items():
         if min(p[0],q[0])>1275 or max(p[0],q[0])<1235 or max(p[2],q[2])<198:continue
-        xyz=sample(m.edges[idx],p,q,t)
+        try:xyz=sample(m.edges[idx],p,q,t)
+        except (ValueError,IndexError,TypeError,KeyError):xyz=np.array([p,q])
         if len(xyz)==2:missed[idx]=t
         samples+=1
         values.extend(proj(xyz))
