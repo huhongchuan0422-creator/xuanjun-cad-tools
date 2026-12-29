@@ -67,12 +67,12 @@ for tag,gid,n in sources:
     assert not set(idx)&skip
     remaining=set(a)-skip-set(idx)-{gid}
     assert len(skip)+len(idx)+1+len(remaining)==n
-    o['circular_candidates_pending']=({'tube':[18,22],'seat':[6,13,142,180]}).get(tag,[])
-    assert set(o['circular_candidates_pending'])<=remaining
-    o['candidate_ring_centers']=[arr(center(a[v])) for v in o['circular_candidates_pending']]
     distances=neighbours(a,idx)
     o={'gun_candidate':gid,'inherited':len(skip),'screened':len(idx),'other_ids':sorted(remaining),'groups':[],
        'connectivity_at_gaps':{str(t):len(components(idx,distances,t)) for t in [.001,.01,.05,.1,.25,.5]}}
+    o['circular_candidates_pending']=({'tube':[18,22],'seat':[6,13,142,180]}).get(tag,[])
+    assert set(o['circular_candidates_pending'])<=remaining
+    o['candidate_ring_centers']=[arr(center(a[v])) for v in o['circular_candidates_pending']]
     for j,g in enumerate(gs):
         cloud=np.vstack([a[i] for i in g])
         ds=neighbours(a,g)
