@@ -1,0 +1,365 @@
+{
+  "tag": "seat",
+  "model": "linear elastic screening",
+  "release": false,
+  "units": {
+    "length": "mm",
+    "load": "N",
+    "stress": "MPa",
+    "moment": "N mm unless marked Nm"
+  },
+  "assumed_E_MPa": 200000.0,
+  "assumed_Poisson": 0.3,
+  "reference_N": 100.0,
+  "scaling": "For another assumed tip force multiply stress, moment and travel by force_N / 100. This is not a rated load.",
+  "stations": [
+    {
+      "station": "SF_A1",
+      "load_xy_mm": [
+        1601.5,
+        246.0
+      ],
+      "input_force_N": 100.0,
+      "path": [
+        "SF_A1_JAW",
+        "SF_A1P_ADJUSTER",
+        "SF_A1P_ARM",
+        "SF_A1P_AXLE",
+        "SF_A1P_RISER",
+        "SF_TABLE",
+        "SF_A1_COLUMN",
+        "SF_A1_CRADLE"
+      ],
+      "pivot_offset_mm": 112.36799999999994,
+      "required_root_moment_Nm": 11.236799999999993,
+      "arm_size_mm": [
+        140.36799999999994,
+        32.0,
+        18.0
+      ],
+      "bore_mm": [
+        18.0,
+        11.0
+      ],
+      "pin_mm": 17.800000000000182,
+      "diametral_play_mm": 0.1999999999998181,
+      "root_ligament_each_mm": 7.0,
+      "gross_bend_MPa": 6.502777777777774,
+      "net_bend_MPa": 14.863492063492055,
+      "gross_arm_mm": 0.01520514112118516,
+      "perforated_arm_mm": 0.018190979401450733,
+      "screw_gross_axial_MPa": 1.2732395447351628,
+      "projected_pressure_lower_bound_MPa": 0.625,
+      "posts": [
+        {
+          "name": "SF_A1P_RISER",
+          "section_mm": [
+            42.0,
+            42.0
+          ],
+          "height_mm": 88.0,
+          "eccentricity_xy_mm": [
+            -112.36799999999994,
+            0.0
+          ],
+          "axial_MPa": 0.07217911251333121,
+          "nominal_peak_MPa": 1.6170595915415216,
+          "axial_mm": 3.175880950586574e-05,
+          "rotation_at_load_mm": 0.003637231288270163
+        },
+        {
+          "name": "SF_A1_COLUMN",
+          "section_mm": [
+            36.0,
+            36.0
+          ],
+          "height_mm": 104.0,
+          "eccentricity_xy_mm": [
+            -12.367999999999938,
+            0.0
+          ],
+          "axial_MPa": 0.09824379203203416,
+          "nominal_peak_MPa": 0.3682613964436324,
+          "axial_mm": 5.108677185665776e-05,
+          "rotation_at_load_mm": 9.647669001714267e-05
+        },
+        {
+          "name": "SF_A1P_ROD",
+          "section_mm": [
+            22.0,
+            22.0
+          ],
+          "height_mm": 34.0,
+          "eccentricity_xy_mm": [
+            112.36799999999994,
+            0.0
+          ],
+          "axial_MPa": 0.26306602163949644,
+          "nominal_peak_MPa": 11.012230646943829,
+          "axial_mm": 4.472122367871439e-05,
+          "rotation_at_load_mm": 0.018666960200432132
+        }
+      ],
+      "bridges": [],
+      "posts_at_load_mm": 0.022528234983760678,
+      "bridges_at_load_mm": 0,
+      "partial_tip_compliance_mm_per_100N": 0.04071921438521141,
+      "reference_stiffness_N_per_mm": 2455.843058610641
+    },
+    {
+      "station": "SF_A2",
+      "load_xy_mm": [
+        1601.5,
+        470.0
+      ],
+      "input_force_N": 100.0,
+      "path": [
+        "SF_A2_JAW",
+        "SF_A2P_ADJUSTER",
+        "SF_A2P_ARM",
+        "SF_A2P_AXLE",
+        "SF_A2P_RISER",
+        "SF_TABLE",
+        "SF_A2_COLUMN",
+        "SF_A2_CRADLE"
+      ],
+      "pivot_offset_mm": 112.36799999999994,
+      "required_root_moment_Nm": 11.236799999999993,
+      "arm_size_mm": [
+        140.36799999999994,
+        32.0,
+        18.0
+      ],
+      "bore_mm": [
+        18.0,
+        11.0
+      ],
+      "pin_mm": 17.800000000000182,
+      "diametral_play_mm": 0.1999999999998181,
+      "root_ligament_each_mm": 7.0,
+      "gross_bend_MPa": 6.502777777777774,
+      "net_bend_MPa": 14.863492063492055,
+      "gross_arm_mm": 0.01520514112118516,
+      "perforated_arm_mm": 0.018190979401450733,
+      "screw_gross_axial_MPa": 1.2732395447351628,
+      "projected_pressure_lower_bound_MPa": 0.6249999999997442,
+      "posts": [
+        {
+          "name": "SF_A2P_RISER",
+          "section_mm": [
+            42.0,
+            42.0
+          ],
+          "height_mm": 88.0,
+          "eccentricity_xy_mm": [
+            -112.36799999999994,
+            0.0
+          ],
+          "axial_MPa": 0.07217911251333121,
+          "nominal_peak_MPa": 1.6170595915415216,
+          "axial_mm": 3.175880950586574e-05,
+          "rotation_at_load_mm": 0.003637231288270163
+        },
+        {
+          "name": "SF_A2_COLUMN",
+          "section_mm": [
+            36.0,
+            36.0
+          ],
+          "height_mm": 104.0,
+          "eccentricity_xy_mm": [
+            -12.367999999999938,
+            0.0
+          ],
+          "axial_MPa": 0.09824379203203416,
+          "nominal_peak_MPa": 0.3682613964436324,
+          "axial_mm": 5.108677185665776e-05,
+          "rotation_at_load_mm": 9.647669001714267e-05
+        },
+        {
+          "name": "SF_A2P_ROD",
+          "section_mm": [
+            22.0,
+            22.0
+          ],
+          "height_mm": 34.0,
+          "eccentricity_xy_mm": [
+            112.36799999999994,
+            0.0
+          ],
+          "axial_MPa": 0.26306602163949644,
+          "nominal_peak_MPa": 11.012230646943829,
+          "axial_mm": 4.472122367871439e-05,
+          "rotation_at_load_mm": 0.018666960200432132
+        }
+      ],
+      "bridges": [],
+      "posts_at_load_mm": 0.022528234983760678,
+      "bridges_at_load_mm": 0,
+      "partial_tip_compliance_mm_per_100N": 0.04071921438521141,
+      "reference_stiffness_N_per_mm": 2455.843058610641
+    },
+    {
+      "station": "SF_A3",
+      "load_xy_mm": [
+        1254.17,
+        487.0
+      ],
+      "input_force_N": 100.0,
+      "path": [
+        "SF_A3_JAW",
+        "SF_A3P_ADJUSTER",
+        "SF_A3P_ARM",
+        "SF_A3P_AXLE",
+        "SF_A3P_TOWER",
+        "SF_TABLE",
+        "SF_A3_TOWER",
+        "SF_A3_PAD"
+      ],
+      "pivot_offset_mm": 160.0,
+      "required_root_moment_Nm": 16.0,
+      "arm_size_mm": [
+        188.0,
+        36.0,
+        18.0
+      ],
+      "bore_mm": [
+        18.0,
+        11.0
+      ],
+      "pin_mm": 17.800000000000182,
+      "diametral_play_mm": 0.1999999999998181,
+      "root_ligament_each_mm": 9.0,
+      "gross_bend_MPa": 8.23045267489712,
+      "net_bend_MPa": 16.46090534979424,
+      "gross_arm_mm": 0.03901844231062338,
+      "perforated_arm_mm": 0.043397786211371185,
+      "screw_gross_axial_MPa": 1.2732395447351628,
+      "projected_pressure_lower_bound_MPa": 0.4490637330453568,
+      "posts": [
+        {
+          "name": "SF_A3P_TOWER",
+          "section_mm": [
+            32.0,
+            32.0
+          ],
+          "height_mm": 66.0,
+          "eccentricity_xy_mm": [
+            160.0,
+            -61.0
+          ],
+          "axial_MPa": 0.09765625,
+          "nominal_peak_MPa": 4.144287109375,
+          "axial_mm": 3.22265625e-05,
+          "rotation_at_load_mm": 0.011073223114013672
+        },
+        {
+          "name": "SF_A3_TOWER",
+          "section_mm": [
+            32.0,
+            32.0
+          ],
+          "height_mm": 66.0,
+          "eccentricity_xy_mm": [
+            0.0,
+            -61.0
+          ],
+          "axial_MPa": 0.09765625,
+          "nominal_peak_MPa": 1.214599609375,
+          "axial_mm": 3.22265625e-05,
+          "rotation_at_load_mm": 0.001405254364013672
+        },
+        {
+          "name": "SF_A3P_ROD",
+          "section_mm": [
+            22.0,
+            22.0
+          ],
+          "height_mm": 34.0,
+          "eccentricity_xy_mm": [
+            160.0,
+            0.0
+          ],
+          "axial_MPa": 0.26306602163949644,
+          "nominal_peak_MPa": 15.568725462482924,
+          "axial_mm": 4.472122367871439e-05,
+          "rotation_at_load_mm": 0.037846721526449204
+        },
+        {
+          "name": "SF_A3_COLUMN",
+          "section_mm": [
+            26.0,
+            26.0
+          ],
+          "height_mm": 79.0,
+          "eccentricity_xy_mm": [
+            0.0,
+            0.0
+          ],
+          "axial_MPa": 0.18834904507916608,
+          "nominal_peak_MPa": 0.18834904507916608,
+          "axial_mm": 7.43978728062706e-05,
+          "rotation_at_load_mm": 0.0
+        },
+        {
+          "name": "SF_A3_STEM",
+          "section_mm": [
+            16.0,
+            16.0
+          ],
+          "height_mm": 13.0,
+          "eccentricity_xy_mm": [
+            0.0,
+            0.0
+          ],
+          "axial_MPa": 0.4973591971621729,
+          "nominal_peak_MPa": 0.4973591971621729,
+          "axial_mm": 3.232834781554125e-05,
+          "rotation_at_load_mm": 0.0
+        }
+      ],
+      "bridges": [
+        {
+          "name": "SF_A3P_BRIDGE",
+          "section_mm": [
+            56.0,
+            22.0
+          ],
+          "length_mm": 61.0,
+          "bending_MPa": 1.3503541912632822,
+          "torsion_Nmm": 16000.0,
+          "bend_mm": 0.0007613133251046474,
+          "torsion_at_load_mm": 0.01356401897682879
+        },
+        {
+          "name": "SF_A3_BRIDGE",
+          "section_mm": [
+            36.0,
+            22.0
+          ],
+          "length_mm": 61.0,
+          "bending_MPa": 2.100550964187328,
+          "torsion_Nmm": 0.0,
+          "bend_mm": 0.0011842651723850072,
+          "torsion_at_load_mm": 0.0
+        }
+      ],
+      "posts_at_load_mm": 0.05054109957377707,
+      "bridges_at_load_mm": 0.015509597474318446,
+      "partial_tip_compliance_mm_per_100N": 0.1094484832594667,
+      "reference_stiffness_N_per_mm": 913.6718666345753
+    }
+  ],
+  "highest_compliance": "SF_A3",
+  "highest_net_arm_bending": "SF_A3",
+  "limitations": [
+    "One stationary vertical tip load per station. Nominal linear elastic comparison only.",
+    "Gross post and rod sections, ideal fixed roots. Root-hole stress ignores notch and bearing concentration.",
+    "The projected pressure bound assumes the whole projected footprint carries load. Actual pressure is unknown.",
+    "Actuator internals, preload, joint slip, fastener prying, base flex, thermal distortion and contact compliance are excluded.",
+    "No measured force, yield, permitted deflection, weld load or thin-wall denting data. No operating pressure is specified.",
+    "A1 and A2 clamp on eccentric arc shoes. Verify horizontal reaction, restraint and local tube ovalisation.",
+    "A3 adds a long arm and two offset bridges. Prove the swing bearing and the cantilever corner joints separately.",
+    "G2 is an adjustable temporary guide and is not counted as a seat load-bearing support."
+  ]
+}
