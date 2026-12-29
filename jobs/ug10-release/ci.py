@@ -10,8 +10,8 @@ def sha(f):
 def fetch(url,where,checksum):
     sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
     if sha(where)!=checksum:raise ValueError('invalid source hash')
-origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/e78f8361aaf59a188b2a578c9d7cc57d8aa4178c/'
-inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"d26924b578e7307d181a54cbfbcb37d2b313e1e2cbd6b332d6facad25c9b6d1e","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","seat-REVIEW-ONLY.stp":"dee333fe79abdef3e573e0eca54bc3e0afa851b6704b5a1dfa0a439dfdda8444","seat-inspection.json":"4790c75fefa0c59e7383dd350f5ac1c24b4f61b120fea2300839670a28ec8c6f","staged-REVIEW-ONLY.stp":"424384b6e397a056391db539d493ff0a062e9b05dc0815d0c3a8850e36d63c8f","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"82da6d9beb8b4fce4c04ccce66035106cc166e4546e2a3d85007f6c0ae50cc53","tube-inspection.json":"9af46a41d97bcc8c6fe00b52df395932129a39e223752aeaa8cd5b4ce3c71ea2","tube-loads.json":"2f71d990d3c79db5b27329baaa94f97a5a40fdb1d66f0bc9c8b676e6426f108a"}
+origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/ce15caef6bfb8a5ec59af904f125d7ff3457a423/'
+inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"1baebecc35d8e57cb3d39382636ac5619953d7716c2063c471a5f7da672954c4","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","seat-REVIEW-ONLY.stp":"87df54491d81cc2366e5904ab46f05017c1c3a81fe911587ac9449e95db7ffd3","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"9354e4678e9799f69e0a6146f589afc9c5513f752174e823f19f33a2ed5269bf","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"945c0fcd52aa441e89c90a2dec3c5e3a7cc3f1baf0d96f2e29e01e5998a4ecc5","tube-inspection.json":"9af46a41d97bcc8c6fe00b52df395932129a39e223752aeaa8cd5b4ce3c71ea2","tube-loads.json":"2f71d990d3c79db5b27329baaa94f97a5a40fdb1d66f0bc9c8b676e6426f108a"}
 sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
@@ -36,7 +36,7 @@ external=np.zeros((4,len(cases)))
 for label,k in [('master','h1'),('follow','h2')]:
     link=data['assumed_clock_load_path'][label]
     X=col(k)*H;J=X*link['jack_to_side_ratio']
-    external+=np.array([X,-J,X*link['side_Y_fraction'],-J*link['jack_Y_fraction']])
+    external+=np.array([-X,-J,-X*link['side_Y_fraction'],-J*link['jack_Y_fraction']])
 def matrix(near=0.,far=0.,ratio=.79,top=1.):
     # Arms, clamp axes and support lines co-move. Clocking hardware stays fixed.
     t=[near/span,1.+far/span]
@@ -45,9 +45,12 @@ def matrix(near=0.,far=0.,ratio=.79,top=1.):
     D=np.maximum(0.,ratio*H/c-.12/(1/kd+48/(102.57*13*1.4)))
     for i,pk in enumerate(['p1','p2']):
         T=np.maximum(0.,P*col(pk)*top-.02/(1/kt+16/(102.57*13*1.4)))
-        rhs+=baseline(-D*c,T+D*s,t[i])
+        rhs+=baseline(D*c,T+D*s,t[i])
     R=np.linalg.solve(A,rhs)
     assert np.max(abs(A@R-rhs))<1e-7
+    horizontal=H*(col("h1")+col("h2"))-2*D*c+N[0]@R
+    yaw=H*(col("h1")*data['assumed_clock_load_path']['master']['side_Y_fraction']+col("h2")*data['assumed_clock_load_path']['follow']['side_Y_fraction'])-sum(t)*D*c+A[2]@R
+    assert max(abs(horizontal).max(),abs(yaw).max())<1e-7
     return R
 R=matrix()
 diff=abs(R.min(axis=0)-col('new_N'))
@@ -100,11 +103,59 @@ j=int(np.argmin(margin))
 splits=[]
 for d in [0.,.01,.025,.05,.10,.15,.2]:
     m=np.minimum(R0+gradient*np.clip(f0-d,0,1),R0+gradient*np.clip(f0+d,0,1))
-    splits.append(dict(delta=d,distinct_loads=len({q['case'] for q,u in zip(cases,m.min(axis=0)) if u<=0}),**describe(m)))
+    report=describe(m);report["peak_N"]=float(np.maximum(R0+gradient*np.clip(f0-d,0,1),R0+gradient*np.clip(f0+d,0,1)).max())
+    splits.append(dict(delta=d,distinct_loads=len({q['case'] for q,u in zip(cases,m.min(axis=0)) if u<=0}),**report))
 with (out/'roll-share.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['case','kd','kt','nominal_master_moment_share','lower_zero_contact','upper_zero_contact','nearest_delta_share','master_N','follow_N'])
     for i,q in enumerate(cases):w.writerow([q['case'],q['kd'],q['kt'],f0[i],lo[i],hi[i],margin[i],f0[i]*q1[i],(1-f0[i])*q2[i]])
-(out/'roll-share.json').write_text(json.dumps(dict(release=False,critical=dict(load=cases[j],nominal=f0[j],lower=lo[j],upper=hi[j],margin=margin[j]),common_interval=[float(lo.max()),float(hi.min())],equal_moment=describe(R0+.5*gradient),sensitivity=splits,limits='Master fraction of total roll moment, not a pressure or a force ratio. Split is indeterminate without compliance or test data. Strict contact only, zero safety margin. Nominal station axes and initial 79% transfer.'),indent=2))
+(out/'roll-share.json').write_text(json.dumps(dict(release=False,critical=dict(load=cases[j],nominal=f0[j],lower=lo[j],upper=hi[j],margin=margin[j]),common_interval=[float(lo.max()),float(hi.min())] if lo.max()<hi.min() else None,equal_moment=describe(R0+.5*gradient),sensitivity=splits,limits='Master fraction of total roll moment, not a pressure or a force ratio. Split is indeterminate without compliance or test data. Strict contact only, zero safety margin. Nominal station axes and initial 79% transfer.'),indent=2))
+
+# Robust roll-sharing study, bounded using affine reactions. For a fixed
+# sharing fraction the station split is linear-fractional with positive
+# denominator. Its extrema occur at the interval vertices.
+def shifted(a,b,top):
+    A=np.vstack((N,N*np.repeat([a/span,1.+b/span],2)))
+    r=matrix(a,b,top=top)
+    u=r+np.linalg.solve(A,np.array([0.*M,x1+x2,0.*M,x1*l1['jack_Y_fraction']+x2*l2['jack_Y_fraction']]))
+    v=np.linalg.solve(A,np.array([0.*M,q2-q1,0.*M,q2*l2['jack_Y_fraction']-q1*l1['jack_Y_fraction']]))
+    return u,v
+# Independent force-ratio variation for a candidate equalizer. This is
+# an extra concept; no equalizer is installed in the reference STEP.
+def robust(points):
+    uv=[shifted(*p) for p in points]
+    u,v=[np.array(k) for k in zip(*uv)]
+    assert np.min(abs(v))>1.e-8
+    cut=-u/v
+    l=max(0.,float(np.max(cut[v>0])));h=min(1.,float(np.min(cut[v<0])))
+    k=l1['roll_lever_X_mm']/l2['roll_lever_X_mm']
+    def fraction(r):return r*k/(1+r*k)
+    def ratio(f):return f/(k*(1.-f)) if f<1 else None
+    def bounds(r,tol):
+        fl=fraction(r*(1-tol)/(1+tol))
+        fh=fraction(r*(1+tol)/(1-tol))
+        return fl,fh
+    def reserve(r,tol):
+        fl,fh=bounds(r,tol)
+        return min(float((u+fl*v).min()),float((u+fh*v).min()))
+    def summary(r,tol):
+        fl,fh=bounds(r,tol)
+        left=u+fl*v;right=u+fh*v
+        worst=np.minimum(left,right)
+        p,i,j=np.unravel_index(worst.argmin(),worst.shape)
+        failed=(worst.min(axis=(0,1))<=0.)
+        return dict(force_ratio=r,relative_each=tol,moment_interval=[fl,fh],min_N=float(worst.min()),max_N=float(np.maximum(left,right).max()),critical=cases[j]['case'],station=points[p],face=['near+','near-','far+','far-'][i],fails_any_vertex=int(failed.sum()),distinct_loads=sorted({int(q['case']) for q,t in zip(cases,failed) if t}))
+    def optimize(tol):
+        # Maximize the concave lower envelope vs share with monotone
+        # endpoint mappings. Limit search to force ratios 0.1 through 3.
+        left=.1;right=3.
+        for i in range(42):
+            m=(2*left+right)/3;n=(left+2*right)/3
+            if reserve(m,tol)<reserve(n,tol):left=m
+            else:right=n
+        return summary((left+right)/2,tol)
+    return dict(points=points,share_bounds=[l,h],ratio_bounds=[ratio(l),ratio(h)],feasible=l<h,equal_force=summary(1.,0.),best=[optimize(t) for t in (0.,.05,.1)],fixed=[summary(r,t) for r in (1.,.8,.75,.7,.65,.6) for t in (0.,.05,.10)])
+opt={'nominal':robust([(0,0,1.)]),'combined':robust(list(itertools.product([-1.,1.],[-1.,1.],[.9,1.]))),'release':False,'warning':'Concept study. Master/follow force ratio, not moment ratio. Joint compliance, stroke, friction, material, other loads and measured sharing still unknown. Candidate equalizing hardware not contained in the fixture.'}
+(out/'force-sharing.json').write_text(json.dumps(opt,indent=2))
 
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TDocStd import TDocStd_Document
@@ -215,6 +266,54 @@ for tag in ['part','seat','staged','tube']:
             gap=screw.distance(shapes[target])
             locked=screw.translate((0,gap,0))
             locks[axis]=dict(released_gap_mm=gap,closing_interference_mm3=abs(locked.intersect(carrier).Volume()),closed_gap_mm=locked.distance(shapes[target]))
+        a=math.atan2(.22848761445,.97354681965)
+        u=(-math.cos(a),0.,math.sin(a));w=(math.sin(a),0.,math.cos(a))
+        pose={k:np.zeros(3) for k in shapes if k.startswith('SF_G2_')}
+        checks=[];pairs18=[]
+        def both(dx,dz):
+            return [dx,0,dz]
+        def record(title):
+            trial={k:shapes[k].translate(tuple(v)) for k,v in pose.items()}
+            conflicts=[]
+            for k,p in trial.items():
+                b=box(p)
+                for n,part in shapes.items():
+                    if n in trial and n<=k:continue
+                    t=trial.get(n,part)
+                    bb=box(t) if n in trial else boxes[n]
+                    if min(min(b[i+3],bb[i+3])-max(b[i],bb[i]) for i in range(3))<.00001:continue
+                    common=abs(p.intersect(t).Volume())
+                    if common>.001:conflicts.append([k,n,common])
+            gaps={}
+            for axis,target in [('P','SF_GB_SHOULDER'),('U','SF_G2_U_SLIDE'),('W','SF_G2_W_SLIDE')]:
+                gaps[axis]=trial['SF_G2_'+axis+'_LOCK'].distance(trial.get(target,shapes[target]))
+            checks.append(dict(state=title,conflicts=conflicts,tip_clearance=gaps))
+        ey=np.array([0.,1.,0.])
+        def pivot(on):
+            for k in pose:pose[k]+=(-.10 if on else .10)*ey
+            pose['SF_G2_P_LOCK']+=(.20 if on else -.20)*ey
+        def hold(k,on):
+            pose['SF_G2_'+k+'_SLIDE']+=(.06 if on else -.06)*ey
+            pose['SF_G2_'+k+'_LOCK']+=(.12 if on else -.12)*ey
+        pivot(True)
+        for key in 'UW':hold(key,True)
+        record('edge_contact')
+        for key,direction in [('U',u),('W',w)]:
+            hold(key,False);record(key+'_released')
+            for step in range(16):
+                pose['SF_G2_'+key+'_SLIDE']+=np.array(direction)
+                record(key+'_withdraw_'+str(step+1))
+            hold(key,True);record(key+'_held_back')
+        pivot(False);record('pivot_centered')
+        rotated={}
+        for k,t in pose.items():
+            p=shapes[k].translate(tuple(t))
+            rotated[k]=p.rotate((1163,310,0),(1163,310,1),90)
+        shaft=shapes['SF_GB_SHOULDER'];head=rotated['SF_G2_CARRIER']
+        lift=[abs(head.translate((0,0,i)).intersect(shaft).Volume()) for i in range(58)]
+        high=max(b[5] for k,b in boxes.items() if k not in pose)
+        low=min(box(p)[2] for p in rotated.values())+320
+        (out/'release-path.json').write_text(json.dumps(dict(poses=checks,peak_lift_mm3=max(lift),lift_to_fixed_mm=low-high,release=False,limits='Fixture only. Discrete sliding states with manual support and deliberate re-centering before turn. Post-lift parking, gravity, tip force, thread engagement, angular registration, product and robot are not proven.'),indent=2))
         (out/'guide-locks.json').write_text(json.dumps(locks))
     plate[tag]=pattern(tag,anchor,shapes)
     # A graph bridge means the entire subtree relies on only one interface.
