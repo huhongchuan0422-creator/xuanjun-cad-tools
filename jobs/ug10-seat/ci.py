@@ -10,6 +10,7 @@ def sha(f):
 def fetch(url,where,checksum):
     sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
     if sha(where)!=checksum:raise ValueError('invalid source hash')
+root=P(__file__).resolve().parent
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
 fetch(base+'0ea9219452dcccce8c7987526efe6bf1b2ae2776/tube-loads.json',out/'tube-loads.json','7370ea3a29b2420b6be05547923b379124868ca285427c458d826e7efe99addb')
 fetch(base+'0ea9219452dcccce8c7987526efe6bf1b2ae2776/unbalance.json',out/'unbalance.json','1ad03d0fc13e01dbd0c87a8f9f999f13e2a3ac50b234a775de3d2c2893d1592a')
