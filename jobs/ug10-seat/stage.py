@@ -114,6 +114,25 @@ for tag in ('seat',):
                             detail[i].setdefault(piece,[]).append([travel_y,arr(xyz.min(0)),arr(xyz.max(0))])
     
         insertion[side]=dict(count=len(comps-retained),blocked=result)
+    # Independently intersect the original triangle sets at nominal placement.
+    import vtk
+    from vtk.util.numpy_support import numpy_to_vtk,numpy_to_vtkIdTypeArray,vtk_to_numpy
+    def surface(i):
+        vv,tt=subset(owner==i)
+        p=vtk.vtkPolyData();node=vtk.vtkPoints();node.SetData(numpy_to_vtk(vv,deep=True));p.SetPoints(node)
+        cells=vtk.vtkCellArray();cells.SetData(3,numpy_to_vtkIdTypeArray(tt.astype(np.int64).ravel(),deep=True));p.SetPolys(cells)
+        return p
+    validation={}
+    for i in [37,194]:
+        test=vtk.vtkCollisionDetectionFilter()
+        for j,code in enumerate([158,i]):
+            test.SetInputData(j,surface(code))
+            transform=vtk.vtkTransform();transform.Identity();test.SetTransform(j,transform)
+        test.SetBoxTolerance(0);test.SetCellTolerance(0);test.SetCollisionModeToAllContacts();test.Update()
+        count=test.GetNumberOfContacts()
+        coords=vtk_to_numpy(test.GetContactsOutput().GetPoints().GetData()) if count else None
+        validation[i]=dict(contact_pairs=count,limits=[arr(coords.min(0)),arr(coords.max(0))] if count else [])
+    (out/'independent.json').write_text(json.dumps(validation))
     (out/'contact_detail.json').write_text(json.dumps(detail))
     (out/'insertion.json').write_text(json.dumps(insertion))
     approach={}

@@ -43,8 +43,11 @@ def build(cq,points,add):
             length=abs(start-edge)
             add(k+'_stop',add.fit(lambda d:cyl(start,y,z,5,length+d,(sgn,0,0)),(hi-lo)*.84))
     # Removable end gauge for the longitudinal edge of the wide bracket.
-    mount('Gauge',1310,448,194)
-    add('Gauge_stop',add.fit(lambda d:cyl(1310,437,180,6,9+d,(0,-1,0)),115))
+    zone=points[(points[:,0]>=1211)&(points[:,0]<=1223)&(points[:,1]>345)&(points[:,1]<=423)&(points[:,2]>160)]
+    assert len(zone)
+    gx,gy,gz=map(float,zone[zone[:,1].argmax()])
+    mount('Gauge',gx,455,gz+12)
+    add('Gauge_stop',add.fit(lambda d:cyl(gx,444,gz,5,10+d,(0,-1,0)),100))
     for x in [1110,1420]:
         for y in [259,566]:
             bores.append(cyl(x,y,-21,8,22))
