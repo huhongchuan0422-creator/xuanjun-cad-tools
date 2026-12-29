@@ -1,0 +1,139 @@
+{
+ "release": false,
+ "source": "https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/1d7ba9ff226fa69e0855ee18d0eaa722812da017/",
+ "datum": "One scalar shift along both local directions. Decreasing toward original coordinate. Values in mm. First sampled transitions refined, not guaranteed continuous clearance.",
+ "fixture": [
+  {
+   "station": "seat",
+   "name": "SF_A3_PAD",
+   "owner": 158,
+   "onset": [
+    [
+     0.23495239257812497,
+     0.23495223999023435,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "seat",
+   "name": "SF_G2_U_SLIDE",
+   "owner": 158,
+   "onset": [
+    [
+     0.23494918823242186,
+     0.23494903564453123,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "staged",
+   "name": "Rail0_rest",
+   "owner": 127,
+   "onset": [
+    [
+     0.23215164184570317,
+     0.23215148925781254,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "staged",
+   "name": "Rail1_rest",
+   "owner": 158,
+   "onset": [
+    [
+     0.22267410278320313,
+     0.2226739501953125,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "staged",
+   "name": "WideL_stop",
+   "owner": 127,
+   "onset": [
+    [
+     0.17799072265625,
+     0.17799057006835936,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "staged",
+   "name": "WideR_rest",
+   "owner": 127,
+   "onset": [
+    [
+     0.23142959594726564,
+     0.23142944335937501,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "staged",
+   "name": "ShortL_stop",
+   "owner": 125,
+   "onset": [
+    [
+     0.23534576416015618,
+     0.23534561157226558,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "staged",
+   "name": "SideL_stop",
+   "owner": 158,
+   "onset": [
+    [
+     0.23497634887695315,
+     0.23497619628906252,
+     true
+    ]
+   ]
+  },
+  {
+   "station": "staged",
+   "name": "Gauge_stop",
+   "owner": 127,
+   "onset": [
+    [
+     0.23673934936523439,
+     0.23673919677734379,
+     true
+    ]
+   ]
+  }
+ ],
+ "product": [
+  {
+   "moving": 158,
+   "stationary": 37,
+   "onset": [
+    [
+     0.0008592041015624999,
+     0.0008591979980468749,
+     true
+    ]
+   ]
+  },
+  {
+   "moving": 158,
+   "stationary": 194,
+   "onset": [
+    [
+     0.0016869445800781248,
+     0.0016869384765624998,
+     true
+    ]
+   ]
+  }
+ ]
+}
