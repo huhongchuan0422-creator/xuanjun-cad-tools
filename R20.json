@@ -1,0 +1,524 @@
+{
+  "eccentricity": [
+    {
+      "alive": 3,
+      "offset_mm": 0.25,
+      "torque_Nm": 2.0,
+      "minV": 30.096357224161522,
+      "min_jack": 10.809208897077983,
+      "maxV": 1291.7232151977569
+    },
+    {
+      "alive": 3,
+      "offset_mm": 0.5,
+      "torque_Nm": 2.0,
+      "minV": 29.303440588444744,
+      "min_jack": 9.324908553509939,
+      "maxV": 1292.8328684042558
+    },
+    {
+      "alive": 3,
+      "offset_mm": 1.0,
+      "torque_Nm": 2.0,
+      "minV": 27.717607317011186,
+      "min_jack": 6.35630786637385,
+      "maxV": 1295.0521748172528
+    },
+    {
+      "alive": 3,
+      "offset_mm": 1.5,
+      "torque_Nm": 2.0,
+      "minV": 26.13177404557763,
+      "min_jack": 3.3877071792377613,
+      "maxV": 1297.2714812302502
+    },
+    {
+      "alive": 3,
+      "offset_mm": 2.0,
+      "torque_Nm": 2.0,
+      "minV": 24.54594077414407,
+      "min_jack": 0.4191064921016725,
+      "maxV": 1299.4907876432476
+    },
+    {
+      "alive": 3,
+      "offset_mm": 3.0,
+      "torque_Nm": 2.0,
+      "minV": 21.37427423127707,
+      "min_jack": -5.518094882170505,
+      "maxV": 1303.9294004692424
+    },
+    {
+      "alive": 4,
+      "offset_mm": 0.25,
+      "torque_Nm": 2.0,
+      "minV": 130.73979860013765,
+      "min_jack": 10.314442115888635,
+      "maxV": 1384.9949590734218
+    },
+    {
+      "alive": 4,
+      "offset_mm": 0.5,
+      "torque_Nm": 2.0,
+      "minV": 129.68257641918197,
+      "min_jack": 8.335374991131243,
+      "maxV": 1386.4744966820867
+    },
+    {
+      "alive": 4,
+      "offset_mm": 1.0,
+      "torque_Nm": 2.0,
+      "minV": 127.56813205727059,
+      "min_jack": 4.377240741616458,
+      "maxV": 1389.4335718994164
+    },
+    {
+      "alive": 4,
+      "offset_mm": 1.5,
+      "torque_Nm": 2.0,
+      "minV": 125.4536876953592,
+      "min_jack": 0.4191064921016725,
+      "maxV": 1392.3926471167463
+    },
+    {
+      "alive": 4,
+      "offset_mm": 2.0,
+      "torque_Nm": 2.0,
+      "minV": 123.33924333344781,
+      "min_jack": -3.5390277574131126,
+      "maxV": 1395.351722334076
+    },
+    {
+      "alive": 4,
+      "offset_mm": 3.0,
+      "torque_Nm": 2.0,
+      "minV": 119.11035460962506,
+      "min_jack": -11.455296256442683,
+      "maxV": 1402.2590025811642
+    }
+  ],
+  "release": false,
+  "pads": [
+    {
+      "position": 307.0,
+      "angle": 57.99999999999703,
+      "radial_error": 3.2502178726190323e-10,
+      "installed_length": 49.6000000000192,
+      "pad_diameter": 16.0
+    },
+    {
+      "position": 357.0,
+      "angle": 57.99999999999703,
+      "radial_error": 3.2502178726190323e-10,
+      "installed_length": 49.6000000000192,
+      "pad_diameter": 16.0
+    },
+    {
+      "position": 410.0,
+      "angle": 57.99999999999703,
+      "radial_error": 3.2502178726190323e-10,
+      "installed_length": 49.6000000000192,
+      "pad_diameter": 16.0
+    },
+    {
+      "position": 460.0,
+      "angle": 57.99999999999703,
+      "radial_error": 3.2502178726190323e-10,
+      "installed_length": 49.6000000000192,
+      "pad_diameter": 16.0
+    }
+  ],
+  "coil": {
+    "rate": 53.84087791495199,
+    "low": 247.66803840877915,
+    "mid": 344.58161865569275,
+    "high": 432.880658436214,
+    "shear_MPa_estimate": 418.83297629545035,
+    "closed_energy_J": 1.102661179698217,
+    "open_energy_J": 0.844224965706447,
+    "nominal_solid_length": 40,
+    "trial": "G=78500 MPa, wire 4, mean D18, 8 active + 2 end turns. Rate factors 0.8 to 1.2 and assembled compression 6.1 to 6.7 plus a separate 0.35 mm reduction of minimum working compression including initial gap, stand compliance and tube bending. No spring data verified."
+  },
+  "without_backup": {
+    "near": 728,
+    "far": 704
+  },
+  "primary_bit_order": "near diag, far diag, near top, far top",
+  "backup_bit_order": "ascending Y",
+  "nominal": [
+    [
+      "0000",
+      "1111",
+      0,
+      0,
+      192.71735065277912,
+      640.2221015476221,
+      18.567235096923582
+    ],
+    [
+      "0011",
+      "1111",
+      0,
+      0,
+      250.79251683777957,
+      1087.7603312624792,
+      18.567235096923582
+    ],
+    [
+      "0111",
+      "1111",
+      0,
+      0,
+      255.46237618108884,
+      1188.1745793171854,
+      18.567235096923582
+    ],
+    [
+      "1011",
+      "1111",
+      0,
+      0,
+      250.79251683777957,
+      1190.666021926623,
+      18.567235096923582
+    ],
+    [
+      "1100",
+      "1111",
+      0,
+      0,
+      197.3872099960884,
+      743.127792211766,
+      18.567235096923582
+    ],
+    [
+      "1111",
+      "1111",
+      0,
+      0,
+      255.46237618108884,
+      1190.666021926623,
+      18.567235096923582
+    ]
+  ],
+  "rows": 2304,
+  "masks": 256,
+  "nominal_combinations": 589824,
+  "simple_support": [
+    {
+      "force_N": 247.66803840877915,
+      "wall_mm": 1.0,
+      "incremental_stress_MPa": 62.21169080326006,
+      "deflection_mm": 0.15095456966405832
+    },
+    {
+      "force_N": 247.66803840877915,
+      "wall_mm": 1.2,
+      "incremental_stress_MPa": 52.90359939925774,
+      "deflection_mm": 0.12836879978475357
+    },
+    {
+      "force_N": 247.66803840877915,
+      "wall_mm": 1.5,
+      "incremental_stress_MPa": 43.63076923766671,
+      "deflection_mm": 0.10586859012098533
+    },
+    {
+      "force_N": 247.66803840877915,
+      "wall_mm": 2.0,
+      "incremental_stress_MPa": 34.43055281299039,
+      "deflection_mm": 0.08354457524096477
+    },
+    {
+      "force_N": 344.58161865569275,
+      "wall_mm": 1.0,
+      "incremental_stress_MPa": 86.5553959001879,
+      "deflection_mm": 0.2100237490978203
+    },
+    {
+      "force_N": 344.58161865569275,
+      "wall_mm": 1.2,
+      "incremental_stress_MPa": 73.60500785983686,
+      "deflection_mm": 0.17860006926574412
+    },
+    {
+      "force_N": 344.58161865569275,
+      "wall_mm": 1.5,
+      "incremental_stress_MPa": 60.703678939362376,
+      "deflection_mm": 0.1472954297335448
+    },
+    {
+      "force_N": 344.58161865569275,
+      "wall_mm": 2.0,
+      "incremental_stress_MPa": 47.90337782676924,
+      "deflection_mm": 0.11623593077003797
+    },
+    {
+      "force_N": 432.880658436214,
+      "wall_mm": 1.0,
+      "incremental_stress_MPa": 108.73521609961107,
+      "deflection_mm": 0.26384233480413666
+    },
+    {
+      "force_N": 432.880658436214,
+      "wall_mm": 1.2,
+      "incremental_stress_MPa": 92.46629112392006,
+      "deflection_mm": 0.224366337015091
+    },
+    {
+      "force_N": 432.880658436214,
+      "wall_mm": 1.5,
+      "incremental_stress_MPa": 76.258996667574,
+      "deflection_mm": 0.18503988360276566
+    },
+    {
+      "force_N": 432.880658436214,
+      "wall_mm": 2.0,
+      "incremental_stress_MPa": 60.17861839487885,
+      "deflection_mm": 0.14602138802986017
+    }
+  ],
+  "bounds": [
+    {
+      "moment": 0,
+      "alive": 0,
+      "worst_mask": "0000",
+      "worst_case": "36",
+      "min_V": -258.93514482599,
+      "min_jack": 18.567235096923582,
+      "peak_V": 581.6641966941439,
+      "min_force_per_head": null,
+      "risk_vertices": 4,
+      "vertices": 4
+    },
+    {
+      "moment": 0,
+      "alive": 1,
+      "worst_mask": "1000",
+      "worst_case": "36",
+      "min_V": -207.64735036235388,
+      "min_jack": 18.567235096923582,
+      "peak_V": 849.8518977360116,
+      "min_force_per_head": 1278.1341050873496,
+      "risk_vertices": 16,
+      "vertices": 16
+    },
+    {
+      "moment": 0,
+      "alive": 2,
+      "worst_mask": "1100",
+      "worst_case": "36",
+      "min_V": -110.42378420921892,
+      "min_jack": 18.567235096923582,
+      "peak_V": 1109.9880190448198,
+      "min_force_per_head": 434.2378690360867,
+      "risk_vertices": 24,
+      "vertices": 24
+    },
+    {
+      "moment": 0,
+      "alive": 3,
+      "worst_mask": "0111",
+      "worst_case": "1",
+      "min_V": 35.886775591477715,
+      "min_jack": 18.567235096923582,
+      "peak_V": 1284.382737705598,
+      "min_force_per_head": 217.11893451804335,
+      "risk_vertices": 0,
+      "vertices": 16
+    },
+    {
+      "moment": 0,
+      "alive": 4,
+      "worst_mask": "1111",
+      "worst_case": "1",
+      "min_V": 136.79452251269282,
+      "min_jack": 18.567235096923582,
+      "peak_V": 1377.2845971790964,
+      "min_force_per_head": 130.77433893750873,
+      "risk_vertices": 0,
+      "vertices": 4
+    },
+    {
+      "moment": 2,
+      "alive": 0,
+      "worst_mask": "0000",
+      "worst_case": "36",
+      "min_V": -263.92326767885135,
+      "min_jack": 12.293509240646028,
+      "peak_V": 587.8950209798043,
+      "min_force_per_head": null,
+      "risk_vertices": 4,
+      "vertices": 4
+    },
+    {
+      "moment": 2,
+      "alive": 1,
+      "worst_mask": "1000",
+      "worst_case": "36",
+      "min_V": -212.63547321521523,
+      "min_jack": 12.293509240646028,
+      "peak_V": 856.1210170540978,
+      "min_force_per_head": 1303.1776448629248,
+      "risk_vertices": 16,
+      "vertices": 16
+    },
+    {
+      "moment": 2,
+      "alive": 2,
+      "worst_mask": "1100",
+      "worst_case": "36",
+      "min_V": -115.45958097324444,
+      "min_jack": 12.293509240646028,
+      "peak_V": 1116.21884333048,
+      "min_force_per_head": 442.74625113932694,
+      "risk_vertices": 24,
+      "vertices": 24
+    },
+    {
+      "moment": 2,
+      "alive": 3,
+      "worst_mask": "0111",
+      "worst_case": "1",
+      "min_V": 30.889273859878244,
+      "min_jack": 12.293509240646028,
+      "peak_V": 1290.6135619912582,
+      "min_force_per_head": 221.37312556966347,
+      "risk_vertices": 0,
+      "vertices": 16
+    },
+    {
+      "moment": 2,
+      "alive": 4,
+      "worst_mask": "1111",
+      "worst_case": "1",
+      "min_V": 131.79702078109338,
+      "min_jack": 12.293509240646028,
+      "peak_V": 1383.5154214647569,
+      "min_force_per_head": 133.33670883732628,
+      "risk_vertices": 0,
+      "vertices": 4
+    },
+    {
+      "moment": 5,
+      "alive": 0,
+      "worst_mask": "0000",
+      "worst_case": "36",
+      "min_V": -271.4054519581433,
+      "min_jack": 2.882920456229698,
+      "peak_V": 597.288034863095,
+      "min_force_per_head": null,
+      "risk_vertices": 4,
+      "vertices": 4
+    },
+    {
+      "moment": 5,
+      "alive": 1,
+      "worst_mask": "1000",
+      "worst_case": "36",
+      "min_V": -220.1176574945072,
+      "min_jack": 2.882920456229698,
+      "peak_V": 865.5246960312274,
+      "min_force_per_head": 1340.7429545262871,
+      "risk_vertices": 16,
+      "vertices": 16
+    },
+    {
+      "moment": 5,
+      "alive": 2,
+      "worst_mask": "1100",
+      "worst_case": "36",
+      "min_V": -123.01327611928264,
+      "min_jack": 2.882920456229698,
+      "peak_V": 1125.5650797589706,
+      "min_force_per_head": 455.5088242941872,
+      "risk_vertices": 24,
+      "vertices": 24
+    },
+    {
+      "moment": 5,
+      "alive": 3,
+      "worst_mask": "0111",
+      "worst_case": "1",
+      "min_V": 23.393021262479124,
+      "min_jack": 2.882920456229698,
+      "peak_V": 1299.9597984197487,
+      "min_force_per_head": 227.7544121470936,
+      "risk_vertices": 0,
+      "vertices": 16
+    },
+    {
+      "moment": 5,
+      "alive": 4,
+      "worst_mask": "1111",
+      "worst_case": "1",
+      "min_V": 124.30076818369422,
+      "min_jack": 2.882920456229698,
+      "peak_V": 1392.8616578932474,
+      "min_force_per_head": 137.18026368705253,
+      "risk_vertices": 0,
+      "vertices": 4
+    },
+    {
+      "moment": 6,
+      "alive": 0,
+      "worst_mask": "0000",
+      "worst_case": "36",
+      "min_V": -273.899513384574,
+      "min_jack": -0.2539424719090775,
+      "peak_V": 600.4225945221383,
+      "min_force_per_head": null,
+      "risk_vertices": 4,
+      "vertices": 4
+    },
+    {
+      "moment": 6,
+      "alive": 1,
+      "worst_mask": "1000",
+      "worst_case": "36",
+      "min_V": -222.61171892093788,
+      "min_jack": -0.2539424719090775,
+      "peak_V": 868.6592556902706,
+      "min_force_per_head": 1353.2647244140746,
+      "risk_vertices": 16,
+      "vertices": 16
+    },
+    {
+      "moment": 6,
+      "alive": 2,
+      "worst_mask": "1100",
+      "worst_case": "36",
+      "min_V": -125.53117450129537,
+      "min_jack": -0.2539424719090775,
+      "peak_V": 1128.680491901801,
+      "min_force_per_head": 459.76301534580733,
+      "risk_vertices": 24,
+      "vertices": 24
+    },
+    {
+      "moment": 6,
+      "alive": 3,
+      "worst_mask": "0111",
+      "worst_case": "1",
+      "min_V": 20.89427039667936,
+      "min_jack": -0.2539424719090775,
+      "peak_V": 1303.0752105625788,
+      "min_force_per_head": 229.88150767290367,
+      "risk_vertices": 16,
+      "vertices": 16
+    },
+    {
+      "moment": 6,
+      "alive": 4,
+      "worst_mask": "1111",
+      "worst_case": "1",
+      "min_V": 121.8020173178945,
+      "min_jack": -0.2539424719090775,
+      "peak_V": 1395.9770700360773,
+      "min_force_per_head": 138.46144863696128,
+      "risk_vertices": 4,
+      "vertices": 4
+    }
+  ],
+  "assumptions": "Cold elastic geometric screen. +/-1 mm shifts of support lines and passive head locations. Independent low and high extrema, signed pivot torque. Both equalizer contacts assumed maintained. No dynamics, tube indentation, real preload, wear, broken component containment or verification of welded product dimensions."
+}
