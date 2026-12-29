@@ -39,6 +39,16 @@ def build(cq, points, add):
     Z, X = (0, 0, 1), (1, 0, 0)
     z0 = 24.0
     feet = []
+    # Section convention for the review solids: male and female threads
+    # share their basic pitch cylinder (no helix and no volumetric overlap).
+    # The pitch cylinder is NOT a drill diameter. The two drill callouts
+    # below are for cut taps, not forming taps.
+    pitch6, pitch5 = 5.350 / 2, 4.480 / 2
+    print("Tube feet: M6x1, tap drill D5.0 depth 18, full thread 15, "
+          "engagement 12; foot clearance D6.8, counterbore D11.6 x 7.")
+    print("Tube V retainers: M5x0.8, tap drill D4.2 through 12 mm head, "
+          "tap through, engagement 10; shim and saddle clearance D5.5. "
+          "Mating solids show pitch cylinders only; sizes in mm.")
 
     def box(x, y, z, dx, dy, h):
         return cq.Solid.makeBox(dx, dy, h, (x - dx/2, y - dy/2, z))
@@ -50,8 +60,8 @@ def build(cq, points, add):
         return body.cut(*cutters).clean() if cutters else body
 
     def foot(name, x, y, dx, dy):
-        # Four flush counterbores, with the screws registered in the table.
-        # Thread forms are not represented. Each foot is separately removable.
+        # M6x1, 20 under the head: 8 plain through the foot, 12 engaged
+        # in the table. The screw does not bottom in the blind tap.
         top = z0 + 15
         holes = []
         for i, (sx, sy) in enumerate(((-1,-1),(-1,1),(1,-1),(1,1)), 1):
@@ -59,7 +69,8 @@ def build(cq, points, add):
             v = y + sy * (dy/2 - 7.5)
             feet.append((u, v))
             holes.extend((rod(u,v,z0-1,3.4,17),rod(u,v,top-7,5.8,8)))
-            stud = rod(u,v,z0-12,3,20).fuse(rod(u,v,top-7,5,6))
+            stud = rod(u,v,z0-12,pitch6,12).fuse(
+                rod(u,v,z0,3,8), rod(u,v,top-7,5,6))
             hexkey = (cq.Workplane("XY", origin=(u,v,top-4))
                       .polygon(6, 5.774).extrude(4).val())
             add(name + "_M6_" + str(i), stud.cut(hexkey).clean())
@@ -79,7 +90,7 @@ def build(cq, points, add):
         add(a + "_pedestal", box(cx,y,level,40,24,112-level))
         head = box(cx,y,112,64,24,12)
         shim = box(cx,y,124,64,24,2)
-        pins = []
+        tapped, clearance = [], []
         valley = cz - math.sqrt(2) * (r + gap)
         crest = cz - 2.
         half = crest - valley
@@ -97,11 +108,17 @@ def build(cq, points, add):
             u = cx + sign*(half + 32)*.5
             holes.append(rod(u,y,125,2.75,crest-124))
             holes.append(rod(u,y,crest-6,4.5,7))
-            pins.append(rod(u,y,113,2.7,14))
-            screw = rod(u,y,114,2.5,crest-120).fuse(rod(u,y,crest-6,4,5))
-            add(a + "_retainer_" + str(k), screw.clean())
-        add(a + "_head",drill(head,pins))
-        add(a + "_shim",drill(shim,pins))
+            # Tap the head through (Z112..124). The two-mm shim remains
+            # removable. M5 threads terminate 2 mm above the head bottom.
+            tapped.append(rod(u,y,111,pitch5,14))
+            clearance.append(rod(u,y,123,2.75,4))
+            screw = rod(u,y,114,pitch5,10).fuse(
+                rod(u,y,124,2.5,crest-130), rod(u,y,crest-6,4,5))
+            keyway = (cq.Workplane("XY", origin=(u,y,crest-3.5))
+                      .polygon(6, 4.619).extrude(3.5).val())
+            add(a + "_retainer_" + str(k), screw.cut(keyway).clean())
+        add(a + "_head",drill(head,tapped))
+        add(a + "_shim",drill(shim,clearance))
         add(a + "_saddle",drill(block,holes))
 
         a = "Tube_" + ident + "_clamp"
@@ -178,11 +195,11 @@ def build(cq, points, add):
         add(a+"_lock",nut.clean())
         print("Clock rest and side shoe",name,(u,v,zmin),(xmin,w,z))
 
-    # Main table at Z=0..24. Foot holes are minor-layout envelopes only,
-    # with no threads asserted. Six counterbored machine mounting holes and
-    # two registration bores are separate from the pedestal patterns.
+    # Table top Z24: tapped M6x1 down to Z9, D5.0 tap-drill relief down
+    # to Z6. Machine mounting and registration bores are independent.
     table = box(1550,380,0,320,640,z0)
-    cutters = [rod(u,v,z0-15,3.2,16) for u,v in feet]
+    cutters = [rod(u,v,z0-15,pitch6,16).fuse(rod(u,v,z0-18,2.5,4)).clean()
+               for u,v in feet]
     for u in (1410,1690):
         for v in (80,380,680):
             cutters.extend((rod(u,v,-1,7,26),rod(u,v,11,11,14)))

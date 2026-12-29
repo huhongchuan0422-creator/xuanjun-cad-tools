@@ -75,5 +75,15 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     assert len(read)==len(solids) and all(s.isValid() for s in read),(tag,len(read),len(solids))
     delta=abs(sum(s.Volume() for s in read)-sum(s.Volume() for s in solids.values()))
     assert delta<.1,delta
-    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),volume_delta=delta,detached=clusters[1:],gap_mm=gaps,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
+    from scipy.optimize import linear_sum_assignment
+    from scipy.spatial.distance import cdist
+    def descriptor(s):
+        box=s.BoundingBox()
+        return [*s.Center().toTuple(),*[getattr(box,i+j) for i in 'xyz' for j in ('min','max')],s.Volume()**(1/3)]
+    diffs=cdist([descriptor(s) for s in solids.values()],[descriptor(s) for s in read],metric='chebyshev')
+    ix,iy=linear_sum_assignment(diffs)
+    max_shift=float(diffs[ix,iy].max())
+    print('ROUNDTRIP',tag,max_shift,flush=True)
+    assert max_shift<.01,max_shift
+    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),max_descriptor_delta_mm=max_shift,volume_delta=delta,detached=clusters[1:],gap_mm=gaps,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
     return fixture

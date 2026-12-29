@@ -54,8 +54,14 @@ def build(cq, points, add):
     opening = box(1248,372,-26,2,432,256)
     base = base.cut(opening)
     # Mounting holes around the perimeter, outside the open bay.
-    holes = [(x,y,20) for x in (1070,1360,1660,1810) for y in (60,700)]
-    holes += [(1810,262,20),(1810,498,20)]
+    mounts = [(x,y) for x in (1070,1360,1660,1810) for y in (60,700)]
+    mounts += [(1810,262),(1810,498)]
+    holes = [(x,y,20) for x,y in mounts]
+    # Common machine datum Z=-48. The lowest anchor tips end at -36,
+    # giving 12 mm free below the fasteners. Each through spacer seats
+    # under a mounting hole, clear of the open S13 bay and anchor nuts.
+    for i,(x,y) in enumerate(mounts,1):
+        ring("TABLE_SPACER_%02d" % i,x,y,-48,-24,52,22)
 
     def anchor(key,x,y):
         shoe = box(x,y,0,14,62,58)

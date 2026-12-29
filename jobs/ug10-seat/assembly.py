@@ -120,15 +120,23 @@ for tag in ('part','seat','tube'):
         angle,tilt,roll=old['assumed_angle'],old['tilt'],old['roll']
         hits=check(mat,tip,target);swept=sweep(mat,tip,target)
         before=dict(count=sum(bool(h) for h in hits),sweep=swept,prior=sum(bool(h) for h in old['hits']))
-        lift_gap=None;attempts=0
+        # Recreate the rigid pose from full-precision vectors. Register the complete segment with zero tangential shift.
+        target=norm(target)
+        mat=Rotation.from_matrix(mat).as_matrix()
+        along=norm(target-(target@tangent)*tangent)
+        lift_gap=.3;attempts=0
+        tip=c+along*(max((pts-c)@along)+lift_gap)
+        hits=check(mat,tip,target);swept=sweep(mat,tip,target)
+        before['reregistered']=sum(bool(h) for h in hits)
+        blocker={}
         if any(hits) or any(swept):
             def find():
                 preferred={'S05':[0,-1,-1],'S08':[0,1,-1],'S14':[1,-1,0]}.get(zone['id'],old['axis'])
                 for gap in (.3,.75,1.25,2.,3.):
-                    for lean in (0,10,-10,20,-20,30,-30,35,-35,40,-40):
+                    for lean in (0,10,-10,20,-20,30,-30,35,-35,40,-40,45,-45):
                         for deg in (45,42.5,47.5,40,50):
                             axial_component=np.sin(np.deg2rad(lean))
-                            normal_component=np.cos(np.deg2rad(deg))
+                            normal_component=np.sin(np.deg2rad(deg))*np.cos(np.deg2rad(lean))
                             remainder=1-axial_component**2-normal_component**2
                             if remainder<.04:continue
                             dirs=[norm(s*normal_component*n+h*np.sqrt(remainder)*transverse+axial_component*tangent) for s in (1,-1) for h in (1,-1)]
@@ -140,7 +148,16 @@ for tag in ('part','seat','tube'):
                                 for spin in (0,90,-90,180,45,-45,135,-135,15,-15,30,-30,60,-60,75,-75,105,-105,120,-120,150,-150,165,-165):
                                     matrix=(Rotation.from_rotvec(direction*np.deg2rad(spin))*rot).as_matrix()
                                     counter[0]+=1
-                                    if any(collide(fcl.CollisionObject(tool,fcl.Transform(matrix,tip0+offset))) for offset in (0*tangent,lo*tangent,hi*tangent,60*direction,lo*tangent+60*direction,hi*tangent+60*direction)):continue
+                                    block=False
+                                    for offset in (0*tangent,lo*tangent,hi*tangent,60*direction,lo*tangent+60*direction,hi*tangent+60*direction):
+                                        pr=fcl.CollisionObject(tool,fcl.Transform(matrix,tip0+offset))
+                                        res=fcl.CollisionResult()
+                                        if fcl.collide(fixed,pr,fcl.CollisionRequest(enable_contact=True),res):
+                                            key=str(int(ids[res.contacts[0].b1]))
+                                            blocker[key]=blocker.get(key,0)+1;block=True;break
+                                        if fcl.collide(combined,pr,fcl.CollisionRequest(),fcl.CollisionResult()):
+                                            blocker['fixture']=blocker.get('fixture',0)+1;block=True;break
+                                    if block:continue
                                     mask=sweep(matrix,tip0,direction)
                                     if any(mask):continue
                                     sampled=check(matrix,tip0,direction)
@@ -148,6 +165,10 @@ for tag in ('part','seat','tube'):
                 return None
             counter=[0];found=find();attempts=counter[0]
             if found:tip,target,mat,angle,tilt,roll,lift_gap,hits,swept=found
+        work_angle=float(np.degrees(np.arcsin(abs(norm(target-target.dot(tangent)*tangent)@n))))
+        assert 39.9998<=work_angle<=50.0002
+        assert abs(np.linalg.det(mat)-1)<1e-6 and np.linalg.norm(mat@axis-target)<.00001
+        assert abs((tip-c)@tangent)<.0001
         collision_ids={};touched=set();body_hits=[];depths=[]
         shifts=[lift*target for lift in range(61)]+[v*tangent for v in travel]+[v*tangent+lift*target for v in (lo,hi) for lift in range(1,61)]
         for sample,(shift,h) in enumerate(zip(shifts,hits)):
@@ -168,7 +189,7 @@ for tag in ('part','seat','tube'):
                     if fcl.collide(ob,probe,fcl.CollisionRequest(),fcl.CollisionResult()):touched.add(key)
         touched=sorted(touched)
         print('ZONE',zone['id'],len(hits),sum(h>0 for h in hits),touched,flush=True)
-        product['zones'].append(dict(id=zone['id'],before=before,swept=swept,search_count=attempts,projection_gap=lift_gap,tip=arr(tip),axis=arr(target),matrix=arr(mat),non_wire_samples=body_hits,far_contact=max(depths,default=0),hit_ids=collision_ids,hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
+        product['zones'].append(dict(id=zone['id'],before=before,blockers=blocker,work_angle=work_angle,reference_mesh=int(ids[pick]),swept=swept,search_count=attempts,projection_gap=lift_gap,tip=arr(tip),axis=arr(target),matrix=arr(mat),non_wire_samples=body_hits,far_contact=max(depths,default=0),hit_ids=collision_ids,hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
     (out/'evaluation.json').write_text(json.dumps(diagnostics))
 (out/'evaluation.json').write_text(json.dumps(diagnostics))

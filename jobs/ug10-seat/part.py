@@ -13,10 +13,18 @@ def build(cq, points, add):
     def keep(name,obj):
         if len(obj.Solids())!=1: raise ValueError(name)
         add(name,obj.Solids()[0])
+    def hex_bar(x,y,z,af,length):
+        # XZ has its normal in -Y. All fastener dimensions use +Y stationing.
+        return (cq.Workplane("XZ",origin=(x,y,z))
+                .polygon(6,2*af/np.sqrt(3.)).extrude(-length).val())
+    def sleeve(x,y,z,od,bore,length):
+        return rod(x,y,z,od,length).cut(rod(x,y-1,z,bore,length+2))
     plate=box(1405,821,186,700,22,300)
     for x in (1075,1405,1735):
         for z in (55,317):
             plate=plate.cut(rod(x,807,z,15,30))
+            # Rear mounting plane Y852. The longest M6 tail reaches Y841.
+            keep("BASE_STAND_%d_%d"%(x,z),sleeve(x,832,z,32,15,20))
     def foot(name,x,z,size):
         nonlocal plate
         block=box(x,803,z,size,14,size)
@@ -24,7 +32,13 @@ def build(cq, points, add):
             a,b=x+u*(size/2-7),z+v*(size/2-7)
             block=block.cut(rod(a,794,b,7,20))
             plate=plate.cut(rod(a,808,b,7,26))
-            keep(name+"_BOLT_"+str(i),rod(a,796,b,6,35).fuse(rod(a,791,b,10,5)))
+            # 36 mm grip, rear washer + AF10 nut, nominal M6 x 45.
+            # Thread engagement is represented by coincident diameters.
+            bolt=rod(a,796,b,6,45).fuse(rod(a,790,b,10,6))
+            keep(name+"_BOLT_"+str(i),bolt.cut(hex_bar(a,789,b,5,4)))
+            keep(name+"_WS_"+str(i),sleeve(a,832,b,12,6.4,1.6))
+            nut=hex_bar(a,833.6,b,10,5.2).cut(rod(a,833,b,6,7))
+            keep(name+"_HEX_"+str(i),nut)
         keep(name+"_FOOT",block)
     # Eighteen display pieces form P01..P06. These centres are exclusions,
     # not a claim about the native layer numbers or a verified weld schedule.
@@ -88,14 +102,25 @@ def build(cq, points, add):
         top=281
         foot(key+"_ARM",x,top,52)
         keep(key+"_BRIDGE",box(x,660,top,26,272,24))
-        keep(key+"_SLIDE",box(x,536,(top-12+z-16)/2,22,24,top-12-z+16))
-        # P05 sweep on the far side calls for a flush screw head on S4.
-        if key=='S4':
-            keep(key+"_CLAMP_BODY",rod(x,518,z,18,6))
-        else:
-            keep(key+"_CLAMP_BODY",rod(x,490,z,28,34))
-        keep(key+"_NUT",rod(x,548,z,20,12))
-        keep(key+"_JAW",add.fit(lambda s:rod(x,560,z,d,7+s),79))
+        # Through guide and flanged lead nut. The spindle withdraws toward -Y.
+        slide=box(x,536,(top-12+z-16)/2,22,24,top-12-z+16)
+        keep(key+"_SLIDE",slide.cut(rod(x,523,z,14,26)))
+        keep(key+"_GUIDE",sleeve(x,524,z,14,10.4,24))
+        keep(key+"_NUT",sleeve(x,548,z,20,10,12))
+        # Fit the original cylinder first, preserving the exact contact plane.
+        env=add.fit(lambda s:rod(x,560,z,d,7+s),79)
+        end=float(env.BoundingBox().ymax)
+        joint=end-6.
+        if joint<=560.: raise ValueError(key+" short pressure screw")
+        # Narrow socket cap keeps the P05 torch approach clear on S4.
+        # Detachable threaded tip mounts from the workpiece side after assembly.
+        head=rod(x,518,z,16,5).cut(hex_bar(x,517,z,6,4))
+        lead=rod(x,523,z,10,joint-523)
+        stud=rod(x,joint,z,5,4)
+        keep(key+"_CLAMP_BODY",head.fuse(lead,stud).clean())
+        keep(key+"_JAW",rod(x,joint,z,d,6).cut(rod(x,joint-1,z,5,5.5)))
+        print("PART_SCREW",key,"closed_Y",round(end,4),
+              "axial_room_mm",round(joint-560.,4),flush=True)
     # Two lower stops on the bent wire rail, one end stop on the far right web.
     for key,x in [('B1',1280.),('B2',1490.)]:
         sample=pts[(pts[:,0]>1190)&(pts[:,0]<1540)&(pts[:,2]<zmin+9)]
