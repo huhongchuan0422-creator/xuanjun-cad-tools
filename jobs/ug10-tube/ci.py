@@ -1,0 +1,114 @@
+"""Read the two designated CFB files on a GitHub hosted runner. Never execute file content."""
+import hashlib,os,json,sys,subprocess as sp,shutil,tarfile,re,resource
+from pathlib import Path as P
+if os.getenv("RUNNER_ENVIRONMENT")!="github-hosted":raise RuntimeError("hosted jobs only")
+out=P("out");out.mkdir(exist_ok=True)
+tmp=P(os.environ['RUNNER_TEMP'])/"weld2"
+tmp.mkdir(exist_ok=True)
+def sha(f):
+    with open(f,'rb') as fd:return hashlib.file_digest(fd,'sha256').hexdigest()
+def fetch(url,where,checksum):
+    sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
+    if sha(where)!=checksum:raise ValueError('invalid source hash')
+def limits():
+    mem=6800*1024*1024
+    resource.setrlimit(resource.RLIMIT_AS,(mem,mem))
+    resource.setrlimit(resource.RLIMIT_FSIZE,(2_000_000_000,2_000_000_000))
+def call(args,timeout=70):
+    try:r=sp.run([str(a) for a in args],capture_output=True,cwd=tmp,timeout=timeout)
+    except sp.TimeoutExpired:return 124,"","timeout"
+    return r.returncode,r.stdout.decode('utf8','replace'),r.stderr.decode('utf8','replace')
+def save(n,v):
+    (out/n).write_text(json.dumps(v,ensure_ascii=False,indent=1,default=str))
+def safe(s):
+    s=re.sub(r'(?:[A-Za-z]:[\\/]|/home/|wxid_|@)[^\n\r]+','[path]',s)
+    return s.replace('\x00','')[:600]
+frame=P('inputs/tube.prt').resolve()
+assert sha(frame)=='1dd61ff5cb81af17807ec2e80861a8aba82785976df39cba8b285d69cbe27bb0'
+tool=tmp/'cadmpeg.tar.xz'
+fetch('https://github.com/cadmpeg/cadmpeg/releases/download/v0.7.18/cadmpeg-x86_64-unknown-linux-gnu.tar.xz',tool,'acf80de78bcf58bc7c953d5e0e7f23372062341a6c3d1871b3b991d2866c09a4')
+with tarfile.open(tool) as archive:
+    exact=next(a for a in archive if P(a.name).name=='cadmpeg' and a.isfile())
+    cad=tmp/'cadmpeg'
+    with cad.open('wb') as fh:shutil.copyfileobj(archive.extractfile(exact),fh)
+    cad.chmod(0o700)
+(tmp/'deps.txt').write_text('xtopen==0.4.0 --hash=sha256:832456dd65ea0c9bf52e10f62805e8f1d98cace138627e85637343fa26a2f4cb\n')
+sp.run([sys.executable,'-m','pip','install','-q','--no-deps','--require-hashes','-r',tmp/'deps.txt'],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','olefile==0.47','pillow==11.3.0'],check=True)
+import olefile
+from PIL import Image
+import io
+
+sp.run([sys.executable,'-m','pip','install','-q','ijson==3.4.0.post0','numpy==2.3.4'],check=True)
+import ijson,collections
+
+
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+def xyz(v):
+    if isinstance(v,list):return v[:3]
+    if 'x' in v:return [v[z] for z in ('x','y','z')]
+    for s in ('position','point','xyz','value','coordinates','coords'):
+        if s in v:return xyz(v[s])
+    raise ValueError('vertex keys '+','.join(v.keys()))
+def gather(src,tag):
+    with olefile.OleFileIO(str(src)) as doc:
+        for stream in ('DisplayJT','JT'):
+            if not doc.exists(['UG_PART',stream]):continue
+            blob=doc.openstream(['UG_PART',stream]).read()
+            starts=[m.start() for m in re.finditer(rb'Version \d+\.\d+',blob)]+[len(blob)]
+            def extract(i):
+                prefix=tag+stream+str(i);f=tmp/(prefix+'.jt');dest=tmp/(prefix+'.cadir.json')
+                try:
+                    f.write_bytes(blob[starts[i]:starts[i+1]])
+                    code,txt,err=call([cad,'dump',f,'-o',dest],40)
+                    if code or not dest.exists():return [],'decoder '+str(code)
+                    ir=json.loads(dest.read_bytes())
+                    built=[]
+                    for item in ir.get('model',{}).get('tessellations',[]):
+                        m=item['mesh']
+                        if not m.get('vertices') or not m.get('triangles'):continue
+                        pts=np.asarray([xyz(v) for v in m['vertices']],dtype='f8')
+                        idx=np.asarray(m['triangles'],dtype='i8')
+                        if idx.ndim!=2 or idx.shape[1]!=3 or idx.min()<0 or idx.max()>=len(pts) or not np.isfinite(pts).all():raise ValueError('invalid mesh')
+                        built.append((pts,idx))
+                    return built,'ok' if built else 'no triangles'
+                except Exception as ex:return [],type(ex).__name__+':'+str(ex)[:95]
+                finally:
+                    if f.is_file():f.unlink()
+                    if dest.is_file():dest.unlink()
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                results=list(pool.map(extract,range(len(starts)-1)))
+            status=collections.Counter();arr=[];tri=[];owners=[];desc=[];count=0
+            for i,(objects,code) in enumerate(results):
+                status[code]+=1
+                for points,idx in objects:
+                    arr.append(points);tri.append(idx+count);owners.extend([i]*len(idx));count+=len(points)
+                    desc.append([i,len(idx)]+[round(float(v),6) for v in np.concatenate((points.min(axis=0),points.max(axis=0)))])
+            name=tag+'-'+stream
+            report={'document_count':len(starts)-1,'status':dict(status),'meshes':len(desc),'faces':len(owners),'parts':desc}
+            print(name,len(desc),len(owners),flush=True)
+            if arr:
+                pts=np.vstack(arr)
+                report['bounds']=[pts.min(axis=0).tolist(),pts.max(axis=0).tolist()]
+                np.savez(tmp/(name+'.npz'),xyz=pts,tri=np.vstack(tri),owner=np.asarray(owners))
+            save(name+'-mesh.json',report)
+ref=P('inputs/tube-reference.prt').resolve()
+with ThreadPoolExecutor(max_workers=2) as pool:
+    a=pool.submit(gather,frame,'tube') if frame.is_file() else None
+    assert sha(ref)=='df79f6d412375064274c1dbb41e678259707c58e548d37b960e177c7cc726815'
+    if a:a.result()
+gather(ref,'tube-reference')
+sp.run([sys.executable,'-m','pip','install','-q','vtk==9.5.2','scipy==1.16.3'],check=True)
+
+viewer=P(__file__).with_name('views.py')
+for path in sorted(tmp.glob('*.npz')):
+    proc=sp.run(['xvfb-run','-a',sys.executable,str(viewer),str(path),str(out.resolve())],capture_output=True,timeout=180)
+    if proc.returncode:print('VIEW_ERROR',path.stem,safe(proc.stderr.decode('utf8','replace')[-335:]))
+
+def inspect2(source,name):
+    dest=out/(name+'-streams.json')
+    r=sp.run([sys.executable,str(P(__file__).with_name('inventory.py')),str(source),str(dest)],capture_output=True,timeout=390)
+    if r.returncode:print('inventory unavailable',name,r.returncode)
+if frame.exists():inspect2(frame,'tube')
+inspect2(ref,'tube-reference')
