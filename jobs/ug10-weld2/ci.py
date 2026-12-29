@@ -99,7 +99,8 @@ with ThreadPoolExecutor(max_workers=2) as pool:
     fetch('https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/releases/download/ug10-2-source-v1/2-reference.prt',ref,'7fd2ceae74687d7963ce6d39c130b80932f4c64ee57def01c3a421e36cea0040')
     a.result()
 gather(ref,'reference')
-sp.run([sys.executable,'-m','pip','install','-q','vtk==9.5.2'],check=True)
+sp.run([sys.executable,'-m','pip','install','-q','vtk==9.5.2','scipy==1.16.3'],check=True)
+sp.run([sys.executable,str(P(__file__).with_name('zones.py')),str(tmp),str(out.resolve())],check=True)
 viewer=P(__file__).with_name('views.py')
 for path in sorted(tmp.glob('*.npz')):
     proc=sp.run(['xvfb-run','-a',sys.executable,str(viewer),str(path),str(out.resolve())],capture_output=True,timeout=180)
