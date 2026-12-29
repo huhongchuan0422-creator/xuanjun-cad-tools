@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'">
+<title>B561 · 焊接夹具三维评审 R01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f9;color:#122d49;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+header,nav,.foot,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{background:white;padding:14px 3vw;justify-content:space-between;border-bottom:1px solid #d7e3ee}h1{font-size:20px;margin:0;letter-spacing:.4px}small,.muted{color:#526b84;font-size:12px}strong{color:#075cba}header b{font-size:13px;background:#fff3d9;color:#864400;padding:6px 12px;border-radius:5px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:14px;margin:14px 2vw}.sheet,aside{background:white;border-radius:10px;border:1px solid #d2dfec;overflow:hidden}
+nav,.foot{padding:10px 14px;gap:6px}button,.file{font:inherit;font-size:13px;color:#1b456d;cursor:pointer;border:1px solid #c4d6e7;background:white;padding:6px 10px;border-radius:6px;touch-action:manipulation}
+button:hover,.file:hover,button.on{background:#e5f1ff;color:#004fa7;border-color:#7eafdd}button.action{background:#0761bd;color:white;border-color:#0761bd}
+#scene{height:clamp(440px,64vh,850px);position:relative;overflow:hidden;background:linear-gradient(#f6fafe,#e6eef7);border-block:1px solid #d9e6f0}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);color:white;border:1px solid #fff;border-radius:20px;box-shadow:0 1px 4px #0003;font-size:12px;padding:2px 7px;pointer-events:auto}
+#viewname,#scale{position:absolute;left:13px;pointer-events:none;font:12px/1.5 Consolas,monospace;color:#405e7a}#viewname{top:13px}#scale{bottom:10px;border-top:2px solid #385e85;text-align:center}
+#msg{font-size:12px;color:#416583;padding:0 14px 12px;min-height:2em}aside{padding:13px 16px}h2{font-size:15px;margin:4px 0 8px}p{margin:6px 0 12px}label{cursor:pointer}input{accent-color:#0761bd;vertical-align:middle}input[type=checkbox]{margin:2px 4px 2px 0}
+#line{background:#f0f6fc;border-radius:6px;padding:10px;font-size:13px;min-height:95px}table{width:100%;border-collapse:collapse;font:12.5px/1.55 Consolas,"Microsoft YaHei",monospace;text-align:right}td,th{padding:4px;border-bottom:1px solid #e2ebf4}td:first-child,th:first-child{text-align:left}
+tbody tr{cursor:pointer}tr.sel,tr:hover{background:#e8f3ff}i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:3px}hr{border:0;border-top:1px solid #dbe4ef;margin:12px 0}
+#slide{width:130px}section.notes{margin:0 2vw 18px;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}section.notes p{margin:5px 0;color:#405a72;font-size:13px}#error{position:absolute;bottom:20%;left:10%;width:80%;color:#973a13;background:#fff3dd;padding:12px}#error:empty{display:none}
+@media(max-width:980px){main{grid-template-columns:1fr}#scene{height:54vh;min-height:340px}section.notes{grid-template-columns:1fr;gap:10px}header{padding:10px 14px}h1{font-size:17px}nav{padding:8px}button,.file{padding:6px 8px}}
+</style>
+<header><div><h1>焊接夹具 · 定位与压紧</h1><small>HH2025-B561-1-001　 /　 R01　 /　 毫米</small></div><b>方案评审用　禁止按此加工</b></header>
+<main><div class="sheet"><nav>
+<button id="iso" class="on">轴测</button><button id="top">俯视</button><button id="side">侧视</button><button id="back">翻面</button>
+<button id="clos" class="action">夹紧</button><button id="open">松开</button><input id="slide" type="range" min="0" max="100" value="0" aria-label="压臂抬起后旋转"><span id="phase" class="muted"></span>
+<button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">－</button><button id="reset">全图</button></nav>
+<div id="scene"><canvas id="c" aria-label="可旋转三维焊接夹具"></canvas><div id="labels"></div><div id="viewname">B561　/　R01</div><div id="scale">100 mm</div><div id="error"></div></div>
+<div class="foot"><label><input id="part" type="checkbox" checked>产品简模</label><label><input id="base" type="checkbox" checked>底板</label><label><input id="arms" type="checkbox" checked>压紧机构</label><label><input id="tags" type="checkbox" checked>站号</label><label><input id="wire" type="checkbox">原图线框</label>
+<label class="file">载入同名 STEP<input type="file" accept=".stp,.step" id="load" hidden></label></div>
+<div id="msg">拖动旋转，滚轮缩放，按 Shift 拖动平移。可选群中原 STEP 叠加轮廓，文件仅在当前页面读取。</div>
+</div>
+<aside><h2>装夹点位　<small>点选查看接触面</small></h2>
+<div class="muted">U 沿车身 Y　 V 沿 Z　 W 沿 X</div>
+<table><thead><tr><th>站号</th><th>U</th><th>V</th><th>W</th><th>作用</th></tr></thead><tbody id="list"></tbody></table>
+<div id="line"></div><hr>
+<h2>设计数据</h2>
+<div class="row"><button class="action" id="nx">导出 NX 建模源文件</button><button id="step">导出 STEP 夹具</button><button id="csv">点位表</button></div>
+<p class="muted">可导出闭合位夹具 STEP 或 VB 日志源代码，均不含产品。孔位以导出定义为准，视图简化显示。只在获准的 NX 环境运行。原生 PRT 须经 NX 生成、重开与复核。当前非已验证的 PRT。</p>
+<div class="muted">产品简模仅显示主要管件及部分附件。橙色为压臂，蓝色为固定支承，青色为辅助支承，紫色为侧挡和端挡。</div></aside></main>
+<section class="sheet notes">
+<div><h2>01　放件与定位</h2><p>以框架已预拼为前提。沿 −W 落到 A1、A2、A3。轻靠右侧 B1、B2 和下端 C1，核实六处贴合。若从散件起焊，每件还需要独立定位和防错。</p>
+<p>O = (2597.492, −225.146, 303.094) mm。坐标按名义轴取整，精定位加工前按原图基准重新校准。</p></div>
+<div><h2>02　支承与压紧</h2><p>A1～A3 对置压紧。S4～S7 先接触、锁紧支承，再施加上压。压臂中心距 82，演示抬升 36 后回转 90°。运动仅表示动作意图。</p><p>底板 1100 × 900 × 25。支座、回转缸、压头和紧固件为布置模型。未定义全部螺纹、配合、管路、传感器及选型。</p></div>
+<div><h2>03　放行前核对</h2><p>逐点核实图样基准、焊缝及焊枪姿态。检查夹紧、松开、装卸全过程和断能保护，试焊比较夹紧前、夹紧后和冷却松夹后的关键尺寸。</p><p>外部附件、铰链、钢丝和局部支架不由本方案单独定位。未核定夹紧力、焊序、节拍或变形补偿量。</p></div>
+</section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pi=Math.PI;
+const colors={fixed:'#1264b0',aux:'#008279',stop:'#7247b0',steel:'#56718b',dark:'#344d65',alu:'#94abc0',rod:'#b6cbd9',arm:'#ed7923',tip:'#bd4e12',base:'#a8bdd0',part:'#517f96',wire:'#0a415c',accent:'#f4bb18'};
+const nodes=[
+['A1',-284,84,-1,0,1,24,25278,25282,'左侧弯管的下直段。邻近下端铰链及外侧钢丝，复查取件避让。'],
+['A2',316,270,1,0,1,38,25900,25905,'右外纵管中段。内侧有钢丝，压臂从外侧进入。'],
+['A3',-158,545.5,0,1,-1,15,24612,24616,'上横管两导套之间。复查导套焊枪角度与上方接近空间。'],
+['S4',316,365,1,0,-1,38,25900,25905,'右纵管上段。支承高度随件调整后锁定，防止增加固定约束。'],
+['S5',-194,12.5,0,-1,1,46,26591,26587,'下横管左段。避开两处下方支架，留意焊缝热收缩。'],
+['S6',-32,220,1,0,1,39,25923,25930,'左内纵管。压头直径 12，名义平面宽 15，单边余量仅 1.5，重点核对来件偏差。'],
+['S7',123.5,365,-1,0,1,41,25994,26001,'右内纵管。平面宽 15，压头每侧仅余 1.5。中间窗口旋开后检查提件是否挂住钢丝。'],
+['B1',328.5,210,1,0,0,38,25902,0,'右侧第一挡，作用方向 −U。接触右外纵管外侧平面。'],
+['B2',328.5,425,1,0,0,38,25902,0,'右侧第二挡，与 B1 相距 215。两挡共同限制沿 U 平移及绕 W 转动。'],
+['C1',-118,0,0,-1,0,46,26589,0,'下端单挡，作用方向 +V。检查下横管局部焊瘤及靠紧重复性。']
+].map(([id,u,v,du,dv,turn,body,face,opp,note])=>({id,u,v,du,dv,turn,body,face,opp,note,w:turn?0:12.5,kind:turn?id[0]==='A'?'fixed':'aux':'stop'}));
+let chosen='',lift=0,wireData=null;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,t)=>a.map(v=>v*t),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],unit=a=>mul(a,1/(Math.hypot(...a)||1));
+const Z=[0,0,1],U=[1,0,0],V=[0,1,0],xyz=([u,v,w])=>[w+2597.492,u-225.146,v+303.094],fmt=x=>Number(x.toFixed(4));
+function design(t){
+ const parts=[];let group='BASE',owner='base';
+ const put=(shape,name,col,center,size,axis=Z,rot=0)=>{let p={shape,name:group+'_'+name,col,center,size,axis,rot,owner,group,holes:[]};parts.push(p);return p};
+ const B=(name,col,u,v,w,l,d,h,r=0)=>put('B',name,col,[u,v,w],[l,d,h],Z,r);
+ const C=(name,col,u,v,w,d,h,axis=Z)=>put('C',name,col,[u,v,w],[d,h],axis);
+ const drill=(p,u,v,w,d,h,ax=Z)=>p.holes.push([[u,v,w],d,h,ax]);
+ const plate=B('TABLE','base',0,278,-172.5,1100,900,25);
+ for(let u of [-510,0,510])for(let v of [-132,688]){drill(plate,u,v,-172.5,22,29);C('MOUNT_'+(u+510)+'_'+(v+132),'dark',u,v,-159.95,22,.1).owner='mark'}
+ function foot(n,x,y,l,d){
+   let p=B(n+'_FOOT','steel',x,y,-153,l,d,14);
+   let i=0;
+   for(const a of [-1,1])for(const b of [-1,1]){
+    let u=x+a*(l/2-8),v=y+b*(d/2-8);
+    drill(p,u,v,-153,9,18);drill(plate,u,v,-172.5,9,29);
+    C(n+'_SCREW'+(++i),'dark',u,v,-142.5,13,7);C(n+'_SHANK'+i,'alu',u,v,-165.5,8,39);
+   }
+ }
+ for(const s of nodes){
+   let {id,u,v,du,dv,turn,kind}=s;group=id;owner='support';
+   if(!turn){
+     let x=u+du*33,y=v+dv*33;
+     foot('REST',x,y,58,58);B('POST','steel',x,y,-77,30,30,138);
+     B('HEAD','stop',x,y,7,30,30,30);
+     C('BUTTON','stop',u+du*9,v+dv*9,12.5,14,18,[du,dv,0]);continue;
+   }
+   foot('PAD',u,v,48,48);
+   C('COLUMN',kind,u,v,-90,28,112);
+   C('COLLAR','dark',u,v,-30,30,8);
+   C('STEM','alu',u,v,-16,16,20);
+   C('CONTACT',kind,u,v,-3,12,6);
+   owner='arms';
+   let x=u+82*du,y=v+82*dv,up=Math.min(1,t/.34)*36,theta=turn*Math.max(0,(t-.34)/.66)*pi/2;
+   let dir=[-du*Math.cos(theta)+dv*Math.sin(theta),-du*Math.sin(theta)-dv*Math.cos(theta),0];
+   let pu=x+82*dir[0],pv=y+82*dir[1];
+   foot('CLAMP',x,y,68,68);
+   C('RISER','steel',x,y,-118,50,56);C('FLANGE','dark',x,y,-85,60,10);
+   C('BODY','steel',x,y,-38,50,84);C('GLAND','dark',x,y,9,38,10);
+   C('PISTON','rod',x,y,34+up/2,22,40+up);
+   let arm=B('ARM','arm',(x+pu)/2,(y+pv)/2,63+up,110,26,18,Math.atan2(dir[1],dir[0]));
+   drill(arm,x,y,63+up,18,22);drill(arm,pu,pv,63+up,11,22);
+   C('SPINDLE','steel',x,y,63+up,17,18);C('CAP','dark',x,y,76+up,23,8);
+   C('THRUST','tip',pu,pv,28+up,12,6);C('SCREW','steel',pu,pv,56.5+up,10,51);
+   const lock=C('LOCK','dark',pu,pv,76+up,17,8);drill(lock,pu,pv,76+up,10.5,12);
+ }
+ return parts;
+}
+
+function reference(){
+ const objs=[];
+ const box=(center,size,rot=0)=>objs.push({shape:'B',center,size,rot,col:'part'});
+ function rail(a,b,w,h=25,z=12.5){
+   const [x,y]=sub(b,a);box([...mul(add(a,b),.5),z],[Math.hypot(x,y),w,h],Math.atan2(y,x));
+ }
+ rail([-311.5,12.5],[346.5,12.5],25);rail([-360,545.5],[333.5,545.5],25);
+ for(const [u,w] of [[316,25],[-32,20],[123.5,20]])rail([u,25],[u,533],w);
+ const left=[[-284,25],[-284,155],[-322,268],[-322,533]];
+ left.slice(1).forEach((p,i)=>rail(left[i],p,25));
+ const pipe=(a,b,d)=>objs.push({shape:'C',center:mul(add(a,b),.5),size:[d,Math.hypot(...sub(b,a))],axis:unit(sub(b,a)),col:'part'});
+ for(const u of [-205,-75,180,270]){pipe([u,545,-21],[u,545,0],20);pipe([u,522,-19],[u,574,-19],16)}
+ for(const [x,dir] of [[-283,-1],[320,1]]){
+   box([x,32,-21],[48,50,42]);pipe([x+dir*22,32,-26],[x+dir*87,32,-26],18);
+ }
+ for(let x of [-280,0]){box([x,-20,12],[48,40,6]);pipe([x,-24,-6],[x,-24,30],15)}
+ const wires=[
+ [[-271,25,21],[-194,102,21]],[[-22,103,21],[56,25,21]],[[226,533,21],[303,455,21]],
+ [[-309,455,21],[-235,533,21],[-114,533,21]],
+ [[-270,124,21],[-194,191,21],[-43,191,21]],[[-309,406,21],[-152,406,21],[-43,455,21]],
+ [[-300,302,21],[-182,349,21],[-43,349,21]],[[-21,255,21],[113,287,21]],
+ [[-299,108,12],[-299,122,12],[-394,222,-59],[-394,460,-59],[-300,536,-58]],
+ [[105,18,-3],[105,28,-45],[313,28,-45],[319,28,-5]],
+ [[226,25,24],[226,330,24],[301,330,24]]];
+ wires.forEach((a,i)=>a.slice(1).forEach((b,j)=>pipe(a[j],b,i<8?7:5)));
+ box([-140,354,23],[74,100,5]);box([-363,392,26],[46,89,3]);return objs;
+}
+function stepEdges(s){
+ const E=[],ref=i=>[...(E[i]?.[1]||'').matchAll(/#(\d+)/g)].map(a=>+a[1]),nums=i=>E[i][1].split('(').pop().replaceAll(')','').split(',').map(Number);
+ for(const m of s.matchAll(/#(\d+)\s*=\s*(\w+)\s*\(([^;]*)\);/g))E[+m[1]]=[m[2],m[3]];
+ const local=([x,y,z])=>[y+225.146,z-303.094,x-2597.492],out=[];
+ let count=0;
+ for(let i=0;i<E.length;i++)if(E[i]?.[0]==='EDGE_CURVE'){
+   const [a,b,g]=ref(i),start=nums(ref(a)[0]),end=nums(ref(b)[0]);let path=[start,end];count++;
+   if(E[g]?.[0]==='CIRCLE'){
+     const [o,n,x]=ref(ref(g)[0]).map(nums),r=parseFloat(E[g][1].split(',').at(-1)),y=cross(n,x);
+     const angle=p=>Math.atan2(dot(sub(p,o),y),dot(sub(p,o),x)),q=angle(start);
+     let d=angle(end)-q;if(E[i][1].trim().endsWith('.T.')){if(d<=1e-8)d+=2*pi}else if(d>=-1e-8)d-=2*pi;
+     const N=Math.max(3,Math.ceil(Math.abs(d)*8));path=Array.from({length:N+1},(_,j)=>add(o,add(mul(x,r*Math.cos(q+d*j/N)),mul(y,r*Math.sin(q+d*j/N)))));
+   }else if(E[g]?.[0]==='B_SPLINE_CURVE_WITH_KNOTS'){
+     let pts=ref(g).filter(q=>E[q]?.[0]==='CARTESIAN_POINT').map(nums);if(pts.length>1)path=pts;
+   }
+   for(let j=1;j<path.length;j++)out.push(...local(path[j-1]),...local(path[j]));
+ }
+ return {out,count};
+}
+$('load').onchange=async e=>{
+ try{
+   const file=e.target.files[0];if(!file)return;
+   if(file.size!==9167600)throw Error('文件大小与本版不一致。');
+   const b=await file.arrayBuffer();
+   if(!globalThis.crypto?.subtle)throw Error('浏览器不支持本地摘要核对。');
+   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('');
+   if(hash!=='b69861eae7039e0007e4ddb32b7f87750ca8f92d7e5e54f5e17e923c3cf2e9f9')throw Error('原图摘要不一致，已停止叠加。');
+   const {out,count}=stepEdges(new TextDecoder().decode(b));wireData=out;$('wire').checked=true;$('part').checked=false;
+   $('msg').textContent='原图摘要一致，读取 '+count+' 条边。圆弧分段，样条按控制折线示意。不得用于干涉或尺寸判定。';rebuild()
+ }catch(err){$('msg').textContent=err.message}
+};
+let yaw=-.38,tilt=.71,zoom=1,pan=[0,0],drag=null,view='iso',aim=[0,278,-38],cam,gl,prog,buf,solid,lines,outline;
+const cv=$('c'),glError=msg=>{$('error').textContent=msg};
+function setup(){
+ gl=cv.getContext('webgl',{antialias:true,alpha:true});
+ if(!gl)throw Error('当前浏览器未启用 WebGL。请在支持 WebGL 的浏览器里查看。');
+ const shader=(type,src)=>{const q=gl.createShader(type);gl.shaderSource(q,src);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));return q};
+ prog=gl.createProgram();
+ gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 col;uniform vec3 a,b,c,o;uniform vec2 shift;varying vec3 color;void main(){vec3 v=p-o;gl_Position=vec4(dot(v,a)+shift.x,dot(v,b)+shift.y,-dot(v,c)/2000.0,1.0);color=col;}'));
+ gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.0);}'));
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ for(let [k,i] of [['p',0],['col',12]]){let n=gl.getAttribLocation(prog,k);gl.enableVertexAttribArray(n);gl.vertexAttribPointer(n,3,gl.FLOAT,false,24,i)}
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+}
+const rgb=s=>s.slice(1).match(/../g).map(a=>parseInt(a,16)/255),sun=unit([-.35,-.55,1]);
+function rebuild(){
+ if(!gl)return;const tr=[],ln=[],wi=[],edge=(p,q,c)=>ln.push(...p,...c,...q,...c);
+ function mesh(p){
+   const c=rgb(colors[p.group===chosen?'accent':p.col]),e=mul(c,.60),cyl=p.shape==='C',z=cyl?p.axis:Z;
+   const x=cyl?unit(cross(Math.abs(z[2])>.9?V:Z,z)):[Math.cos(p.rot),Math.sin(p.rot),0],y=cross(z,x);
+   const n=cyl?24:4,h=p.size[cyl?1:2]/2,hi=[],lo=[];
+   for(let i=0;i<n;i++){
+     const a=2*pi*i/n,dx=cyl?Math.cos(a)*p.size[0]/2:[-1,1,1,-1][i]*p.size[0]/2,dy=cyl?Math.sin(a)*p.size[0]/2:[-1,-1,1,1][i]*p.size[1]/2;
+     const q=add(p.center,add(mul(x,dx),mul(y,dy)));hi.push(add(q,mul(z,h)));lo.push(sub(q,mul(z,h)));
+   }
+   function face(pts,N){const shade=mul(c,.71+.26*Math.max(0,dot(sun,N))+.08*N[2]);for(let j=2;j<pts.length;j++)tr.push(...pts[0],...shade,...pts[j-1],...shade,...pts[j],...shade)}
+   face(hi,z);face(lo,mul(z,-1));
+   for(let i=0;i<n;i++){
+     const j=(i+1)%n;face([lo[i],lo[j],hi[j],hi[i]],unit(cross(sub(lo[j],lo[i]),z)));
+     edge(hi[i],hi[j],e);edge(lo[i],lo[j],e);if(!cyl)edge(hi[i],lo[i],e)
+   }
+ }
+ design(lift).filter(p=>((p.owner!=='base'&&p.owner!=='mark')||$('base').checked)&&(p.owner!=='arms'||$('arms').checked)).forEach(mesh);
+ if($('part').checked)reference().forEach(mesh);
+ if($('wire').checked&&wireData){const col=rgb(colors.wire);for(let j=0;j<wireData.length;j+=3)wi.push(wireData[j],wireData[j+1],wireData[j+2],...col)}
+ solid=tr.length/6;lines=ln.length/6;outline=wi.length/6;gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(tr.concat(ln,wi)),gl.STATIC_DRAW);draw()
+}
+function draw(){
+ if(!gl||!prog||solid===undefined)return;
+ const w=cv.clientWidth,h=cv.clientHeight,ratio=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
+ const W=Math.round(w*ratio),H=Math.round(h*ratio);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const a=[Math.cos(yaw),Math.sin(yaw),0],b=[-Math.sin(yaw)*Math.cos(tilt),Math.cos(yaw)*Math.cos(tilt),Math.sin(tilt)],c=cross(a,b);
+ const size=[1100,900,288],span=v=>v.reduce((s,x,i)=>s+Math.abs(x)*size[i],0),k=.90*zoom*Math.min(w/span(a),h/span(b)),loc=k=>gl.getUniformLocation(prog,k);
+ gl.uniform3fv(loc('a'),mul(a,2*k/w));gl.uniform3fv(loc('b'),mul(b,2*k/h));gl.uniform3fv(loc('c'),c);gl.uniform3fv(loc('o'),aim);gl.uniform2f(loc('shift'),2*pan[0]/w,-2*pan[1]/h);
+ gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.drawArrays(gl.TRIANGLES,0,solid);gl.disable(gl.POLYGON_OFFSET_FILL);gl.drawArrays(gl.LINES,solid,lines);
+ if(outline){gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.LINES,solid+lines,outline);gl.enable(gl.DEPTH_TEST)}
+ $('scale').style.width=(k*100)+'px';
+ for(const s of nodes){
+   const q=sub([s.u,s.v,s.turn?98:42],aim),t=$('tag'+s.id);
+   t.style.left=(w/2+pan[0]+dot(q,a)*k)+'px';t.style.top=(h/2-pan[1]-dot(q,b)*k)+'px';
+   t.style.background=colors[chosen===s.id?'tip':s.kind];t.hidden=!$('tags').checked;
+ }
+}
+function select(s){
+ chosen=s.id;for(const q of nodes)$('row'+q.id).classList.toggle('sel',q===s);
+ $('line').innerHTML='<b>'+s.id+'　实体 '+s.body+'　面 #'+s.face+(s.opp?' / #'+s.opp:'')+'</b><br>'+s.note+'<br><small>接触点 XYZ　'+xyz([s.u,s.v,s.w]).map(fmt).join('，')+'</small>';rebuild()
+}
+for(const s of nodes){
+ const row=document.createElement('tr');row.id='row'+s.id;row.tabIndex=0;
+ row.innerHTML='<td><i style="background:'+colors[s.kind]+'"></i>'+s.id+'</td>'+[s.u,s.v,s.w,({fixed:'主支承',aux:'辅助',stop:s.id==='C1'?'端挡':'侧挡'})[s.kind]].map(v=>'<td>'+v+'</td>').join('');
+ row.onclick=()=>select(s);row.onkeydown=e=>{if(e.key==='Enter')select(s)};$('list').append(row);
+ const tag=document.createElement('button');tag.className='pin';tag.textContent=s.id;tag.id='tag'+s.id;tag.onclick=row.onclick;$('labels').append(tag)
+}
+for(const [k,angles] of Object.entries({iso:[-.38,.71],top:[0,0],side:[0,pi/2],back:[0,pi]}))$(k).onclick=()=>{
+ [yaw,tilt]=angles;zoom=1;pan=[0,0];view=k;for(let a of ['iso','top','side','back'])$(a).classList.toggle('on',a===k);draw()
+};
+$('reset').onclick=()=>{chosen='';$('iso').click();for(const s of nodes)$('row'+s.id).classList.remove('sel');$('line').textContent='选择站号查看原图面和坐标。';rebuild()};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.shiftKey||e.button===2]};cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[2]){pan[0]+=dx;pan[1]-=dy}else{yaw+=dx*.008;tilt+=dy*.008;$(view).classList.remove('on')}drag=[e.clientX,e.clientY,drag[2]];draw()};
+cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=()=>drag=null;
+function scale(f){zoom=Math.max(.4,Math.min(8,zoom*f));draw()}
+$('plus').onclick=()=>scale(1.2);$('minus').onclick=()=>scale(1/1.2);cv.onwheel=e=>{e.preventDefault();scale(Math.exp(-.001*e.deltaY))};
+function move(x){lift=x/100;$('slide').value=x;$('phase').textContent=lift===0?'闭合':lift===1?'已旋开':lift<.34?'抬升段':'回转段';$('open').classList.toggle('action',lift===1);$('clos').classList.toggle('action',!lift);rebuild()}
+$('open').onclick=()=>move(100);$('clos').onclick=()=>move(0);$('slide').oninput=e=>move(+e.target.value);
+for(const k of ['part','base','arms','wire','tags'])$(k).onchange=()=>{if($('wire').checked&&!wireData){$('wire').checked=false;$('msg').textContent='先选择群里原始的 HH2025-B561-1-001.stp 文件。'}rebuild()};
+
+function download(name,content,type='text/plain'){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('csv').onclick=()=>{
+ const data=nodes.map(s=>[s.id,s.u,s.v,s.w,...xyz([s.u,s.v,s.w]).map(fmt),s.body,s.face,s.opp||'',s.turn?25:'',s.note].join(','));
+ download('B561-R01-points.csv','\ufeff站号,U,V,W,X,Y,Z,实体顺序,支承面,压紧面,压紧面W,设计注记\r\n'+data.join('\r\n'),'text/csv')
+};
+const perm=([u,v,w])=>[w,u,v];
+function closedFixture(){
+ return design(0).filter(p=>p.owner!=='mark').map(p=>{
+  const box=p.shape==='B',s=p.size;
+  const size=box?perm(Math.abs(Math.sin(p.rot))>.5?[s[1],s[0],s[2]]:s):s;
+  return {...p,center:xyz(p.center),axis:perm(p.axis),size,holes:p.holes.map(([q,d,h,n])=>[xyz(q),d,h,perm(n)])};
+ });
+}
+function journal(){
+ const data=[],vec=a=>'New Double() {' +a.map(v=>fmt(v)+'R').join(', ')+'}',q=n=>'"'+fmt(n)+'"',cc={fixed:186,aux:36,stop:31,steel:87,dark:124,alu:103,rod:103,arm:6,tip:6,base:103};
+ for(const p of closedFixture()){
+  let line;
+  if(p.shape==='B'){
+   const low=sub(p.center,mul(p.size,.5));
+   line='uf.Modl.CreateBlock1(FeatureSigns.Nullsign, '+vec(low)+', New String() {'+p.size.map(q).join(', ')+'}, ft)';
+  }else{
+   const [d,h]=p.size;
+   line='uf.Modl.CreateCyl1(FeatureSigns.Nullsign, '+vec(sub(p.center,mul(p.axis,h/2)))+', '+q(h)+', '+q(d)+', '+vec(p.axis)+', ft)';
+  }
+  data.push("    ' "+p.name,'    '+line,'    uf.Modl.AskFeatBody(ft, bd)');
+  for(let [mid,d,h,ax] of p.holes){
+   data.push('    uf.Modl.CreateCylinder(FeatureSigns.Negative, bd, '+vec(sub(mid,mul(ax,h/2)))+', '+q(h)+', '+q(d)+', '+vec(ax)+', ft)','    uf.Modl.AskFeatBody(ft, bd)')
+  }
+  data.push('    uf.Obj.SetName(bd, "'+p.name+'")','    uf.Obj.SetColor(bd, '+cc[p.col]+')')
+ }
+ const src=[
+ "' B561 R01 | Fixture review only | Product coordinates in mm.",
+ "' New standalone fixture part. Open the exact STEP separately for comparison.",
+ "' Execute only on an authorized Siemens NX machine with modeling support.",
+ 'Option Strict On','Imports System','Imports NXOpen','Imports NXOpen.UF',
+ 'Module B561Review',
+ '  Public Sub Main()',
+ '    Dim ses As Session = Session.GetSession()',
+ '    Dim uf As UFSession = UFSession.GetUFSession()',
+ '    Dim folder As String = System.IO.Path.GetDirectoryName(ses.ExecutingJournal)',
+ '    Dim target As String = System.IO.Path.Combine(folder, "B561_FIX_R01_REVIEW.prt")',
+ '    If System.IO.File.Exists(target) Then Throw New System.IO.IOException("Output exists. No overwrite.")',
+ '    Dim wp As Part = ses.Parts.NewDisplay(target, Part.Units.Millimeters)',
+ '    Dim ft As Tag = Tag.Null, bd As Tag = Tag.Null',
+ ...data,
+ '    Dim count As Integer = 0',
+ '    For Each obj As Body In wp.Bodies',
+ '      If obj.IsSolidBody Then count += 1',
+ '    Next',
+ '    If count <> '+closedFixture().length+' Then Throw New System.Exception("Unexpected solid count. Inspect the unsaved work part.")',
+ '    wp.ModelingViews.WorkView.Fit()',
+ '    Dim result As PartSaveStatus = wp.Save(BasePart.SaveComponents.False, BasePart.CloseAfterSave.False)',
+ '    result.Dispose()',
+ '    ses.ListingWindow.Open()',
+ '    ses.ListingWindow.WriteLine("B561 REVIEW ONLY | solids: " & count.ToString() & " | " & target)',
+ '  End Sub','End Module',''];
+ return src.join('\r\n')
+}
+$('nx').onclick=()=>download('B561_FIX_R01_REVIEW.vb',journal());
+
+// AP214. Each component has a closed shell. Two analytic half-faces per cylinder.
+// Only the new fixture geometry is included. The original product stays separate.
+function step(){
+ const rows=[],out=[],put=s=>{rows.push('#'+(rows.length+1)+'='+s+';');return rows.length},
+ f=x=>{const v=Number(x.toFixed(8));return Number.isInteger(v)?v+'.':String(v)},
+ list=ids=>'('+ids.map(i=>'#'+i).join(',')+')',triple=a=>'('+a.map(f).join(',')+')',
+ point=p=>put("CARTESIAN_POINT('',"+triple(xyz(p))+")"),directions=new Map(),
+ dir=a=>{let s=triple(perm(unit(a)));if(!directions.has(s))directions.set(s,put("DIRECTION('',"+s+")"));return directions.get(s)},
+ axis=(p,z,x)=>put("AXIS2_PLACEMENT_3D('',#"+point(p)+",#"+dir(z)+",#"+dir(x)+")"),
+ plane=(p,z,x)=>put("PLANE('',#"+axis(p,z,x)+")"),
+ vertex=p=>({p,i:put("VERTEX_POINT('',#"+point(p)+")")}),
+ arc=(a,b,c)=>put("EDGE_CURVE('',#"+a.i+",#"+b.i+",#"+c+",.T.)"),
+ segment=(a,b)=>{const v=sub(b.p,a.p),l=put("VECTOR('',#"+dir(v)+","+f(Math.hypot(...v))+")");return arc(a,b,put("LINE('',#"+point(a.p)+",#"+l+")"))},
+ reverse=a=>a.slice().reverse().map(i=>-i),
+ bound=(edges,outer=true)=>{const oriented=edges.map(i=>put("ORIENTED_EDGE('',*,*,#"+Math.abs(i)+","+(i>0?".T.":".F.")+")"));
+ let loop=put("EDGE_LOOP('',"+list(oriented)+")");return put((outer?'FACE_OUTER_BOUND':'FACE_BOUND')+"('',#"+loop+",.T.)")};
+ let faces;
+ function face(edges,surf,positive=true,holes=[]){
+   const bounds=[bound(edges),...holes.map(e=>bound(e,false))];
+   faces.push(put("ADVANCED_FACE('',"+list(bounds)+",#"+surf+","+(positive?".T.":".F.")+")"))
+ }
+ function round(mid,d,h,z,bore=false){
+   const x=unit(cross(Math.abs(z[2])>.9?V:Z,z)),r=d/2,p=sub(mid,mul(z,h/2)),q=add(mid,mul(z,h/2)),
+   ax=axis(p,z,x),surf=put("CYLINDRICAL_SURFACE('',#"+ax+","+f(r)+")");
+   function ring(c,a){
+     let l=vertex(add(c,mul(x,r))),m=vertex(sub(c,mul(x,r))),cir=put("CIRCLE('',#"+a+","+f(r)+")");
+     return {v:[l,m],e:[arc(l,m,cir),arc(m,l,cir)]}
+   }
+   let lo=ring(p,ax),hi=ring(q,axis(q,z,x)),ribs=lo.v.map((v,i)=>segment(v,hi.v[i]));
+   for(let i=0;i<2;i++){
+     let edges=[lo.e[i],ribs[1-i],-hi.e[i],-ribs[i]];face(bore?reverse(edges):edges,surf,!bore)
+   }
+   return {lo:lo.e,hi:hi.e,p,q,x}
+ }
+ for(const p of design(0).filter(p=>p.owner!=='mark')){
+   faces=[];
+   if(p.shape==='C'){
+    const [d,h]=p.size,z=p.axis,a=round(p.center,d,h,z),inner=p.holes.map(([q,b])=>round(q,b,h,z,true));
+    face(reverse(a.lo),plane(a.p,mul(z,-1),a.x),true,inner.map(b=>b.lo));
+    face(a.hi,plane(a.q,z,a.x),true,inner.map(b=>reverse(b.hi)));
+   }else{
+    let [l,w,h]=p.size;if(Math.abs(Math.sin(p.rot))>.5)[l,w]=[w,l];
+    let holes=p.holes.map(([q,d])=>round([q[0],q[1],p.center[2]],d,h,Z,true));
+    function square(k){
+     let v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>vertex(add(p.center,[a*l/2,b*w/2,k*h/2])));
+     return {v,e:v.map((a,i)=>segment(a,v[(i+1)%4]))}
+    }
+    let lo=square(-1),hi=square(1),cols=lo.v.map((a,i)=>segment(a,hi.v[i]));
+    for(let i=0;i<4;i++){
+      const j=(i+1)%4,tan=unit(sub(lo.v[j].p,lo.v[i].p));
+      face([lo.e[i],cols[j],-hi.e[i],-cols[i]],plane(lo.v[i].p,cross(tan,Z),tan))
+    }
+    face(reverse(lo.e),plane(lo.v[0].p,mul(Z,-1),U),true,holes.map(b=>b.lo));
+    face(hi.e,plane(hi.v[0].p,Z,U),true,holes.map(b=>reverse(b.hi)));
+   }
+   const shell=put("CLOSED_SHELL('',"+list(faces)+")");
+   out.push(put("MANIFOLD_SOLID_BREP('"+p.name+"',#"+shell+")"));
+ }
+ const mm=put("(LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.))"),rad=put("(NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.))"),sr=put("(NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT())"),
+ tol=put("UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.000001),#"+mm+",'distance_accuracy_value','')"),
+ ctx=put("(GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#"+tol+")) GLOBAL_UNIT_ASSIGNED_CONTEXT("+list([mm,rad,sr])+") REPRESENTATION_CONTEXT('B561','3D'))"),
+ app=put("APPLICATION_CONTEXT('automotive design')");put("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#"+app+")");
+ const pc=put("PRODUCT_CONTEXT('',#"+app+",'mechanical')"),p=put("PRODUCT('B561-R01','B561 fixture review','NOT FOR MANUFACTURE',(#"+pc+"))"),
+ form=put("PRODUCT_DEFINITION_FORMATION('R01','',#"+p+")"),dc=put("PRODUCT_DEFINITION_CONTEXT('part definition',#"+app+",'design')"),
+ def=put("PRODUCT_DEFINITION('design','',#"+form+",#"+dc+")"),ds=put("PRODUCT_DEFINITION_SHAPE('','',#"+def+")"),
+ origin=axis([225.146,-303.094,-2597.492],V,Z),
+ rep=put("ADVANCED_BREP_SHAPE_REPRESENTATION('B561-R01',"+list([origin,...out])+",#"+ctx+")");
+ put("SHAPE_DEFINITION_REPRESENTATION(#"+ds+",#"+rep+")");
+ return ['ISO-10303-21;','HEADER;',"FILE_DESCRIPTION(('REVIEW ONLY - NOT FOR MANUFACTURE'),'2;1');",
+ "FILE_NAME('B561_FIX_R01_REVIEW.stp','"+new Date().toISOString().slice(0,19)+"',('Engineering'),('B561'),'B561 review','B561 R01','');",
+ "FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));",'ENDSEC;','DATA;',...rows,'ENDSEC;','END-ISO-10303-21;',''].join('\r\n')
+}
+$('step').onclick=()=>{try{download('B561_FIX_R01_REVIEW.stp',step(),'application/step');$('msg').textContent='已请求导出夹具闭合位。与同名原产品在绝对坐标叠加，须用 CAD 软件重新打开检查。'}catch(e){glError(e.message)}};
+try{setup();select(nodes[0]);move(0);window.addEventListener('resize',draw);new ResizeObserver(draw).observe(cv)}catch(e){glError(e.message)}
+</script></html>
