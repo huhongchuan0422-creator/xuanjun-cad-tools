@@ -317,35 +317,48 @@ with (out/'route-review.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['geometric_review_only','X_mm','Y_mm','Z_mm','axisX','axisY','axisZ'])
     for name,p in zip(['outside_low','behind_table','under_frame','approach','start','finish','approach','under_frame','behind_table','outside_low'],list(reversed(path))+[tip+lo*T,tip+hi*T]+path):
         w.writerow([name,*p,*d])
-def illustrate(best,proof):
+def illustrate():
     import matplotlib
     matplotlib.use('Agg')
     from matplotlib.collections import PolyCollection
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.patches import FancyBboxPatch
     import matplotlib.pyplot as plt
-    d=np.array(best['axis']);r=np.array(best['matrix'])
-    local=gv@r.T;gun=local+tip
-    fig,axs=plt.subplots(2,1,figsize=(12,11),layout='constrained')
-    fig.suptitle('S13     /     SEAT FRAME        •        UNDERSIDE ACCESS STUDY',fontsize=18,color='#173658',weight=700)
-    for j,ax in enumerate(axs):
-        cols=[j,2]
-        def draw(vv,tt,ink,alpha=1.,order=2):
-            poly=PolyCollection(vv[tt][:,:,cols],edgecolors='none',facecolors=ink,alpha=alpha,zorder=order)
-            ax.add_collection(poly)
-        for k,(vv,tt) in fixed.items():draw(vv,tt,'#bed0dd',.88,1)
-        draw(pv,pt,'#728a9f',.58,2)
-        draw(gun,gt,'#cd5c16',.93,4)
-        track=np.array(proof['center']['tip_path'])
-        draw(local+track[-1],gt,'#228969',.82,3)
-        ax.plot(track[:,j],track[:,2],lw=2,c='#0a745c',marker='o',markersize=5,zorder=7)
-        ax.annotate('S13',xy=(tip[j],tip[2]),xytext=(tip[j]-85,tip[2]+55),weight='bold',color='#9f3d07',arrowprops=dict(arrowstyle='->',color='#9f3d07'),zorder=10)
-        ax.axhline(-48,ls='--',c='#667784',lw=1)
-        ax.set_aspect('equal',adjustable='box')
-        ax.set_xlim(min(gun[:,j].min()-35,tip[j]-225),max(gun[:,j].max()+35,tip[j]+420))
-        ax.set_ylim(float(local[:,2].min()+track[-1,2]-32),max(310.,gun[:,2].max()+25))
-        ax.set_title(['X-Z   /   mm','Y-Z   /   mm'][j],loc='left',weight='bold')
-        ax.set_xlabel(['X','Y'][j]);ax.set_ylabel('Z')
-        ax.grid(True,color='#e5ebee',linewidth=.4);ax.set_axisbelow(True)
-    fig.text(.5,.008,'Orange: weld pose    •    Green: parked below    •    Dashed: fixture underside    •    Orthographic projection, not collision evidence',ha='center',fontsize=9)
-    fig.savefig(out/'S13-review.png',dpi=125)
-
-illustrate(top,{'center':verified[2]})
+    import glob
+    fonts=glob.glob('/usr/share/fonts/**/NotoSansCJK-Regular.ttc',recursive=True)
+    if not fonts:
+        sp.run(['sudo','apt-get','install','-y','fonts-noto-cjk'],check=True)
+        fonts=glob.glob('/usr/share/fonts/**/NotoSansCJK-Regular.ttc',recursive=True)
+    cn=FontProperties(fname=fonts[0])
+    fig=plt.figure(figsize=(14,9),facecolor='#f4f7fa')
+    ax=fig.add_axes([.05,.20,.91,.62])
+    def caption(x,y,label,size,color):
+        fig.text(x,y,label,fontproperties=cn,fontsize=size,color=color)
+    caption(.055,.924,'座框 S13   从工件下方进枪',26,'#17395c')
+    caption(.055,.871,'从底板后缘外侧升起，沿座框下方斜向靠近焊缝。图中绿线为枪尖到焊缝中点的路线。',15,'#314e66')
+    local=gv@m.T
+    track=np.array(verified[2]['tip_path'])[::-1]
+    def draw(vv,tt,ink,order):
+        poly=PolyCollection(vv[tt][:,:,[1,2]],edgecolors='none',facecolors=ink,zorder=order)
+        ax.add_collection(poly)
+    for k,(vv,tt) in fixed.items():draw(vv,tt,'#bdcfdc',1)
+    draw(pv,pt,'#637e97',2)
+    draw(local+tip,gt,'#db6418',3)
+    draw(local+track[0],gt,'#12816b',3)
+    ax.plot(track[:,1],track[:,2],color='#005445',lw=3.4,zorder=8)
+    for i,(a,b) in enumerate(zip(track,track[1:])):
+        f=a*.47+b*.53
+        ax.annotate('',xy=(f[1],f[2]),xytext=(a[1],a[2]),arrowprops=dict(arrowstyle='-|>',mutation_scale=20,lw=2.5,color='#005445'),zorder=10)
+    for i,(p,txt,position) in enumerate(zip(track,['1　低位待机','2　绕过底板后缘','3　进入座框下方','4　斜向靠近','5　S13 焊缝中点'],[(540,-172),(950,46),(740,274),(493,290),(200,270)])):
+        ax.scatter([p[1]],[p[2]],color='#bc3023' if i==4 else '#005445',edgecolor='white',s=100,zorder=11)
+        ax.annotate(txt,xy=(p[1],p[2]),xytext=position,ha='center',va='center',fontproperties=cn,fontsize=12.5,
+            bbox=dict(boxstyle='round,pad=.28',fc='#fff',ec='#c4d0db'),color='#a02c13' if i==4 else '#123952',
+            arrowprops=dict(arrowstyle='-',color='#173b54',lw=1.35),zorder=9)
+    ax.set_xlim(10,1250);ax.set_ylim(-247,325);ax.set_aspect('equal')
+    ax.tick_params(colors='#627388');ax.set_ylabel('Z  /  mm',labelpad=4);ax.set_xlabel('Y  /  mm',labelpad=2)
+    ax.grid(True,color='#eef1f4',linewidth=.8);ax.set_axisbelow(True)
+    for spine in ax.spines.values():spine.set_edgecolor('#d3dce4')
+    caption(.055,.116,'工作角约 45°       枪身至产品最小间隙 %.2f mm       枪身至夹具最小间隙 %.2f mm'%(min(t[2] for t in top['clearance']),top['fixture']),15,'#123952')
+    caption(.055,.063,'橙色为焊接姿态，绿色为待机姿态。间隙计算排除估算焊丝。二维投影有遮叠，未核机器人、线缆和实机。',12,'#546475')
+    fig.savefig(out/'S13-review.png',dpi=160)
+illustrate()
