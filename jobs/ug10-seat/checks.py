@@ -19,6 +19,7 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     fixture=[];touch=[]
     product=fcl.CollisionObject(mesh(pv,pt))
     allv=[pv];allt=[pt];labels=[np.full(len(pt),6)];total=len(pv);intrusions={}
+    gaps={}
     for key,solid in solids.items():
         vs,ts=solid.tessellate(.04,.1)
         vv=np.array([v.toTuple() for v in vs]);tt=np.array(ts)
@@ -35,16 +36,17 @@ def make_fixture(module,tag,pv,pt,out,mesh):
             distances=np.array([sd.EvaluateFunction(point) for point in np.unique(candidates,axis=0)])
             if distances.min()<-.005:intrusions[key]=round(float(-distances.min()),5)
         if fcl.collide(ob,product,fcl.CollisionRequest(),fcl.CollisionResult()):touch.append(key)
+        gaps[key]=round(float(fcl.distance(ob,product,fcl.DistanceRequest(),fcl.DistanceResult())),4)
         fixture.append((key,ob))
     import subprocess,sys
     scene=__import__('pathlib').Path(sys.argv[1])/(tag+'-layout.npz')
     np.savez(scene,xyz=np.vstack(allv),tri=np.vstack(allt),owner=np.concatenate(labels))
-    subprocess.run([sys.executable,__import__('pathlib').Path(__file__).with_name('views.py'),scene,out],check=True)
+    subprocess.run(["xvfb-run","-a",sys.executable,__import__('pathlib').Path(__file__).with_name('views.py'),scene,out],check=False)
     path=out/(tag+'-REVIEW-ONLY.stp')
     assembly.export(str(path),exportType='STEP')
     read=cq.importers.importStep(str(path)).solids().vals()
     assert len(read)==len(solids) and all(s.isValid() for s in read),(tag,len(read),len(solids))
     delta=abs(sum(s.Volume() for s in read)-sum(s.Volume() for s in solids.values()))
     assert delta<.1,delta
-    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),volume_delta=delta,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
+    (out/(tag+'-inspection.json')).write_text(json.dumps(dict(count=len(read),volume_delta=delta,gap_mm=gaps,vertex_depth=intrusions,internal=clashes,product_contacts=touch,names=list(solids),release=False)))
     return fixture
