@@ -1,0 +1,773 @@
+{
+  "release": false,
+  "measured_test": false,
+  "scope": "Parametric static sensitivity only, no validated settings or allowable forces.",
+  "E_MPa_in_result_order": [
+    190000.0,
+    210000.0
+  ],
+  "cases_N": {
+    "top_per_station": [
+      100.0,
+      250.0,
+      500.0
+    ],
+    "clock_per_side": [
+      50.0,
+      100.0,
+      200.0
+    ],
+    "axial_opposed_pair": [
+      50.0,
+      100.0,
+      200.0
+    ]
+  },
+  "V_span_mm": 256.0,
+  "stations": {
+    "Near": {
+      "axis_x_mm": 1613.866,
+      "axis_y_mm": 252.0,
+      "axis_z_mm": 168.945,
+      "equivalent_tangent_radius_mm": 14.9732554,
+      "apex_z_mm": 147.7431609,
+      "groove_offset_mm": 0.011984,
+      "V_included_deg": 90.0,
+      "V_bearing_length_mm": 24.0000002,
+      "land_normal_xz": [
+        [
+          0.7071068,
+          0.7071068
+        ],
+        [
+          -0.7071068,
+          0.7071068
+        ]
+      ],
+      "clamp_minus_support_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "arm_L_b_h_mm": [
+        78.0,
+        30.0000002,
+        16.0050355
+      ],
+      "pivot_bore_mm": 16.2,
+      "remaining_web_per_side_mm": 6.9000001,
+      "pad_diameter_mm": 14.0043517,
+      "gross_I_mm4": 10249.6711784,
+      "net_I_mm4": 4714.848779,
+      "gross_tip_stiffness_N_per_mm": [
+        12311.2168354,
+        13607.134397
+      ],
+      "clamp_cases": [
+        {
+          "P_N": 100.0,
+          "pivot_moment_Nmm": 7800.0,
+          "pad_full_area_average_MPa": 0.6492084,
+          "gross_flexure_MPa": 6.0899162,
+          "pivot_two_ligament_nominal_MPa": 13.2389481,
+          "gross_arm_tip_deflection_mm": [
+            0.0081227,
+            0.0073491
+          ],
+          "equal_V_normals_without_side_N": [
+            70.7106781,
+            70.7106781
+          ]
+        },
+        {
+          "P_N": 250.0,
+          "pivot_moment_Nmm": 19500.0,
+          "pad_full_area_average_MPa": 1.6230209,
+          "gross_flexure_MPa": 15.2247904,
+          "pivot_two_ligament_nominal_MPa": 33.0973702,
+          "gross_arm_tip_deflection_mm": [
+            0.0203067,
+            0.0183727
+          ],
+          "equal_V_normals_without_side_N": [
+            176.7766953,
+            176.7766953
+          ]
+        },
+        {
+          "P_N": 500.0,
+          "pivot_moment_Nmm": 39000.0,
+          "pad_full_area_average_MPa": 3.2460418,
+          "gross_flexure_MPa": 30.4495809,
+          "pivot_two_ligament_nominal_MPa": 66.1947405,
+          "gross_arm_tip_deflection_mm": [
+            0.0406134,
+            0.0367454
+          ],
+          "equal_V_normals_without_side_N": [
+            353.5533906,
+            353.5533906
+          ]
+        }
+      ]
+    },
+    "Far": {
+      "axis_x_mm": 1613.866,
+      "axis_y_mm": 508.0,
+      "axis_z_mm": 168.945,
+      "equivalent_tangent_radius_mm": 14.9732554,
+      "apex_z_mm": 147.817594,
+      "groove_offset_mm": 0.1060583,
+      "V_included_deg": 90.0,
+      "V_bearing_length_mm": 24.0000002,
+      "land_normal_xz": [
+        [
+          0.7071068,
+          0.7071068
+        ],
+        [
+          -0.7071068,
+          0.7071068
+        ]
+      ],
+      "clamp_minus_support_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "arm_L_b_h_mm": [
+        78.0,
+        30.0000002,
+        16.0050355
+      ],
+      "pivot_bore_mm": 16.2,
+      "remaining_web_per_side_mm": 6.9000001,
+      "pad_diameter_mm": 14.0043517,
+      "gross_I_mm4": 10249.6711784,
+      "net_I_mm4": 4714.848779,
+      "gross_tip_stiffness_N_per_mm": [
+        12311.2168354,
+        13607.134397
+      ],
+      "clamp_cases": [
+        {
+          "P_N": 100.0,
+          "pivot_moment_Nmm": 7800.0,
+          "pad_full_area_average_MPa": 0.6492084,
+          "gross_flexure_MPa": 6.0899162,
+          "pivot_two_ligament_nominal_MPa": 13.2389481,
+          "gross_arm_tip_deflection_mm": [
+            0.0081227,
+            0.0073491
+          ],
+          "equal_V_normals_without_side_N": [
+            70.7106781,
+            70.7106781
+          ]
+        },
+        {
+          "P_N": 250.0,
+          "pivot_moment_Nmm": 19500.0,
+          "pad_full_area_average_MPa": 1.6230209,
+          "gross_flexure_MPa": 15.2247904,
+          "pivot_two_ligament_nominal_MPa": 33.0973702,
+          "gross_arm_tip_deflection_mm": [
+            0.0203067,
+            0.0183727
+          ],
+          "equal_V_normals_without_side_N": [
+            176.7766953,
+            176.7766953
+          ]
+        },
+        {
+          "P_N": 500.0,
+          "pivot_moment_Nmm": 39000.0,
+          "pad_full_area_average_MPa": 3.2460418,
+          "gross_flexure_MPa": 30.4495809,
+          "pivot_two_ligament_nominal_MPa": 66.1947405,
+          "gross_arm_tip_deflection_mm": [
+            0.0406134,
+            0.0367454
+          ],
+          "equal_V_normals_without_side_N": [
+            353.5533906,
+            353.5533906
+          ]
+        }
+      ]
+    }
+  },
+  "rods": {
+    "axial_stop": {
+      "axis_point_mm": [
+        1627.3681793,
+        121.5925049,
+        168.945
+      ],
+      "axis": "Y",
+      "force_sign_on_part": 1,
+      "shaft_diameter_mm": 12.0000002,
+      "pad_diameter_mm": 16.0000002,
+      "exposed_length_mm": 25.9806173,
+      "post_L_b_h_mm": [
+        129.9450001,
+        25.0000002,
+        22.0037922
+      ],
+      "cases": [
+        {
+          "force_N": 50.0,
+          "shaft_gross_compression_MPa": 0.442097,
+          "pad_full_area_average_MPa": 0.2486796,
+          "shaft_shortening_mm": [
+            6.05e-05,
+            5.47e-05
+          ],
+          "post_base_moment_Nmm": 6497.250005,
+          "post_gross_flexure_MPa": 3.2206664,
+          "post_tip_deflection_mm": [
+            0.0086721,
+            0.0078462
+          ]
+        },
+        {
+          "force_N": 100.0,
+          "shaft_gross_compression_MPa": 0.8841941,
+          "pad_full_area_average_MPa": 0.4973592,
+          "shaft_shortening_mm": [
+            0.0001209,
+            0.0001094
+          ],
+          "post_base_moment_Nmm": 12994.50001,
+          "post_gross_flexure_MPa": 6.4413329,
+          "post_tip_deflection_mm": [
+            0.0173441,
+            0.0156923
+          ]
+        },
+        {
+          "force_N": 200.0,
+          "shaft_gross_compression_MPa": 1.7683882,
+          "pad_full_area_average_MPa": 0.9947184,
+          "shaft_shortening_mm": [
+            0.0002418,
+            0.0002188
+          ],
+          "post_base_moment_Nmm": 25989.00002,
+          "post_gross_flexure_MPa": 12.8826657,
+          "post_tip_deflection_mm": [
+            0.0346883,
+            0.0313846
+          ]
+        }
+      ]
+    },
+    "axial_clamp": {
+      "axis_point_mm": [
+        1627.3681793,
+        638.4075154,
+        168.945
+      ],
+      "axis": "Y",
+      "force_sign_on_part": -1,
+      "shaft_diameter_mm": 12.0000002,
+      "pad_diameter_mm": 16.0000002,
+      "exposed_length_mm": 25.9806173,
+      "post_L_b_h_mm": [
+        129.9450001,
+        25.0000002,
+        22.0037922
+      ],
+      "cases": [
+        {
+          "force_N": 50.0,
+          "shaft_gross_compression_MPa": 0.442097,
+          "pad_full_area_average_MPa": 0.2486796,
+          "shaft_shortening_mm": [
+            6.05e-05,
+            5.47e-05
+          ],
+          "post_base_moment_Nmm": 6497.250005,
+          "post_gross_flexure_MPa": 3.2206664,
+          "post_tip_deflection_mm": [
+            0.0086721,
+            0.0078462
+          ]
+        },
+        {
+          "force_N": 100.0,
+          "shaft_gross_compression_MPa": 0.8841941,
+          "pad_full_area_average_MPa": 0.4973592,
+          "shaft_shortening_mm": [
+            0.0001209,
+            0.0001094
+          ],
+          "post_base_moment_Nmm": 12994.50001,
+          "post_gross_flexure_MPa": 6.4413329,
+          "post_tip_deflection_mm": [
+            0.0173441,
+            0.0156923
+          ]
+        },
+        {
+          "force_N": 200.0,
+          "shaft_gross_compression_MPa": 1.7683882,
+          "pad_full_area_average_MPa": 0.9947184,
+          "shaft_shortening_mm": [
+            0.0002418,
+            0.0002188
+          ],
+          "post_base_moment_Nmm": 25989.00002,
+          "post_gross_flexure_MPa": 12.8826657,
+          "post_tip_deflection_mm": [
+            0.0346883,
+            0.0313846
+          ]
+        }
+      ]
+    },
+    "master_clock_clamp": {
+      "axis_point_mm": [
+        1470.534105,
+        195.5000162,
+        130.318895
+      ],
+      "axis": "X",
+      "force_sign_on_part": 1,
+      "shaft_diameter_mm": 10.0000002,
+      "pad_diameter_mm": 11.0000002,
+      "exposed_length_mm": 36.9817051,
+      "post_L_b_h_mm": [
+        91.3188951,
+        24.0000002,
+        22.0031705
+      ],
+      "cases": [
+        {
+          "force_N": 50.0,
+          "shaft_gross_compression_MPa": 0.6366197,
+          "pad_full_area_average_MPa": 0.526132,
+          "shaft_shortening_mm": [
+            0.0001239,
+            0.0001121
+          ],
+          "post_base_moment_Nmm": 4565.9447541,
+          "post_gross_flexure_MPa": 2.3577629,
+          "post_tip_deflection_mm": [
+            0.0031354,
+            0.0028368
+          ]
+        },
+        {
+          "force_N": 100.0,
+          "shaft_gross_compression_MPa": 1.2732395,
+          "pad_full_area_average_MPa": 1.052264,
+          "shaft_shortening_mm": [
+            0.0002478,
+            0.0002242
+          ],
+          "post_base_moment_Nmm": 9131.8895082,
+          "post_gross_flexure_MPa": 4.7155258,
+          "post_tip_deflection_mm": [
+            0.0062708,
+            0.0056736
+          ]
+        },
+        {
+          "force_N": 200.0,
+          "shaft_gross_compression_MPa": 2.546479,
+          "pad_full_area_average_MPa": 2.1045281,
+          "shaft_shortening_mm": [
+            0.0004956,
+            0.0004484
+          ],
+          "post_base_moment_Nmm": 18263.7790165,
+          "post_gross_flexure_MPa": 9.4310516,
+          "post_tip_deflection_mm": [
+            0.0125416,
+            0.0113471
+          ]
+        }
+      ]
+    },
+    "follow_clock_clamp": {
+      "axis_point_mm": [
+        1450.6368825,
+        556.5000176,
+        106.0409844
+      ],
+      "axis": "X",
+      "force_sign_on_part": 1,
+      "shaft_diameter_mm": 10.0000002,
+      "pad_diameter_mm": 11.0000002,
+      "exposed_length_mm": 36.9817051,
+      "post_L_b_h_mm": [
+        67.0409845,
+        24.0000002,
+        22.0031705
+      ],
+      "cases": [
+        {
+          "force_N": 50.0,
+          "shaft_gross_compression_MPa": 0.6366197,
+          "pad_full_area_average_MPa": 0.526132,
+          "shaft_shortening_mm": [
+            0.0001239,
+            0.0001121
+          ],
+          "post_base_moment_Nmm": 3352.0492246,
+          "post_gross_flexure_MPa": 1.7309314,
+          "post_tip_deflection_mm": [
+            0.0012406,
+            0.0011224
+          ]
+        },
+        {
+          "force_N": 100.0,
+          "shaft_gross_compression_MPa": 1.2732395,
+          "pad_full_area_average_MPa": 1.052264,
+          "shaft_shortening_mm": [
+            0.0002478,
+            0.0002242
+          ],
+          "post_base_moment_Nmm": 6704.0984492,
+          "post_gross_flexure_MPa": 3.4618629,
+          "post_tip_deflection_mm": [
+            0.0024812,
+            0.0022449
+          ]
+        },
+        {
+          "force_N": 200.0,
+          "shaft_gross_compression_MPa": 2.546479,
+          "pad_full_area_average_MPa": 2.1045281,
+          "shaft_shortening_mm": [
+            0.0004956,
+            0.0004484
+          ],
+          "post_base_moment_Nmm": 13408.1968984,
+          "post_gross_flexure_MPa": 6.9237257,
+          "post_tip_deflection_mm": [
+            0.0049624,
+            0.0044898
+          ]
+        }
+      ]
+    }
+  },
+  "axial_pair_XZ_offset_mm": [
+    0.0,
+    0.0
+  ],
+  "assumed_clock_load_path": {
+    "master": {
+      "jack_center_xy_mm": [
+        1532.7425003,
+        198.5000223
+      ],
+      "jack_diameter_mm": 16.0049733,
+      "side_Y_fraction": -0.2207031,
+      "jack_Y_fraction": -0.2089843,
+      "roll_lever_Z_mm": 38.626105,
+      "roll_lever_X_mm": 81.1234997,
+      "jack_to_side_ratio": 0.4761395
+    },
+    "follow": {
+      "jack_center_xy_mm": [
+        1503.7810802,
+        559.499979
+      ],
+      "jack_diameter_mm": 16.0049733,
+      "side_Y_fraction": 1.1894532,
+      "jack_Y_fraction": 1.2011718,
+      "roll_lever_Z_mm": 62.9040156,
+      "roll_lever_X_mm": 110.0849198,
+      "jack_to_side_ratio": 0.5714136
+    }
+  },
+  "combined_scenarios": [
+    {
+      "P_each_N": 100.0,
+      "H_each_N": 50.0,
+      "side_jacks_N": {
+        "master": 23.8069765,
+        "follow": 28.5706779
+      },
+      "V_resultant_XZ_N": [
+        [
+          -51.5624934,
+          76.965354
+        ],
+        [
+          -48.4375066,
+          70.6569917
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          17.962535,
+          90.8829124
+        ],
+        "Far": [
+          15.7115486,
+          84.2125273
+        ]
+      },
+      "incipient_lift_P_each_N": 77.7805149,
+      "negative_or_zero_reaction": false
+    },
+    {
+      "P_each_N": 100.0,
+      "H_each_N": 100.0,
+      "side_jacks_N": {
+        "master": 47.613953,
+        "follow": 57.1413557
+      },
+      "V_resultant_XZ_N": [
+        [
+          -103.1249868,
+          53.9307079
+        ],
+        [
+          -96.8750132,
+          41.3139833
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          -34.7856082,
+          111.0551467
+        ],
+        "Far": [
+          -39.287581,
+          97.7143766
+        ]
+      },
+      "incipient_lift_P_each_N": 155.5610299,
+      "negative_or_zero_reaction": true
+    },
+    {
+      "P_each_N": 100.0,
+      "H_each_N": 200.0,
+      "side_jacks_N": {
+        "master": 95.227906,
+        "follow": 114.2827115
+      },
+      "V_resultant_XZ_N": [
+        [
+          -206.2499736,
+          7.8614159
+        ],
+        [
+          -193.7500264,
+          -17.3720333
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          -140.2818945,
+          151.3996154
+        ],
+        "Far": [
+          -149.2858401,
+          124.718075
+        ]
+      },
+      "incipient_lift_P_each_N": 311.1220598,
+      "negative_or_zero_reaction": true
+    },
+    {
+      "P_each_N": 250.0,
+      "H_each_N": 50.0,
+      "side_jacks_N": {
+        "master": 23.8069765,
+        "follow": 28.5706779
+      },
+      "V_resultant_XZ_N": [
+        [
+          -51.5624934,
+          226.965354
+        ],
+        [
+          -48.4375066,
+          220.6569917
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          124.0285522,
+          196.9489296
+        ],
+        "Far": [
+          121.7775657,
+          190.2785445
+        ]
+      },
+      "incipient_lift_P_each_N": 77.7805149,
+      "negative_or_zero_reaction": false
+    },
+    {
+      "P_each_N": 250.0,
+      "H_each_N": 100.0,
+      "side_jacks_N": {
+        "master": 47.613953,
+        "follow": 57.1413557
+      },
+      "V_resultant_XZ_N": [
+        [
+          -103.1249868,
+          203.9307079
+        ],
+        [
+          -96.8750132,
+          191.3139833
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          71.280409,
+          217.1211639
+        ],
+        "Far": [
+          66.7784362,
+          203.7803937
+        ]
+      },
+      "incipient_lift_P_each_N": 155.5610299,
+      "negative_or_zero_reaction": false
+    },
+    {
+      "P_each_N": 250.0,
+      "H_each_N": 200.0,
+      "side_jacks_N": {
+        "master": 95.227906,
+        "follow": 114.2827115
+      },
+      "V_resultant_XZ_N": [
+        [
+          -206.2499736,
+          157.8614159
+        ],
+        [
+          -193.7500264,
+          132.6279667
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          -34.2158773,
+          257.4656326
+        ],
+        "Far": [
+          -43.2198229,
+          230.7840922
+        ]
+      },
+      "incipient_lift_P_each_N": 311.1220598,
+      "negative_or_zero_reaction": true
+    },
+    {
+      "P_each_N": 500.0,
+      "H_each_N": 50.0,
+      "side_jacks_N": {
+        "master": 23.8069765,
+        "follow": 28.5706779
+      },
+      "V_resultant_XZ_N": [
+        [
+          -51.5624934,
+          476.965354
+        ],
+        [
+          -48.4375066,
+          470.6569917
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          300.8052474,
+          373.7256249
+        ],
+        "Far": [
+          298.554261,
+          367.0552398
+        ]
+      },
+      "incipient_lift_P_each_N": 77.7805149,
+      "negative_or_zero_reaction": false
+    },
+    {
+      "P_each_N": 500.0,
+      "H_each_N": 100.0,
+      "side_jacks_N": {
+        "master": 47.613953,
+        "follow": 57.1413557
+      },
+      "V_resultant_XZ_N": [
+        [
+          -103.1249868,
+          453.9307079
+        ],
+        [
+          -96.8750132,
+          441.3139833
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          248.0571043,
+          393.8978592
+        ],
+        "Far": [
+          243.5551315,
+          380.557089
+        ]
+      },
+      "incipient_lift_P_each_N": 155.5610299,
+      "negative_or_zero_reaction": false
+    },
+    {
+      "P_each_N": 500.0,
+      "H_each_N": 200.0,
+      "side_jacks_N": {
+        "master": 95.227906,
+        "follow": 114.2827115
+      },
+      "V_resultant_XZ_N": [
+        [
+          -206.2499736,
+          407.8614159
+        ],
+        [
+          -193.7500264,
+          382.6279667
+        ]
+      ],
+      "V_normal_minusX_plusX_N": {
+        "Near": [
+          142.560818,
+          434.2423279
+        ],
+        "Far": [
+          133.5568723,
+          407.5607875
+        ]
+      },
+      "incipient_lift_P_each_N": 311.1220598,
+      "negative_or_zero_reaction": false
+    }
+  ],
+  "cases_with_nonpositive_contact": 3,
+  "formulas": [
+    "I=b*h^3/12, M=F*L, stress=M*h/(2*I), tip=F*L^3/(3*E*I).",
+    "P acts down, H along +X. Jack J=H*dz/dx, reactions use Y lever arms.",
+    "Each V has normals (+s,c),(-s,c) in XZ; N_left/right=(Rz/c +/- Rx/s)/2.",
+    "Nonpositive unilateral reaction means this assumed contact set cannot maintain positive preload."
+  ],
+  "limits": [
+    "All forces and E are hypothetical screening inputs. No gravity, friction, welding loads, thermal distortion or dynamics.",
+    "Gross fixed-end beam estimates ignore compliance at the actuator, post, fasteners and base. Pivot net stress excludes local stress concentration.",
+    "Shaft section uses the modeled gross diameter, not thread root. Bearing averages are not Hertz pressure or a tube crush limit.",
+    "Thin pivot webs, tip contact, offsets, preload distribution and possible V lift require review. No strength or safety factor is established.",
+    "Requires actual tube wall, material, weld sequence, contact locations, actuator ratings, measured clamp loads, joint and base stiffness, trials."
+  ]
+}

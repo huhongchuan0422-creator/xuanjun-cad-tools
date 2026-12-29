@@ -1,0 +1,24 @@
+{
+  "top": {
+    "discs": 13,
+    "free_mm": 11.700000000000001,
+    "installed_mm": 9.0,
+    "solid_height_ideal_mm": 6.5,
+    "average_stop_MPa_loading_proxy": 2.198835704178243,
+    "at_stop_loading_proxy_N": 239.5641025641026,
+    "retained_deflection_mm": 2.300000000000001,
+    "minimum_ideal_stack_clearance_mm": 2.380000000000001,
+    "release": false
+  },
+  "diag": {
+    "discs": 30,
+    "free_mm": 27.0,
+    "installed_mm": 20.76923076923077,
+    "solid_height_ideal_mm": 15.0,
+    "average_stop_MPa_loading_proxy": 2.3555759994776877,
+    "at_stop_loading_proxy_N": 256.6410256410257,
+    "retained_deflection_mm": 5.83076923076923,
+    "minimum_ideal_stack_clearance_mm": 5.649230769230769,
+    "release": false
+  }
+}
