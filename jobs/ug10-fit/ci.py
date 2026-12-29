@@ -223,19 +223,19 @@ def ob(v,t):
     return fcl.CollisionObject(m)
 def scene(name):
     tmpfile=tmp/name
-    fetch(base+'1d7ba9ff226fa69e0855ee18d0eaa722812da017/'+name,tmpfile,refs[name])
+    fetch(base+'4d604332c1bfae6f14b0eeedb3630e6584a35d22/'+name,tmpfile,refs[name])
     models=[]
     for keys,s in readstep(tmpfile):
         label=next((k for k in reversed(keys) if k.startswith(('SF_','A1','A2','A3','S4','BASE'))),keys[-1])
         v,t=s.tessellate(.02,.08)
         models.append((label,ob([p.toTuple() for p in v],t)))
     return models
-refs={"part-REVIEW-ONLY.stp":"c09ec44ff37f82d83f3527205dc02d35c9abefb9ce1f03deca8801370c3fcf8f","seat-REVIEW-ONLY.stp":"f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d"}
+refs={"part-REVIEW-ONLY.stp":"700381ee0334b9c0410d34e97a1629ecf761315d3453e2cb2efd8da9cb1df06b","seat-REVIEW-ONLY.stp":"822b5816fe72dc0b3108bee1529d65f33cd926407addd8bc6a077d8d553b1ee1"}
 measure=[]
 for name in refs:
     group=scene(name)
     checklist=name.split('-')[0]+'-inspection.json'
-    fetch(base+'1d7ba9ff226fa69e0855ee18d0eaa722812da017/' + checklist,tmp/checklist,{"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"5c5e17687b7653a8295c49f1a362632d7094f6250324732ff2728cef4281a42c","part-REVIEW-ONLY.stp":"c09ec44ff37f82d83f3527205dc02d35c9abefb9ce1f03deca8801370c3fcf8f","part-inspection.json":"25c88c94df064b75898d733916cdf079cbbec9e4b32efa3e82fe16d0c125b12a","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d","seat-inspection.json":"7a3c913efcc4617313186f0708d6dedf335a622771ec36bd8676dc186b50896a","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"4827ea8294b4352094298f6ed97d58ae4232f1a5c76c4e2083fe9e1f22270861","staged-REVIEW-ONLY.stp":"df153539be2211984f182eda440dad151ca1c5e8b047820adde919dc582e48c6","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"d281b8dd3ad6756fcbbbc6340e3736db2b314d789d6a95bb51225837c91dd636","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}[checklist])
+    fetch(base+'4d604332c1bfae6f14b0eeedb3630e6584a35d22/' + checklist,tmp/checklist,{"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"bad581921b291990dc7723875e9f3d4ed2544908b83cb422603f8ac4e4803500","evaluation.json":"c3c02cd437f2c8304477b047bcf5376ed9ad9dc6b74c35cd06ff13c04259c14a","part-REVIEW-ONLY.stp":"700381ee0334b9c0410d34e97a1629ecf761315d3453e2cb2efd8da9cb1df06b","part-inspection.json":"25c88c94df064b75898d733916cdf079cbbec9e4b32efa3e82fe16d0c125b12a","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"0aea5dc855d31bc45c8db1bc612c977289335ecc4ad211831315799c3202a6b1","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"822b5816fe72dc0b3108bee1529d65f33cd926407addd8bc6a077d8d553b1ee1","seat-inspection.json":"b2a964a8a82aec2917421a369126c4722b7e88e60dda967e1ab488d1046df203","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"420a54970c4804cf2ea5f14f02d86ba3740f33ef4c19830be8c287f3c34db265","staged-REVIEW-ONLY.stp":"7449a4f85599bf87310b2b73d05aa65271922dcdf2ad20eab737cbbcccf53460","staged-inspection.json":"459fc5543e1581e23bf5f4db0b50b2a7eda8fdf7a70ecddf1a107771c0f838c3","trial-datum.json":"acb866330579e02c25bdeb8027533a9396d045d8f954f880081ccd95880f92c1","tube-REVIEW-ONLY.stp":"5944b4d7a43c48332b8513b36bbff87c4d372d67e504036a4d43e3ce8cf6e1eb","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}[checklist])
     assert len(group)==json.loads((tmp/checklist).read_text())['count']
     for link in rows:
         if link['tag']!='part' or link['max_surface_gap']<=.10:continue
@@ -243,7 +243,7 @@ for name in refs:
             obj=ob(*raw[k][i])
             results=sorted((float(fcl.distance(obj,n,fcl.DistanceRequest(),fcl.DistanceResult())),label) for label,n in group)
             measure.append(dict(fixture=name,variant=k,index=i,closest=results[:3],hits=[name for d,name in results if d<=0]))
-save('variant-fit.json',dict(release=False,ref=refs,scope='Static triangle-surface distance to R21c closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.',checks=measure))
+save('variant-fit.json',dict(release=False,ref=refs,scope='Static triangle-surface distance to R22 closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.',checks=measure))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

@@ -94,8 +94,8 @@ def gather(src,tag):
 root=P(__file__).resolve().parent
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
 gather(frame,'seat')
-origin=base+'1d7ba9ff226fa69e0855ee18d0eaa722812da017/'
-refs={"S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"5c5e17687b7653a8295c49f1a362632d7094f6250324732ff2728cef4281a42c","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","seat-REVIEW-ONLY.stp":"f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d","seat-inspection.json":"7a3c913efcc4617313186f0708d6dedf335a622771ec36bd8676dc186b50896a","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8"}
+origin=base+'4d604332c1bfae6f14b0eeedb3630e6584a35d22/'
+refs={"S13-full.json":"bad581921b291990dc7723875e9f3d4ed2544908b83cb422603f8ac4e4803500","evaluation.json":"c3c02cd437f2c8304477b047bcf5376ed9ad9dc6b74c35cd06ff13c04259c14a","regions.json":"0aea5dc855d31bc45c8db1bc612c977289335ecc4ad211831315799c3202a6b1","seat-REVIEW-ONLY.stp":"822b5816fe72dc0b3108bee1529d65f33cd926407addd8bc6a077d8d553b1ee1","seat-inspection.json":"b2a964a8a82aec2917421a369126c4722b7e88e60dda967e1ab488d1046df203","trial-datum.json":"acb866330579e02c25bdeb8027533a9396d045d8f954f880081ccd95880f92c1"}
 for k,digest in refs.items():fetch(origin+k,tmp/k,digest)
 sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10','cadquery==2.6.1','scipy==1.16.3','matplotlib==3.10.3'],check=True)
 import cadquery as cq, fcl
@@ -257,7 +257,7 @@ bounds=[]
 for theta in [0.,.05,.10,.15,.25,.3,.5,1.]:
     displacement=2*rmax*math.sin(math.radians(theta/2))
     bounds.append(dict(orientation_deg=theta,worst_displacement_mm=displacement,remaining_nonwire_mm=float(np.min(clearance[:,2:])-displacement)))
-final=dict(release=False,scope='S13 integrated underside recheck on R21c archived geometry. Rigid gun display, unblended translations. No robot or cable model. Bounds exclude wire. Nonpositive bound is inconclusive.',park_top=float(park[:,2].max()),work_angle=phase['work_angle'],actual_matrix=m.tolist(),unit_axis=d.tolist(),sweeps=records,wire_included_product_mm=float(clearance[:,0].min()),bare_product_mm=float(clearance[:,2].min()),fixture_mm=top['fixture'],max_difference_mm=max(x['change_mm'] for x in records),max_radius_mm=rmax,orientation_bounds=bounds,proof=verified)
+final=dict(release=False,scope='S13 integrated underside recheck on R22 archived geometry. Rigid gun display, unblended translations. No robot or cable model. Bounds exclude wire. Nonpositive bound is inconclusive.',park_top=float(park[:,2].max()),work_angle=phase['work_angle'],actual_matrix=m.tolist(),unit_axis=d.tolist(),sweeps=records,wire_included_product_mm=float(clearance[:,0].min()),bare_product_mm=float(clearance[:,2].min()),fixture_mm=top['fixture'],max_difference_mm=max(x['change_mm'] for x in records),max_radius_mm=rmax,orientation_bounds=bounds,proof=verified)
 save('final.json',final)
 with (out/'route-review.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['geometric_review_only','X_mm','Y_mm','Z_mm','axisX','axisY','axisZ',*['R%d%d'%(i+1,j+1) for i in range(3) for j in range(3)]])
