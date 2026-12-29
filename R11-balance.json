@@ -1,0 +1,48 @@
+{
+  "release": false,
+  "states": {
+    "off": {
+      "n": 144,
+      "risks": 54,
+      "original54_remaining": 54,
+      "worst_N": -225.54102736559028,
+      "peak_N": 525.3052133937066,
+      "max_follower_N": 0.0
+    },
+    "balanced": {
+      "n": 144,
+      "risks": 0,
+      "original54_remaining": 0,
+      "worst_N": 59.31044842865881,
+      "peak_N": 565.7669810734221,
+      "max_follower_N": 293.255837127925
+    },
+    "independent_20": {
+      "n": 144,
+      "risks": 0,
+      "original54_remaining": 0,
+      "worst_N": 8.92072751077303,
+      "peak_N": 624.3824197925129,
+      "max_follower_N": 351.90700455351
+    },
+    "near_loss": {
+      "n": 144,
+      "risks": 44,
+      "original54_remaining": 44,
+      "worst_N": -213.8423183595121,
+      "peak_N": 559.4577890418595,
+      "max_follower_N": 293.255837127925
+    },
+    "far_loss": {
+      "n": 144,
+      "risks": 46,
+      "original54_remaining": 46,
+      "worst_N": -225.54102736559028,
+      "peak_N": 565.7669810734221,
+      "max_follower_N": 293.255837127925
+    }
+  },
+  "baseline_response_change_N": 0.03754831780662471,
+  "equilibrium_check_Nmm": 0.0007485363285013591,
+  "assumptions": "Two matched compliant followers, force tracking unverified. Side moment balanced locally by existing jacks. No friction or tube crushing, deflection, heat or dynamic effects. Station fractions and lever arms from geometry."
+}

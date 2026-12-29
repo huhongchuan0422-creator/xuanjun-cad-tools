@@ -1,0 +1,300 @@
+{
+  "release": false,
+  "E_MPa": 200000.0,
+  "nu": 0.3,
+  "load_N": 1000,
+  "scope": "Isolated linear tetrahedra. Fixed bore or fixed bridge rear face. No joint, contact, yield or strength certification.",
+  "members": {
+    "part-bridge": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 2382,
+          "elements": 9262,
+          "load_nodes": 48,
+          "fixed_nodes": 59,
+          "span_mm": 272.0,
+          "force_relative_error": 7.883718214287457e-12,
+          "moment_error_Nmm": 5.06682361086414e-07,
+          "compliance_mm_per_kN": 0.421212266860835,
+          "peak_displacement_mm": 0.49010310278230196,
+          "volume_p95_mpa": 32.42934209726617,
+          "raw_peak_mpa": 66.45516858407666
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 5742,
+          "elements": 24984,
+          "load_nodes": 92,
+          "fixed_nodes": 105,
+          "span_mm": 272.0,
+          "force_relative_error": 1.7333539726542805e-12,
+          "moment_error_Nmm": 9.427818814804774e-08,
+          "compliance_mm_per_kN": 0.4478726619053674,
+          "peak_displacement_mm": 0.5244605836906913,
+          "volume_p95_mpa": 33.650987810666045,
+          "raw_peak_mpa": 80.03092065322792
+        },
+        {
+          "h_mm": 2.8,
+          "nodes": 10601,
+          "elements": 49250,
+          "load_nodes": 143,
+          "fixed_nodes": 166,
+          "span_mm": 272.0,
+          "force_relative_error": 1.1198086601232452e-11,
+          "moment_error_Nmm": 1.6040169880662058e-06,
+          "compliance_mm_per_kN": 0.4574503050026154,
+          "peak_displacement_mm": 0.5367051130420141,
+          "volume_p95_mpa": 34.164525116394564,
+          "raw_peak_mpa": 77.8862032805641
+        }
+      ],
+      "relative_compliance_change": 0.02093701325041908
+    },
+    "seat-long": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 1484,
+          "elements": 5244,
+          "load_nodes": 40,
+          "fixed_nodes": 72,
+          "span_mm": 160.0,
+          "force_relative_error": 3.137199894830378e-12,
+          "moment_error_Nmm": 1.7958501876616035e-07,
+          "compliance_mm_per_kN": 0.28377389780333784,
+          "peak_displacement_mm": 0.32183060089927823,
+          "volume_p95_mpa": 46.0815062440197,
+          "raw_peak_mpa": 86.42689452273805
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 3493,
+          "elements": 13953,
+          "load_nodes": 83,
+          "fixed_nodes": 126,
+          "span_mm": 160.0,
+          "force_relative_error": 1.0019618113445041e-11,
+          "moment_error_Nmm": 7.484317929503431e-07,
+          "compliance_mm_per_kN": 0.3144748963009298,
+          "peak_displacement_mm": 0.3569300757219648,
+          "volume_p95_mpa": 48.56043763454473,
+          "raw_peak_mpa": 107.07817068045246
+        },
+        {
+          "h_mm": 2.8,
+          "nodes": 6241,
+          "elements": 26859,
+          "load_nodes": 123,
+          "fixed_nodes": 198,
+          "span_mm": 160.0,
+          "force_relative_error": 3.172743581019069e-12,
+          "moment_error_Nmm": 3.234595152456501e-07,
+          "compliance_mm_per_kN": 0.32743176592894696,
+          "peak_displacement_mm": 0.372446137887048,
+          "volume_p95_mpa": 49.4516200912197,
+          "raw_peak_mpa": 109.04011307554356
+        },
+        {
+          "h_mm": 2.2,
+          "nodes": 11557,
+          "elements": 53375,
+          "load_nodes": 188,
+          "fixed_nodes": 296,
+          "span_mm": 160.0,
+          "force_relative_error": 5.600493203875777e-12,
+          "moment_error_Nmm": 3.7215143342850557e-07,
+          "compliance_mm_per_kN": 0.3365961732704774,
+          "peak_displacement_mm": 0.3828147733356202,
+          "volume_p95_mpa": 49.88441661987778,
+          "raw_peak_mpa": 117.13061067453835
+        }
+      ],
+      "relative_compliance_change": 0.027226712806881048
+    },
+    "seat-near": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 1036,
+          "elements": 3439,
+          "load_nodes": 40,
+          "fixed_nodes": 72,
+          "span_mm": 112.36799999999994,
+          "force_relative_error": 6.114362386094196e-13,
+          "moment_error_Nmm": 5.7687932752480914e-08,
+          "compliance_mm_per_kN": 0.10346193280703438,
+          "peak_displacement_mm": 0.12499014750779319,
+          "volume_p95_mpa": 35.3012462233261,
+          "raw_peak_mpa": 63.08781585520293
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 2482,
+          "elements": 9597,
+          "load_nodes": 80,
+          "fixed_nodes": 126,
+          "span_mm": 112.36799999999994,
+          "force_relative_error": 2.02836903285117e-12,
+          "moment_error_Nmm": 2.1415191644205136e-07,
+          "compliance_mm_per_kN": 0.11509981796801218,
+          "peak_displacement_mm": 0.13888196355820942,
+          "volume_p95_mpa": 36.91027622363256,
+          "raw_peak_mpa": 78.11024794014912
+        },
+        {
+          "h_mm": 2.8,
+          "nodes": 4277,
+          "elements": 17864,
+          "load_nodes": 126,
+          "fixed_nodes": 198,
+          "span_mm": 112.36799999999994,
+          "force_relative_error": 4.645998454380505e-12,
+          "moment_error_Nmm": 3.1770229768755344e-07,
+          "compliance_mm_per_kN": 0.12025771334578242,
+          "peak_displacement_mm": 0.14491932812190333,
+          "volume_p95_mpa": 37.284718007428424,
+          "raw_peak_mpa": 81.24809192056932
+        },
+        {
+          "h_mm": 2.2,
+          "nodes": 7741,
+          "elements": 34674,
+          "load_nodes": 188,
+          "fixed_nodes": 296,
+          "span_mm": 112.36799999999994,
+          "force_relative_error": 1.390554676324286e-12,
+          "moment_error_Nmm": 7.749755269226998e-08,
+          "compliance_mm_per_kN": 0.12398396323897114,
+          "peak_displacement_mm": 0.14934651199861504,
+          "volume_p95_mpa": 37.961683197071025,
+          "raw_peak_mpa": 82.83906708476616
+        }
+      ],
+      "relative_compliance_change": 0.030054289247123167
+    },
+    "staged-arm": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 809,
+          "elements": 2696,
+          "load_nodes": 43,
+          "fixed_nodes": 46,
+          "span_mm": 96.0,
+          "force_relative_error": 1.7407959415283212e-12,
+          "moment_error_Nmm": 6.003886926347745e-08,
+          "compliance_mm_per_kN": 0.11183911118458563,
+          "peak_displacement_mm": 0.13357398756350444,
+          "volume_p95_mpa": 43.29502132369905,
+          "raw_peak_mpa": 85.41824496953907
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 1780,
+          "elements": 6607,
+          "load_nodes": 65,
+          "fixed_nodes": 79,
+          "span_mm": 96.0,
+          "force_relative_error": 2.0081762690596762e-12,
+          "moment_error_Nmm": 4.654638229729595e-08,
+          "compliance_mm_per_kN": 0.12369467375945638,
+          "peak_displacement_mm": 0.14781969281421548,
+          "volume_p95_mpa": 46.95986758310419,
+          "raw_peak_mpa": 121.29845204400718
+        },
+        {
+          "h_mm": 2.8,
+          "nodes": 2986,
+          "elements": 12008,
+          "load_nodes": 105,
+          "fixed_nodes": 114,
+          "span_mm": 96.0,
+          "force_relative_error": 2.5084715483073273e-12,
+          "moment_error_Nmm": 5.4805038847206786e-08,
+          "compliance_mm_per_kN": 0.12941046729362393,
+          "peak_displacement_mm": 0.15499077464405436,
+          "volume_p95_mpa": 47.252986206844,
+          "raw_peak_mpa": 109.88275408929555
+        },
+        {
+          "h_mm": 2.2,
+          "nodes": 5458,
+          "elements": 23655,
+          "load_nodes": 161,
+          "fixed_nodes": 190,
+          "span_mm": 96.0,
+          "force_relative_error": 2.22958336488097e-12,
+          "moment_error_Nmm": 9.656252109394638e-08,
+          "compliance_mm_per_kN": 0.1345144971607203,
+          "peak_displacement_mm": 0.16084136910064284,
+          "volume_p95_mpa": 47.980930698743606,
+          "raw_peak_mpa": 108.14546621904012
+        }
+      ],
+      "relative_compliance_change": 0.03794408762497914
+    },
+    "tube-arm": {
+      "meshes": [
+        {
+          "h_mm": 5.0,
+          "nodes": 763,
+          "elements": 2515,
+          "load_nodes": 41,
+          "fixed_nodes": 61,
+          "span_mm": 78.0,
+          "force_relative_error": 4.053637218034247e-13,
+          "moment_error_Nmm": 1.0267897710526055e-08,
+          "compliance_mm_per_kN": 0.05143354072995002,
+          "peak_displacement_mm": 0.06405248216019045,
+          "volume_p95_mpa": 31.93785687981286,
+          "raw_peak_mpa": 60.20172722982433
+        },
+        {
+          "h_mm": 3.5,
+          "nodes": 1667,
+          "elements": 6151,
+          "load_nodes": 74,
+          "fixed_nodes": 107,
+          "span_mm": 78.0,
+          "force_relative_error": 8.658909535842658e-13,
+          "moment_error_Nmm": 1.9515308200977432e-08,
+          "compliance_mm_per_kN": 0.05503376839649159,
+          "peak_displacement_mm": 0.06893265491996758,
+          "volume_p95_mpa": 32.726524770183126,
+          "raw_peak_mpa": 64.30139180531432
+        },
+        {
+          "h_mm": 2.8,
+          "nodes": 2718,
+          "elements": 10808,
+          "load_nodes": 100,
+          "fixed_nodes": 156,
+          "span_mm": 78.0,
+          "force_relative_error": 4.79943831168421e-13,
+          "moment_error_Nmm": 3.0939158635152077e-08,
+          "compliance_mm_per_kN": 0.058545189176098335,
+          "peak_displacement_mm": 0.07332061479436151,
+          "volume_p95_mpa": 33.873508321858296,
+          "raw_peak_mpa": 74.2273322704784
+        },
+        {
+          "h_mm": 2.2,
+          "nodes": 4909,
+          "elements": 20933,
+          "load_nodes": 161,
+          "fixed_nodes": 247,
+          "span_mm": 78.0,
+          "force_relative_error": 2.1892552495615074e-12,
+          "moment_error_Nmm": 6.937184302247162e-08,
+          "compliance_mm_per_kN": 0.06071126559316584,
+          "peak_displacement_mm": 0.07590307603956195,
+          "volume_p95_mpa": 34.02807804106595,
+          "raw_peak_mpa": 79.19097570463526
+        }
+      ],
+      "relative_compliance_change": 0.03567832750486
+    }
+  }
+}
