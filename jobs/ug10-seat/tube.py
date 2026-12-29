@@ -167,7 +167,7 @@ def build(cq, points, add):
         b=seat+5
         def vertical(offset,radius,height):
             return rod(cx,y,b+offset,radius,height)
-        cartridge(add,a,vertical)
+        cartridge(add,a+"_",vertical)
         add(a+"_adjuster",rod(cx,y,b+18,5,242-b-18))
         socket(a+"_lower_nut",cx,y,b+18,8.5,215-b-18,5)
         socket(a+"_lock",cx,y,231,8.5,8,5)
