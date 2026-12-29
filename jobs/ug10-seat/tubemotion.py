@@ -26,7 +26,7 @@ def run(solids, pv, pt, out, mesh):
     for g in arms:
         a = "Tube_" + g + "_clamp_"
         groups[g] = [a + k for k in
-                     ("arm", "cap", "spindle", "shoe", "adjuster", "lock",
+                     ("arm", "cap", "cap_bolt", "spindle", "shoe", "adjuster", "lock",
                       "plunger","jacket","endcap","lower_nut")]
         groups[g].extend(n for n in solids if n.startswith((a+"pack_",a+"washer_")))
         box = solids[a + "spindle"].BoundingBox()

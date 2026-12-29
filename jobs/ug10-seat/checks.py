@@ -40,6 +40,15 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         guide.build(cq,pv,add)
     if tag=='tube':
         from landcheck import verify
+        access=[]
+        for name,bolt in solids.items():
+            if '_diag_base_M6_' not in name:continue
+            b=bolt.BoundingBox()
+            tool=cq.Solid.makeCylinder(5.5,330,((b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2,b.zmax+.01))
+            blocked=[k for k,part in solids.items() if k!=name and part.intersect(tool).Volume()>.001]
+            access.append([name,blocked])
+        assert len(access)==8
+        (out/'driver-access.json').write_text(json.dumps(access))
         verify(solids,work,out,mesh)
         import cartridges
         cartridges.audit(solids,out)

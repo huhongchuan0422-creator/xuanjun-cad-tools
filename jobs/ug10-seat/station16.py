@@ -38,3 +38,56 @@ for y0,y1 in itertools.product(range(244,254),range(507,516)):
     mins=[min(v) for v in vals]
     grid.append([y0,y1,min(mins),mins.index(min(mins))+1,min(min(v[:2]) for v in vals),min(min(v[2:]) for v in vals)])
 (out/'span.json').write_text(json.dumps(sorted(grid,key=lambda p:-p[2])))
+
+if not (out/'tube-loads.json').exists():raise SystemExit(0)
+data=json.loads((out/'tube-loads.json').read_text())
+y0,y1=[data['stations'][s]['axis_y_mm'] for s in ('Near','Far')]
+assert abs(y0-252)<1e-4 and abs(y1-515)<1e-4
+actual=balance(y0,y1,data)
+# Verify the alternative computation against measured V-face normal projections.
+for j,(case,row) in enumerate(zip(actual,loads)):
+    X,J,P,H=case
+    for i,name in enumerate(('Near','Far')):
+        nx,nz=data['stations'][name]['land_normal_xz'][0]
+        assert abs(nx-2**(-.5))<1e-6 and abs(nz-2**(-.5))<1e-6
+        assert min(P)>0
+def run(series,**kwargs):
+    return [min(reactions(row,**kwargs)) for row in series]
+result=[];comparisons=[];details=[]
+for fd,ft in [(1.,1.),(1.4,1.),(1.,1.4),(1.4,1.4),(1.5,1.5),(1.6,1.6)]:
+    for z,g in itertools.product([.02,.05,.10],[0.,.02,.04,.05,.1]):
+        va=[];vb=[]
+        for kd,kt in itertools.product([100,500,1000,5000],repeat=2):
+            settings=dict(kd=kd,kt=kt,fd=fd,ft=ft,z=z,g=g)
+            v1=run(prior,**settings);v2=run(actual,**settings)
+            va+=v1;vb+=v2
+            if (fd,ft,z,g)==(1.4,1.4,.02,.1):
+                for n,(a,b) in enumerate(zip(v1,v2),1):
+                    comparisons.append([n,*loads[n-1],kd,kt,a,b])
+                    if kd==kt==5000 and (n in (34,42) or b==min(v2)):details.append([n,a,b])
+        result.append(dict(fd=fd,ft=ft,z=z,g=g,rows=len(va),old=sum(x<=0 for x in va),new=sum(x<=0 for x in vb),min_old=min(va),min_new=min(vb)))
+assert len(comparisons)==2304 and {e[0] for e in comparisons if e[-2]<=0}=={34,42}
+with (out/'R16-compare.csv').open('w',newline='') as f:
+    w=csv.writer(f);w.writerow(['case','P','H','p1','p2','h1','h2','kd','kt','old_N','new_N']);w.writerows(comparisons)
+sweep=[]
+for ratio in [.0,.7,.73,.75,.76,.765,.77,.775,.78,.79,.8,.81]:
+    a=run(actual,r=ratio);sweep.append([ratio,min(a),sum(x<=0 for x in a)])
+# delta drop back to a per-station axial retention ratio. Response is
+# monotonic in both forces because the axis is above 45 degrees.
+side_loss=[]
+for fn,ff,top in [(0,.79,1),(.79,0,1),(.79,.79,0),(.79,.79,.9),(.79,.79,1)]:
+    vals=[]
+    for X,J,P,H in actual:
+        normal=[]
+        for i,mult in enumerate([fn,ff]):
+            D=max(0,mult*H/C-.12/(1/5000+48/(102.57*13*1.4)))
+            T=max(0,P[i]*top-.02/(1/5000+16/(102.57*13*1.4)))
+            normal.append((T+D*S-J[i]-abs(D*C-X[i]))/math.sqrt(2))
+        vals.append(min(normal))
+    side_loss.append([fn,ff,top,min(vals),sum(v<=0 for v in vals)])
+# Perturb each effective support line by up to 1 mm, not the bracket axes.
+errors=[]
+for a,b in itertools.product([-1.,0.,1.],repeat=2):
+    x=run(balance(y0+a,y1+b,data))
+    errors.append([a,b,min(x),sum(v<=0 for v in x)])
+(out/'R16.json').write_text(json.dumps(dict(release=False,Y=[y0,y1],critical=details,grid=result,force_sensitivity=sweep,loss=side_loss,station_tolerance=errors,limits='Conditional 79 percent initial transfer. Not proof of actual preload, stiffness, service stroke or strength.'),indent=2))

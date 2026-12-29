@@ -84,7 +84,8 @@ def build(cq, points, add):
     # Both station centre lines lie on straight sections, between the
     # lateral formed reliefs and the weld packs. The pressure stroke is +Z
     # when opening, then the arm is free to swing about its post.
-    for ident, y in (("Near", 252.), ("Far", 508.)):
+    stations=(("Near",252.),("Far",515.))
+    for ident, y in stations:
         a = "Tube_" + ident + "_V"
         level = foot(a, cx, y, 66, 40)
         add(a + "_pedestal", box(cx,y,level,40,24,112-level))
@@ -142,6 +143,8 @@ def build(cq, points, add):
         add(a+"_gland", rod(x,y,188,16,8))
         # One-piece stepped spindle passes through the pivot end of the arm.
         stem = rod(x,y,196,10,19).fuse(rod(x,y,215,8,16))
+        # The upper shoulder keys the arm. Retain the round gland below it.
+        stem=stem.cut(box(x-11.5,y,215,10,24,17)).clean()
         # Exposed rod only: transverse backup does not cross the seal
         # during the modelled upward stroke. Positive pin, no pneumatic hold credit.
         def cross_top(y0,diam,length):
@@ -149,15 +152,19 @@ def build(cq, points, add):
         # Draw taper on the exposed stem, small end secured by a removable nut.
         # Conical seat is ideal, not evidence of achieved preload.
         taper=cq.Solid.makeCone(3.20,3.86,33,(x,y-16.5,205.),(0,1,0))
-        add(a+"_spindle",stem.cut(taper).clean())
+        add(a+"_spindle",stem.cut(taper,rod(x,y,218,pitch6,14)).clean())
         for label,sgn in (("L",-1),("R",1)):
             ear=box(x,y+sgn*13.5,196,13,6,17)
             add(a+"_catch_"+label,ear.cut(taper).clean())
         add(a+"_catch_pin",taper.fuse(cross_top(-25.5,5.35,9),cross_top(16.5,11,4)).clean())
         add(a+"_keeper",cq.Workplane("XZ",origin=(x,y-16.5,205.)).polygon(6,11.54).extrude(5).val().cut(cross_top(-23,5.35,8)).clean())
         arm = box((x+cx)/2,y,215,cx-x+24,30,16)
-        add(a+"_arm",drill(arm,[rod(x,y,214,8.1,18),rod(cx,y,214,5.1,18)]))
-        add(a+"_cap",rod(x,y,231,10,5))
+        bore=rod(x,y,214,8.1,18).cut(box(x-11.6,y,213,10,24,20))
+        add(a+"_arm",drill(arm,[bore,rod(cx,y,214,5.1,18)]))
+        add(a+"_cap",rod(x,y,231,10,5).cut(rod(x,y,230,3.3,7)))
+        bolt=rod(x,y,220,pitch6,11).fuse(rod(x,y,231,3,5),rod(x,y,236,5,6))
+        keyway=cq.Workplane("XY",origin=(x,y,238)).polygon(6,5.774).extrude(5).val()
+        add(a+"_cap_bolt",bolt.cut(keyway).clean())
         shoe = (fit(lambda s: rod(cx,y,cz+r+6-s,7,5),12)
                 if fit else rod(cx,y,cz+r+gap,7,5))
         seat = float(shoe.BoundingBox().zmin)
@@ -243,7 +250,7 @@ def build(cq, points, add):
     # R14: retain per-disc installed deflection. All actuator dimensions
     # after the nose use a station origin shifted by the stack increment.
     extension=stack_extra(6)
-    for g,yy in (("Near",252.),("Far",508.)):
+    for g,yy in stations:
         k="Tube_"+g+"_diag_"
         def along(start,radius,length):
             return rod(cx+ca*(start+extension),yy,cz+sa*(start+extension),radius,length,axis)
@@ -252,7 +259,7 @@ def build(cq, points, add):
         def station(s):
             return cq.Workplane(cq.Plane(origin=(cx+ca*(s+extension),yy,cz+sa*(s+extension)),
                                         xDir=(0,1,0),normal=axis))
-        h=foot(k+"base",cx+56+ca*extension-8,yy,42,40)
+        h=foot(k+"base",cx+56+ca*extension-8,yy,42,66)
         clevis=box(cx+56+ca*extension,yy,h,24,30,cz+86+sa*extension-h)
         # A front counterbore stops the housing at s=81. The 28/24 mm
         # shoulder bears on the stand in +s, independent of bore friction.
