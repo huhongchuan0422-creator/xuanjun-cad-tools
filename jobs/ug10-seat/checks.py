@@ -21,6 +21,7 @@ def make_fixture(module,tag,pv,pt,out,mesh):
             if contact(mid):hi=mid
             else:lo=mid
         return factory(max(0.,lo-.015))
+    add.product_faces=pt
     add.fit=fit
     module.build(cq,pv,add)
     def overlaps(a,b):

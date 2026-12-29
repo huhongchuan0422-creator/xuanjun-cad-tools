@@ -26,20 +26,75 @@ def build(cq, points, add):
             plate=plate.cut(rod(a,808,b,7,26))
             keep(name+"_BOLT_"+str(i),rod(a,796,b,6,35).fuse(rod(a,791,b,10,5)))
         keep(name+"_FOOT",block)
-    # Stations clear the six candidate weld groups around X1190,1196,1214,1365,1525,1564.
-    # A1-A3: backing pads on pressed web; S4: adjustable outboard rest.
-    for key,x,z in [('A1',1157.,181.),('A2',1300.,163.),('A3',1457.,202.),('S4',1626.,191.)]:
+    # Eighteen display pieces form P01..P06. These centres are exclusions,
+    # not a claim about the native layer numbers or a verified weld schedule.
+    weld=np.array([(1190.12,152.23),(1196.35,165.96),(1214.32,188.55),
+                   (1364.57,197.21),(1524.74,182.32),(1564.38,152.37)])
+    faces=getattr(add,'product_faces',None)
+    tris=None if faces is None else pts[np.asarray(faces,dtype=int)]
+    def location(label,x0,z0):
+        """Prefer opposed flat patches of one web; never fit across a void."""
+        if tris is None:
+            return x0,z0,10.
+        # Intersect parallel Y rays with a local subset of the real JT mesh.
+        # Evaluate the centre and rings to avoid holes, hems and flange edges.
+        pos=tris[:,:,[0,2]]
+        centre=np.array([x0,z0])
+        T=tris[np.all(pos.max(axis=1)>=centre-25,axis=1)&
+               np.all(pos.min(axis=1)<=centre+25,axis=1)]
+        A=T[:,0]; B=T[:,1]-A; C=T[:,2]-A
+        det=B[:,0]*C[:,2]-B[:,2]*C[:,0]
+        good=np.abs(det)>1e-8
+        A,B,C,det=A[good],B[good],C[good],det[good]
+        if not len(det):
+            raise ValueError(label+" has no projected surface")
+        xlim,zlim={'A1':(10,14),'A2':(16,14),'A3':(16,16),'S4':(12,16)}[label]
+        grid=np.array([(x0+u,z0+v) for u in range(-xlim,xlim+1,2)
+                       for v in range(-zlim,zlim+1,2)],dtype=float)
+        grid=grid[np.linalg.norm(grid[:,None,:]-weld,axis=2).min(axis=1)>32]
+        grid=grid[np.argsort(np.linalg.norm(grid-centre,axis=1))]
+        # Desired contact diameter falls from 12 to 8 mm on narrow webs.
+        # Margin of 0.8 mm beyond each contact ring is for geometric screening.
+        angles=np.arange(16)*np.pi/8
+        ring=np.stack((np.cos(angles),np.sin(angles)),axis=1)
+        for diameter in (12.,10.,8.):
+            samples=np.vstack((np.zeros((1,2)),ring*(diameter*.25),ring*(diameter*.5+.8)))
+            for x,z in grid:
+                dx=x+samples[:,0,None]-A[:,0]
+                dz=z+samples[:,1,None]-A[:,2]
+                u=(dx*C[:,2]-dz*C[:,0])/det
+                v=(dz*B[:,0]-dx*B[:,2])/det
+                mask=(u>=-1e-6)&(v>=-1e-6)&(u+v<=1.000001)
+                if not mask.any(axis=1).all():continue
+                y=A[:,1]+u*B[:,1]+v*C[:,1]
+                lo=np.where(mask,y,np.inf).min(axis=1)
+                hi=np.where(mask,y,-np.inf).max(axis=1)
+                thick=hi-lo
+                if thick.min()<.7 or thick.max()>3.1:continue
+                if max(np.ptp(lo),np.ptp(hi))>.065:continue
+                print("PART_CONTACT",label,round(x,3),round(z,3),diameter,
+                      round(float(lo[0]),3),round(float(hi[0]),3),flush=True)
+                return float(x),float(z),diameter
+        print("PART_PENDING_PATCH",label,x0,z0,flush=True)
+        return x0,z0,8.
+    # A1-A3: primary backing pads. S4 is a separately adjustable rest.
+    for key,x0,z0 in [('A1',1154.,186.),('A2',1300.,185.),('A3',1457.,193.),('S4',1640.,181.)]:
+        x,z,d=location(key,x0,z0)
         foot(key,x,z,48)
         keep(key+"_POST",box(x,734,z,24,124,24))
         keep(key+"_BUSH",rod(x,651,z,22,21))
-        keep(key+"_PAD",add.fit(lambda s:rod(x,649-s,z,13,2+s),82))
+        keep(key+"_PAD",add.fit(lambda s:rod(x,649-s,z,d,2+s),82))
         top=281
         foot(key+"_ARM",x,top,52)
         keep(key+"_BRIDGE",box(x,660,top,26,272,24))
         keep(key+"_SLIDE",box(x,536,(top-12+z-16)/2,22,24,top-12-z+16))
-        keep(key+"_CLAMP_BODY",rod(x,490,z,28,34))
+        # P05 sweep on the far side calls for a flush screw head on S4.
+        if key=='S4':
+            keep(key+"_CLAMP_BODY",rod(x,518,z,18,6))
+        else:
+            keep(key+"_CLAMP_BODY",rod(x,490,z,28,34))
         keep(key+"_NUT",rod(x,548,z,20,12))
-        keep(key+"_JAW",add.fit(lambda s:rod(x,560,z,12,7+s),79))
+        keep(key+"_JAW",add.fit(lambda s:rod(x,560,z,d,7+s),79))
     # Two lower stops on the bent wire rail, one end stop on the far right web.
     for key,x in [('B1',1280.),('B2',1490.)]:
         sample=pts[(pts[:,0]>1190)&(pts[:,0]<1540)&(pts[:,2]<zmin+9)]

@@ -90,9 +90,9 @@ for tag in ('part','seat','tube'):
         if (c-centers[pick])@n<0:n=-n
         transverse=norm(np.cross(tangent,n))
         best=None; lower=zone['id']=='S13'
-        tricky=zone['id'] in ['P01','P02','S01','S04','S05','S06','S08','S09','S13','S14','S15','S27']
+        tricky=zone['id'] in ['P01','P02','P05','S01','S04','S05','S06','S08','S09','S13','S14','S15','S27']
         for side in ([-1,1,-2,2] if lower else [1,-1,2,-2]):
-          for angle in ([45,40,50,42.5,47.5] if tag=='seat' else [45]):
+          for angle in ([45,40,50,42.5,47.5] if tag=='seat' or tricky else [45]):
            for tilt in ([0,10,-10,20,-20,30,-30] if tricky else [0]):
             if best is not None and best[0][:3]==(False,0,0):break
             target=norm((1 if abs(side)==1 else -1)*n+np.sign(side)*transverse*np.tan(np.deg2rad(angle)))
@@ -130,16 +130,24 @@ for tag in ('part','seat','tube'):
                 if count==0:break
           if not lower and best[0][1]==0 and best[0][3]==0:break
         _,tip,target,mat,hits,roll,touched,angle,tilt=best
-        touched=set()
+        collision_ids={};touched=set()
         shifts=[lift*target for lift in range(61)]+[v*tangent for v in travel]+[v*tangent+lift*target for v in (lo,hi) for lift in range(1,61)]
         for shift,h in zip(shifts,hits):
+            if h&1:
+                pr=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))
+                res=fcl.CollisionResult()
+                fcl.collide(fixed,pr,fcl.CollisionRequest(num_max_contacts=10,enable_contact=True),res)
+                for cp in res.contacts:
+                    component=int(ids[cp.b1])
+                    dist=float(np.linalg.norm(np.array(cp.pos)-tip-shift))
+                    collision_ids[component]=min(collision_ids.get(component,10000),round(dist,3))
             if h&2:
                 probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))
                 for key,ob in fixtures:
                     if fcl.collide(ob,probe,fcl.CollisionRequest(),fcl.CollisionResult()):touched.add(key)
         touched=sorted(touched)
         print('ZONE',zone['id'],len(hits),sum(h>0 for h in hits),touched,flush=True)
-        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
+        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),hit_ids=collision_ids,hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
     (out/'evaluation.json').write_text(json.dumps(diagnostics))
 (out/'evaluation.json').write_text(json.dumps(diagnostics))

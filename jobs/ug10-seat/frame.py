@@ -119,7 +119,7 @@ def build(cq, points, add):
     # The left transverse member #158 is exposed between Y=426.55 and
     # 497.5. Offset both feet behind the opening so no pedestal stands
     # below S13. The arm can rise above all product vertices.
-    for key,x,width in (("A3",lx,36),("A3P",lx-112,56)):
+    for key,x,width in (("A3",lx,36),("A3P",lx-160,56)):
         anchor(key,x,548.)
         store(key+"_TOWER",box(x,548,14,80,32,32))
         low=ly-(16 if key=="A3" else 12)
@@ -128,7 +128,7 @@ def build(cq, points, add):
     store("A3_STEM",post(lx,ly,181,194,16))
     store("A3_PAD",add.fit(lambda s:box(lx,ly,194,203.0+s,26,15),1))
     store("A3_JAW",add.fit(lambda s:box(lx,ly,231.55-s,242,26,15),1))
-    press("A3P",lx-112,ly,lx,242)
+    press("A3P",lx-160,ly,lx,242)
 
     # One longitudinal limit. No reliance on weld models for locating.
     anchor("C1",sx,85)
