@@ -1,0 +1,250 @@
+{
+ "release": false,
+ "ref": {
+  "part-REVIEW-ONLY.stp": "700381ee0334b9c0410d34e97a1629ecf761315d3453e2cb2efd8da9cb1df06b",
+  "seat-REVIEW-ONLY.stp": "822b5816fe72dc0b3108bee1529d65f33cd926407addd8bc6a077d8d553b1ee1"
+ },
+ "scope": "Static triangle-surface distance to R22 closed fixture. Original display coordinates, excluding gun, opening and product-product contacts. No solid identity or tolerance inferred.",
+ "checks": [
+  {
+   "fixture": "part-REVIEW-ONLY.stp",
+   "variant": "part",
+   "index": 13,
+   "closest": [
+    [
+     0.015146348734749597,
+     "B1_STOP"
+    ],
+    [
+     0.016565027486288724,
+     "B2_STOP"
+    ],
+    [
+     23.00990310125307,
+     "B2_REST"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "part-REVIEW-ONLY.stp",
+   "variant": "seat",
+   "index": 0,
+   "closest": [
+    [
+     0.015146348734749597,
+     "B1_STOP"
+    ],
+    [
+     0.016565027486288724,
+     "B2_STOP"
+    ],
+    [
+     23.00990310125307,
+     "B2_REST"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "part-REVIEW-ONLY.stp",
+   "variant": "part",
+   "index": 35,
+   "closest": [
+    [
+     0.015233650207505889,
+     "A3_PAD"
+    ],
+    [
+     0.01535377471015068,
+     "C1_STOP"
+    ],
+    [
+     0.015988483423939215,
+     "S4_PAD"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "part-REVIEW-ONLY.stp",
+   "variant": "seat",
+   "index": 37,
+   "closest": [
+    [
+     0.004935826376174121,
+     "A2_JAW"
+    ],
+    [
+     0.015233650207505889,
+     "A3_PAD"
+    ],
+    [
+     0.01535377471015068,
+     "C1_STOP"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "part-REVIEW-ONLY.stp",
+   "variant": "part",
+   "index": 53,
+   "closest": [
+    [
+     33.14307179276728,
+     "A3_POST"
+    ],
+    [
+     34.113109885279925,
+     "A3_PAD"
+    ],
+    [
+     55.31886210192826,
+     "A3_JAW"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "part-REVIEW-ONLY.stp",
+   "variant": "seat",
+   "index": 9,
+   "closest": [
+    [
+     33.14307179276728,
+     "A3_POST"
+    ],
+    [
+     34.11311270836944,
+     "A3_PAD"
+    ],
+    [
+     53.69493136311172,
+     "A3_JAW"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "seat-REVIEW-ONLY.stp",
+   "variant": "part",
+   "index": 13,
+   "closest": [
+    [
+     66.3357973201538,
+     "SF_A3_BRIDGE"
+    ],
+    [
+     94.4292034680212,
+     "SF_A3P_BRIDGE"
+    ],
+    [
+     101.84781253337862,
+     "SF_TABLE"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "seat-REVIEW-ONLY.stp",
+   "variant": "seat",
+   "index": 0,
+   "closest": [
+    [
+     66.3357973201538,
+     "SF_A3_BRIDGE"
+    ],
+    [
+     94.4292034680212,
+     "SF_A3P_BRIDGE"
+    ],
+    [
+     101.84781253337862,
+     "SF_TABLE"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "seat-REVIEW-ONLY.stp",
+   "variant": "part",
+   "index": 35,
+   "closest": [
+    [
+     79.09105473517702,
+     "SF_A3P_ARM"
+    ],
+    [
+     79.45639457715492,
+     "SF_A3_BRIDGE"
+    ],
+    [
+     85.97170119174757,
+     "SF_A3_JAW"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "seat-REVIEW-ONLY.stp",
+   "variant": "seat",
+   "index": 37,
+   "closest": [
+    [
+     79.09105473517702,
+     "SF_A3P_ARM"
+    ],
+    [
+     79.4564055562011,
+     "SF_A3_BRIDGE"
+    ],
+    [
+     85.97170119174757,
+     "SF_A3_JAW"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "seat-REVIEW-ONLY.stp",
+   "variant": "part",
+   "index": 53,
+   "closest": [
+    [
+     157.88690403239593,
+     "SF_B2_COLUMN"
+    ],
+    [
+     172.5190840012815,
+     "SF_B2_STEM"
+    ],
+    [
+     174.01889210304878,
+     "SF_A2P_ARM"
+    ]
+   ],
+   "hits": []
+  },
+  {
+   "fixture": "seat-REVIEW-ONLY.stp",
+   "variant": "seat",
+   "index": 9,
+   "closest": [
+    [
+     153.09737212336518,
+     "SF_B2_COLUMN"
+    ],
+    [
+     167.9863703927664,
+     "SF_B2_STEM"
+    ],
+    [
+     169.68787722650444,
+     "SF_A2P_ARM"
+    ]
+   ],
+   "hits": []
+  }
+ ]
+}
