@@ -33,6 +33,20 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     if tag=='seat':
         import guide
         guide.build(cq,pv,add)
+    import sys, importlib
+    from pathlib import Path
+    temp=Path(sys.argv[1])
+    dest=temp/'members';dest.mkdir(exist_ok=True)
+    picks={'part':{'A1_BRIDGE':'part-bridge'},'tube':{'Tube_Near_clamp_arm':'tube-arm'},'seat':{'SF_A3P_ARM':'seat-long','SF_A1P_ARM':'seat-near'},'staged':{'Rail0_bar':'staged-arm'}}
+    for key,leaf in picks[tag].items():
+        solids[key].exportStep(str(dest/(leaf+'.step')))
+    if tag=='part':(temp/'load-z.txt').write_text(str(solids['A1_JAW'].Center().z))
+    module_name=('seat' if tag=='staged' else tag)+'loads'
+    if Path(__file__).with_name(module_name+'.py').exists():
+        fn=importlib.import_module(module_name).run
+        data=fn(solids,tag) if tag in ('seat','staged') else fn(solids)
+        (out/(tag+'-loads.json')).write_text(json.dumps(data,default=str,indent=2,ensure_ascii=False))
+    return
     def overlaps(a,b):
         return all(getattr(a,t+'max')>getattr(b,t+'min')+.0001 and getattr(b,t+'max')>getattr(a,t+'min')+.0001 for t in 'xyz')
     clashes=[];links={k:set() for k in solids}
