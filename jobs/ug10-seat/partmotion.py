@@ -112,7 +112,7 @@ def run(solids, pv, pt, out, mesh):
         op.pop(pin);obox.pop(pin)
         group=[k+'_'+s for s in ('SLIDE','GUIDE','NUT','CLAMP_BODY','JAW')]
         failures={}
-        for angle in range(91):
+        for angle in range(97):
             R=Rotation.from_euler('x',-angle,degrees=True).as_matrix()
             for name in group:
                 d=pivot-R@pivot+R@offsets[name]
@@ -121,10 +121,12 @@ def run(solids, pv, pt, out, mesh):
                 for n,b in op.items():
                     if n in group or (n==k+'_HINGE' and name==k+'_SLIDE'):continue
                     if hit(pr,b):failures.setdefault(name+' vs '+n,angle)
-                if angle==90:
+                if angle==96:
                     op[name]=pr
                     verts=tris[name][0]@R.T+d
                     obox[name]=(verts.min(0),verts.max(0))
+                    tris[name]=(verts,tris[name][1])
+                    offsets[name]=np.zeros(3)
         turns[k]=dict(pin_hits=sorted(set(pinhits)),turn_contacts=failures)
     frame_min = np.min([a for a,b in obox.values()],axis=0)
     frame_max = np.max([b for a,b in obox.values()],axis=0)

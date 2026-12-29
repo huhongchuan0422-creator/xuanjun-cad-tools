@@ -104,13 +104,13 @@ def build(cq, points, add):
         keep(key+"_BRIDGE",box(x,660,top,26,272,24))
         # Through guide and flanged lead nut. The spindle withdraws toward -Y.
         def axle(x0,y0,z0,d,l):return rod(x0,y0,z0,d,l,(1,0,0))
-        holes=[axle(x-24,548,266,10,48),axle(x-24,536,246,8,48)]
+        holes=[axle(x-24,536,271,10,48),axle(x-24,536,257,8,48)]
         for direction in (-1,1):
-            cheek=box(x+direction*16,543,260,9,36,48)
+            cheek=box(x+direction*16,540,266,9,32,36)
             keep(key+("_LEFT" if direction<0 else "_RIGHT"),cheek.cut(*holes))
-        keep(key+"_HINGE",axle(x-22,548,266,10,44))
-        keep(key+"_LOCKPIN",axle(x-22,536,246,8,44))
-        slide=box(x,536,(266+z-16)/2,22,24,266-z+16).fuse(axle(x-11,548,266,11*2,22)).clean()
+        keep(key+"_HINGE",axle(x-22,536,271,10,44))
+        keep(key+"_LOCKPIN",axle(x-22,536,257,8,44))
+        slide=box(x,536,(271+z-16)/2,22,24,271-z+16).fuse(axle(x-11,536,271,11*2,22)).clean()
         keep(key+"_SLIDE",slide.cut(rod(x,523,z,14,26),*holes))
         keep(key+"_GUIDE",sleeve(x,524,z,14,10.4,24))
         keep(key+"_NUT",sleeve(x,548,z,20,10,12))
