@@ -209,44 +209,67 @@ def check(tag):
                 place=direct(q,a)
                 if outside(place)>29.999 and reach(q,place):return [place]
         directions=[A]+sorted([np.eye(3)[i]*s for i in range(3) for s in [1,-1]],key=lambda d:-A@d)
-        if p['id']=='S13':
-            legs=load('S13-full')['legs'];fixed=[np.array(legs[0]['end'])]+[np.array(row['end']) for row in legs[4:]]
-        else:fixed=None
-        # Direct axial extension, preserving the tool on both seam endpoints.
+        original=originals[p['id']]
+        method=original['method']
         axial=direct(tip,A)
         straight_status=[collision(sweeper(u,axial+(u-tip))) for u in ends]
-        method=None;branches=[]
-        if fixed:
-            method='under';branches=[fixed]*3
-        elif not any(straight_status):
-            method='axial';branches=[[axial+(u-tip)] for u in ends]
-        else:
-            for l in (60.,45.,30.,20.,10.):
-                common=tip+A*l
-                if all(reach(u,common) for u in ends):
-                    later=straight(common)
-                    if later:
-                        branches=[[common]+later]*3;method='one bend';break
-        if not branches:
-            for l in (60.,30.,15.):
-                common=tip+A*l
-                if not all(reach(u,common) for u in ends):continue
-                rng=np.random.default_rng(210+int(p['id'][1:]))
-                nodes=[common];parent=[-1]
-                for it in range(2300):
-                    if monotonic()-start_time>29:break
-                    dest=tip+rng.normal(0.,115.,3)
-                    at=np.array(nodes);pick=int(np.argmin(np.linalg.norm(at-dest,axis=1)))
-                    u=nodes[pick];q=u+(dest-u)*min(1.,35./max(.001,float(np.linalg.norm(dest-u))))
-                    if not reach(u,q):continue
-                    nodes.append(q);parent.append(pick)
-                    tail=straight(q)
-                    if not tail:continue
-                    path=list(tail);i=len(nodes)-1
-                    while i>=0:
-                        path.insert(0,nodes[i]);i=parent[i]
-                    branches=[path]*3;method='bypass';break
-                if branches:break
+        branches=[[np.array(v['end']) for v in ls] for ls in original['legs']]
+        score=original['min_body'];initial_score=score
+        best=(M,A,V,mn,mx,branches,method,0.,0.)
+        tests=0
+        # Try alternate fixed rotations about the tip. Keep the seam, the start
+        # and end weld locations and the normalized transverse projection fixed.
+        if tag=='seat' and p['id'] in ('S09','S06','S01','S12','S17','S18','S07'):
+            perp=unit(A-A.dot(T)*T);E=unit(np.cross(perp,T))
+            inc=math.degrees(math.asin(A.dot(T)))
+            steps=[0.,3.,-3.,6.,-6.,10.,-10.,15.,-15.,20.,-20.]
+            rolls=[0.,3.,-3.,6.,-6.,10.,-10.,15.,-15.,30.,-30.,45.,-45.,90.,-90.,180.]
+            pairs=sorted(itertools.product(steps,rolls),key=lambda p:abs(p[0])+abs(p[1])*.4)
+            for lean,spin in pairs:
+                if abs(inc+lean)>45.001 or not (lean or spin):continue
+                if monotonic()-start_time>75:break
+                tests+=1
+                tilt=Rot.from_rotvec(np.radians(lean)*E).as_matrix()
+                A=tilt@unit(np.array(p['axis']))
+                M=Rot.from_rotvec(np.radians(spin)*A).as_matrix()@tilt@Rot.from_matrix(p['matrix']).as_matrix()
+                assert np.linalg.norm(M@axis-A)<.00001 and np.linalg.norm(unit(A-A.dot(T)*T)-perp)<.00001
+                if not all(clear(q) for q in ends):continue
+                V=gv@M.T;mn=V.min(0);mx=V.max(0)
+                front=upper+30-mn;back=lower-30-mx
+                obj=sweeper(ends[0],ends[2])
+                if collision(obj):continue
+                # Never trade existing full-tool clearance for body clearance.
+                limit=min(original['min_full']-.00001,.2999)
+                if min(gap(obj,stock),gap(obj,fixture))<limit:continue
+                bn=sweeper(ends[0],ends[2],True)
+                cap=min(gap(bn,stock),gap(bn,fixture))
+                if cap<=score+.01:continue
+                cand=[[np.array(v['end']) for v in ls] for ls in original['legs']]
+                end=direct(tip,A)
+                paths=[('axial',[[end+u-tip] for u in ends]),('retarget',cand)]
+                winner=None
+                for kind,trial in paths:
+                    if not all(outside(ls[-1])>20. for ls in trial):continue
+                    bound=cap
+                    for from0,ls in zip(ends,trial):
+                        u=from0
+                        for v1 in ls:
+                            obj=sweeper(u,v1)
+                            if collision(obj) or min(gap(obj,stock),gap(obj,fixture))<limit:
+                                bound=-1;break
+                            bareobj=sweeper(u,v1,True)
+                            bound=min(bound,gap(bareobj,stock),gap(bareobj,fixture))
+                            if bound<=score+.01:break
+                            u=v1
+                        if bound<=score+.01:break
+                    if bound>score+.01:
+                        best=(M,A,V,mn,mx,trial,kind,lean,spin);score=bound
+                        break
+                if score>=5. and score>=initial_score+1.:break
+        M,A,V,mn,mx,branches,method,lean,spin=best
+        front=upper+30-mn;back=lower-30-mx
+        axial=direct(tip,A)
+        straight_status=[collision(sweeper(u,axial+(u-tip))) for u in ends]
         def report(u,z):
             full=sweeper(u,z);rigid=sweeper(u,z,True)
             return dict(start=u.tolist(),end=z.tolist(),mask=collision(full),product=gap(full,stock),fixture=gap(full,fixture),body_product=gap(rigid,stock),body_fixture=gap(rigid,fixture))
@@ -258,13 +281,15 @@ def check(tag):
             legs.append(row);rests.append(outside(u))
         flat=[weld]+sum(legs,[])
         ok=bool(len(legs)==3 and min(rests)>20. and not any(l['mask'] for l in flat))
-        return dict(zone=p['id'],workstation=tag,pass_mesh=ok,direct_masks=straight_status,method=method,exterior=rests,
+        return dict(zone=p['id'],tested=tests,prior_body=initial_score,tilt_delta=lean,roll_delta=spin,angle=p['work_angle'],workstation=tag,pass_mesh=ok,direct_masks=straight_status,method=method,exterior=rests,
                     min_body=min(min(l['body_product'],l['body_fixture']) for l in flat),
                     min_full=min(min(l['product'],l['fixture']) for l in flat),seam=weld,legs=legs,matrix=M.tolist(),axis=A.tolist(),tip=tip.tolist())
     for pose in poses:
         q=pathfor(pose);results.append(q)
         print('EXTERIOR',tag,q['zone'],q['method'],q['pass_mesh'],flush=True)
         save('exterior.json',results)
+fetch(base+'22bd51a853358ab7a144503746e699ded1c8f844/exterior.json',tmp/'first.json','1d1056e37753c81f2da9d023d075c72271434fefc26e757a98b038fef46ff453')
+originals={q['zone']:q for q in load('first')}
 results=[]
 for name in ('part','tube','staged','seat'):check(name)
 assert len(results)==len(set(r['zone'] for r in results))==40
