@@ -207,7 +207,9 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         premotion.run(solids,pv,pt,out,mesh,{})
     elif tag=='tube':
         import unlock,tubemotion
-        available=unlock.remove(solids,pv,pt,out,mesh)
+        import passive
+        released=passive.release(cq,solids,add,out)
+        available=unlock.remove(released,pv,pt,out,mesh)
         tubemotion.run(available,pv,pt,out,mesh)
     elif tag=='part':
         import importlib

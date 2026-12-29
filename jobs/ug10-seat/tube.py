@@ -324,6 +324,8 @@ def build(cq, points, add):
             cutters.extend((rod(u,v,-1,7,26),rod(u,v,11,11,14)))
     for u,v in ((1445,80),(1655,680)):
         cutters.append(rod(u,v,-1,5,26))
+    import passive
+    passive.build(cq,add,cx,cz,box,rod,cutters)
     add("Tube_base_table",drill(table,cutters))
 
 
