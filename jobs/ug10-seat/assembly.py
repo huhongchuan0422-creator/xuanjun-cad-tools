@@ -42,6 +42,11 @@ for tag in ('part','seat','tube'):
     source_angles=np.degrees(np.arccos(np.abs(axis)))
     fixed=obj(mesh(pv,pt))
     tool=mesh(gv-start,gt)
+    axial=(gv-start)@axis
+    wire_vertex=(np.linalg.norm(gv-start-np.outer(axial,axis),axis=1)<.85)&(axial<17)&(axial>-.01)
+    removed=wire_vertex[gt].all(axis=1)
+    assert 0<removed.sum()<len(gt)
+    nozzle=mesh(gv-start,gt[~removed])
     world=anchor
     nearpts=np.unique(pv,axis=0)
     parts=tri[owner!=gun];ids=owner[owner!=gun]
@@ -130,16 +135,19 @@ for tag in ('part','seat','tube'):
                 if count==0:break
           if not lower and best[0][1]==0 and best[0][3]==0:break
         _,tip,target,mat,hits,roll,touched,angle,tilt=best
-        collision_ids={};touched=set()
+        collision_ids={};touched=set();body_hits=[];depths=[]
         shifts=[lift*target for lift in range(61)]+[v*tangent for v in travel]+[v*tangent+lift*target for v in (lo,hi) for lift in range(1,61)]
-        for shift,h in zip(shifts,hits):
+        for sample,(shift,h) in enumerate(zip(shifts,hits)):
             if h&1:
                 pr=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))
+                rigid=fcl.CollisionObject(nozzle,fcl.Transform(mat,tip+shift))
+                if fcl.collide(fixed,rigid,fcl.CollisionRequest(),fcl.CollisionResult()):body_hits.append(sample)
                 res=fcl.CollisionResult()
                 fcl.collide(fixed,pr,fcl.CollisionRequest(num_max_contacts=10,enable_contact=True),res)
                 for cp in res.contacts:
                     component=int(ids[cp.b1])
                     dist=float(np.linalg.norm(np.array(cp.pos)-tip-shift))
+                    depths.append(round(dist,3))
                     collision_ids[component]=min(collision_ids.get(component,10000),round(dist,3))
             if h&2:
                 probe=fcl.CollisionObject(tool,fcl.Transform(mat,tip+shift))
@@ -147,7 +155,7 @@ for tag in ('part','seat','tube'):
                     if fcl.collide(ob,probe,fcl.CollisionRequest(),fcl.CollisionResult()):touched.add(key)
         touched=sorted(touched)
         print('ZONE',zone['id'],len(hits),sum(h>0 for h in hits),touched,flush=True)
-        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),hit_ids=collision_ids,hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
+        product['zones'].append(dict(id=zone['id'],tip=arr(tip),axis=arr(target),matrix=arr(mat),non_wire_samples=body_hits,far_contact=max(depths,default=0),hit_ids=collision_ids,hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
     (out/'evaluation.json').write_text(json.dumps(diagnostics))
 (out/'evaluation.json').write_text(json.dumps(diagnostics))

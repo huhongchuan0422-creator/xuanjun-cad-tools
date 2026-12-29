@@ -49,15 +49,16 @@ def build(cq, points, add):
         if not len(det):
             raise ValueError(label+" has no projected surface")
         xlim,zlim={'A1':(10,14),'A2':(16,14),'A3':(16,16),'S4':(12,16)}[label]
-        grid=np.array([(x0+u,z0+v) for u in range(-xlim,xlim+1,2)
-                       for v in range(-zlim,zlim+1,2)],dtype=float)
+        step=1 if label=="A2" else 2
+        grid=np.array([(x0+u,z0+v) for u in range(-xlim,xlim+1,step)
+                       for v in range(-zlim,zlim+1,step)],dtype=float)
         grid=grid[np.linalg.norm(grid[:,None,:]-weld,axis=2).min(axis=1)>32]
         grid=grid[np.argsort(np.linalg.norm(grid-centre,axis=1))]
         # Desired contact diameter falls from 12 to 8 mm on narrow webs.
         # Margin of 0.8 mm beyond each contact ring is for geometric screening.
         angles=np.arange(16)*np.pi/8
         ring=np.stack((np.cos(angles),np.sin(angles)),axis=1)
-        for diameter in (12.,10.,8.):
+        for diameter in ((8.,6.) if label=="A2" else (12.,10.,8.)):
             samples=np.vstack((np.zeros((1,2)),ring*(diameter*.25),ring*(diameter*.5+.8)))
             for x,z in grid:
                 dx=x+samples[:,0,None]-A[:,0]
