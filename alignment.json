@@ -1,0 +1,61 @@
+{
+  "release": false,
+  "assumed": "manual reseat and angular reset before end plates; unverified reactions and capture",
+  "input_count": 384,
+  "r07_risks": 112,
+  "station_y": [
+    487.0,
+    310.0
+  ],
+  "increment": 0.01,
+  "reference_gap": 0.24831188690596356,
+  "max_reading": [
+    0.2933828456361596,
+    0.2933807590957507,
+    0.2610942547817974,
+    0.2610931077505736
+  ],
+  "difference": [
+    0.15446171734749647,
+    0.1544641305507337
+  ],
+  "radius": 212.63496044091312,
+  "scenarios": [
+    {
+      "error": 0.0,
+      "clear_bound": 384,
+      "prior_risks_clear_bound": 112,
+      "min_bound": 0.23971471824768995
+    },
+    {
+      "error": 0.005,
+      "clear_bound": 384,
+      "prior_risks_clear_bound": 112,
+      "min_bound": 0.2179791245481579
+    },
+    {
+      "error": 0.01,
+      "clear_bound": 384,
+      "prior_risks_clear_bound": 112,
+      "min_bound": 0.2047340703751028
+    },
+    {
+      "error": 0.02,
+      "clear_bound": 384,
+      "prior_risks_clear_bound": 112,
+      "min_bound": 0.16781443092786946
+    },
+    {
+      "error": 0.03,
+      "clear_bound": 384,
+      "prior_risks_clear_bound": 112,
+      "min_bound": 0.130883149275618
+    },
+    {
+      "error": 0.05,
+      "clear_bound": 384,
+      "prior_risks_clear_bound": 112,
+      "min_bound": 0.05701548160463846
+    }
+  ]
+}
