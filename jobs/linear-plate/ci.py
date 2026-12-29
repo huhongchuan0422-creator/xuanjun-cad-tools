@@ -21,7 +21,7 @@ def fetch():
     # Runners include xvfb and the Qt platform dependencies.
     try:run(['sudo','apt-get','-qq','update'],100)
     except Exception:pass
-    run(['sudo','apt-get','install','-y','-qq','libxkbcommon-x11-0','libxcb-cursor0','libxcb-xinerama0','libxcb-icccm4','libxcb-image0','libxcb-keysyms1','libxcb-render-util0','xvfb','xauth','libgl1','fonts-noto-cjk','libxcb-util1'],150)
+    run(['sudo','apt-get','install','-y','-qq','libxkbcommon-x11-0','libxcb-cursor0','libxcb-xinerama0','libxcb-icccm4','libxcb-image0','libxcb-keysyms1','libxcb-render-util0','xvfb','xauth','libgl1','libopengl0','libglu1-mesa','libfontconfig1','libxrender1','libsm6','libegl1','libxcb-shape0','libxcb-xfixes0','libxcb-render0','libxcb-randr0','libxcb-sync1','libxcb-xkb1','libx11-xcb1','libxcb-util1','libcups2t64','libdbus-1-3','fonts-noto-cjk','libxcb-util1'],150)
     url='https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_lnxX64_11dll.'
     for ext in ('deb','AppImage'):
         try:
@@ -44,6 +44,8 @@ def fetch():
             env=os.environ.copy()
             env['LD_LIBRARY_PATH']=':'.join(map(str,[exe.parent,exe.parent/'lib',root/'usr/lib']))
             env['QT_QPA_PLATFORM']='xcb'
+            if ext=='deb':
+                print([a.strip() for a in run(['ldd',exe],env=env).splitlines() if 'not found' in a])
             print('ODA',exe.name,hashlib.sha256(loc.read_bytes()).hexdigest())
             return exe,env
         except Exception as e: print('ODA',ext,type(e).__name__)
@@ -62,7 +64,7 @@ def convert(src,dst,fmt):
     return files[0]
 def fallback():
     # MIT, @node-projects/acad-ts. Collect a structural inventory only.
-    run(['npm','install','--no-audit','--no-fund','--ignore-scripts','@node-projects/acad-ts'],cwd=work)
+    run(['npm','install','--no-audit','--no-fund','--ignore-scripts','@node-projects/acad-ts@3.7.3'],cwd=work)
     script=work/'read.mjs'
     script.write_text("""import fs from 'node:fs';
 import {DwgReader} from '@node-projects/acad-ts';
