@@ -119,6 +119,7 @@ page=out/'UG10-weld-review.html'
 page.write_text(page.read_text().replace('/*THREE*/',js.replace('</script',r'<\/script')).replace('/*REFS*/{}',json.dumps(refs)))
 print('REVIEW',page.stat().st_size,sha(page),flush=True)
 sp.run([sys.executable,'-m','pip','install','-q','playwright==1.52.0'],check=True)
+sp.run(['sudo','apt-get','install','-y','--no-install-recommends','fonts-noto-cjk'],check=True)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
