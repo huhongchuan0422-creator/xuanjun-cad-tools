@@ -89,7 +89,8 @@ for tag in ('seat',):
         whole=np.load(tmp/('staged-layout.npz'))
         combined=obj(mesh(whole['xyz'][len(pv):],whole['tri'][len(pt):]-len(pv)))
     # With the rail released from its first station, test closing the two ends along Y. Keep the entire subassembly and omit only final-operation weld beads from the insertion probe.
-    insertion={}
+    insertion={};detail={}
+    block_models={i:obj(mesh(*subset(owner==i))) for i in retained}
     earlier={i['seat'] for i in r['links']['part']}
     for side,direction,extra in [('low',-1,[124,194,6,142]),('high',1,[41,37,13,66,180])]:
         comps=set(extra)|{i for i in earlier if (v[tri[owner==i].ravel(),1].mean()-380)*direction>0}
@@ -101,8 +102,19 @@ for tag in ('seat',):
             for travel_y in [100,60,40,30,20,15,12,10,8,6,4,3,2,1,.5,.1,0]:
                 part=fcl.CollisionObject(carrier,fcl.Transform(np.eye(3),np.array([0.,direction*travel_y,0.])))
                 if fcl.collide(fixed,part,fcl.CollisionRequest(),fcl.CollisionResult()):blocked.append(travel_y)
-            if blocked:result.append([i,blocked])
+            if blocked:
+                result.append([i,blocked])
+                detail[i]={}
+                for travel_y in [12,8,4,1,0]:
+                    moving=fcl.CollisionObject(carrier,fcl.Transform(np.eye(3),np.array([0.,direction*travel_y,0.])))
+                    for piece,test in block_models.items():
+                        report=fcl.CollisionResult()
+                        if fcl.collide(test,moving,fcl.CollisionRequest(num_max_contacts=60,enable_contact=True),report):
+                            xyz=np.array([c.pos for c in report.contacts])
+                            detail[i].setdefault(piece,[]).append([travel_y,arr(xyz.min(0)),arr(xyz.max(0))])
+    
         insertion[side]=dict(count=len(comps-retained),blocked=result)
+    (out/'contact_detail.json').write_text(json.dumps(detail))
     (out/'insertion.json').write_text(json.dumps(insertion))
     approach={}
     for zone in zones:

@@ -19,8 +19,9 @@ def build(cq,points,add):
     for i,y in enumerate([280,466]):
         k='Rail'+str(i)
         x=1254.17
-        mount(k,x,y,172)
-        add(k+'_rest',add.fit(lambda d:cyl(x,y,172,8,12+d),45))
+        level=112 if i==0 else 172
+        mount(k,x,y,level)
+        add(k+'_rest',add.fit(lambda d:cyl(x,y,level,8,12+d),100))
         mount(k+'P',x-96,y,271)
         add(k+'_bar',box(x-48,y,271,120,20,16).cut(cyl(x,y,270,5,19)))
         add(k+'_screw',cyl(x,y,250,5,51))
@@ -30,6 +31,10 @@ def build(cq,points,add):
     for key,y,x1,x2,z,lo,hi in [('Wide',342,1132,1400,183,1180,1360),('Short',540,1175,1350,176,1225,1284),('Side',466,1178,1340,217,1237,1272)]:
         for x,sgn,edge in [(x1,1,lo),(x2,-1,hi)]:
             k=key+('L' if sgn>0 else 'R')
+            if key=='Wide' and sgn<0:
+                mount(k,1292,y,111)
+                add(k+'_rest',add.fit(lambda d:cyl(1292,y,111,7,18+d),83))
+                continue
             if key=='Side' and sgn>0:
                 # Share the left pressure tower.
                 x=1158.17
@@ -37,6 +42,9 @@ def build(cq,points,add):
             start=x+sgn*10.5
             length=abs(start-edge)
             add(k+'_stop',add.fit(lambda d:cyl(start,y,z,5,length+d,(sgn,0,0)),(hi-lo)*.84))
+    # Removable end gauge for the longitudinal edge of the wide bracket.
+    mount('Gauge',1310,448,194)
+    add('Gauge_stop',add.fit(lambda d:cyl(1310,437,180,6,9+d,(0,-1,0)),115))
     for x in [1110,1420]:
         for y in [259,566]:
             bores.append(cyl(x,y,-21,8,22))
