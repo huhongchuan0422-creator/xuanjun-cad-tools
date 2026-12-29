@@ -96,8 +96,8 @@ base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tool
 fetch(base+'ad244c874f4b26c8397b4b70e71860ffc09cd70a/inputs/2.prt',tmp/'2.prt','a913ab4d392e04229a7c8d19123501b35dd1339d711c04490ae89665fc1f1414')
 fetch(base+'5f4ab54deab8a1749823926917ed561b19d0eeaf/inputs/tube.prt',tmp/'tube.prt','1dd61ff5cb81af17807ec2e80861a8aba82785976df39cba8b285d69cbe27bb0')
 for name,path in [('part',tmp/'2.prt'),('tube',tmp/'tube.prt'),('seat',frame)]:gather(path,name)
-origin=base+'41ffd1305ca8e10e0f654426a10697c01d6b7666/'
-refs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"3322c4c9248622e9c65b6232e60ffc6c318298c1c8b89ac5220e04762b3a2e2f","part-REVIEW-ONLY.stp":"72fe7d61f6eb92283cb3482ddbd7b5438b6543ec3d79beb7c2a3f29b07bee133","part-inspection.json":"c3592eaae1a05c872a1f5cafe3f442c330962cdadd1c258bff9c0d7877949eba","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"fb748df12345ab940d35ae8dcd4c45fcec8c08b67b68ea5eee84a69abc255265","seat-inspection.json":"eac5a9bcbc61d6d4fcbada679b98420e8bbeeb43cbadbb2d11c1203e12802266","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"9105fbfcbcad2136884c45c5c7b72884a53d41222f726aad41db1060b2955873","staged-REVIEW-ONLY.stp":"c11bd8de83ee827c17fac8654bca1519db40508b55f64d432dbbf4aa19ec3208","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"796f73f7a0704baf9ebcf828db32f3a643d0745880097263531578acb6b7e401","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
+origin=base+'1d7ba9ff226fa69e0855ee18d0eaa722812da017/'
+refs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"5c5e17687b7653a8295c49f1a362632d7094f6250324732ff2728cef4281a42c","part-REVIEW-ONLY.stp":"c09ec44ff37f82d83f3527205dc02d35c9abefb9ce1f03deca8801370c3fcf8f","part-inspection.json":"25c88c94df064b75898d733916cdf079cbbec9e4b32efa3e82fe16d0c125b12a","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d","seat-inspection.json":"7a3c913efcc4617313186f0708d6dedf335a622771ec36bd8676dc186b50896a","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"4827ea8294b4352094298f6ed97d58ae4232f1a5c76c4e2083fe9e1f22270861","staged-REVIEW-ONLY.stp":"df153539be2211984f182eda440dad151ca1c5e8b047820adde919dc582e48c6","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"d281b8dd3ad6756fcbbbc6340e3736db2b314d789d6a95bb51225837c91dd636","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
 for k,digest in refs.items():fetch(origin+k,tmp/k,digest)
 sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10','cadquery==2.6.1','scipy==1.16.3','matplotlib==3.10.3'],check=True)
 import cadquery as cq, fcl
@@ -182,6 +182,29 @@ def check(tag):
     stationary_gun=mesh(gv,gt)
     def collision(obj):
         return int(hit(obj,stock))+2*int(hit(obj,fixture))
+    # A purely geometric connector between all accepted exterior poses.
+    # The translated mesh stays in an exterior half-space for each segment.
+    # Rigid rotation about a common bounding sphere centre is separated in Z.
+    gun_center=(gv.min(0)+gv.max(0))/2
+    enclosing=float(np.linalg.norm(gv-gun_center,axis=1).max())
+    shared=(upper+lower)/2
+    shared[2]=upper[2]+enclosing+30.
+    def join_outside(p,M):
+        V=gv@M.T
+        start=p.copy();target=shared-M@gun_center
+        up=upper+30.-V.min(0)
+        below=lower-30.-V.max(0)
+        def separate(p,q):
+            return float(max((np.minimum(p,q)+V.min(0)-upper).max(),(lower-np.maximum(p,q)-V.max(0)).max()))
+        path=[start]
+        if separate(start,target)<.00001:
+            if start[2]+V[:,2].max()<lower[2] and min((start[:2]+V.min(0)[:2]-upper[:2]).max(),0.)<0.:
+                q=start.copy();q[0]=up[0];path.append(q)
+            q=path[-1].copy();q[2]=target[2];path.append(q)
+        path.append(target)
+        gaps=[separate(u,v) for u,v in zip(path,path[1:])]
+        return dict(center=shared.tolist(),radius=enclosing,tip_transfer=[v.tolist() for v in path],clearances=gaps,
+            geometric_only=bool(min(gaps)>0 and shared[2]-enclosing>upper[2]))
     def pathfor(p):
         start_time=monotonic()
         M=Rot.from_matrix(p['matrix']).as_matrix();A=unit(np.array(p['axis']))
@@ -211,6 +234,14 @@ def check(tag):
         directions=[A]+sorted([np.eye(3)[i]*s for i in range(3) for s in [1,-1]],key=lambda d:-A@d)
         original=originals[p['id']]
         method=original['method']
+        assert np.linalg.norm(np.array(original['tip'])-tip)<.0001
+        M0=Rot.from_matrix(original['matrix']).as_matrix()
+        A0=unit(np.array(original['axis']))
+        work0=unit(A-A.dot(T)*T)
+        assert np.linalg.norm(unit(A0-A0.dot(T)*T)-work0)<.00001
+        M=M0;A=A0;V=gv@M.T;mn=V.min(0);mx=V.max(0)
+        front=upper+30-mn;back=lower-30-mx
+        assert np.linalg.norm(M@axis-A)<.00001
         axial=direct(tip,A)
         straight_status=[collision(sweeper(u,axial+(u-tip))) for u in ends]
         branches=[[np.array(v['end']) for v in ls] for ls in original['legs']]
@@ -219,10 +250,10 @@ def check(tag):
         tests=0
         # Try alternate fixed rotations about the tip. Keep the seam, the start
         # and end weld locations and the normalized transverse projection fixed.
-        if tag=='seat' and p['id'] in ('S09','S06','S01','S12','S17','S18','S07'):
+        if tag=='seat' and p['id'] in ('S01','S06','S17','S18','S07'):
             perp=unit(A-A.dot(T)*T);E=unit(np.cross(perp,T))
             inc=math.degrees(math.asin(A.dot(T)))
-            steps=[0.,3.,-3.,6.,-6.,10.,-10.,15.,-15.,20.,-20.]
+            steps=[0.,1.,-1.,2.,-2.,3.,-3.,5.,-5.,10.,-10.]
             rolls=[0.,3.,-3.,6.,-6.,10.,-10.,15.,-15.,30.,-30.,45.,-45.,90.,-90.,180.]
             pairs=sorted(itertools.product(steps,rolls),key=lambda p:abs(p[0])+abs(p[1])*.4)
             for lean,spin in pairs:
@@ -230,8 +261,8 @@ def check(tag):
                 if monotonic()-start_time>75:break
                 tests+=1
                 tilt=Rot.from_rotvec(np.radians(lean)*E).as_matrix()
-                A=tilt@unit(np.array(p['axis']))
-                M=Rot.from_rotvec(np.radians(spin)*A).as_matrix()@tilt@Rot.from_matrix(p['matrix']).as_matrix()
+                A=tilt@A0
+                M=Rot.from_rotvec(np.radians(spin)*A).as_matrix()@tilt@M0
                 assert np.linalg.norm(M@axis-A)<.00001 and np.linalg.norm(unit(A-A.dot(T)*T)-perp)<.00001
                 if not all(clear(q) for q in ends):continue
                 V=gv@M.T;mn=V.min(0);mx=V.max(0)
@@ -239,7 +270,7 @@ def check(tag):
                 obj=sweeper(ends[0],ends[2])
                 if collision(obj):continue
                 # Never trade existing full-tool clearance for body clearance.
-                limit=min(original['min_full']-.00001,.2999)
+                limit=original['min_full']-.00001
                 if min(gap(obj,stock),gap(obj,fixture))<limit:continue
                 bn=sweeper(ends[0],ends[2],True)
                 cap=min(gap(bn,stock),gap(bn,fixture))
@@ -268,6 +299,31 @@ def check(tag):
                 if score>=5. and score>=initial_score+1.:break
         M,A,V,mn,mx,branches,method,lean,spin=best
         front=upper+30-mn;back=lower-30-mx
+        if p['id'] in ('S01','S04','S06','S18'):
+            # Withdraw in a second direction when extended axial travel skims tooling.
+            for alpha in [0.,.03,-.03,.06,-.06,.1,-.1,.15,-.15,.25,-.25,.4,-.4]:
+                for e in (T,unit(np.cross(T,A))):
+                    if score>=4.0:break
+                    ax=unit(A+alpha*e)
+                    end=direct(tip,ax)
+                    trial=[[end+u-tip] for u in ends]
+                    if not all(outside(ls[-1])>20. for ls in trial):continue
+                    minimum=original['min_full']-.00001
+                    curr=999.
+                    for u,pts in zip(ends,trial):
+                        z=pts[0]
+                        obj=sweeper(u,z)
+                        if collision(obj) or min(gap(obj,stock),gap(obj,fixture))<minimum:
+                            curr=-1;break
+                        probe=sweeper(u,z,True)
+                        curr=min(curr,gap(probe,stock),gap(probe,fixture))
+                        if curr<=score+.0001:break
+                    if curr>score+.0001:
+                        sv=sweeper(ends[0],ends[2],True)
+                        curr=min(curr,gap(sv,stock),gap(sv,fixture))
+                        if curr>score+.0001:
+                            score=curr;branches=trial;method='lateral' if alpha else 'axial'
+        assert np.linalg.norm(unit(A-A.dot(T)*T)-work0)<.00001
         axial=direct(tip,A)
         straight_status=[collision(sweeper(u,axial+(u-tip))) for u in ends]
         def report(u,z):
@@ -280,15 +336,18 @@ def check(tag):
                 row.append(report(u,end));u=end
             legs.append(row);rests.append(outside(u))
         flat=[weld]+sum(legs,[])
-        ok=bool(len(legs)==3 and min(rests)>20. and not any(l['mask'] for l in flat))
-        return dict(zone=p['id'],tested=tests,prior_body=initial_score,tilt_delta=lean,roll_delta=spin,angle=p['work_angle'],workstation=tag,pass_mesh=ok,direct_masks=straight_status,method=method,exterior=rests,
+        ok=bool(len(legs)==3 and min(rests)>20. and not any(l['mask'] for l in flat)
+                and all(np.isfinite(l[k]) and l[k]>0. for k in ('body_product','body_fixture','product','fixture') for l in flat))
+        worst=min([(min(l['body_product'],l['body_fixture']),index,'product' if l['body_product']<=l['body_fixture'] else 'fixture') for index,l in enumerate(flat)])
+        transfers=[join_outside(pts[-1],M) for pts in branches]
+        return dict(zone=p['id'],worst_nonwire=worst,transfers=transfers,seed_tilt=original['tilt_delta'],seed_roll=original['roll_delta'],tested=tests,prior_body=initial_score,tilt_delta=lean,roll_delta=spin,angle=p['work_angle'],workstation=tag,pass_mesh=ok,direct_masks=straight_status,method=method,exterior=rests,
                     min_body=min(min(l['body_product'],l['body_fixture']) for l in flat),
                     min_full=min(min(l['product'],l['fixture']) for l in flat),seam=weld,legs=legs,matrix=M.tolist(),axis=A.tolist(),tip=tip.tolist())
     for pose in poses:
         q=pathfor(pose);results.append(q)
         print('EXTERIOR',tag,q['zone'],q['method'],q['pass_mesh'],flush=True)
         save('exterior.json',results)
-fetch(base+'22bd51a853358ab7a144503746e699ded1c8f844/exterior.json',tmp/'first.json','1d1056e37753c81f2da9d023d075c72271434fefc26e757a98b038fef46ff453')
+fetch(base+'260ecbcb9bccfd54b0ea2e60753409ca1e4d49ac/exterior.json',tmp/'first.json','eb3936e3ff795b8e57db9c657abc1976bdcf4c1ec979d3957270187111e534f0')
 originals={q['zone']:q for q in load('first')}
 results=[]
 for name in ('part','tube','staged','seat'):check(name)
@@ -300,3 +359,16 @@ save('exterior-summary.json',summary)
 with (out/'exterior.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f);w.writerow(['焊区','工位','原直线扫掠编码 1产品 2夹具','进出候选','网格通行','枪体最小间距mm','含丝最小间距mm','生产状态'])
     for q in results:w.writerow([q['zone'],q['workstation'],q['direct_masks'],q['method'],q['pass_mesh'],round(q['min_body'],4),round(q['min_full'],4),'待验证'])
+
+# Each stroke of the actual weld (branch 0 to branch 2) in source coordinates.
+with (out/'gun-review.csv').open('w',newline='') as f:
+    w=csv.writer(f)
+    w.writerow(['station','zone','ordinal','stage','Xmm','Ymm','Zmm']+['R%d%d'%(i+1,j+1) for i in range(3) for j in range(3)])
+    for q in results:
+        if not q['pass_mesh']:continue
+        entry=[leg['end'] for leg in q['legs'][0]][::-1]
+        exit0=[leg['end'] for leg in q['legs'][2]]
+        for i,position in enumerate(entry+[q['seam']['start'],q['seam']['end']]+exit0):
+            stage='in' if i<len(entry) else ('start' if i==len(entry) else ('finish' if i==len(entry)+1 else 'out'))
+            w.writerow([q['workstation'],q['zone'],i,stage,*position,*np.array(q['matrix']).reshape(-1)])
+save('transfer.json',dict(release=False,connected=sum(q['pass_mesh'] and len(q['transfers'])==3 and all(v['geometric_only'] for v in q['transfers']) for q in results),source=origin,scope='Empty exterior-space proof only. Common centres are per station. Unmodeled cell, table support, operator areas, wrist limits and robot reach may invalidate the transfer. Gun-review.csv is not a controller file.'))

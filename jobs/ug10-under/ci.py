@@ -94,8 +94,8 @@ def gather(src,tag):
 root=P(__file__).resolve().parent
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'
 gather(frame,'seat')
-origin=base+'41ffd1305ca8e10e0f654426a10697c01d6b7666/'
-refs={"S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"3322c4c9248622e9c65b6232e60ffc6c318298c1c8b89ac5220e04762b3a2e2f","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","seat-REVIEW-ONLY.stp":"fb748df12345ab940d35ae8dcd4c45fcec8c08b67b68ea5eee84a69abc255265","seat-inspection.json":"eac5a9bcbc61d6d4fcbada679b98420e8bbeeb43cbadbb2d11c1203e12802266","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8"}
+origin=base+'1d7ba9ff226fa69e0855ee18d0eaa722812da017/'
+refs={"S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"5c5e17687b7653a8295c49f1a362632d7094f6250324732ff2728cef4281a42c","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","seat-REVIEW-ONLY.stp":"f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d","seat-inspection.json":"7a3c913efcc4617313186f0708d6dedf335a622771ec36bd8676dc186b50896a","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8"}
 for k,digest in refs.items():fetch(origin+k,tmp/k,digest)
 sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10','cadquery==2.6.1','scipy==1.16.3','matplotlib==3.10.3'],check=True)
 import cadquery as cq, fcl
@@ -230,7 +230,7 @@ def proof(p,m,d,path):
     return full
 
 plan=load('S13-full')
-assert plan['segments']==7
+assert plan['verified_mesh'] and plan['segments']==7 and all(l['sample_hits']==0 and l['swept']==0 for l in plan['legs'])
 assert abs(phase['work_angle']-45.)<.001
 path=[np.array(plan['legs'][0]['end'])]+[np.array(r['end']) for r in plan['legs'][4:]]
 m=M;d=A
@@ -244,6 +244,7 @@ for leg in plan['legs']:
     looks=[gaps(probe),gaps(nozzle)]
     records.append(dict(start=leg['begin'],end=leg['end'],hits=mask(probe),distances=looks,
                         change_mm=float(np.max(np.abs(np.array(looks)-np.array(leg['gap_mm']))))))
+assert all(not t['hits'] and t['change_mm']<.001 and np.isfinite(t['distances']).all() and np.min(t['distances'])>0 for t in records)
 assert all(not any(t['hit'] for t in r['legs']) for r in verified)
 park=path[-1]+V
 assert park[:,2].max()<-79 and (path[-2]+V)[:,1].min()>fv[:,1].max()
@@ -256,12 +257,27 @@ bounds=[]
 for theta in [0.,.05,.10,.15,.25,.3,.5,1.]:
     displacement=2*rmax*math.sin(math.radians(theta/2))
     bounds.append(dict(orientation_deg=theta,worst_displacement_mm=displacement,remaining_nonwire_mm=float(np.min(clearance[:,2:])-displacement)))
-final=dict(release=False,scope='S13 integrated underside recheck on R21 archived geometry. Rigid gun display, unblended translations. No robot or cable model. Bounds exclude wire. Nonpositive bound is inconclusive.',park_top=float(park[:,2].max()),work_angle=phase['work_angle'],actual_matrix=m.tolist(),unit_axis=d.tolist(),sweeps=records,wire_included_product_mm=float(clearance[:,0].min()),bare_product_mm=float(clearance[:,2].min()),fixture_mm=top['fixture'],max_difference_mm=max(x['change_mm'] for x in records),max_radius_mm=rmax,orientation_bounds=bounds,proof=verified)
+final=dict(release=False,scope='S13 integrated underside recheck on R21c archived geometry. Rigid gun display, unblended translations. No robot or cable model. Bounds exclude wire. Nonpositive bound is inconclusive.',park_top=float(park[:,2].max()),work_angle=phase['work_angle'],actual_matrix=m.tolist(),unit_axis=d.tolist(),sweeps=records,wire_included_product_mm=float(clearance[:,0].min()),bare_product_mm=float(clearance[:,2].min()),fixture_mm=top['fixture'],max_difference_mm=max(x['change_mm'] for x in records),max_radius_mm=rmax,orientation_bounds=bounds,proof=verified)
 save('final.json',final)
 with (out/'route-review.csv').open('w',newline='') as f:
-    w=csv.writer(f);w.writerow(['geometric_review_only','X_mm','Y_mm','Z_mm','axisX','axisY','axisZ'])
+    w=csv.writer(f);w.writerow(['geometric_review_only','X_mm','Y_mm','Z_mm','axisX','axisY','axisZ',*['R%d%d'%(i+1,j+1) for i in range(3) for j in range(3)]])
     for name,p in zip(['outside_low','behind_table','under_frame','approach','start','finish','approach','under_frame','behind_table','outside_low'],list(reversed(path))+[tip+lo*T,tip+hi*T]+path):
-        w.writerow([name,*p,*d])
+        w.writerow([name,*p,*d,*m.reshape(-1)])
+with (out/'route-review.csv').open() as f:
+    exported=list(csv.reader(f))[1:]
+assert len(exported)==10
+cross_check=[]
+for prev,nxt in zip(exported,exported[1:]):
+    beg=np.array(prev[1:4],float);end=np.array(nxt[1:4],float)
+    assembly_rotation=np.array(prev[7:],float).reshape(3,3)
+    assert abs(np.linalg.det(assembly_rotation)-1)<1.e-6
+    assert np.linalg.norm(assembly_rotation-m)<1.e-7 and np.linalg.norm(assembly_rotation@axis-np.array(prev[4:7],float))<.00001
+    moved=gv@assembly_rotation.T+beg
+    full=tool(moved,end-beg);solid=tool(moved,end-beg,True)
+    clearance_read=gaps(full)+gaps(solid)
+    assert not mask(full) and np.isfinite(clearance_read).all() and min(clearance_read)>0
+    cross_check.append([prev[0],nxt[0],clearance_read])
+save('export-check.json',dict(segments=cross_check,release=False,coordinate_system='Raw product coordinates in millimetres. R maps original gun after subtracting display tip to the world. Unblended linear interpolation only. No robot registration.',tip_in_original=local.mean(axis=0).tolist(),workpiece=origin))
 def illustrate():
     import matplotlib
     matplotlib.use('Agg')

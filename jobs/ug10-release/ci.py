@@ -10,8 +10,8 @@ def sha(f):
 def fetch(url,where,checksum):
     sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
     if sha(where)!=checksum:raise ValueError('invalid source hash')
-origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/41ffd1305ca8e10e0f654426a10697c01d6b7666/'
-inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"3322c4c9248622e9c65b6232e60ffc6c318298c1c8b89ac5220e04762b3a2e2f","part-REVIEW-ONLY.stp":"72fe7d61f6eb92283cb3482ddbd7b5438b6543ec3d79beb7c2a3f29b07bee133","part-inspection.json":"c3592eaae1a05c872a1f5cafe3f442c330962cdadd1c258bff9c0d7877949eba","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"fb748df12345ab940d35ae8dcd4c45fcec8c08b67b68ea5eee84a69abc255265","seat-inspection.json":"eac5a9bcbc61d6d4fcbada679b98420e8bbeeb43cbadbb2d11c1203e12802266","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"9105fbfcbcad2136884c45c5c7b72884a53d41222f726aad41db1060b2955873","staged-REVIEW-ONLY.stp":"c11bd8de83ee827c17fac8654bca1519db40508b55f64d432dbbf4aa19ec3208","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"796f73f7a0704baf9ebcf828db32f3a643d0745880097263531578acb6b7e401","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
+origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/1d7ba9ff226fa69e0855ee18d0eaa722812da017/'
+inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","S13-full.json":"c12b09f3bae0525d5abab397ab5bbb9e8dc6692b2ce2dfa4526a6e7365a59408","evaluation.json":"5c5e17687b7653a8295c49f1a362632d7094f6250324732ff2728cef4281a42c","part-REVIEW-ONLY.stp":"c09ec44ff37f82d83f3527205dc02d35c9abefb9ce1f03deca8801370c3fcf8f","part-inspection.json":"25c88c94df064b75898d733916cdf079cbbec9e4b32efa3e82fe16d0c125b12a","passive.json":"dbc29f8e403b77136bcb93c4bc72bf2c1d50c6f511f10d257e9978624227e462","regions.json":"1900d282598911f35ffc2efa38d61093f8529eb99948e6f97fd4fe6b375b2dc5","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"f06e592dbbf426a7889b354b9dcd17d444d9dec8ec7c03c2d67317ffdfc1535d","seat-inspection.json":"7a3c913efcc4617313186f0708d6dedf335a622771ec36bd8676dc186b50896a","sequence.json":"afb411fc4420078034c6ed6426bf56e828e4d6e032513b24850a808661a25caf","stage-evaluation.json":"4827ea8294b4352094298f6ed97d58ae4232f1a5c76c4e2083fe9e1f22270861","staged-REVIEW-ONLY.stp":"df153539be2211984f182eda440dad151ca1c5e8b047820adde919dc582e48c6","staged-inspection.json":"177d45e4e0302d922a173770b4c7e5077d5f42cf9e39d6576dd397e53cbaf70c","trial-datum.json":"32063157f8c9f12942d7933af19e3aa5a9014c7520e2c3841d49dea224e983a8","tube-REVIEW-ONLY.stp":"d281b8dd3ad6756fcbbbc6340e3736db2b314d789d6a95bb51225837c91dd636","tube-inspection.json":"713ad361b568a335fa1c5d6c8a156c37c49a4c74794b6c01be0b78b23dc090a2","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
 sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','shapely==2.1.2'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
@@ -549,6 +549,7 @@ def box(s):
     return [b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax]
 def retentions(tag,parts,boxes):
     if tag=='tube':return
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
     def mid(n):
         b=boxes[n];return [(a+c)*.5 for a,c in zip(b[:3],b[3:])]
     def vol(a,b):return abs(a.intersect(b).Volume())
@@ -580,25 +581,80 @@ def retentions(tag,parts,boxes):
                 res.append(dict(pin=pin,positive_block=positive,negative_block=negative,
                      left_access=tool(left,{pin,cap}),right_access=tool(right,{pin})))
         evidence['pin_stops']=res
+        removed={}
+        for k in ('A1','A2','A3','S4'):
+            tail=boxes[k+'_LOCKPIN_END']
+            bracket=boxes[k+'_BRIDGE']
+            removed[k]=dict(
+                lock_end_to_left_web=boxes[k+'_LOCKPIN'][0]+9.5-tail[3],
+                shoulder_projection=mid(k+'_SLIDE')[0]-20.5-tail[3],
+                parked_Y_max=boxes[k+'_LOCKPIN'][4]-130.)
+        evidence['shoulders']=removed
     if tag=='seat':
         res=[];fast=[]
         for i in '123':
             k='SF_A'+i+'P_'
             arm=parts[k+'ARM'];rod=parts[k+'ROD'];cap=parts[k+'RETAINER']
             x,y,_=mid(k+'ROD');u,v,_=mid(k+'ADJUSTER');L=math.hypot(u-x,v-y)
-            # Rotate about the measured spindle until the D face bears on the bore.
-            def penetration(deg):return vol(arm.rotate((x,y,0),(x,y,1),deg),rod)
+            index=parts[k+'INDEX']
+            mid_y=mid(k+'ROD')[1]
+            # Treat loss of draw as a sensitivity, not a fitted clearance.
+            # Pin may float with either member. For an ideal coaxial pin, the
+            # sum of the two limiting rotations gives the relative free arc.
+            def trace(member,degree,pin):
+                return vol(member.rotate((x,y,0),(x,y,1),degree),pin)
             turns=[]
-            for sign in (-1.,1.):
-                lo=0.;hi=6.
-                for _ in range(15):
-                    m=(lo+hi)*.5
-                    if penetration(sign*m)>.00001:hi=m
-                    else:lo=m
-                turns.append(dict(contact_deg=sign*hi,station_displacement=2*L*math.sin(math.radians(hi/2)),blocked_mm3_at_6deg=penetration(sign*6)))
+            for drop in (0.,.1,.5,1.):
+                test=index.translate((0,-drop,0))
+                for sign in (-1.,1.):
+                    results=[]
+                    for member,s in ((arm,sign),(rod,-sign)):
+                        lo=0.;hi=2.
+                        for _ in range(13):
+                            angle=(hi+lo)*.5
+                            if trace(member,s*angle,test)>.00001:hi=angle
+                            else:lo=angle
+                        results.append(hi)
+                    arc=sum(results)
+                    turns.append(dict(drop=drop,sign=sign,limit_deg=arc,station_displacement=2*L*math.sin(math.radians(arc/2)),
+                         arm_block=trace(arm,sign*.1,test),stem_block=trace(rod,-sign*.1,test)))
+            exclude={k+'INDEX',k+'INDEX_NUT',k+'INDEX_WASHER'}
+            travel=[]
+            for h in range(0,57):
+                test=index.translate((0.,-float(h),0.))
+                travel.extend([h,n] for n in tool(test,exclude))
+            positive=[]
+            for h in range(0,17):
+                for suf in ('INDEX_NUT','INDEX_WASHER'):
+                    test=parts[k+suf].translate((0.,float(h),0.))
+                    positive.extend([h,suf,n] for n in tool(test,exclude))
             lift=vol(arm.translate((0,0,1)),cap)
-            res.append(dict(stem=k,radius=L,nominal_turn=turns,capture_mm3=lift,
-                socket_hits=tool(bar((x,y,290.01),(0,0,1),4,70),{k+'RETAINER'})))
+            side=tool(bar((x,boxes[k+'INDEX_WASHER'][4]+.01,273.),(0,1,0),6.5,66.),exclude)
+            # Determine from the actual cone where the threaded tail begins.
+            conical=[f for f in index.Faces() if f.geomType()=='CONE']
+            assert len(conical)==1
+            tail=box(conical[0])[4]
+            draw=boxes[k+'INDEX_WASHER'][1]-tail
+            boss=max(box(f)[5] for f in rod.Faces() if f.geomType()=='CYLINDER' and abs(BRepAdaptor_Surface(f.wrapped).Cylinder().Radius()-8.9)<.0001)
+            shoulder=boxes[k+'RETAINER'][2]-boss
+            assert abs(draw-.8)<.001 and abs(shoulder-.5)<.001
+            # Area from a small axial translation of the clamping surfaces.
+            cap_area=vol(cap.translate((0.,0.,-.05)),arm)/.05
+            face_area=vol(parts[k+'INDEX_WASHER'].translate((0.,-.05,0.)),arm)/.05
+            pin_pitch=boxes[k+'INDEX_NUT'][4]-boxes[k+'INDEX_NUT'][1]
+            half=(boxes[k+'ARM'][4]-boxes[k+'ARM'][1])*.5
+            dmin=6.8-.02*(2.*half-.8)
+            # Unit torsion only, 1 Nm about Z. No credit for face friction.
+            # Ideal equal/opposite arm forces at the centroid of each wall.
+            lever=half+8.
+            force=1000/lever
+            estimate=dict(moment_Nm=1.,bearing_separation_mm=lever,each_tangential_N=force,
+                 pin_shear_MPa=force/(math.pi*dmin*dmin*.25),
+                 wall_bearing_MPa=force/(dmin*(half-9.)),
+                 pin_gross_flexure_MPa=32*force*(half*.5)/(math.pi*dmin**3))
+            top=tool(bar((x,y,282.01),(0,0,1),13.,80.),{k+'RETAINER',k+'ROD'})
+            res.append(dict(stem=k,radius=L,nominal_turn=turns,small_end_recess=draw,cap_recess=shoulder,nominal_cap_bearing_mm2=cap_area,washer_bearing_mm2=face_area,tail_nut_length=pin_pitch,unit_torsion=estimate,capture_mm3=lift,reverse_pin_hits=travel,positive_hits=positive,
+                         nut_access=side,cap_access=top,scope='Coaxial volume threshold sensitivity only; no actual load, wear, thread retention, taper preload or torque validation.'))
         evidence['spindles']=res
         for name,bolt in parts.items():
             if not re.match(r'^SF_(?:A[123]P?|B[12]|C1)_B[1-4]_PIN$',name):continue
@@ -626,6 +682,26 @@ def retentions(tag,parts,boxes):
             pins.append(dict(stop=name,block_4deg_mm3=pin,
                 hex_access=tool(bar((keyx,keyy,294.01),(0,0,1),3.,65),{name+'_index'})))
         evidence['positions']=pins
+        bolts=[]
+        for name in sorted(k for k in parts if k.endswith('_bolt')):
+            x,y,_=mid(name)
+            long=tool(bar((x,y,18.01),(0,0,1),3.,325.),{name})
+            short=tool(bar((x,y,18.01),(0,0,1),3.,48.),{name})
+            bolts.append(dict(bolt=name,long=long,short=short))
+        evidence['base_tools']=bolts
+        subassembly=[]
+        for k in ('Rail0','Rail1'):
+            screw=parts[k+'_screw'];arm=parts[k+'_bar'];lock=parts[k+'_lock']
+            # The enlarged press end stays below the arm. Test axial assembly
+            # from the underside with the upper nut installed afterwards.
+            insert=max(vol(screw.translate((0.,0.,-float(n))),arm) for n in range(35))
+            nut_insert=max(vol(lock.translate((0.,0.,float(n))),screw) for n in range(18))
+            assert boxes[k+'_screw'][5]-34.<boxes[k+'_bar'][2]
+            assert boxes[k+'_lock'][2]+17.>boxes[k+'_screw'][5]
+            subassembly.append(dict(station=k,insertion_mm3=insert,lock_mm3=nut_insert,
+              lower_stop_mm3=vol(screw.translate((0.,0.,23)),arm)))
+        evidence['screw_subassembly']=subassembly
+
     (out/(tag+'-retention.json')).write_text(json.dumps(evidence,indent=2))
 
 for tag in ['part','seat','staged','tube']:
