@@ -101,7 +101,5 @@ fetch(base+'29d9a73d9b0b8b641380e08d7b200365bfd965e9/part-DisplayJT-mesh.json',t
 for name,path in [('part',tmp/'2.prt'),('tube',tmp/'tube.prt'),('seat',frame)]:gather(path,name)
 sp.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','vtk==9.5.2'],check=True)
 sp.run([sys.executable,root/'regions.py',tmp,out.resolve()],check=True)
-sp.run(['sudo','apt-get','update','-qq'],check=False,timeout=150)
-sp.run(['sudo','apt-get','install','-y','-qq','fonts-noto-cjk'],check=False,timeout=150)
-for src in tmp.glob('*.npz'):
-    sp.run(['xvfb-run','-a',sys.executable,root/'map.py',src,out.resolve()],check=True,timeout=155)
+sp.run([sys.executable,'-m','pip','install','-q','python-fcl==0.7.0.10'],check=True)
+sp.run([sys.executable,root/'poses.py',tmp,out.resolve()],check=True)
