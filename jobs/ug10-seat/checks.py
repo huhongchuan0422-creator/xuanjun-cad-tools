@@ -27,6 +27,11 @@ def make_fixture(module,tag,pv,pt,out,mesh):
             p=np.array(basis['origin'])+(np.array(basis['end'])-np.array(basis['origin']))*(y/600.)
             return float(p[0]),float(p[2])
         add.rail_center=center_at
+    def surface_gap(face):
+        vs,ts=face.tessellate(.04,.1)
+        probe=fcl.CollisionObject(mesh(np.array([v.toTuple() for v in vs]),np.array(ts)))
+        return float(fcl.distance(work,probe,fcl.DistanceRequest(),fcl.DistanceResult()))
+    add.surface_gap=surface_gap
     add.product_faces=pt
     add.fit=fit
     module.build(cq,pv,add)

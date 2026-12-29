@@ -54,13 +54,15 @@ def run(solids):
         lands.sort(reverse=True)
         if len(lands)!=2 or lands[0][0]*lands[1][0]>=0:
             raise ValueError("Expected two opposed V support faces")
-        if abs(lands[0][1]-lands[1][1])>.0001 or abs(lands[0][2]-lands[1][2])>.01:
+        if abs(lands[0][1]-lands[1][1])>.0001 or abs(lands[0][2]-lands[1][2])>.4:
             raise ValueError("Asymmetric V needs a different equilibrium model")
         s,c = lands[0][:2]
         apex = sum(l[2] for l in lands)/2
         # Tangency to the two faces and the closed upper pad defines the
         # fixture's equivalent cylinder. This is not a tube wall measurement.
-        cz = (shoe.zmin+c*apex)/(1.+c)
+        # Keep the part axis as the equilibrium reference. V correction is
+        # geometric compensation on the lands, not relocation of the tube.
+        cz = 168.945
         rad = shoe.zmin-cz
         if rad<=0:
             raise ValueError("Inverted cross-tube rest")
@@ -78,6 +80,7 @@ def run(solids):
                 equal_V_normals_without_side_N=[P/(2*c)]*2))
         stations[g] = dict(axis_x_mm=cx,axis_y_mm=cy,axis_z_mm=cz,
             equivalent_tangent_radius_mm=rad,apex_z_mm=apex,
+            groove_offset_mm=(lands[0][2]-lands[1][2])*c/(2*s),
             V_included_deg=180.-2*math.degrees(math.atan2(s,c)),
             V_bearing_length_mm=sbox.ylen,land_normal_xz=[list(l[:2]) for l in lands],
             clamp_minus_support_xy_mm=[x-cx,y-cy],

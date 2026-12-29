@@ -94,14 +94,26 @@ def build(cq, points, add):
         valley = cz - math.sqrt(2) * (r + gap)
         crest = cz - 2.
         half = crest - valley
-        def saddle(delta):
+        def saddle(delta,offset=0.):
             top = crest + delta
-            profile = [(-32,126),(32,126),(32,top),(half,top),
-                       (0,valley+delta),(-half,top),(-32,top)]
+            profile = [(-32,126),(32,126),(32,top),(half+offset,top),
+                       (offset,valley+delta),(-half+offset,top),(-32,top)]
             return (cq.Workplane("XZ", origin=(cx,y+12,0))
                     .polyline(profile).close().extrude(24).val())
         # Translate only the V lands. The base interface remains fixed.
         block = fit(lambda s: saddle(s-6),12) if fit else saddle(0.)
+        # Fit the two contact lands separately. Keep the foot and screws fixed.
+        if hasattr(add,'surface_gap'):
+            distances={}
+            for face in block.Faces():
+                nx,ny,nz=face.normalAt().toTuple()
+                if nz>.1 and abs(nx)>.1 and abs(ny)<1.e-6:
+                    distances[1 if nx>0 else -1]=add.surface_gap(face)
+            assert len(distances)==2 and min(distances.values())>0
+            dx=(distances[1]-distances[-1])/math.sqrt(2)
+            dz=(distances[1]+distances[-1]-.030)/math.sqrt(2)
+            assert abs(dx)<.2 and abs(dz)<.2
+            block=saddle(block.BoundingBox().zmax-crest+dz,dx)
         crest = float(block.BoundingBox().zmax)
         holes = []
         for k, sign in enumerate((-1, 1), 1):
