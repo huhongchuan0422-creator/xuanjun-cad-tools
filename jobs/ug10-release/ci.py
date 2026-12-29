@@ -10,8 +10,8 @@ def sha(f):
 def fetch(url,where,checksum):
     sp.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','1','--max-time','95',url,'-o',where],check=True)
     if sha(where)!=checksum:raise ValueError('invalid source hash')
-origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/98377bc81ec817c3f38a991c9cf05ad21b93f567/'
-inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"469d15a206da5b8b6040090805553063e96a02dd7fb5fa3d7dcbf2d31bab64ea","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"059d30fd3ea7fd68b60db5c28fa73faf29b9382927a7d4e157ea99fc1f5b4ca3","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"acc3cd837c2436fc493be7a27436d69368409f722625bef72c9385a5548a4216","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"5a417e3e1f2e94615480531262360814c18082fa8ae58d3a57bbd9fd2404b015","tube-inspection.json":"c4af4f1b049ba1edc53bb87c4343adf03c59d96d46b576e270dbdaf02d791203","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
+origin='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/caa1594af334f13e4886feed22307bc40892b037/'
+inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ffe863a101f61","part-REVIEW-ONLY.stp":"b2e0e87bf01262b7dfc3e9c0c90883aa48c18d7c5e7dca54dc2e2d497691899e","part-inspection.json":"f2c2bfb10eee749ffe8c4992ae46ef6cc96434cb268ec16ab5bd2ed03e134d99","passive.json":"92d37c75bef1c33abe6835be303f170135dc5170f81c9ba56d244ecc4acd2a51","rocker.json":"66dd90a2ec950c2eabeff7eb35cd3f714b60b162c83fd1bed5b16f98cecaec5b","seat-REVIEW-ONLY.stp":"7561912db9b26937bd4378080678de285c7ce96528384267aaecb5916e2e5207","seat-inspection.json":"175d1048e6c3399231c89f7fd08061c900d9c6641c4a203b5f9fa9ca40f09d23","staged-REVIEW-ONLY.stp":"80c863ea45a587e4909672fda0d4f942b56b85fafb56da69334902f4528c9266","staged-inspection.json":"5b691ded3de89881797cb1f8945d15019dce943a609588668883820ce861eb60","tube-REVIEW-ONLY.stp":"ac8531d540685f953f36e90b8e7f83e42c3416b7739de96c37c45376b7073630","tube-inspection.json":"6acd555f50428c911a6c9024bfbc777369fa00e8ea5aed833eae91e002ee5060","tube-loads.json":"4c8a0fb9600a768c16896e25964768f45eff784d5db11423f93bf8934a198d61"}
 sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1','shapely==2.1.2'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
@@ -75,7 +75,7 @@ for a,b in itertools.product([-1.,0.,1.],repeat=2):
 with (out/'contact-recheck.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['case','kd','kt','near_plus_N','near_minus_N','far_plus_N','far_minus_N','min_delta_N'])
     for j,q in enumerate(cases):w.writerow([q['case'],q['kd'],q['kt'],*R[:,j],diff[j]])
-(out/'equilibrium.json').write_text(json.dumps(dict(release=False,nominal=describe(R),max_difference_N=float(diff.max()),offset_cases=grid,scope='Four independent contact reactions in two directions and two normalized moments. Assumes clocking jack moment split, co-moving heads and seats, no axial offset moment, rigid supports. Onset is loss of contact in this model only, not an acceptance threshold or operating instruction.'),indent=2))
+(out/'equilibrium.json').write_text(json.dumps(dict(release=False,excludes_passive_bank=True,nominal=describe(R),max_difference_N=float(diff.max()),offset_cases=grid,scope='Four independent contact reactions in two directions and two normalized moments. Assumes clocking jack moment split, co-moving heads and seats, no axial offset moment, rigid supports. Onset is loss of contact in this model only, not an acceptance threshold or operating instruction.'),indent=2))
 
 # Both adjustable jacks oppose a common roll moment. Equilibrium by itself
 # cannot determine the split. Solve its admissible interval via affine bounds.
@@ -157,6 +157,156 @@ opt={'nominal':robust([(0,0,1.)]),'combined':robust(list(itertools.product([-1.,
 (out/'force-sharing.json').write_text(json.dumps(opt,indent=2))
 
 # Read the two contact centres and pivot from the archived STEP, not a second layout.
+def spring_bank(cqparts,solve6,loads_data,kmatrix):
+    import itertools,csv
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    def axis(k):
+        result=[]
+        for f in cqparts[k].Faces():
+            if f.geomType()!='CYLINDER':continue
+            surf=BRepAdaptor_Surface(f.wrapped)
+            cy=surf.Cylinder()
+            result.append((cy.Radius(),tuple(cy.Axis().Direction().Coord()),tuple(cy.Location().Coord())))
+        r,v,x=max(result)
+        return r,np.array(v)*np.sign(v[2]),np.array(x)
+    # Read as-built nominal fixture dimensions from imported STEP analytic faces.
+    locations=[];dimensions=[]
+    specs=json.loads((tmp/'passive.json').read_text())
+    assert len(specs['heads'])==4
+    tube_axis=loads_data['stations']['Near']
+    for j in range(1,5):
+        name=f'Tube_R{j}_';key=name+'pad';pr,vec,pt=axis(key)
+        sr,sv,spoint=axis(name+'spring_envelope')
+        center=np.array([tube_axis['axis_x_mm'],pt[1],tube_axis['axis_z_mm']])
+        err=float(np.linalg.norm(np.cross(pt-center,vec)))
+        ang=math.atan2(vec[2],vec[0])
+        assert err<.001 and np.linalg.norm(vec-sv)<1.e-6 and abs(vec[1])<1.e-6
+        assert abs(pr-8)<1.e-5 and abs(sr-11)<1.e-5
+        assert abs(pt[1]-specs['heads'][j-1]['y'])<.001
+        installed=cqparts[name+'spring_envelope'].Volume()/(math.pi*(11**2-7**2))
+        assert abs(installed-49.6)<.0001
+        dimensions.append(dict(position=float(pt[1]),angle=math.degrees(ang),radial_error=err,installed_length=installed,pad_diameter=pr*2))
+        locations.append((float(pt[1]),ang))
+    assert [round(y) for y,ang in locations]==[307,357,410,460]
+    # Independent linear coil approximation, not a purchased part specification.
+    G=78500.;wire=4.;D=18.;n=8;C=D/wire
+    k=G*wire**4/(8*D**3*n)
+    Kw=(4*C-1)/(4*C-4)+.615/C
+    fmid=k*6.4;flo=.80*k*(6.1-.25);fhi=1.20*k*6.7
+    coil=dict(rate=k,low=flo,mid=fmid,high=fhi,shear_MPa_estimate=8*Kw*fhi*D/(math.pi*wire**3),
+        closed_energy_J=.5*k*6.4**2/1000,open_energy_J=.5*k*5.6**2/1000,nominal_solid_length=40,
+        trial='G=78500 MPa, wire 4, mean D18, 8 active + 2 end turns. Rate factors 0.8 to 1.2 and assembled compression 6.1 to 6.7 plus a separate 0.25 mm reduction of the minimum working compression for tube bending. No spring data verified.')
+    def F(y,alpha):
+        t=(y-Y[0])/span
+        return np.array([math.cos(alpha),math.sin(alpha),math.cos(alpha)*t,math.sin(alpha)*t,0.,0.])
+    # Each added force is central. Jack balance is unchanged. Use the full matrix
+    # for the transfer coefficients, including the two independent moment rows.
+    def coeff(s1,s2):
+        K=kmatrix(s1,s2)
+        v=np.array([[np.linalg.solve(K,F(y+dy,angle)) for dy in (-1.,0.,1.)] for y,angle in locations])
+        assert v[:,:,0:4].min()>0 and abs(v[:,:,4:]).max()<1.e-10
+        return v[:,:,:4]
+    healthy,der=solve6(0.,0.,1.)
+    oldfault={}
+    for nm,keep in [('near',(0,1)),('far',(1,0))]:
+        req,_=solve6(0.,0.,1.,keep=keep)
+        oldfault[nm]=int((req.min(axis=0)<=0).sum())
+    assert oldfault==dict(near=728,far=704)
+    masks=np.array(list(itertools.product([0,1],repeat=4)))
+    nomC=coeff(0,0)[:,1,:]
+    # Enumerate all 16 original-channel masks against all 16 independent cartridges.
+    rows=[];nominal=[]
+    for oldmask in masks:
+        refs,_=solve6(0.,0.,1.,keep=oldmask[:2],tops=oldmask[2:])
+        for mask in masks:
+            vals=refs.copy();vals[:4]+=(mask@nomC*fmid)[:,None]
+            flags=vals.min(axis=0)<=0
+            row=[''.join(map(str,oldmask)),''.join(map(str,mask)),int(flags.sum()),len(set(col('case')[flags])),float(vals[:4].min()),float(vals[:4].max()),float(vals[4:].min())]
+            rows.append(row)
+            if mask.sum()==4 and row[0] in ('1111','0111','1011','0000','0011','1100'):nominal.append(row)
+    with (out/'R20-states.csv').open('w',newline='') as of:
+        w=csv.writer(of);w.writerow(['near_far_diagonal_then_near_far_top','mechanical_A_B_C_D','nonpositive','distinct_ids','minimum_V','maximum_V','minimum_jack']);w.writerows(rows)
+    assert len(rows)==256
+    assert rows[0][2]>0 and rows[-1][2]==0
+    def positions(s1,s2):
+        L=Y[0]+s1;h=Y[1]+s2
+        return L,h
+    def stats(v):
+        i,j=np.unravel_index(v.argmin(),v.shape)
+        return dict(min_N=float(v.min()),failed=int((v.min(axis=0)<=0).sum()),face=int(i),case=cases[j]['case'])
+    scenarios=[]
+    # For this geometry loss of any main clamping force only decreases V reaction.
+    # Thus the zero-primary and full-primary corners bound every intermediate state.
+    for s1,s2 in itertools.product([-1.,1.],repeat=2):
+        K=kmatrix(s1,s2)
+        for i in range(2):
+            t=[s1/span,1+s2/span][i]
+            for c0,s0 in [(0.,1.),(math.cos(math.radians(47)),math.sin(math.radians(47)))]:
+                f=np.linalg.solve(K,[c0,s0,c0*t,s0*t,0.,0.])
+                assert f[:4].min()>=-1e-10 and abs(f[4:]).max()<1.e-10
+        b,d=solve6(s1,s2,1.,keep=(0,0),tops=(0,0))
+        full,_=solve6(s1,s2,1.)
+        lower=coeff(s1,s2).min(axis=1)
+        upper=coeff(s1,s2).max(axis=1)
+        for torque in (0.,2.,5.,6.):
+            for mask in masks:
+                losses=b-abs(d[:,None])*torque
+                inc=mask@lower
+                req=None if mask.sum()==0 else float((-losses[:4]/inc[:,None]).max())
+                losses[:4]+=inc[:,None]*flo
+                peak=full+abs(d[:,None])*torque
+                peak[:4]+=(mask@upper)[:,None]*fhi
+                scenarios.append(dict(s1=s1,s2=s2,moment=torque,remaining=int(mask.sum()),bits=''.join(map(str,mask)),low_required_N=req,
+                    minV=float(losses[:4].min()),min_jack=float(losses[4:].min()),peakV=float(peak[:4].max()),**stats(losses)))
+    with (out/'R20-envelope.csv').open('w',newline='') as of:
+        w=csv.DictWriter(of,fieldnames=list(scenarios[0]));w.writeheader();w.writerows(scenarios)
+    bound=[]
+    for moment,num in itertools.product([0,2,5,6],range(5)):
+        z=[r for r in scenarios if r['moment']==moment and r['remaining']==num]
+        bad=min(z,key=lambda x:x['min_N'])
+        bound.append(dict(moment=moment,alive=num,worst_mask=bad['bits'],worst_case=bad['case'],min_V=min(t['minV'] for t in z),min_jack=min(t['min_jack'] for t in z),
+                          peak_V=max(t['peakV'] for t in z),min_force_per_head=max(t['low_required_N'] or 0 for t in z) if num else None,
+                          risk_vertices=sum(t['failed']>0 for t in z),vertices=len(z)))
+    # Expose the penalty of multiple always-loaded supports. Basic incremental
+    # simply supported beam calculation only, ignoring other applied forces.
+    x=np.linspace(0,span,451)
+    span_pressure=[]
+    for force in (flo,fmid,fhi):
+        distances=[y-Y[0] for y,_ in locations]
+        Mx=sum(force*np.where(x<=a,x*(span-a)/span,a*(span-x)/span) for a in distances)
+        for t in (1.,1.2,1.5,2.):
+            radius=tube_axis['equivalent_tangent_radius_mm']
+            I=math.pi/4*(radius**4-(radius-t)**4)
+            w=sum(force*np.where(x<=a,(span-a)*x*(span**2-(span-a)**2-x**2),a*(span-x)*(span**2-a*a-(span-x)**2))/(6*200000.*I*span) for a in distances)
+            span_pressure.append(dict(force_N=force,wall_mm=t,incremental_stress_MPa=float(Mx.max()*radius/I),deflection_mm=float(w.max())))
+    # Bound a possible eccentric contact line instead of assuming every pad
+    # resultant passes through the shaft. Eccentricity e produces +/-e*sum(F)
+    # on the roll equation. Bias signs independent of journal friction.
+    offsets=[]
+    for active in (3,4):
+        for ecc in (.25,.5,1.,1.5,2.,3.):
+            minima=[];peaks=[];jacks=[]
+            for s1,s2 in itertools.product((-1.,1.),repeat=2):
+                K=kmatrix(s1,s2)
+                c0=coeff(s1,s2)
+                rs,d=solve6(s1,s2,1.,keep=(0,0),tops=(0,0))
+                rs_high,_=solve6(s1,s2,1.)
+                twist=np.linalg.solve(K,np.array([0.,0.,0.,0.,1.,0.]))
+                # For each support face take the least beneficial point on each
+                # force interval. Influence is affine in station and pad thrust.
+                impacts=np.pad(c0.min(axis=1),((0,0),(0,2)))-ecc*np.abs(twist)
+                max_impacts=np.pad(c0.max(axis=1),((0,0),(0,2)))+ecc*np.abs(twist)
+                for mask in masks:
+                    if mask.sum()!=active:continue
+                    mn=rs-np.abs(d[:,None])*2.+(mask@np.minimum(impacts*flo,impacts*fhi))[:,None]
+                    mx=rs_high+np.abs(d[:,None])*2.+(mask@np.maximum(max_impacts*flo,max_impacts*fhi))[:,None]
+                    minima.append(mn[:4].min());jacks.append(mn[4:].min());peaks.append(mx[:4].max())
+            offsets.append(dict(alive=active,offset_mm=ecc,torque_Nm=2.,minV=float(min(minima)),min_jack=float(min(jacks)),maxV=float(max(peaks))))
+    result=dict(eccentricity=offsets,release=False,pads=dimensions,coil=coil,without_backup=oldfault,primary_bit_order='near diag, far diag, near top, far top',backup_bit_order='ascending Y',nominal=nominal,
+        rows=len(cases),masks=len(rows),nominal_combinations=len(cases)*len(rows),simple_support=span_pressure,bounds=bound,
+        assumptions='Cold elastic geometric screen. +/-1 mm shifts of support lines and passive head locations. Independent low and high extrema, signed pivot torque. Both equalizer contacts assumed maintained. No dynamics, tube indentation, real preload, wear, broken component containment or verification of welded product dimensions.')
+    (out/'R20.json').write_text(json.dumps(result,indent=2))
+
 def equalizer_audit(parts, boxes):
     c,s=math.cos(math.radians(47)),math.sin(math.radians(47))
     b=boxes['Tube_EQ_axle'];pivot=(b[1]+b[4])/2;z=(b[2]+b[5])/2
@@ -178,10 +328,12 @@ def equalizer_audit(parts, boxes):
     # A frictionless free pivot supplies the sixth equation. The four V normals,
     # two jack reactions, horizontal and vertical force, two lever projections,
     # roll balance on the part, then torque balance on the transverse rocker.
-    def solve6(s1,s2,top,keep=(1,1),tops=(1,1)):
+    def kmatrix(s1,s2):
         J=np.array([[0.,0.],[1.,1.],[0.,0.],[(ym-Y[0])/span,(yf-Y[0])/span]])
         S=np.vstack((N,N*np.repeat([s1/span,1+s2/span],2)))
-        K=np.block([[S,J],[np.zeros((2,4)),np.array([[um,uf],[a,-b]])]])
+        return np.block([[S,J],[np.zeros((2,4)),np.array([[um,uf],[a,-b]])]])
+    def solve6(s1,s2,top,keep=(1,1),tops=(1,1)):
+        K=kmatrix(s1,s2)
         rhs=np.vstack((np.array([-H*(col('h1')+col('h2')),np.zeros_like(H),-H*(col('h1')*l1['side_Y_fraction']+col('h2')*l2['side_Y_fraction']),np.zeros_like(H)]),M,np.zeros_like(H)+gravity))
         D=np.maximum(0.,.79*H/c-.12/(1/kd+48/(102.57*13*1.4)))
         for j,t in enumerate([s1/span,1.+s2/span]):
@@ -191,6 +343,7 @@ def equalizer_audit(parts, boxes):
         de=np.linalg.solve(K,np.array([0.,0.,0.,0.,0.,1000.]))
         assert abs(K@r-rhs).max()<1.e-6
         return r,de
+    spring_bank(parts,solve6,data,kmatrix)
     base,der=solve6(0,0,1.)
     assert abs(der).min()>1.e-10
     d0=base[:4]-R0-gradient*(base[4]*um/M)
@@ -242,7 +395,7 @@ def equalizer_audit(parts, boxes):
                 hh=np.where(ok,t,hh);ll=np.where(ok,ll,t)
             return dict(maximum=float(hh.max()),case=cases[hh.argmax()]['case'])
         required.append(dict(j=j,diagonal_post_transfer=threshold('keep'),top_pre_transfer=threshold('tops')))
-    info=dict(faults=fault,requirements=required,master_arm=a,follow_arm=b,ratio=b/a,weight_N=W,gravity_Nmm=gravity,loads=len(cases),
+    info=dict(excludes_passive_bank=True,faults=fault,requirements=required,master_arm=a,follow_arm=b,ratio=b/a,weight_N=W,gravity_Nmm=gravity,loads=len(cases),
               nominal_min_V=float(base[:4].min()),min_pad_N=float(base[4:].min()),max_pad_N=base[4:].max(axis=1).tolist(),
               independent_max_error_N=float(abs(d0).max()),nominal_failures=int((base.min(axis=0)<=0).sum()),
               extremes=combos,torque_limit=limit,torque_cases=checks,pin=pin,journal_only=friction,release=False,
