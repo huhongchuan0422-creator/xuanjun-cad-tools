@@ -1,0 +1,55 @@
+name: Cross-check product JT surfaces
+on:
+  push:
+    branches: [ug10-seat]
+    paths: ['jobs/ug10-fit/**', '.github/workflows/fit.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jobs/ug10-fit
+            inputs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python jobs/ug10-fit/ci.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fit-proof
+          path: out/
+          retention-days: 3
+  archive:
+    needs: inspect
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fit-proof
+          path: evidence
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd evidence
+          test -z "$(find . -name .git -o -name .github -o -type l)"
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" >SOURCE
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          git init -q
+          git config user.name cad-actions
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -qm "Archived fixture review $GITHUB_SHA"
+          gh auth setup-git
+          git push -q "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/evidence/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
