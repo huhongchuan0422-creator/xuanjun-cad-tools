@@ -15,6 +15,7 @@ inputs={"R16-compare.csv":"d13c243f81b3dea9538d0b15a44568838d56116af7b2684a747ff
 sp.run([sys.executable,'-m','pip','install','-q','cadquery==2.6.1'],check=True)
 for name,digest in inputs.items():fetch(origin+name,tmp/name,digest)
 import cadquery as cq
+import csv,itertools,math
 
 # Direct 4x4 static equilibrium from the exported reaction directions.
 # Independent of the two-station force split in station16.
