@@ -23,11 +23,12 @@ def balance(y0,y1,data=old):
                 term[0]+=force*(1-t);term[1]+=force*t
         results.append((X,J,[P*a,P*b],H))
     return results
-def reactions(case,kd=5000,kt=5000,fd=1.4,ft=1.4,r=.79,z=.02,g=.10):
+def reactions(case,kd=5000,kt=5000,fd=1.4,ft=1.4,r=.79,z=.02,g=.10,gamma=90.):
     X,J,P,H=case
     D=max(0.,r*H/C-(z+g)/(1/kd+48/(102.57*13*fd)))
     t=z/(1/kt+16/(102.57*13*ft))
-    return [(max(0,P[i]-t)+D*S-J[i]+sign*(D*C-X[i]))/math.sqrt(2) for i in (0,1) for sign in (-1,1)]
+    beta=math.radians(gamma/2)
+    return [((max(0,P[i]-t)+D*S-J[i])/math.sin(beta)+sign*(D*C-X[i])/math.cos(beta))/2 for i in (0,1) for sign in (-1,1)]
 prior=balance(252,508)
 for ratio,record in reference['transfer'].items():
     values=[min(reactions(row,r=float(ratio))) for row in prior]
@@ -44,14 +45,17 @@ data=json.loads((out/'tube-loads.json').read_text())
 y0,y1=[data['stations'][s]['axis_y_mm'] for s in ('Near','Far')]
 assert abs(y0-252)<1e-4 and abs(y1-515)<1e-4
 actual=balance(y0,y1,data)
+opening=data['stations']['Near']['V_included_deg']
+assert abs(opening-84)<1e-4
 # Verify the alternative computation against measured V-face normal projections.
 for j,(case,row) in enumerate(zip(actual,loads)):
     X,J,P,H=case
     for i,name in enumerate(('Near','Far')):
         nx,nz=data['stations'][name]['land_normal_xz'][0]
-        assert abs(nx-2**(-.5))<1e-6 and abs(nz-2**(-.5))<1e-6
+        assert abs(nx-math.cos(math.radians(42)))<1e-6 and abs(nz-math.sin(math.radians(42)))<1e-6
         assert min(P)>0
 def run(series,**kwargs):
+    if "gamma" not in kwargs:kwargs["gamma"]=90. if series is prior else opening
     return [min(reactions(row,**kwargs)) for row in series]
 result=[];comparisons=[];details=[]
 for fd,ft in [(1.,1.),(1.4,1.),(1.,1.4),(1.4,1.4),(1.5,1.5),(1.6,1.6)]:
@@ -82,7 +86,7 @@ for fn,ff,top in [(0,.79,1),(.79,0,1),(.79,.79,0),(.79,.79,.9),(.79,.79,1)]:
         for i,mult in enumerate([fn,ff]):
             D=max(0,mult*H/C-.12/(1/5000+48/(102.57*13*1.4)))
             T=max(0,P[i]*top-.02/(1/5000+16/(102.57*13*1.4)))
-            normal.append((T+D*S-J[i]-abs(D*C-X[i]))/math.sqrt(2))
+            normal.append(((T+D*S-J[i])/math.sin(math.radians(opening/2))-abs(D*C-X[i])/math.cos(math.radians(opening/2)))/2)
         vals.append(min(normal))
     side_loss.append([fn,ff,top,min(vals),sum(v<=0 for v in vals)])
 # Perturb each effective support line by up to 1 mm, not the bracket axes.
@@ -99,3 +103,9 @@ for label,case_set in [('R15',prior),('R16',actual)]:
         vals=run(case_set,r=ratio)
         aggregate.append(dict(version=label,ratio=ratio,critical_ids=[i+1 for i,v in enumerate(vals) if v<=0],minimum=min(vals)))
 (out/'retention16.json').write_text(json.dumps(aggregate))
+
+ranges=[]
+for gamma,z in itertools.product((90.,88.,86.,84.,82.,80.),(.02,.05,.1)):
+    r=[reactions(case,gamma=gamma,z=z) for case in actual]
+    ranges.append(dict(opening=gamma,retreat=z,minimum=min(map(min,r)),peak=max(map(max,r)),risk=sum(min(v)<=0 for v in r)))
+(out/'angle16.json').write_text(json.dumps(ranges))

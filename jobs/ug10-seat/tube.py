@@ -92,9 +92,10 @@ def build(cq, points, add):
         head = box(cx,y,112,64,24,12)
         shim = box(cx,y,124,64,24,2)
         tapped, clearance = [], []
-        valley = cz - math.sqrt(2) * (r + gap)
+        half_angle=math.radians(42.)
+        valley = cz - (r+gap)/math.sin(half_angle)
         crest = cz - 2.
-        half = crest - valley
+        half = (crest - valley)*math.tan(half_angle)
         def saddle(delta,offset=0.):
             top = crest + delta
             profile = [(-32,126),(32,126),(32,top),(half+offset,top),
@@ -111,14 +112,15 @@ def build(cq, points, add):
                 if nz>.1 and abs(nx)>.1 and abs(ny)<1.e-6:
                     distances[1 if nx>0 else -1]=add.surface_gap(face)
             assert len(distances)==2 and min(distances.values())>0
-            dx=(distances[1]-distances[-1])/math.sqrt(2)
-            dz=(distances[1]+distances[-1]-.030)/math.sqrt(2)
+            dx=(distances[1]-distances[-1])/(2*math.cos(half_angle))
+            dz=(distances[1]+distances[-1]-.030)/(2*math.sin(half_angle))
             assert abs(dx)<.2 and abs(dz)<.2
             block=saddle(block.BoundingBox().zmax-crest+dz,dx)
         crest = float(block.BoundingBox().zmax)
         holes = []
         for k, sign in enumerate((-1, 1), 1):
-            u = cx + sign*(half + 32)*.5
+            # Keep the R15 bolt line independent of the changed flank angle.
+            u = cx + sign*(math.sqrt(2)*(r+gap)-2.+32)*.5
             holes.append(rod(u,y,125,2.75,crest-124))
             holes.append(rod(u,y,crest-6,4.5,7))
             # Tap the head through (Z112..124). The two-mm shim remains
