@@ -64,7 +64,7 @@ def solve_case(path,h):
     return result
 results={}
 for path in sorted((tmp/'members').glob('*.step')):
-    records=[solve_case(path,h) for h in (5.,3.5,2.8)]
+    records=[solve_case(path,h) for h in ((5.,3.5,2.8,2.2) if path.stem!="part-bridge" else (5.,3.5,2.8))]
     change=abs(records[-2]['compliance_mm_per_kN']/records[-1]['compliance_mm_per_kN']-1)
     results[path.stem]=dict(meshes=records,relative_compliance_change=change)
     print('FEM',path.stem,change,flush=True)
