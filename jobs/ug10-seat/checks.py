@@ -51,7 +51,8 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     clusters.sort(key=len,reverse=True)
     motion={}
     if tag=='seat':
-        axis=np.array(basis['u'])
+        axis=np.array(add.slide_axis)
+        assert abs(np.linalg.norm(axis)-1)<1e-9
         # Physical guide shares nominal surfaces with the slider. Use a direct
         # volumetric intersection check on the guide, too.
         for name,direction,limit in [('SF_A3_SIDE',axis,16)]:
@@ -70,6 +71,7 @@ def make_fixture(module,tag,pv,pt,out,mesh):
                 records.append([mm,pairs,float(fcl.distance(work,tool,fcl.DistanceRequest(),fcl.DistanceResult()))])
             motion[name]=records
         (out/'slide.json').write_text(json.dumps(motion))
+        assert all(not row[1] and row[2]>0 for row in records),'Slider collision in checked stroke'
     fixture=[];touch=[]
     product=fcl.CollisionObject(mesh(pv,pt))
     allv=[pv];allt=[pt];labels=[np.full(len(pt),6)];total=len(pv);intrusions={}

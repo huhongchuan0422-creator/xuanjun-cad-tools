@@ -147,7 +147,10 @@ def build(cq, points, add):
     tail=box(lx+17,ly,160,172,49,18).cut(post(lx,ly,159,173,26))
     store("A3_LINK",tail)
     upright=box(cx+34,ly,172,222,14,18)
-    bore=local(34,-5,39,10,10)
+    # Keep the lower bearing face. Opposite and lateral relief are
+    # modelling allowances only, pending the selected guide fit.
+    bore=local(34,-5,39,10.06,10.06)
+    add.slide_axis=(co,0.,-si)
     store("A3_GUIDE",upright.cut(bore))
     store("A3_SIDE",add.fit(lambda s:local(31-s/2,-5,41+s,10,10),1))
     press("A3P",lx-160,ly,lx,242)
