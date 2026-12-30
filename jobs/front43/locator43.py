@@ -1108,7 +1108,7 @@ def run(out,tag,study,local,gt,mesh):
                                 break
                             if found:break
                     else:
-                        for depth,reach,t in product((30.,46.,66.,90.),(30.,46.,64.,84.),np.arange(12)*np.pi/6):
+                        for depth,reach,t in product((36.,46.,66.,90.),(30.,46.,64.,84.),np.arange(12)*np.pi/6):
                             if h-depth<32:continue
                             arm=np.cos(t)*u+np.sin(t)*v
                             base=plate_point(a+reach*arm)
