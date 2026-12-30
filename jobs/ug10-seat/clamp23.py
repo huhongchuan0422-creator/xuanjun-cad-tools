@@ -17,16 +17,32 @@ def upgrade(cq,tag,solids,out):
         return bodies[0]
     def mid(b):return [(getattr(b,d+'min')+getattr(b,d+'max'))/2 for d in 'xyz']
     def box(lo,hi):return cq.Solid.makeBox(*(h-l for l,h in zip(lo,hi)),tuple(lo))
-    for k,p in list(S.items()):
-        if not (k.lower().endswith('_foot') or k=='SF_GB_SHOULDER'):continue
+    # A post and its shoe may already have been machined as one blank.
+    # Use the original stock provenance, then isolate the actual table face.
+    lineage={k:k for k in S if k.lower().endswith('_foot') or k=='SF_GB_SHOULDER'}
+    path=out/(tag+'-blanks.json')
+    if path.exists():
+        for row in json.loads(path.read_text())['blanks']:
+            for name in row['segments']:
+                if name.lower().endswith('_foot'):
+                    lineage[row['item']]=name
+    from OCP.BRepBndLib import BRepBndLib
+    from OCP.Bnd import Bnd_Box
+    for k,original in lineage.items():
+        p=S[k]
         gb=k=='SF_GB_SHOULDER'
-        b=p.BoundingBox()
-        start=[b.xmin,b.ymin,b.zmin];end=[b.xmax,b.ymax,b.zmax]
-        if gb:start[0],end[0]=1430.,1522.
         side=tag=='part'
         w=1 if side else 2
         uv=[0,2 if side else 1]
-        datum=end[w] if side else start[w]
+        datum={'part':810.,'seat':0.,'staged':0.,'tube':24.}[tag]
+        faces=[f for f in p.Faces() if f.geomType()=='PLANE'
+               and abs(f.Center().toTuple()[w]-datum)<1e-5
+               and abs(f.normalAt().toTuple()[w])>.999999]
+        if not faces:raise ValueError('missing mounting plane '+k)
+        bounds=Bnd_Box()
+        BRepBndLib.AddOptimal_s(max(faces,key=lambda f:f.Area()).wrapped,bounds,False,False)
+        coords=bounds.Get()
+        start,end=coords[:3],coords[3:]
         def cutbox(a,b,c,d,h0,h1):
             if side:return box([a,datum-h1,c],[b,datum-h0,d])
             return box([a,c,datum+h0],[b,d,datum+h1])
@@ -53,8 +69,10 @@ def upgrade(cq,tag,solids,out):
                 upper=one(upper.cut(cq.Solid.makeCylinder(4.5,16,(a,310.,2.99))))
         key=k+'_ADJ_BASE'
         S[k]=upper;S[key]=lower;S.update(inserts)
-        report['feet'].append(dict(foot=k,frame=key,shim=list(inserts),normal='XYZ'[w],
-            centre=[x,y],gap_mm=abs((upper.BoundingBox().ymax if side else upper.BoundingBox().zmin)-datum),
+        measurement=Bnd_Box()
+        BRepBndLib.AddOptimal_s(upper.wrapped,measurement,False,False)
+        report['feet'].append(dict(foot=k,original=original,frame=key,shim=list(inserts),normal='XYZ'[w],
+            centre=[x,y],gap_mm=abs(measurement.Get()[4 if side else 2]-datum),
             lateral_mm=[getattr(v.BoundingBox(),n[-1].lower()+'len') for n,v in inserts.items()]))
     def actuator(body,rod,base,direction,r,shaft,stroke,join,opening=0,piston=None,existing=None):
         # Distance t increases from the front mounting face toward the rear.

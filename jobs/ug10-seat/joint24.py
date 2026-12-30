@@ -23,9 +23,13 @@ def upgrade(cq,tag,solids,out):
             raise ValueError('invalid or disconnected solid')
         return v[0]
     def axis(q):
-        b=q.BoundingBox()
-        return tuple(round(n,5) for n in ((b.xmin+b.xmax)/2,
-                (b.zmin+b.zmax)/2 if part else (b.ymin+b.ymax)/2))
+        # Analytic extents ignore mesh deflection cached by the driver test.
+        from OCP.BRepBndLib import BRepBndLib
+        from OCP.Bnd import Bnd_Box
+        bounds=Bnd_Box()
+        BRepBndLib.AddOptimal_s(q.wrapped,bounds,False,False)
+        lo=bounds.Get()
+        return tuple(round((lo[i]+lo[i+3])/2,8) for i in (0,2 if part else 1))
     def bolt(a,b,top):
         # M8x1.25 basic pitch diameter 7.188 shown in threaded region.
         barrel=rod(a,b,-12,0,3.594).fuse(rod(a,b,0,top,4),rod(a,b,top,top+8,6.5))
@@ -33,7 +37,7 @@ def upgrade(cq,tag,solids,out):
         return one(barrel.cut(socket))
     def check_land(q,a,b,l,h,r,R,label):
         ring=rod(a,b,l,h,R).cut(rod(a,b,l-1,h+1,r))
-        missing=ring.Volume()-q.intersect(ring).Volume()
+        missing=sum(v.Volume() for v in ring.cut(q).Solids())
         if missing>.01:raise ValueError('%s at %s: annular land missing %.3f mm3'%(label,(a,b),missing))
     def nearby(tool,bodies,ignore):
         box=tool.BoundingBox()
@@ -52,10 +56,12 @@ def upgrade(cq,tag,solids,out):
                 'scope':'New stock only. Former D9 table clearance holes cannot be retapped M8. Existing oversized holes and locator slots require replacement parts.',
                 'limits':'Nominal dimensions only; minimum wall checks are geometric screening. No strength, fit, torque, spacing, fatigue or assembly approval.'}}
     boxes={k:v.BoundingBox() for k,v in s.items()}
+    stock={r['frame']:r.get('original',r['foot']) for r in
+           json.loads((out/(tag+'-clamp23.json')).read_text())['feet']}
     for frame in sorted(n for n in s if n.endswith('_ADJ_BASE')):
         key=frame[:-9]
         gb=key=='SF_GB_SHOULDER'
-        prefix='SF_GB' if gb else key[:-5]
+        prefix='SF_GB' if gb else stock[frame][:-5]
         height=18 if gb else stack
         record={'foot':key,'status':'unchanged','issues':[],'M8':[],'D8':[]}
         report['joints'].append(record)
@@ -63,7 +69,8 @@ def upgrade(cq,tag,solids,out):
             if gb:
                 src=[prefix+'_BOLT'+str(i) for i in range(1,5)]
                 old=src+[prefix+'_'+suffix+str(i) for suffix in ('WASHER','NUT') for i in range(1,5)]
-                oldpins=[prefix+'_DOWEL'+str(i) for i in (1,2)]
+                oldpins=sorted(n for n in s if re.fullmatch(re.escape(prefix)+r'_DOWEL\d+',n))
+                if len(oldpins)!=2:raise ValueError('expected two original shoulder pins')
                 old+=oldpins
             elif part:
                 src=[prefix+'_BOLT_'+str(i) for i in range(4)]
