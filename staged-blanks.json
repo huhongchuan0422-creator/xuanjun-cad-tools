@@ -1,0 +1,136 @@
+{
+  "release": false,
+  "before": 131,
+  "after": 115,
+  "blanks": [
+    {
+      "item": "Rail0_tower",
+      "segments": [
+        "Rail0_tower",
+        "Rail0_foot"
+      ],
+      "volume_error_mm3": 0.0,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Rail0P_tower",
+      "segments": [
+        "Rail0P_tower",
+        "Rail0P_foot",
+        "Rail0P_boss"
+      ],
+      "volume_error_mm3": 2.3283064365386963e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Rail1_tower",
+      "segments": [
+        "Rail1_tower",
+        "Rail1_foot"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Rail1P_tower",
+      "segments": [
+        "Rail1P_tower",
+        "Rail1P_foot",
+        "Rail1P_boss"
+      ],
+      "volume_error_mm3": 2.3283064365386963e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "WideL_tower",
+      "segments": [
+        "WideL_tower",
+        "WideL_foot"
+      ],
+      "volume_error_mm3": 1.4551915228366852e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "WideR_tower",
+      "segments": [
+        "WideR_tower",
+        "WideR_foot"
+      ],
+      "volume_error_mm3": 1.4551915228366852e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "ShortL_tower",
+      "segments": [
+        "ShortL_tower",
+        "ShortL_foot"
+      ],
+      "volume_error_mm3": 1.4551915228366852e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "ShortR_tower",
+      "segments": [
+        "ShortR_tower",
+        "ShortR_foot"
+      ],
+      "volume_error_mm3": 1.4551915228366852e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SideR_tower",
+      "segments": [
+        "SideR_tower",
+        "SideR_foot"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Gauge_tower",
+      "segments": [
+        "Gauge_tower",
+        "Gauge_foot"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Rail0_pivot",
+      "segments": [
+        "Rail0_pivot",
+        "Rail0_retainer"
+      ],
+      "volume_error_mm3": 1.0913936421275139e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Rail0_screw",
+      "segments": [
+        "Rail0_screw",
+        "Rail0_press"
+      ],
+      "volume_error_mm3": 9.094947017729282e-13,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Rail1_pivot",
+      "segments": [
+        "Rail1_pivot",
+        "Rail1_retainer"
+      ],
+      "volume_error_mm3": 1.000444171950221e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "Rail1_screw",
+      "segments": [
+        "Rail1_screw",
+        "Rail1_press"
+      ],
+      "volume_error_mm3": 0.0,
+      "extent_error_mm": 0.0
+    }
+  ],
+  "limits": "Integral blank candidates. Original sections used in the local beam and motion models. No movable pair is merged. Does not establish manufacturing method, tolerances or tool reach."
+}

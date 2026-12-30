@@ -1,0 +1,94 @@
+{
+  "release": false,
+  "stops": {
+    "A1": {
+      "nominal_mm": 50,
+      "usable_mm": 32.49999989999998,
+      "stop_seat_length_mm": 22.5,
+      "register_extension_mm": 3.5,
+      "register_end_gap_mm": 0.5,
+      "piston_radial_clearance_mm": 0.049999999999954525,
+      "air_path_obstruction_mm3": [
+        0,
+        0,
+        0
+      ],
+      "port_to_swept_piston_margin_mm": [
+        1.25,
+        18.75
+      ],
+      "open_stop_gap_mm": 0.0,
+      "open_penetration_mm3": 0,
+      "extra_005_penetration_mm3": 11.309733552925824,
+      "annular_contact_mm2": 226.1946710584651
+    },
+    "A2": {
+      "nominal_mm": 50,
+      "usable_mm": 18.499999899999978,
+      "stop_seat_length_mm": 36.5,
+      "register_extension_mm": 3.5,
+      "register_end_gap_mm": 0.5,
+      "piston_radial_clearance_mm": 0.049999999999954525,
+      "air_path_obstruction_mm3": [
+        0,
+        0,
+        0
+      ],
+      "port_to_swept_piston_margin_mm": [
+        1.25,
+        32.75
+      ],
+      "open_stop_gap_mm": 0.0,
+      "open_penetration_mm3": 0,
+      "extra_005_penetration_mm3": 11.309733552925824,
+      "annular_contact_mm2": 226.1946710584651
+    },
+    "A3": {
+      "nominal_mm": 50,
+      "usable_mm": 19.499999899999978,
+      "stop_seat_length_mm": 35.5,
+      "register_extension_mm": 3.5,
+      "register_end_gap_mm": 0.5,
+      "piston_radial_clearance_mm": 0.049999999999954525,
+      "air_path_obstruction_mm3": [
+        0,
+        0,
+        0
+      ],
+      "port_to_swept_piston_margin_mm": [
+        1.25,
+        31.75
+      ],
+      "open_stop_gap_mm": 0.0,
+      "open_penetration_mm3": 0,
+      "extra_005_penetration_mm3": 11.309733552925824,
+      "annular_contact_mm2": 226.1946710584651
+    },
+    "S4": {
+      "nominal_mm": 50,
+      "usable_mm": 30.499999899999978,
+      "stop_seat_length_mm": 24.5,
+      "register_extension_mm": 3.5,
+      "register_end_gap_mm": 0.5,
+      "piston_radial_clearance_mm": 0.049999999999954525,
+      "air_path_obstruction_mm3": [
+        0,
+        0,
+        0
+      ],
+      "port_to_swept_piston_margin_mm": [
+        1.25,
+        20.75
+      ],
+      "open_stop_gap_mm": 0.0,
+      "open_penetration_mm3": 0,
+      "extra_005_penetration_mm3": 11.309733552925824,
+      "annular_contact_mm2": 226.1946710584651
+    }
+  },
+  "limits": [
+    "Custom geometric study only. No manufacturer substitution or cylinder modification authorized.",
+    "No seal, rear cover assembly, thread retention, strength, impact or flow qualification.",
+    "The stop fixes nominal opening only. No tolerance, cushioning or pressure-loss allowance."
+  ]
+}

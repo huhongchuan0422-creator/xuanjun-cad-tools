@@ -1,0 +1,677 @@
+{
+  "tag": "tube",
+  "release": false,
+  "checks": [
+    {
+      "name": "Tube_Far_V_M8_1",
+      "uv": [
+        1588.366,
+        502.5
+      ],
+      "foot": "Tube_Far_V_foot",
+      "original_hits": [
+        "Tube_Far_V_head",
+        "Tube_Far_V_shim",
+        "Tube_Far_V_saddle"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_Far_V_M8_2",
+      "uv": [
+        1639.366,
+        527.5
+      ],
+      "foot": "Tube_Far_V_foot",
+      "original_hits": [
+        "Tube_Far_V_head",
+        "Tube_Far_V_shim",
+        "Tube_Far_V_saddle"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_Far_clamp_M8_1",
+      "uv": [
+        1513.366,
+        498.5
+      ],
+      "foot": "Tube_Far_clamp_foot",
+      "original_hits": [
+        "Tube_Far_clamp_flange",
+        "Tube_EQ_beam"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999732767,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_Far_clamp_M8_2",
+      "uv": [
+        1558.366,
+        531.5
+      ],
+      "foot": "Tube_Far_clamp_foot",
+      "original_hits": [
+        "Tube_Far_clamp_flange"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_Near_V_M8_1",
+      "uv": [
+        1588.366,
+        239.5
+      ],
+      "foot": "Tube_Near_V_foot",
+      "original_hits": [
+        "Tube_Near_V_head",
+        "Tube_Near_V_shim",
+        "Tube_Near_V_saddle"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_Near_V_M8_2",
+      "uv": [
+        1639.366,
+        264.5
+      ],
+      "foot": "Tube_Near_V_foot",
+      "original_hits": [
+        "Tube_Near_V_head",
+        "Tube_Near_V_shim",
+        "Tube_Near_V_saddle"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_Near_clamp_M8_1",
+      "uv": [
+        1513.366,
+        235.5
+      ],
+      "foot": "Tube_Near_clamp_foot",
+      "original_hits": [
+        "Tube_Near_clamp_flange",
+        "Tube_EQ_beam"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999746978,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_Near_clamp_M8_2",
+      "uv": [
+        1558.366,
+        268.5
+      ],
+      "foot": "Tube_Near_clamp_foot",
+      "original_hits": [
+        "Tube_Near_clamp_flange"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R1_base_M8_1",
+      "uv": [
+        1641.866,
+        295.0
+      ],
+      "foot": "Tube_R1_stand",
+      "original_hits": [
+        "Tube_R1_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R1_base_M8_2",
+      "uv": [
+        1667.866,
+        319.0
+      ],
+      "foot": "Tube_R1_stand",
+      "original_hits": [
+        "Tube_R1_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R2_base_M8_1",
+      "uv": [
+        1641.866,
+        345.0
+      ],
+      "foot": "Tube_R2_stand",
+      "original_hits": [
+        "Tube_R2_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R2_base_M8_2",
+      "uv": [
+        1667.866,
+        369.0
+      ],
+      "foot": "Tube_R2_stand",
+      "original_hits": [
+        "Tube_R2_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R3_base_M8_1",
+      "uv": [
+        1641.866,
+        398.0
+      ],
+      "foot": "Tube_R3_stand",
+      "original_hits": [
+        "Tube_R3_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R3_base_M8_2",
+      "uv": [
+        1667.866,
+        422.0
+      ],
+      "foot": "Tube_R3_stand",
+      "original_hits": [
+        "Tube_R3_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R4_base_M8_1",
+      "uv": [
+        1641.866,
+        448.0
+      ],
+      "foot": "Tube_R4_stand",
+      "original_hits": [
+        "Tube_R4_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_R4_base_M8_2",
+      "uv": [
+        1667.866,
+        472.0
+      ],
+      "foot": "Tube_R4_stand",
+      "original_hits": [
+        "Tube_R4_stand"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 13.0,
+      "tip_to_foot_end_mm": 3.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_axial_clamp_M8_1",
+      "uv": [
+        1612.86817928,
+        633.40001535
+      ],
+      "foot": "Tube_axial_clamp_foot",
+      "original_hits": [
+        "Tube_axial_clamp_post"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999704346,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_axial_clamp_M8_2",
+      "uv": [
+        1641.86817928,
+        660.40001535
+      ],
+      "foot": "Tube_axial_clamp_foot",
+      "original_hits": [
+        "Tube_axial_clamp_post",
+        "Tube_axial_clamp_nut"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999704346,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_axial_stop_M8_1",
+      "uv": [
+        1612.86817928,
+        99.60000491
+      ],
+      "foot": "Tube_axial_stop_foot",
+      "original_hits": [
+        "Tube_axial_stop_post"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999718556,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_axial_stop_M8_2",
+      "uv": [
+        1641.86817928,
+        126.60000491
+      ],
+      "foot": "Tube_axial_stop_foot",
+      "original_hits": [
+        "Tube_axial_stop_post"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999746978,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_follow_clock_clamp_M8_1",
+      "uv": [
+        1424.14438248,
+        543.00001764
+      ],
+      "foot": "Tube_follow_clock_clamp_foot",
+      "original_hits": [
+        "Tube_follow_clock_clamp_post",
+        "Tube_follow_clock_clamp_lock"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.02499999999976119,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_follow_clock_clamp_M8_2",
+      "uv": [
+        1451.14438248,
+        570.00001764
+      ],
+      "foot": "Tube_follow_clock_clamp_foot",
+      "original_hits": [
+        "Tube_follow_clock_clamp_post"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999704346,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_follow_rest_M8_1",
+      "uv": [
+        1491.28108025,
+        546.99997902
+      ],
+      "foot": "Tube_follow_rest_foot",
+      "original_hits": [
+        "Tube_follow_clock_clamp_shoe",
+        "Tube_EQ_beam"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.02499999999976119,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_follow_rest_M8_2",
+      "uv": [
+        1516.28108025,
+        571.99997902
+      ],
+      "foot": "Tube_follow_rest_foot",
+      "original_hits": [
+        "Tube_EQ_beam"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.02499999999976119,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_master_clock_clamp_M8_1",
+      "uv": [
+        1444.041605,
+        182.00001621
+      ],
+      "foot": "Tube_master_clock_clamp_foot",
+      "original_hits": [
+        "Tube_master_clock_clamp_post",
+        "Tube_master_clock_clamp_lock"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.0249999999999581,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_master_clock_clamp_M8_2",
+      "uv": [
+        1471.041605,
+        209.00001621
+      ],
+      "foot": "Tube_master_clock_clamp_foot",
+      "original_hits": [
+        "Tube_master_clock_clamp_post"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999746978,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_master_rest_M8_1",
+      "uv": [
+        1520.24250031,
+        186.00002229
+      ],
+      "foot": "Tube_master_rest_foot",
+      "original_hits": [
+        "Tube_EQ_beam"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999746978,
+      "obstacles": []
+    },
+    {
+      "name": "Tube_master_rest_M8_2",
+      "uv": [
+        1545.24250031,
+        211.00002229
+      ],
+      "foot": "Tube_master_rest_foot",
+      "original_hits": [
+        "Tube_EQ_beam"
+      ],
+      "converted": true,
+      "underside_z": 0.0,
+      "driver_start_z": -156.0,
+      "threaded_stroke_mm": 9.5,
+      "turns": 7.6,
+      "nominal_overlap_mm": 9.5,
+      "tapped_stock_mm": 12.0,
+      "tip_to_foot_end_mm": 2.5,
+      "counterbore_floor_mm": 12.5,
+      "head_recess_mm": 3.5,
+      "socket_gap_mm": 0.024999999999746978,
+      "obstacles": []
+    }
+  ],
+  "original_reports": [
+    "joint24",
+    "access28"
+  ],
+  "specification": "M8x1.25x25 AF6 from underside, D14 x 11.5 counterbore, D9 through base and packing. D6.8 drill and tap foot before installation. D7.188 pitch-cylinder representation.",
+  "sequence": "Support clear of underside tool axes, adjust feet, drive from below, match drill and install dowels, then mount table.",
+  "limits": [
+    "New machined parts only. Old counterbores cannot be reused.",
+    "Nominal geometry only. Thread runout, chamfers, effective engagement, preload, stripping and counterbore seat strength unverified.",
+    "Verify underside space on real supports, driver, attachment to machine and service access. No in-machine access claim."
+  ],
+  "converted": 28,
+  "remaining": 0
+}
