@@ -82,7 +82,12 @@ title_report=dict(parts=len(audit),quantity=sum(row['qty'] for row in audit),
 (out/'title-audit.json').write_text(json.dumps(title_report,ensure_ascii=False,indent=2),encoding='utf-8')
 (out/'cut.json').write_text(json.dumps(audit))
 (out/'areas.json').write_text(json.dumps({str(t):[len(q),sum(s.area for _,s in q)] for t,q in parts.items()}))
+import reference_gap,samplematch
+ref=reference_gap.run(docs['sample'])
+(out/'ref.json').write_text(json.dumps(ref,ensure_ascii=False,default=float))
+(out/'matches.json').write_text(json.dumps(samplematch.run(docs['sample'],items,audit),ensure_ascii=False,default=float))
 if (here/'produce.py').exists():exec((here/'produce.py').read_text(encoding='utf-8-sig'))
+
 
 
 
