@@ -174,7 +174,7 @@ def run(cq, solids, read, out):
                 result['cross_hits'].append([key,collisions])
     result.update(fitted=len(installed),pair_checks=math.comb(len(installed),2))
     if len(installed)==5 and not result['cross_hits']:
-        path=out/'tube-R34-AIRTAC-SPACE-ONLY.stp'
+        path=out/'tube-R36-AIRTAC-SPACE-ONLY.stp'
         study=cq.Assembly(name='FIXTURE_WITH_TRIAL_ENVELOPES_NOT_OEM')
         for key,q in fixed.items():
             study.add(q,name=key)
