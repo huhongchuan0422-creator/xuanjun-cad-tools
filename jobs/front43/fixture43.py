@@ -51,7 +51,7 @@ def build(cq, tag, study, report, out):
         cap=cq.Solid.makeSphere(r,xyz(p+r*d),xyz(d),-90,0)
         return cap.fuse(cyl(p,d,r,end,r)).clean()
 
-    def contact_post(o,p,d,r):
+    def contact_post(o,p,d,r,depth):
         # A removable threaded tip seats against a shoulder on the fixed post.
         h=float((p-o)@z)
         if h < 30.-1e-5 or not 1.5<=r<=7.:
@@ -64,6 +64,13 @@ def build(cq, tag, study, report, out):
             upright=cyl(o,z,15,h,8.)
             nose=cyl(p,d,14,offset+6,6.)
             post=solid(upright.fuse(nose))
+        elif depth is not None:
+            mid=p-depth*z
+            offset=o+h*z-p
+            reach=float(np.linalg.norm(offset))
+            if depth<36 or h-depth<32 or reach<29.99:raise ValueError('elbow clearance')
+            post=solid(cyl(o,z,15,h-depth+4,8).fuse(cyl(mid,offset/reach,-6,reach+6,8),
+                                                    cyl(p,d,14,depth+4,8)))
         else:
             if np.linalg.norm(p-o-h*z)>.005 or d@z>-.99999:
                 raise ValueError('support axis offset')
@@ -143,7 +150,7 @@ def build(cq, tag, study, report, out):
             stand=solid(foot.fuse(tower))
             tip=solid(rounded(p,z,r,16).fuse(cyl(p,z,16,55,8),cyl(p,z,55,62,15.95)))
         else:
-            tower,tip,bore=contact_post(o,p,d,r)
+            tower,tip,bore=contact_post(o,p,d,r,row.get('elbow_depth_mm'))
             stand=solid(foot.fuse(tower).cut(bore))
         extra[prefix+'_STAND']=stand
         extra[prefix+'_PAD']=tip
@@ -155,15 +162,15 @@ def build(cq, tag, study, report, out):
 
     for st in report['stations']:
         k='F'+str(st['owner'])
-        def add(prefix,role,origin,point,r,d):
-            row=dict(owner=int(st['owner']),prefix=prefix,role=role,installed=False)
+        def add(prefix,role,origin,point,r,d,depth=None):
+            row=dict(owner=int(st['owner']),prefix=prefix,role=role,installed=False,elbow_depth_mm=depth)
             rows.append(row)
             try:mount(prefix,role,origin,point,float(r),d,row)
             except Exception as e:row['reason']=str(e)[:180]
         o=np.array(st['base'],float)
         add(k+'_SUPPORT','support',o,st['support'],st['pad_radius_mm'],-z)
         for j,rest in enumerate(st.get('rests',[])):
-            add(k+'_REST'+str(j),'support',rest['base'],rest['point'],rest['radius_mm'],-z)
+            add(k+'_REST'+str(j),'support',rest['base'],rest['point'],rest['radius_mm'],-z,rest.get('elbow_depth_mm'))
         if st.get('arm_direction') is not None:
             a=unit(st['arm_direction'])
             add(k+'_CLAMP','clamp',st['arm_base'],st['clamp'],st['pad_radius_mm'],z)

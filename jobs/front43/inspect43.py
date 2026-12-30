@@ -128,7 +128,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                 raise ValueError('invalid or empty solid')
             b=s.BoundingBox()
             boxes[name]=np.array([[getattr(b,c+r) for c in 'xyz'] for r in ('min','max')])
-            v,t=s.tessellate(.025,.08)
+            v,t=s.tessellate(.003,.035) if '_REST' in name and name.endswith('_PAD') else s.tessellate(.025,.08)
             triangles[name]=np.array([p.toTuple() for p in v]),np.asarray(t,dtype=np.int32)
             fixed[name]=fcl.CollisionObject(mesh(*triangles[name]))
         except Exception as e:

@@ -587,6 +587,52 @@ def run(out,tag,study,local,gt,mesh):
         st['locators']=lateral(groups[i],pv[idx],body,st['locators'])
         for row in missing:
             if row['owner']==i:row['side_contact_count']=len(st['locators'])
+    # An offset foot can reach a third datum without displacing the two existing
+    # supports. Keep a solid elbow below the tapped tip and above the bolt heads.
+    for st in stations:
+        if len(st['rests'])!=1:continue
+        i=st['owner']
+        tri=groups[i]
+        idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+        body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+        cast=_raycast(tri,axis)
+        origin=np.array(st['support'])
+        lateral_axis=np.cross(n,np.array(st['rests'][0]['point'])-origin)
+        lateral_axis/=np.linalg.norm(lateral_axis)
+        def lever(q):return abs((q-origin)@lateral_axis)
+        samples=sorted(_points(pv[idx],tri,axis),key=lever,reverse=True)
+        for p in samples:
+            if lever(p)<4:break
+            lim=cast(p)
+            if lim is None:continue
+            p[axis]=lim[int(n[axis]<0)]
+            h=float(p@n-plane)
+            if h<68:continue
+            for r in (2.,1.5):
+                q=p.copy()
+                pad=tip(q,-n,13.,r,body,cast,limit_deg=20.)
+                if pad is not None:break
+            if pad is None or conflict(pad):continue
+            found=False
+            for depth in (36.,50.,68.,88.,108.,130.):
+                mid=q-depth*n
+                if mid@n-plane<32:break
+                stem=admit([cyl_probe(q,-n,13,14,4.5),cyl_probe(q,-n,14,depth+4,8)])
+                if stem is None:break
+                for dist,d in product((30.,42.,54.,66.,78.),(u,-u,v,-v)):
+                    base=plate_point(mid+dist*d)
+                    if not separated(base) or not landing(base):continue
+                    post=admit([mount_probe(base),cyl_probe(base,n,15,mid@n-plane+4,8),
+                                cyl_probe(mid,d,-6,dist+6,8)])
+                    if post is None or conflict(stem+post):continue
+                    st['rests'].append(dict(point=q.tolist(),base=base.tolist(),radius_mm=r,
+                        spread_mm=float(lever(q)),elbow_depth_mm=depth,reach_mm=dist))
+                    hardware.extend(pad+stem+post)
+                    feet.append(base)
+                    found=True
+                    break
+                if found:break
+            if found:break
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
