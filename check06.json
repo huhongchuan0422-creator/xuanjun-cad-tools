@@ -1,0 +1,8716 @@
+{
+  "release": false,
+  "summary": {
+    "original_supplied": true,
+    "geometry_signature_equal": true,
+    "dimensions_before": 5167,
+    "dimensions_after": 5167,
+    "dimension_signature_equal": true,
+    "suspect_text_pairs": 0,
+    "unreadable_text": 0,
+    "projections": 336,
+    "unresolved_projections": 0
+  },
+  "geometry_changes": {
+    "missing": {
+      "count": 0,
+      "types": {},
+      "examples": []
+    },
+    "extra": {
+      "count": 0,
+      "types": {},
+      "examples": []
+    }
+  },
+  "unsupported": [
+    {},
+    {}
+  ],
+  "geometry_errors": [],
+  "dimension_changes": {
+    "missing": {
+      "count": 0,
+      "types": {},
+      "examples": []
+    },
+    "extra": {
+      "count": 0,
+      "types": {},
+      "examples": []
+    }
+  },
+  "invalid_dimensions": [],
+  "text_overlaps": [],
+  "unreadable": [],
+  "projections": [
+    {
+      "sheet": "P01-01_2",
+      "projection": 0,
+      "datum_xy": [
+        121742.59091,
+        28463.51457
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-01_2",
+      "projection": 1,
+      "datum_xy": [
+        121860.39878,
+        28463.51354
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-01_2",
+      "projection": 2,
+      "datum_xy": [
+        121742.59091,
+        28417.60735
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "50B229",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D04A9",
+            "4D04B6"
+          ]
+        },
+        {
+          "dimension": "50B23F",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D04A8",
+            "4D04B7"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-01_3",
+      "projection": 0,
+      "datum_xy": [
+        126598.69102,
+        30587.39504
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "50CC21",
+          "kind": 3,
+          "quantity": 8,
+          "members": [
+            "4F1317",
+            "4F1316",
+            "4F1303",
+            "4F1302",
+            "4F130D",
+            "4F130C",
+            "4F12F9",
+            "4F12F8"
+          ]
+        },
+        {
+          "dimension": "50CC2C",
+          "kind": 3,
+          "quantity": 8,
+          "members": [
+            "4F1315",
+            "4F1314",
+            "4F1301",
+            "4F1300",
+            "4F130B",
+            "4F130A",
+            "4F12F7",
+            "4F12F6"
+          ]
+        },
+        {
+          "dimension": "50CC37",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4F12D5",
+            "4F12D4",
+            "4F133A",
+            "4F1339"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-01_3",
+      "projection": 1,
+      "datum_xy": [
+        127710.3043,
+        30587.39504
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "50CD05",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4F1460",
+            "4F1493"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-01_3",
+      "projection": 2,
+      "datum_xy": [
+        126598.69102,
+        30279.79885
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 0,
+      "datum_xy": [
+        129551.59325,
+        31314.9025
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "50E0C0",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8F4C",
+            "4D8F4B",
+            "4D8F4A",
+            "4D8F37"
+          ]
+        },
+        {
+          "dimension": "50E0D6",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8F49",
+            "4D8F46",
+            "4D8F45",
+            "4D8F38"
+          ]
+        },
+        {
+          "dimension": "50E0E1",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8F48",
+            "4D8F47",
+            "4D8F44",
+            "4D8F43"
+          ]
+        },
+        {
+          "dimension": "50E0EC",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8F42",
+            "4D8F41"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 1,
+      "datum_xy": [
+        130461.89403,
+        31314.9025
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 2,
+      "datum_xy": [
+        129551.59325,
+        31209.70572
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 3,
+      "datum_xy": [
+        131195.34985,
+        30749.80745
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 4,
+      "datum_xy": [
+        131351.13891,
+        30749.80745
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 5,
+      "datum_xy": [
+        129516.63248,
+        30691.98232
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "50FBBA",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8FDB",
+            "4D8FDA",
+            "4D8FD9",
+            "4D8FC6"
+          ]
+        },
+        {
+          "dimension": "50FBD0",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8FD8",
+            "4D8FD5",
+            "4D8FD4",
+            "4D8FC7"
+          ]
+        },
+        {
+          "dimension": "50FBDB",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8FD7",
+            "4D8FD6",
+            "4D8FD3",
+            "4D8FD2"
+          ]
+        },
+        {
+          "dimension": "50FBE6",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8FD1",
+            "4D8FD0"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 6,
+      "datum_xy": [
+        130437.9528,
+        30691.98232
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 7,
+      "datum_xy": [
+        131195.34985,
+        30690.28694
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "510976",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8F01",
+            "4D8F00"
+          ]
+        },
+        {
+          "dimension": "51098C",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8EFF",
+            "4D8EFE"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-02_5",
+      "projection": 8,
+      "datum_xy": [
+        129516.63248,
+        30602.58535
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-03_6",
+      "projection": 0,
+      "datum_xy": [
+        132793.402,
+        30661.84885
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-03_6",
+      "projection": 1,
+      "datum_xy": [
+        133657.2145,
+        30661.84885
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-03_6",
+      "projection": 2,
+      "datum_xy": [
+        132793.402,
+        30545.00657
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5114A4",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4F154D",
+            "4F1548"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-04_7",
+      "projection": 0,
+      "datum_xy": [
+        135424.29423,
+        30376.76291
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5124BD",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8D5D",
+            "4D8D5C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-04_7",
+      "projection": 1,
+      "datum_xy": [
+        135942.54423,
+        30376.76291
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5126BA",
+          "kind": 4,
+          "quantity": 3,
+          "members": [
+            "4D8DBD",
+            "4D8DB5",
+            "4D8DB1"
+          ]
+        },
+        {
+          "dimension": "5126C5",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D8DB0",
+            "4D8DAE"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-04_7",
+      "projection": 2,
+      "datum_xy": [
+        135424.29423,
+        30244.87961
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-04_8",
+      "projection": 0,
+      "datum_xy": [
+        137017.484,
+        30353.64118
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51382B",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8DE8",
+            "4D8DE7",
+            "4D8DDE",
+            "4D8DDD"
+          ]
+        },
+        {
+          "dimension": "513836",
+          "kind": 3,
+          "quantity": 7,
+          "members": [
+            "4D8DE6",
+            "4D8DE5",
+            "4D8DE4",
+            "4D8DE3",
+            "4D8DE2",
+            "4D8DE0",
+            "4D8DDF"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-04_8",
+      "projection": 1,
+      "datum_xy": [
+        137508.68127,
+        30353.64118
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-04_8",
+      "projection": 2,
+      "datum_xy": [
+        137017.484,
+        30242.13825
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-01_9",
+      "projection": 0,
+      "datum_xy": [
+        139709.38072,
+        30086.93177
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-01_9",
+      "projection": 1,
+      "datum_xy": [
+        139805.55455,
+        30086.93055
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-01_9",
+      "projection": 2,
+      "datum_xy": [
+        139709.38062,
+        29995.0514
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-02_10",
+      "projection": 0,
+      "datum_xy": [
+        140228.9334,
+        30059.18955
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-02_10",
+      "projection": 1,
+      "datum_xy": [
+        140301.84355,
+        30059.18955
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-02_10",
+      "projection": 2,
+      "datum_xy": [
+        140228.9334,
+        29992.84776
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-03_11",
+      "projection": 0,
+      "datum_xy": [
+        140736.61802,
+        30061.58915
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "516610",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8C79",
+            "4D8C78"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-03_11",
+      "projection": 1,
+      "datum_xy": [
+        140812.91098,
+        30061.58818
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-03_11",
+      "projection": 2,
+      "datum_xy": [
+        140736.61802,
+        30014.86796
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-04_12",
+      "projection": 0,
+      "datum_xy": [
+        141291.40571,
+        30075.06357
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-04_12",
+      "projection": 1,
+      "datum_xy": [
+        141205.93867,
+        30075.06347
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-04_12",
+      "projection": 2,
+      "datum_xy": [
+        141205.93871,
+        30042.30136
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-05_13",
+      "projection": 0,
+      "datum_xy": [
+        141780.10568,
+        30075.96241
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-05_13",
+      "projection": 1,
+      "datum_xy": [
+        141841.83676,
+        30075.96265
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "projected_anchor": "39A18B",
+          "z_offset_mm": 5.12159357147e-05,
+          "dimension": "5197F0"
+        },
+        {
+          "projected_anchor": "39A189",
+          "z_offset_mm": 5.12159357289e-05,
+          "dimension": "5197F0"
+        },
+        {
+          "projected_anchor": "39A188",
+          "z_offset_mm": 5.12159357147e-05,
+          "dimension": "5197F0"
+        },
+        {
+          "projected_anchor": "39A185",
+          "z_offset_mm": 5.12159357289e-05,
+          "dimension": "5197F0"
+        },
+        {
+          "dimension": "5197F0",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "39A18B",
+            "39A189",
+            "39A188",
+            "39A185"
+          ]
+        },
+        {
+          "projected_anchor": "39A187",
+          "z_offset_mm": 5.12159806494e-05,
+          "dimension": "5197FB"
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-05_13",
+      "projection": 2,
+      "datum_xy": [
+        141780.10573,
+        30042.10728
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-05_14",
+      "projection": 0,
+      "datum_xy": [
+        138483.597,
+        30376.49919
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51A787",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "45BA77",
+            "45BA76",
+            "45BA5E",
+            "45BA59"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-05_14",
+      "projection": 1,
+      "datum_xy": [
+        138795.66594,
+        30376.49919
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P00-05_14",
+      "projection": 2,
+      "datum_xy": [
+        138483.597,
+        30185.66276
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51AB63",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "45BA8E",
+            "45BA8C",
+            "45BA84",
+            "45BA7D"
+          ]
+        },
+        {
+          "dimension": "51AB79",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "45BA8A",
+            "45BA88",
+            "45BA86",
+            "45BA80"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-06_15",
+      "projection": 0,
+      "datum_xy": [
+        142210.93938,
+        30020.15668
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51AD6B",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4AC762",
+            "4AC760"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-06_15",
+      "projection": 1,
+      "datum_xy": [
+        142264.99391,
+        30020.15668
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "BJ-06_15",
+      "projection": 2,
+      "datum_xy": [
+        142210.93938,
+        30002.90124
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-02_16",
+      "projection": 0,
+      "datum_xy": [
+        122266.09302,
+        28472.85208
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51AF31",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D04E5",
+            "4D04E4"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-02_16",
+      "projection": 1,
+      "datum_xy": [
+        122427.6496,
+        28472.85202
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-02_16",
+      "projection": 2,
+      "datum_xy": [
+        122266.09302,
+        28426.72092
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-03_17",
+      "projection": 0,
+      "datum_xy": [
+        122881.82435,
+        28475.68552
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51B0AD",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D0511",
+            "4D050C"
+          ]
+        },
+        {
+          "dimension": "51B0CE",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D050F",
+            "4D050D"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-03_17",
+      "projection": 1,
+      "datum_xy": [
+        122967.26649,
+        28475.68772
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-03_17",
+      "projection": 2,
+      "datum_xy": [
+        122881.82435,
+        28443.74924
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-04_18",
+      "projection": 0,
+      "datum_xy": [
+        123411.49125,
+        28450.08323
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-04_18",
+      "projection": 1,
+      "datum_xy": [
+        123504.17582,
+        28450.08323
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-04_18",
+      "projection": 2,
+      "datum_xy": [
+        123411.49137,
+        28415.39269
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51B2D1",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D0553",
+            "4D054A"
+          ]
+        },
+        {
+          "dimension": "51B2DC",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D054F",
+            "4D054E"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-05_19",
+      "projection": 0,
+      "datum_xy": [
+        123946.32287,
+        28473.53105
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-05_19",
+      "projection": 1,
+      "datum_xy": [
+        124070.14855,
+        28473.53105
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-05_19",
+      "projection": 2,
+      "datum_xy": [
+        123946.32287,
+        28429.5208
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-06_20",
+      "projection": 0,
+      "datum_xy": [
+        124548.27183,
+        28446.13922
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-06_20",
+      "projection": 1,
+      "datum_xy": [
+        124626.85826,
+        28446.13922
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51CE37",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D0640",
+            "4D063E"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-06_20",
+      "projection": 2,
+      "datum_xy": [
+        124548.27183,
+        28402.1734
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-07_21",
+      "projection": 0,
+      "datum_xy": [
+        125111.59034,
+        28466.07986
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51D064",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D0661",
+            "4D0660",
+            "4D065F",
+            "4D065E"
+          ]
+        },
+        {
+          "dimension": "51D06F",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D064D",
+            "4D064C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-07_21",
+      "projection": 1,
+      "datum_xy": [
+        125196.05335,
+        28466.07986
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-07_21",
+      "projection": 2,
+      "datum_xy": [
+        125111.59034,
+        28393.92769
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51D1B9",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D0699",
+            "4D0697"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-08_22",
+      "projection": 0,
+      "datum_xy": [
+        125717.69224,
+        28442.93375
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51D447",
+          "kind": 3,
+          "quantity": 3,
+          "members": [
+            "4D06D9",
+            "4D06D7",
+            "4D06D6"
+          ]
+        },
+        {
+          "dimension": "51D45D",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D06D5",
+            "4D06D4",
+            "4D06D3",
+            "4D06D2"
+          ]
+        },
+        {
+          "dimension": "51D468",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D06C9",
+            "4D06C7"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-08_22",
+      "projection": 1,
+      "datum_xy": [
+        125827.16905,
+        28442.93362
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-08_22",
+      "projection": 2,
+      "datum_xy": [
+        125717.69224,
+        28402.62704
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-09_23",
+      "projection": 0,
+      "datum_xy": [
+        126334.3912,
+        28469.04959
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-09_23",
+      "projection": 1,
+      "datum_xy": [
+        126388.66806,
+        28469.04935
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-09_23",
+      "projection": 2,
+      "datum_xy": [
+        126334.3912,
+        28418.80569
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-10_24",
+      "projection": 0,
+      "datum_xy": [
+        126873.94474,
+        28444.20979
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-10_24",
+      "projection": 1,
+      "datum_xy": [
+        126928.25676,
+        28444.20979
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51D8F4",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D07BD",
+            "4D07B9"
+          ]
+        },
+        {
+          "dimension": "51D8FF",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D07BB",
+            "4D07BA"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-10_24",
+      "projection": 2,
+      "datum_xy": [
+        126873.94474,
+        28404.93123
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-11_25",
+      "projection": 0,
+      "datum_xy": [
+        127399.98665,
+        28460.13909
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51E1F6",
+          "kind": 4,
+          "quantity": 5,
+          "members": [
+            "4D07DA",
+            "4D07D6",
+            "4D07C5",
+            "4D07C3",
+            "4D07D0"
+          ]
+        },
+        {
+          "dimension": "51E201",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D07CB",
+            "4D07CC"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-11_25",
+      "projection": 1,
+      "datum_xy": [
+        127528.37728,
+        28460.13909
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-11_25",
+      "projection": 2,
+      "datum_xy": [
+        127399.98665,
+        28422.6088
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-12_26",
+      "projection": 0,
+      "datum_xy": [
+        127967.84345,
+        28439.13435
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51E7EF",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D0824",
+            "4D0822"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-12_26",
+      "projection": 1,
+      "datum_xy": [
+        128048.33467,
+        28439.13435
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "51E85F",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D0849",
+            "4D0847"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-12_26",
+      "projection": 2,
+      "datum_xy": [
+        127967.84345,
+        28398.54362
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-13_27",
+      "projection": 0,
+      "datum_xy": [
+        128521.73879,
+        28449.82924
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-13_27",
+      "projection": 1,
+      "datum_xy": [
+        128596.84084,
+        28449.82924
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-13_27",
+      "projection": 2,
+      "datum_xy": [
+        128521.73879,
+        28415.02364
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-14_28",
+      "projection": 0,
+      "datum_xy": [
+        128973.38349,
+        28469.02299
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "521B6B",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D0922",
+            "4D091F"
+          ]
+        },
+        {
+          "dimension": "521B76",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D091E",
+            "4D0901"
+          ]
+        },
+        {
+          "dimension": "521B8C",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D091D",
+            "4D091A",
+            "4D0900",
+            "4D08FC"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-14_28",
+      "projection": 1,
+      "datum_xy": [
+        129155.87006,
+        28469.02299
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "522067",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D096E",
+            "4D0969",
+            "4D0966",
+            "4D095E"
+          ]
+        },
+        {
+          "dimension": "522072",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D096D",
+            "4D096C",
+            "4D0968",
+            "4D0964"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-14_28",
+      "projection": 2,
+      "datum_xy": [
+        128973.38349,
+        28406.17342
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-15_29",
+      "projection": 0,
+      "datum_xy": [
+        129558.9072,
+        28471.62399
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5221C9",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D0987",
+            "4D0988"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-15_29",
+      "projection": 1,
+      "datum_xy": [
+        129638.22141,
+        28471.62399
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "522248",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D09B1",
+            "4D09B2"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-15_29",
+      "projection": 2,
+      "datum_xy": [
+        129558.9072,
+        28412.89126
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-16_30",
+      "projection": 0,
+      "datum_xy": [
+        130062.97025,
+        28474.21368
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5222DA",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D09C6",
+            "4D09C1"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-16_30",
+      "projection": 1,
+      "datum_xy": [
+        130148.38626,
+        28474.21368
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-16_30",
+      "projection": 2,
+      "datum_xy": [
+        130062.97025,
+        28435.81543
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-17_31",
+      "projection": 0,
+      "datum_xy": [
+        130718.90598,
+        28789.85342
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "522E70",
+          "kind": 3,
+          "quantity": 9,
+          "members": [
+            "4D0A8E",
+            "4D0A5D",
+            "4D0A5C",
+            "4D0A5B",
+            "4D0A5A",
+            "4D0A59",
+            "4D0A58",
+            "4D0A57",
+            "4D0A56"
+          ]
+        },
+        {
+          "dimension": "522E7B",
+          "kind": 3,
+          "quantity": 10,
+          "members": [
+            "4D0A8C",
+            "4D0A74",
+            "4D0A71",
+            "4D0A6E",
+            "4D0A6B",
+            "4D0A68",
+            "4D0A64",
+            "4D0A5F",
+            "4D0A5E",
+            "4D0A30"
+          ]
+        },
+        {
+          "dimension": "522E86",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D0A89",
+            "4D0A87"
+          ]
+        },
+        {
+          "dimension": "522E91",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D0A7C",
+            "4D0A7A",
+            "4D0A78",
+            "4D0A76"
+          ]
+        },
+        {
+          "dimension": "522E9C",
+          "kind": 3,
+          "quantity": 14,
+          "members": [
+            "4D0A75",
+            "4D0A73",
+            "4D0A72",
+            "4D0A70",
+            "4D0A6F",
+            "4D0A6D",
+            "4D0A6C",
+            "4D0A6A",
+            "4D0A69",
+            "4D0A67",
+            "4D0A66",
+            "4D0A65",
+            "4D0A61",
+            "4D0A60"
+          ]
+        },
+        {
+          "dimension": "522EA7",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D0A54",
+            "4D0A52"
+          ]
+        },
+        {
+          "dimension": "522EB2",
+          "kind": 3,
+          "quantity": 8,
+          "members": [
+            "4D0A51",
+            "4D0A50",
+            "4D0A4F",
+            "4D0A4E",
+            "4D0A4A",
+            "4D0A49",
+            "4D0A34",
+            "4D0A2D"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-17_31",
+      "projection": 1,
+      "datum_xy": [
+        131543.90817,
+        28789.85342
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-17_31",
+      "projection": 2,
+      "datum_xy": [
+        130718.90598,
+        28692.27196
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-18_32",
+      "projection": 0,
+      "datum_xy": [
+        132359.35046,
+        28789.31668
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "523CA0",
+          "kind": 3,
+          "quantity": 11,
+          "members": [
+            "4D39B9",
+            "4D39B7",
+            "4D39B6",
+            "4D39B4",
+            "4D39B3",
+            "4D39B1",
+            "4D39B0",
+            "4D39AF",
+            "4D39AE",
+            "4D3983",
+            "4D3982"
+          ]
+        },
+        {
+          "dimension": "523CAB",
+          "kind": 3,
+          "quantity": 7,
+          "members": [
+            "4D39B8",
+            "4D39B5",
+            "4D39B2",
+            "4D3986",
+            "4D3987",
+            "4D3985",
+            "4D3984"
+          ]
+        },
+        {
+          "dimension": "523CB6",
+          "kind": 3,
+          "quantity": 9,
+          "members": [
+            "4D39AD",
+            "4D3975",
+            "4D397F",
+            "4D3980",
+            "4D3981",
+            "4D397E",
+            "4D397D",
+            "4D397C",
+            "4D397B"
+          ]
+        },
+        {
+          "dimension": "523CC1",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D39AC",
+            "4D39AA",
+            "4D39A8",
+            "4D39A6"
+          ]
+        },
+        {
+          "dimension": "523CCC",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D39A3",
+            "4D39A1"
+          ]
+        },
+        {
+          "dimension": "523CD7",
+          "kind": 3,
+          "quantity": 8,
+          "members": [
+            "4D3973",
+            "4D397A",
+            "4D3971",
+            "4D3972",
+            "4D3979",
+            "4D3978",
+            "4D3977",
+            "4D3976"
+          ]
+        },
+        {
+          "dimension": "523CE2",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D398C",
+            "4D398A",
+            "4D3994",
+            "4D3992"
+          ]
+        },
+        {
+          "dimension": "523CED",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D3990",
+            "4D398E"
+          ]
+        },
+        {
+          "dimension": "523CF8",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D394F",
+            "4D394D"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-18_32",
+      "projection": 1,
+      "datum_xy": [
+        133151.14288,
+        28789.31668
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P01-18_32",
+      "projection": 2,
+      "datum_xy": [
+        132359.35046,
+        28656.90761
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-01_34",
+      "projection": 0,
+      "datum_xy": [
+        121752.94639,
+        26679.01693
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5240CA",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3031",
+            "4D3030"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-01_34",
+      "projection": 1,
+      "datum_xy": [
+        121861.47276,
+        26679.01693
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-01_34",
+      "projection": 2,
+      "datum_xy": [
+        121752.94639,
+        26566.71871
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52419F",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3050",
+            "4D304F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-02_35",
+      "projection": 0,
+      "datum_xy": [
+        122251.89032,
+        26654.0421
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52427B",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3083",
+            "4D3081"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-02_35",
+      "projection": 1,
+      "datum_xy": [
+        122364.82245,
+        26654.0421
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-02_35",
+      "projection": 2,
+      "datum_xy": [
+        122251.89032,
+        26599.65465
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-03_36",
+      "projection": 0,
+      "datum_xy": [
+        122765.01124,
+        26647.69702
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-03_36",
+      "projection": 1,
+      "datum_xy": [
+        122878.60792,
+        26647.69702
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-03_36",
+      "projection": 2,
+      "datum_xy": [
+        122765.01124,
+        26595.68627
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "524481",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D30E2",
+            "4D30D4"
+          ]
+        },
+        {
+          "dimension": "524497",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D30DA",
+            "4D30D5"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-04_37",
+      "projection": 0,
+      "datum_xy": [
+        123361.50787,
+        26661.26896
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5244FC",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3111",
+            "4D3110"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-04_37",
+      "projection": 1,
+      "datum_xy": [
+        123438.5899,
+        26661.26896
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-04_37",
+      "projection": 2,
+      "datum_xy": [
+        123361.50787,
+        26621.68059
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5245A0",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3128",
+            "4D3126"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-05_38",
+      "projection": 0,
+      "datum_xy": [
+        123856.50662,
+        26609.78684
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "524855",
+          "kind": 3,
+          "quantity": 3,
+          "members": [
+            "4D3177",
+            "4D3176",
+            "4D3160"
+          ]
+        },
+        {
+          "dimension": "524860",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3175",
+            "4D3173"
+          ]
+        },
+        {
+          "dimension": "52486B",
+          "kind": 3,
+          "quantity": 3,
+          "members": [
+            "4D3174",
+            "4D316E",
+            "4D316D"
+          ]
+        },
+        {
+          "dimension": "52488C",
+          "kind": 3,
+          "quantity": 3,
+          "members": [
+            "4D3171",
+            "4D3170",
+            "4D316C"
+          ]
+        },
+        {
+          "dimension": "524897",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D316F",
+            "4D316B"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-05_38",
+      "projection": 1,
+      "datum_xy": [
+        124020.81717,
+        26609.78684
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-05_38",
+      "projection": 2,
+      "datum_xy": [
+        123856.50662,
+        26578.4979
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-06_39",
+      "projection": 0,
+      "datum_xy": [
+        124404.69546,
+        26648.2105
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-06_39",
+      "projection": 1,
+      "datum_xy": [
+        124523.79702,
+        26648.2105
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-06_39",
+      "projection": 2,
+      "datum_xy": [
+        124404.69546,
+        26610.04168
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-07_40",
+      "projection": 0,
+      "datum_xy": [
+        124955.69798,
+        26673.027
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "524B71",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3231",
+            "4D3230"
+          ]
+        },
+        {
+          "dimension": "524B7C",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D322E",
+            "4D322C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-07_40",
+      "projection": 1,
+      "datum_xy": [
+        125055.03782,
+        26673.027
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-07_40",
+      "projection": 2,
+      "datum_xy": [
+        124955.69798,
+        26616.64833
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-08_41",
+      "projection": 0,
+      "datum_xy": [
+        125437.93568,
+        26661.27281
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-08_41",
+      "projection": 1,
+      "datum_xy": [
+        125588.59877,
+        26661.27281
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-08_41",
+      "projection": 2,
+      "datum_xy": [
+        125437.93568,
+        26620.93602
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "524D05",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3278",
+            "4D3277"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-09_42",
+      "projection": 0,
+      "datum_xy": [
+        126038.23117,
+        26646.34834
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-09_42",
+      "projection": 1,
+      "datum_xy": [
+        126137.63547,
+        26646.34834
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-09_42",
+      "projection": 2,
+      "datum_xy": [
+        126038.23117,
+        26603.77803
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "524E89",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D32C2",
+            "4D32BB"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-10_43",
+      "projection": 0,
+      "datum_xy": [
+        126592.67297,
+        26642.17693
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "524F5E",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D32F8",
+            "4D32FB",
+            "4D32FC",
+            "4D32FD"
+          ]
+        },
+        {
+          "dimension": "524F69",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D32F9",
+            "4D32FA"
+          ]
+        },
+        {
+          "dimension": "524F74",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D32FE",
+            "4D32FF"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-10_43",
+      "projection": 1,
+      "datum_xy": [
+        126719.57238,
+        26642.17693
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "524FD9",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3341",
+            "4D333E"
+          ]
+        },
+        {
+          "dimension": "524FE4",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3340",
+            "4D333F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-10_43",
+      "projection": 2,
+      "datum_xy": [
+        126592.67297,
+        26554.3731
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-11_44",
+      "projection": 0,
+      "datum_xy": [
+        127161.07804,
+        26652.94585
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-11_44",
+      "projection": 1,
+      "datum_xy": [
+        127297.15031,
+        26652.94585
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-11_44",
+      "projection": 2,
+      "datum_xy": [
+        127161.07804,
+        26609.37797
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-12_45",
+      "projection": 0,
+      "datum_xy": [
+        127730.00721,
+        26634.66636
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-12_45",
+      "projection": 1,
+      "datum_xy": [
+        127841.01404,
+        26634.66636
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-12_45",
+      "projection": 2,
+      "datum_xy": [
+        127730.00721,
+        26598.86423
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52693A",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3409",
+            "4D3408"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-13_46",
+      "projection": 0,
+      "datum_xy": [
+        128308.90383,
+        26658.26876
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-13_46",
+      "projection": 1,
+      "datum_xy": [
+        128431.04934,
+        26658.26876
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-13_46",
+      "projection": 2,
+      "datum_xy": [
+        128308.90383,
+        26577.51693
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "526AB6",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D345B",
+            "4D3462"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-14_47",
+      "projection": 0,
+      "datum_xy": [
+        128899.52384,
+        26636.90516
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5272AB",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D34FE",
+            "4D34F5"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-14_47",
+      "projection": 1,
+      "datum_xy": [
+        128968.43888,
+        26636.90516
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5273EC",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D350A",
+            "4D3508"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-14_47",
+      "projection": 2,
+      "datum_xy": [
+        128899.52315,
+        26575.92884
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-15_48",
+      "projection": 0,
+      "datum_xy": [
+        129474.75266,
+        26651.48255
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52771D",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3530",
+            "4D352F"
+          ]
+        },
+        {
+          "dimension": "527728",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D3529",
+            "4D3523"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-15_48",
+      "projection": 1,
+      "datum_xy": [
+        129587.65305,
+        26651.48267
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-15_48",
+      "projection": 2,
+      "datum_xy": [
+        129474.75266,
+        26601.51954
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-16_49",
+      "projection": 0,
+      "datum_xy": [
+        130051.1029,
+        26641.31826
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "527D3B",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3576",
+            "4D3571"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-16_49",
+      "projection": 1,
+      "datum_xy": [
+        130153.48083,
+        26641.31826
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-16_49",
+      "projection": 2,
+      "datum_xy": [
+        130051.1029,
+        26598.32473
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "527DE3",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3590",
+            "4D358F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-17_50",
+      "projection": 0,
+      "datum_xy": [
+        130612.38614,
+        26632.33476
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "527EF8",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D35CE",
+            "4D35CD"
+          ]
+        },
+        {
+          "dimension": "527F03",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D35C3",
+            "4D35C5"
+          ]
+        },
+        {
+          "dimension": "527F0E",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D35C4",
+            "4D35C6"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-17_50",
+      "projection": 1,
+      "datum_xy": [
+        130733.86954,
+        26632.33476
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-17_50",
+      "projection": 2,
+      "datum_xy": [
+        130612.38614,
+        26589.6049
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-18_51",
+      "projection": 0,
+      "datum_xy": [
+        131228.85613,
+        26638.595
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528085",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3618",
+            "4D3617"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-18_51",
+      "projection": 1,
+      "datum_xy": [
+        131319.95769,
+        26638.595
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-18_51",
+      "projection": 2,
+      "datum_xy": [
+        131228.85613,
+        26602.27041
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-19_52",
+      "projection": 0,
+      "datum_xy": [
+        131786.92075,
+        26649.19396
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-19_52",
+      "projection": 1,
+      "datum_xy": [
+        131927.38755,
+        26649.19445
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-19_52",
+      "projection": 2,
+      "datum_xy": [
+        131786.92075,
+        26598.17028
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528331",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D368A",
+            "4D3689"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-20_53",
+      "projection": 0,
+      "datum_xy": [
+        132386.35162,
+        26648.31012
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-20_53",
+      "projection": 1,
+      "datum_xy": [
+        132484.93267,
+        26648.31012
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-20_53",
+      "projection": 2,
+      "datum_xy": [
+        132386.35162,
+        26607.44745
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5284A3",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D36D2",
+            "4D36D3"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-21_54",
+      "projection": 0,
+      "datum_xy": [
+        132908.16325,
+        26634.07976
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-21_54",
+      "projection": 1,
+      "datum_xy": [
+        133039.83122,
+        26634.07976
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528562",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3721",
+            "4D371F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-21_54",
+      "projection": 2,
+      "datum_xy": [
+        132908.16325,
+        26592.41619
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-22_55",
+      "projection": 0,
+      "datum_xy": [
+        133465.24188,
+        26738.51582
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-22_55",
+      "projection": 1,
+      "datum_xy": [
+        133802.75653,
+        26738.51582
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-22_55",
+      "projection": 2,
+      "datum_xy": [
+        133465.24188,
+        26689.45405
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5286A0",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D3748",
+            "4D3747",
+            "4D3746",
+            "4D3745"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-23_56",
+      "projection": 0,
+      "datum_xy": [
+        134218.26945,
+        26674.97273
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-23_56",
+      "projection": 1,
+      "datum_xy": [
+        134323.80852,
+        26674.97273
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-23_56",
+      "projection": 2,
+      "datum_xy": [
+        134218.26945,
+        26592.49165
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528792",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D376D",
+            "4D376E"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-24_57",
+      "projection": 0,
+      "datum_xy": [
+        134796.76235,
+        26671.31299
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-24_57",
+      "projection": 1,
+      "datum_xy": [
+        134876.65004,
+        26671.31299
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-24_57",
+      "projection": 2,
+      "datum_xy": [
+        134796.76235,
+        26610.45862
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5288AF",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3795",
+            "4D3799"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-25_58",
+      "projection": 0,
+      "datum_xy": [
+        135302.10534,
+        26650.21869
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-25_58",
+      "projection": 1,
+      "datum_xy": [
+        135411.24596,
+        26650.21869
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-25_58",
+      "projection": 2,
+      "datum_xy": [
+        135302.10534,
+        26613.21295
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528AC3",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D37E6",
+            "4D37E4"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-26_59",
+      "projection": 0,
+      "datum_xy": [
+        135833.3257,
+        26641.10809
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-26_59",
+      "projection": 1,
+      "datum_xy": [
+        135935.23781,
+        26641.10809
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528B94",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3853",
+            "4D3852"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-26_59",
+      "projection": 2,
+      "datum_xy": [
+        135833.3257,
+        26597.93084
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528C17",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3834",
+            "4D3833"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-27_60",
+      "projection": 0,
+      "datum_xy": [
+        136403.22889,
+        26636.06542
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-27_60",
+      "projection": 1,
+      "datum_xy": [
+        136517.0785,
+        26636.06579
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528CFB",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D38A8",
+            "4D38AB"
+          ]
+        },
+        {
+          "dimension": "528D06",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D38AA",
+            "4D38BA"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-27_60",
+      "projection": 2,
+      "datum_xy": [
+        136403.22986,
+        26586.02661
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528D98",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D389C",
+            "4D389B"
+          ]
+        },
+        {
+          "dimension": "528DA3",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D389A",
+            "4D3899"
+          ]
+        },
+        {
+          "dimension": "528DAE",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3898",
+            "4D3897"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-28_61",
+      "projection": 0,
+      "datum_xy": [
+        137013.16839,
+        26642.6341
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528E40",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D38CE",
+            "4D38D0"
+          ]
+        },
+        {
+          "dimension": "528E4B",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D38CF",
+            "4D38D1"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-28_61",
+      "projection": 1,
+      "datum_xy": [
+        137130.35296,
+        26642.6341
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "528ECA",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3904",
+            "4D3907"
+          ]
+        },
+        {
+          "dimension": "528ED5",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3906",
+            "4D3911"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-28_61",
+      "projection": 2,
+      "datum_xy": [
+        137013.16839,
+        26591.51386
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-01_63",
+      "projection": 0,
+      "datum_xy": [
+        121724.95488,
+        24721.77339
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5292EB",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D3B51",
+            "4D3B50",
+            "4D3B4F",
+            "4D3B4E"
+          ]
+        },
+        {
+          "dimension": "529301",
+          "kind": 4,
+          "quantity": 3,
+          "members": [
+            "4D3B42",
+            "4D3B47",
+            "4D3B45"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-01_63",
+      "projection": 1,
+      "datum_xy": [
+        121889.325,
+        24721.77339
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-01_63",
+      "projection": 2,
+      "datum_xy": [
+        121724.95391,
+        24686.55781
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52967E",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3B79",
+            "4D3B78"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-02_64",
+      "projection": 0,
+      "datum_xy": [
+        122208.10273,
+        24725.21302
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5298C8",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3BC6",
+            "4D3BC5"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-02_64",
+      "projection": 1,
+      "datum_xy": [
+        122405.91132,
+        24725.21302
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "529A19",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3C2D",
+            "4D3C2C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-02_64",
+      "projection": 2,
+      "datum_xy": [
+        122208.10273,
+        24648.35951
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-03_65",
+      "projection": 0,
+      "datum_xy": [
+        122848.34261,
+        24719.32751
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "529BD5",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3CAC",
+            "4D3CAB"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-03_65",
+      "projection": 1,
+      "datum_xy": [
+        122780.4139,
+        24719.32751
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-03_65",
+      "projection": 2,
+      "datum_xy": [
+        122780.4139,
+        24660.1499
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-04_66",
+      "projection": 0,
+      "datum_xy": [
+        123232.00931,
+        24733.57191
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "529D8C",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3CC0",
+            "4D3CBF"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-04_66",
+      "projection": 1,
+      "datum_xy": [
+        123456.13236,
+        24733.57191
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "529E34",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3CFE",
+            "4D3CFD"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-04_66",
+      "projection": 2,
+      "datum_xy": [
+        123232.00931,
+        24680.67737
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-05_67",
+      "projection": 0,
+      "datum_xy": [
+        123756.66002,
+        24708.52514
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "529FDF",
+          "kind": 3,
+          "quantity": 5,
+          "members": [
+            "4D3D17",
+            "4D3D1E",
+            "4D3D22",
+            "4D3D21",
+            "4D3D18"
+          ]
+        },
+        {
+          "dimension": "529FEA",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3D1D",
+            "4D3D1F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-05_67",
+      "projection": 1,
+      "datum_xy": [
+        123916.63462,
+        24708.52538
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-05_67",
+      "projection": 2,
+      "datum_xy": [
+        123756.66002,
+        24653.15343
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-06_68",
+      "projection": 0,
+      "datum_xy": [
+        124308.90609,
+        24743.04655
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-06_68",
+      "projection": 1,
+      "datum_xy": [
+        124422.54867,
+        24743.04679
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-06_68",
+      "projection": 2,
+      "datum_xy": [
+        124308.90609,
+        24673.04557
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52A18C",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3D87",
+            "4D3D86"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-07_69",
+      "projection": 0,
+      "datum_xy": [
+        124846.48324,
+        24708.75947
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-07_69",
+      "projection": 1,
+      "datum_xy": [
+        124923.12973,
+        24708.75947
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-07_69",
+      "projection": 2,
+      "datum_xy": [
+        124846.48324,
+        24660.59443
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-08_70",
+      "projection": 0,
+      "datum_xy": [
+        125351.35291,
+        24725.05924
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-08_70",
+      "projection": 1,
+      "datum_xy": [
+        125422.38611,
+        24725.05924
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-08_70",
+      "projection": 2,
+      "datum_xy": [
+        125351.35291,
+        24668.89078
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52EA18",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D3E29",
+            "4D3E28"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-09_71",
+      "projection": 0,
+      "datum_xy": [
+        125890.61516,
+        24708.98662
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52EACA",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3E91",
+            "4D3E8F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-09_71",
+      "projection": 1,
+      "datum_xy": [
+        125981.59368,
+        24708.98687
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-09_71",
+      "projection": 2,
+      "datum_xy": [
+        125890.61712,
+        24656.72295
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52EB58",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3EAF",
+            "4D3EB1"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-10_72",
+      "projection": 0,
+      "datum_xy": [
+        126421.66954,
+        24741.30235
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52EC17",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3EF9",
+            "4D3EF7"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-10_72",
+      "projection": 1,
+      "datum_xy": [
+        126544.92345,
+        24741.30528
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-10_72",
+      "projection": 2,
+      "datum_xy": [
+        126421.66954,
+        24698.65513
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-11_73",
+      "projection": 0,
+      "datum_xy": [
+        126975.71601,
+        24748.29275
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-11_73",
+      "projection": 1,
+      "datum_xy": [
+        127066.48359,
+        24748.29275
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-11_73",
+      "projection": 2,
+      "datum_xy": [
+        126975.71601,
+        24668.19974
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52ED4E",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3F30",
+            "4D3F2F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-12_74",
+      "projection": 0,
+      "datum_xy": [
+        127493.6549,
+        24720.67033
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-12_74",
+      "projection": 1,
+      "datum_xy": [
+        127590.70373,
+        24720.67033
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-12_74",
+      "projection": 2,
+      "datum_xy": [
+        127493.6549,
+        24672.41911
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52EECA",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3F58",
+            "4D3F62"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-13_75",
+      "projection": 0,
+      "datum_xy": [
+        128121.41683,
+        24728.48726
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-13_75",
+      "projection": 1,
+      "datum_xy": [
+        128023.12972,
+        24728.48726
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52EFA7",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D3F7C",
+            "4D3F7E",
+            "4D3F7F",
+            "4D3F81"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-13_75",
+      "projection": 2,
+      "datum_xy": [
+        128023.12972,
+        24677.41988
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-14_76",
+      "projection": 0,
+      "datum_xy": [
+        128560.75163,
+        24719.40238
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F152",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D3FDB",
+            "4D3FDA",
+            "4D3FD8",
+            "4D3FCF"
+          ]
+        },
+        {
+          "dimension": "52F15D",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D3FD3",
+            "4D3FD2"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-14_76",
+      "projection": 1,
+      "datum_xy": [
+        128635.37858,
+        24719.40311
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F2A3",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D400B",
+            "4D4006"
+          ]
+        },
+        {
+          "dimension": "52F2C4",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D4009",
+            "4D4004"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-14_76",
+      "projection": 2,
+      "datum_xy": [
+        128560.75163,
+        24663.3289
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-15_77",
+      "projection": 0,
+      "datum_xy": [
+        129108.87726,
+        24718.81564
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F3A1",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D402D",
+            "4D402C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-15_77",
+      "projection": 1,
+      "datum_xy": [
+        129200.79327,
+        24718.81564
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-15_77",
+      "projection": 2,
+      "datum_xy": [
+        129108.87726,
+        24671.45748
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F476",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D404D",
+            "4D404B",
+            "4D4049",
+            "4D4047"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-16_78",
+      "projection": 0,
+      "datum_xy": [
+        129674.58886,
+        24731.37627
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F4EA",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D4070",
+            "4D406F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-16_78",
+      "projection": 1,
+      "datum_xy": [
+        129788.33495,
+        24731.37627
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-16_78",
+      "projection": 2,
+      "datum_xy": [
+        129674.58886,
+        24663.97612
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-17_79",
+      "projection": 0,
+      "datum_xy": [
+        130228.01912,
+        24717.45604
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-17_79",
+      "projection": 1,
+      "datum_xy": [
+        130322.07576,
+        24717.45604
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F60A",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8D44",
+            "4D8D43"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-17_79",
+      "projection": 2,
+      "datum_xy": [
+        130228.01912,
+        24673.58153
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F689",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8D25",
+            "4D8D24"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-18_80",
+      "projection": 0,
+      "datum_xy": [
+        130795.15292,
+        24731.68626
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F73C",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D577A",
+            "4D5778"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-18_80",
+      "projection": 1,
+      "datum_xy": [
+        130932.09823,
+        24731.68626
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52F7BB",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D57AB",
+            "4D57A9"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-18_80",
+      "projection": 2,
+      "datum_xy": [
+        130795.15292,
+        24667.46995
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-19_81",
+      "projection": 0,
+      "datum_xy": [
+        131433.41727,
+        24725.76472
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-19_81",
+      "projection": 1,
+      "datum_xy": [
+        131517.26298,
+        24725.76472
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-19_81",
+      "projection": 2,
+      "datum_xy": [
+        131433.41727,
+        24663.5439
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-20_82",
+      "projection": 0,
+      "datum_xy": [
+        131976.75508,
+        24706.40546
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "52FA9E",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D580D",
+            "4D580E",
+            "4D5810",
+            "4D580F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-20_82",
+      "projection": 1,
+      "datum_xy": [
+        132084.50704,
+        24706.40546
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "530283",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D5854",
+            "4D5852",
+            "4D5848",
+            "4D5846"
+          ]
+        },
+        {
+          "dimension": "53028E",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D5850",
+            "4D584E",
+            "4D584C",
+            "4D584A"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P03-20_82",
+      "projection": 2,
+      "datum_xy": [
+        131976.75508,
+        24650.44574
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-01_84",
+      "projection": 0,
+      "datum_xy": [
+        121853.83726,
+        22935.59628
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "530C22",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D590C",
+            "4D5906"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-01_84",
+      "projection": 1,
+      "datum_xy": [
+        121745.25132,
+        22935.59628
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "531546",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5883",
+            "4D5882"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-01_84",
+      "projection": 2,
+      "datum_xy": [
+        121745.25132,
+        22888.08286
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "53188E",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D58BE",
+            "4D58BC"
+          ]
+        },
+        {
+          "dimension": "5318AF",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D58AC",
+            "4D58AB"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-02_85",
+      "projection": 0,
+      "datum_xy": [
+        122291.29313,
+        22940.45284
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-02_85",
+      "projection": 1,
+      "datum_xy": [
+        122373.79117,
+        22940.45284
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-02_85",
+      "projection": 2,
+      "datum_xy": [
+        122291.29313,
+        22889.1938
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-03_86",
+      "projection": 0,
+      "datum_xy": [
+        122906.41802,
+        22943.08638
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-03_86",
+      "projection": 1,
+      "datum_xy": [
+        122964.8692,
+        22943.08638
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "537853",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5A5D",
+            "4D5A5B"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-03_86",
+      "projection": 2,
+      "datum_xy": [
+        122906.41802,
+        22901.64253
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "546C1D",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5A09",
+            "4D5A07"
+          ]
+        },
+        {
+          "dimension": "546C28",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5A05",
+            "4D59FD"
+          ]
+        },
+        {
+          "dimension": "546C80",
+          "kind": 4,
+          "quantity": 5,
+          "members": [
+            "4D59FB",
+            "4D59FA",
+            "4D59F9",
+            "4D59E1",
+            "4D59E0"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-04_87",
+      "projection": 0,
+      "datum_xy": [
+        123498.73824,
+        22930.19168
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54851E",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5AA2",
+            "4D5AA0"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-04_87",
+      "projection": 1,
+      "datum_xy": [
+        123548.73238,
+        22930.19168
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "5487F3",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5AD1",
+            "4D5ACF"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-04_87",
+      "projection": 2,
+      "datum_xy": [
+        123498.73824,
+        22884.68363
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-05_88",
+      "projection": 0,
+      "datum_xy": [
+        123985.95388,
+        22953.819
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "548B2A",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D6021",
+            "4D6020"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-05_88",
+      "projection": 1,
+      "datum_xy": [
+        124141.84451,
+        22953.819
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "548C25",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D6061",
+            "4D6059"
+          ]
+        },
+        {
+          "dimension": "548C30",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D6060",
+            "4D605A"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-05_88",
+      "projection": 2,
+      "datum_xy": [
+        123985.95193,
+        22867.31875
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-06_89",
+      "projection": 0,
+      "datum_xy": [
+        124615.15441,
+        22948.81408
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "549328",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5B98",
+            "4D5B93"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-06_89",
+      "projection": 1,
+      "datum_xy": [
+        124662.68371,
+        22948.81408
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-06_89",
+      "projection": 2,
+      "datum_xy": [
+        124615.1544,
+        22907.20007
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54989E",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5BA8",
+            "4D5BA4"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-07_90",
+      "projection": 0,
+      "datum_xy": [
+        125113.23718,
+        22954.63843
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "549BBE",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D5BCB",
+            "4D5BCA",
+            "4D5BCC",
+            "4D5BCD"
+          ]
+        },
+        {
+          "dimension": "549BC9",
+          "kind": 4,
+          "quantity": 3,
+          "members": [
+            "4D5BC6",
+            "4D5BC8",
+            "4D5BC9"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-07_90",
+      "projection": 1,
+      "datum_xy": [
+        125281.57507,
+        22954.63843
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-07_90",
+      "projection": 2,
+      "datum_xy": [
+        125113.23718,
+        22893.25122
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "549D1E",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5BF7",
+            "4D5BF6"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-08_91",
+      "projection": 0,
+      "datum_xy": [
+        125868.01528,
+        22965.58961
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "549E76",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5CA6",
+            "4D5CA5"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-08_91",
+      "projection": 1,
+      "datum_xy": [
+        125644.92739,
+        22965.58863
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54A0C2",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D5C4F",
+            "4D5C4D",
+            "4D5C4B",
+            "4D5C4A"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-08_91",
+      "projection": 2,
+      "datum_xy": [
+        125644.92739,
+        22886.84108
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-09_92",
+      "projection": 0,
+      "datum_xy": [
+        126278.76271,
+        22928.56523
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-09_92",
+      "projection": 1,
+      "datum_xy": [
+        126355.39552,
+        22928.56523
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54A25C",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5D23",
+            "4D5D22"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-09_92",
+      "projection": 2,
+      "datum_xy": [
+        126278.76271,
+        22873.74931
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-10_93",
+      "projection": 0,
+      "datum_xy": [
+        126754.14136,
+        22947.02557
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-10_93",
+      "projection": 1,
+      "datum_xy": [
+        126993.93823,
+        22947.02557
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54A43A",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D5D99",
+            "4D5D97",
+            "4D5D96",
+            "4D5D94"
+          ]
+        },
+        {
+          "dimension": "54A471",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5D98",
+            "4D5D95"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-10_93",
+      "projection": 2,
+      "datum_xy": [
+        126754.14136,
+        22880.61175
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-11_94",
+      "projection": 0,
+      "datum_xy": [
+        127376.98537,
+        22967.81196
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54A609",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5DB0",
+            "4D5DAE"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-11_94",
+      "projection": 1,
+      "datum_xy": [
+        127521.58303,
+        22967.81196
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-11_94",
+      "projection": 2,
+      "datum_xy": [
+        127376.98537,
+        22863.99628
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-12_95",
+      "projection": 0,
+      "datum_xy": [
+        127927.63672,
+        22958.67447
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54A8CB",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5DFA",
+            "4D5DF9"
+          ]
+        },
+        {
+          "dimension": "54A8D6",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5DF2",
+            "4D5DF0"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-12_95",
+      "projection": 1,
+      "datum_xy": [
+        128068.9668,
+        22958.67447
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-12_95",
+      "projection": 2,
+      "datum_xy": [
+        127927.63672,
+        22897.14298
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-13_96",
+      "projection": 0,
+      "datum_xy": [
+        128519.22154,
+        22957.02908
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54C2A9",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5E6D",
+            "4D5E6C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-13_96",
+      "projection": 1,
+      "datum_xy": [
+        128625.50669,
+        22957.02908
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54C5D7",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5ECE",
+            "4D5EC9"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-13_96",
+      "projection": 2,
+      "datum_xy": [
+        128519.22154,
+        22870.81521
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-14_97",
+      "projection": 0,
+      "datum_xy": [
+        129055.80886,
+        22960.04947
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54C935",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5EE5",
+            "4D5EE3"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-14_97",
+      "projection": 1,
+      "datum_xy": [
+        129165.03347,
+        22960.05216
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-14_97",
+      "projection": 2,
+      "datum_xy": [
+        129055.81082,
+        22908.25235
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-15_98",
+      "projection": 0,
+      "datum_xy": [
+        129608.6215,
+        22941.87882
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54CA66",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5F26",
+            "4D5F24"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-15_98",
+      "projection": 1,
+      "datum_xy": [
+        129725.54142,
+        22941.87882
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-15_98",
+      "projection": 2,
+      "datum_xy": [
+        129608.6215,
+        22894.64054
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54CB50",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D5F3F",
+            "4D5F3E"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-16_99",
+      "projection": 0,
+      "datum_xy": [
+        130174.59785,
+        22954.41476
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54DDC7",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5F94",
+            "4D5F8F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-16_99",
+      "projection": 1,
+      "datum_xy": [
+        130277.21699,
+        22954.41476
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54E1E3",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D5FC6",
+            "4D5FC5"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-16_99",
+      "projection": 2,
+      "datum_xy": [
+        130174.59785,
+        22868.31515
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-17_100",
+      "projection": 0,
+      "datum_xy": [
+        130789.20238,
+        22954.51563
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-17_100",
+      "projection": 1,
+      "datum_xy": [
+        130887.14964,
+        22954.51808
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-17_100",
+      "projection": 2,
+      "datum_xy": [
+        130789.20433,
+        22898.11256
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-18_101",
+      "projection": 0,
+      "datum_xy": [
+        131361.76744,
+        22942.92037
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54E657",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D6079",
+            "4D6077"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-18_101",
+      "projection": 1,
+      "datum_xy": [
+        131457.54088,
+        22942.92037
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54E6D6",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D60A8",
+            "4D60A6"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P04-18_101",
+      "projection": 2,
+      "datum_xy": [
+        131361.76744,
+        22892.9023
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-01_103",
+      "projection": 0,
+      "datum_xy": [
+        121702.29813,
+        21026.28925
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54E7C0",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8871",
+            "4D8870"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-01_103",
+      "projection": 1,
+      "datum_xy": [
+        121839.40556,
+        21026.28925
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-01_103",
+      "projection": 2,
+      "datum_xy": [
+        121702.29813,
+        20960.98896
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54E944",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D8888",
+            "4D8882"
+          ]
+        },
+        {
+          "dimension": "54E95A",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D8884",
+            "4D887C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-02_104",
+      "projection": 0,
+      "datum_xy": [
+        122214.00692,
+        21042.06565
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54EA1B",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D88C3",
+            "4D88C1",
+            "4D88BF",
+            "4D88BD"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-02_104",
+      "projection": 1,
+      "datum_xy": [
+        122323.6202,
+        21042.06565
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54EAAD",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8903",
+            "4D8902"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-02_104",
+      "projection": 2,
+      "datum_xy": [
+        122214.00692,
+        20895.65207
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-03_105",
+      "projection": 0,
+      "datum_xy": [
+        122819.32795,
+        21006.26072
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-03_105",
+      "projection": 1,
+      "datum_xy": [
+        122934.07014,
+        21006.26072
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-03_105",
+      "projection": 2,
+      "datum_xy": [
+        122819.32795,
+        20939.749
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-04_106",
+      "projection": 0,
+      "datum_xy": [
+        123366.20642,
+        21019.2155
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54EDBD",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8952",
+            "4D8948"
+          ]
+        },
+        {
+          "dimension": "54EDC8",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8950",
+            "4D894F"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-04_106",
+      "projection": 1,
+      "datum_xy": [
+        123483.47399,
+        21019.21599
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-04_106",
+      "projection": 2,
+      "datum_xy": [
+        123366.20642,
+        20928.11833
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-05_107",
+      "projection": 0,
+      "datum_xy": [
+        123922.99594,
+        21021.37295
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54EF95",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D89A8",
+            "4D8999"
+          ]
+        },
+        {
+          "dimension": "54EFA0",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D89A0",
+            "4D899F",
+            "4D899C",
+            "4D899B"
+          ]
+        },
+        {
+          "dimension": "54EFAB",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D899E",
+            "4D899D"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-05_107",
+      "projection": 1,
+      "datum_xy": [
+        124073.85727,
+        21021.37295
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-05_107",
+      "projection": 2,
+      "datum_xy": [
+        123922.99594,
+        20945.00136
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-06_108",
+      "projection": 0,
+      "datum_xy": [
+        124502.98033,
+        21050.10324
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54F10F",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8A00",
+            "4D89F9"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-06_108",
+      "projection": 1,
+      "datum_xy": [
+        124591.8065,
+        21050.10324
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-06_108",
+      "projection": 2,
+      "datum_xy": [
+        124502.98033,
+        20981.79855
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-07_109",
+      "projection": 0,
+      "datum_xy": [
+        124952.84247,
+        21029.9459
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54F21B",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8A2E",
+            "4D8A2D",
+            "4D8A2C",
+            "4D8A2B"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-07_109",
+      "projection": 1,
+      "datum_xy": [
+        125260.18036,
+        21029.9459
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-07_109",
+      "projection": 2,
+      "datum_xy": [
+        124952.84247,
+        20984.41514
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-08_110",
+      "projection": 0,
+      "datum_xy": [
+        125620.03643,
+        21039.87855
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-08_110",
+      "projection": 1,
+      "datum_xy": [
+        125774.09893,
+        21039.87855
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-08_110",
+      "projection": 2,
+      "datum_xy": [
+        125620.03643,
+        20923.47084
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-09_111",
+      "projection": 0,
+      "datum_xy": [
+        126207.65578,
+        21035.30541
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-09_111",
+      "projection": 1,
+      "datum_xy": [
+        126355.22413,
+        21035.30541
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54F52C",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8AFA",
+            "4D8AF9"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-09_111",
+      "projection": 2,
+      "datum_xy": [
+        126207.65578,
+        20926.46215
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54F5A0",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8ADB",
+            "4D8ADA"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-10_112",
+      "projection": 0,
+      "datum_xy": [
+        126750.33753,
+        20978.7355
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54F66A",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8B23",
+            "4D8B22"
+          ]
+        },
+        {
+          "dimension": "54F675",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4D8B21",
+            "4D8B20",
+            "4D8B1D",
+            "4D8B1B"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-10_112",
+      "projection": 1,
+      "datum_xy": [
+        126886.58948,
+        20978.7355
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-10_112",
+      "projection": 2,
+      "datum_xy": [
+        126750.33753,
+        20923.07632
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54F835",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4D8B4A",
+            "4D8B3F"
+          ]
+        },
+        {
+          "dimension": "54F840",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4D8B49",
+            "4D8B3C"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-11_113",
+      "projection": 0,
+      "datum_xy": [
+        127328.89596,
+        20989.26043
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-11_113",
+      "projection": 1,
+      "datum_xy": [
+        127422.3237,
+        20989.26043
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-11_113",
+      "projection": 2,
+      "datum_xy": [
+        127328.89596,
+        20935.1325
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-12_114",
+      "projection": 0,
+      "datum_xy": [
+        127865.65408,
+        20981.8929
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-12_114",
+      "projection": 1,
+      "datum_xy": [
+        127937.67947,
+        20981.8929
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-12_114",
+      "projection": 2,
+      "datum_xy": [
+        127865.65408,
+        20899.41438
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54FC65",
+          "kind": 4,
+          "quantity": 4,
+          "members": [
+            "4D8BEE",
+            "4D8BEC",
+            "4D8BEA",
+            "4D8BE8"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-29_115",
+      "projection": 0,
+      "datum_xy": [
+        137569.35179,
+        26637.4866
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54FD24",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4FB4A0",
+            "4FB49F"
+          ]
+        },
+        {
+          "dimension": "54FD2F",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4FB49E",
+            "4FB49D",
+            "4FB49A",
+            "4FB498"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-29_115",
+      "projection": 1,
+      "datum_xy": [
+        137702.91667,
+        26637.4866
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P02-29_115",
+      "projection": 2,
+      "datum_xy": [
+        137569.35179,
+        26568.35474
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54FF69",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4FB4C7",
+            "4FB4BC"
+          ]
+        },
+        {
+          "dimension": "54FF74",
+          "kind": 4,
+          "quantity": 2,
+          "members": [
+            "4FB4C6",
+            "4FB4B9"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-13_116",
+      "projection": 0,
+      "datum_xy": [
+        128387.21861,
+        21029.58887
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "54FFF7",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4FB51C",
+            "4FB51B",
+            "4FB51A",
+            "4FB50C"
+          ]
+        },
+        {
+          "dimension": "550002",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4FB515",
+            "4FB512",
+            "4FB511",
+            "4FB50D"
+          ]
+        },
+        {
+          "dimension": "55000D",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4FB514",
+            "4FB513"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-13_116",
+      "projection": 1,
+      "datum_xy": [
+        128529.17283,
+        21029.58887
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [
+        {
+          "dimension": "550090",
+          "kind": 3,
+          "quantity": 4,
+          "members": [
+            "4FB570",
+            "4FB56F",
+            "4FB56E",
+            "4FB56D"
+          ]
+        },
+        {
+          "dimension": "55009B",
+          "kind": 3,
+          "quantity": 2,
+          "members": [
+            "4FB56C",
+            "4FB56B"
+          ]
+        }
+      ],
+      "unverified_counts": [],
+      "unresolved": false
+    },
+    {
+      "sheet": "P05-13_116",
+      "projection": 2,
+      "datum_xy": [
+        128387.21861,
+        20918.8634
+      ],
+      "missing": {
+        "X": [],
+        "Y": []
+      },
+      "missing_center": [],
+      "missing_radius_or_diameter": [],
+      "other_datum": [],
+      "manual_review": [],
+      "grouped_dimensions": [],
+      "unverified_counts": [],
+      "unresolved": false
+    }
+  ],
+  "scope": "Modelspace only. Baseline evidence is relative to projected minima. Text extents approximate. Review missing endpoints, curve definitions, block internals and tolerances manually."
+}
