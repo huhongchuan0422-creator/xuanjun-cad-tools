@@ -14,7 +14,7 @@ def place(s,ang,x,y):
     return af.translate(s,x-s.bounds[0],y-s.bounds[1])
 def loop(s,layer):
     ms.add_lwpolyline(list(s.exterior.coords)[:-1],close=True,dxfattribs={'layer':layer})
-from ref_fit import solve
+from alt import solve
 margins=(14,10,10,14)
 assert len(ref['boards'])==2
 for b in ref['boards']:
@@ -29,7 +29,7 @@ for (t,mat),q in sorted(parts.items()):
         return max(place(dict(q)[k],*pos).bounds[3] for k,pos in placements.items())
     if len(q)==59:
         group=None
-        for gap in (.5,.3,.2):
+        for gap in (.5,.2):
             group=solve(q,work,here,margins,gap)
             if group is not None:break
         assert group is not None,'high density group cannot fit'
@@ -113,6 +113,7 @@ preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['
 
 
 exec((here/'overview.py').read_text(encoding='utf-8-sig'))
+
 
 
 
