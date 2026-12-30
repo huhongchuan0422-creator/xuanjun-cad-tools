@@ -14,39 +14,45 @@ def place(s,ang,x,y):
     return af.translate(s,x-s.bounds[0],y-s.bounds[1])
 def loop(s,layer):
     ms.add_lwpolyline(list(s.exterior.coords)[:-1],close=True,dxfattribs={'layer':layer})
-from compact import compact
-import urllib.request,io
-url='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/0b8ada9b63b41225f0a9c7dcc0e1579172c2b225/Nesting.csv'
-seed=urllib.request.urlopen(url,timeout=45).read()
-assert hashlib.sha256(seed).hexdigest()=='ee435cf6e52a88e5c0bc971a1ed884f863a9a19c26c78d1ab06b0d89babe2d78'
-prior={row['ID']:row for row in csv.DictReader(io.StringIO(seed.decode('utf-8-sig')))}
-assert set(prior)==set(items) and len(audit)==107 and len(items)==170
+from ref_fit import solve
+margins=(14,10,10,14)
+assert len(ref['boards'])==2
+for b in ref['boards']:
+    assert all(abs(a-v)<.001 for a,v in zip(b['margins_mm'],margins))
+outdoc.layers.add('GUIDE_REF',color=8)
+outdoc.layers.get('GUIDE_REF').dxf.plot=0
 targets=[];hole_targets=[]
+assert len(audit)==107 and len(items)==170
 for (t,mat),q in sorted(parts.items()):
-    margin,gap=(6,.805) if len(q)==59 else (10,1)
-    start={k:(int(float(prior[k]['ANGLE'])),float(prior[k]['X']),float(prior[k]['Y'])) for k,p in q}
-    assert all(prior[k]['GRADE']==mat and float(prior[k]['T'])==t for k,p in q)
+    margin=10
     def height(placements):
         return max(place(dict(q)[k],*pos).bounds[3] for k,pos in placements.items())
-    before=height(start)
-    candidate=compact(q,dict(start),margin,gap)
-    assert set(candidate)==set(start)
-    choices=[start,candidate]
-    if len(q)<40:
-        fresh=pack(q,margin=margin,gap=gap)
-        if len(fresh)==1:choices+=fresh
-    groups=[min(choices,key=height)]
+    if len(q)==59:
+        group=None
+        for gap in (.805,.5,.3,.2):
+            group=solve(q,work,here,margins,gap)
+            if group is not None:break
+        assert group is not None,'high density group cannot fit'
+        groups=[group]
+    else:
+        gap=1.
+        raw=pack(q,width=369,height=476,margin=0,gap=gap)
+        groups=[{key:(a,x+14,y+10) for key,(a,x,y) in g.items()} for g in raw]
+    before=height(groups[0])
     for num,group in enumerate(groups,1):
         bi=len(boards);x0=460*(bi%4);y0=-588*(bi//4)
         loop(box(x0,y0,x0+400,y0+500),'STOCK')
+        loop(box(x0+14,y0+10,x0+390,y0+486),'GUIDE_REF')
+        loop(box(x0+384,y0+10,x0+390,y0+26),'GUIDE_REF')
         label(mat+'   T=%g mm   500 x 400   %02d/%02d   QTY %d'%(t,num,len(groups),len(group)),x0,y0+516,7)
-        label(('GAP %g   EDGE %g    '%(gap,margin))+'REVIEW ONLY   /   1:1 mm   /   CHECK THICKNESS & KERF',x0,y0-16,5)
+        label(('GAP %g    L14 B10 R10 T14    '%gap)+'REVIEW ONLY   /   1:1 mm   /   CHECK THICKNESS & KERF',x0,y0-16,5)
         done=[];area=0
         for uid,(ang,x,y) in group.items():
             x+=x0;y+=y0
             key,_,orig,cs,mir,obs=items[uid]
             s=place(dict(q)[uid],ang,x,y)
-            assert box(x0+margin-.001,y0+margin-.001,x0+400-margin+.001,y0+500-margin+.001).covers(s)
+            assert box(x0+13.999,y0+9.999,x0+390.001,y0+486.001).covers(s)
+            assert s.distance(box(x0+384,y0+10,x0+390,y0+26))>=gap-.0001
             assert all(s.distance(o)>=gap-.0001 for o in done)
             done.append(s);targets.append((uid,s,bi));area+=s.area
             loop(s,'CUT')
@@ -65,7 +71,7 @@ for (t,mat),q in sorted(parts.items()):
     (out/'layout-progress.json').write_text(json.dumps(dict(boards=boards,failed=failed)))
 with (out/'Nesting.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f);w.writerow(['ID','GRADE','T','BOARD','ANGLE','MIRROR','X','Y','REFERENCE_CIRCLES']);w.writerows(layout)
-source=work/'EDM-500x400-R3-review.dxf';outdoc.saveas(source)
+source=work/'EDM-500x400-R4-review.dxf';outdoc.saveas(source)
 dwg=convert(source,work/'final','DWG')
 assert dwg.read_bytes()[:6]==b'AC1021'
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
@@ -91,6 +97,10 @@ assert all(len(row['title']['numbers']) for row in audit)
 for i,b in enumerate(boards):
     batch=[cuts[tree.nearest(expected)] for _,expected,bi in targets if bi==i]
     b['minimum_gap']=min((a.distance(c) for a,c in itertools.combinations(batch,2)),default=None)
+    u,v=b['x'],b['y']
+    b['margins']=[min(s.bounds[0]-u for s in batch),min(s.bounds[1]-v for s in batch),min(u+400-s.bounds[2] for s in batch),min(v+500-s.bounds[3] for s in batch)]
+    assert all(d>=l-.0001 for d,l in zip(b['margins'],margins))
+    assert all(s.distance(box(u+384,v+10,u+390,v+26))>=b['gap']-.0001 for s in batch)
     b['edge']=min(min(a.bounds[0]-b['x'],a.bounds[1]-b['y'],400+b['x']-a.bounds[2],500+b['y']-a.bounds[3]) for a in batch)
     assert b['minimum_gap'] is None or b['minimum_gap']>=b['gap']-.0001
     assert b['edge']>=b['margin']-.0001
@@ -103,4 +113,5 @@ preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['
 
 
 exec((here/'overview.py').read_text(encoding='utf-8-sig'))
+
 
