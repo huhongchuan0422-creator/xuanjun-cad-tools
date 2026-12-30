@@ -1,0 +1,20 @@
+{
+  "release": false,
+  "tag": "staged",
+  "rows": [],
+  "pad_gap_mm": 0.0,
+  "mounts": 0,
+  "parts": 0,
+  "stroke_mm": 20.0,
+  "clamp_direction": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "limits": [
+    "Nominal tangent contacts require contact and motion checks.",
+    "Flange, piston and ports are layout geometry, not certified AirTAC parts.",
+    "D9 plate clearance with D14 counterbore. M8 pitch cylinders in stands.",
+    "Shim setting precedes match drilling. Adjustment travel, loads, pressure loss, loading, seals and thread strength unverified."
+  ]
+}

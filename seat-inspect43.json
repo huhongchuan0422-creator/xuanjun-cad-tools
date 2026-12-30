@@ -1,0 +1,972 @@
+{
+  "tag": "seat",
+  "release": false,
+  "fixture_count": 0,
+  "clashes": [],
+  "contact_pairs": [],
+  "detached": [],
+  "errors": [],
+  "product_contacts": [],
+  "stations": [],
+  "poses": [
+    {
+      "id": "S03",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S23",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S07",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S27",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 12,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S22",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S21",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S26",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S25",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S24",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S11",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S10",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S12",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S16",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S02",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S01",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S20",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 19,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S15",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S17",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S18",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S13",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 12,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S09",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 12,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S28",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S19",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 19,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S04",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S06",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    }
+  ],
+  "gun_hits": [],
+  "product_path_hits": [],
+  "limits": [
+    "Closed hardware and individual 20 mm nominal clamp withdrawal. No product loading test.",
+    "FCL triangle boundaries cannot certify containment or manufacturing tolerance.",
+    "The full torch includes the wire. Product contacts need process review.",
+    "Sweep covers straight nominal translations, not robot links, fittings or curved travel.",
+    "Gap checks and frictionless point-normal ranks do not establish stable holding.",
+    "A contact chain to the base is not proof of mechanical retention."
+  ],
+  "fixture_pairs": 0,
+  "stock_candidates": [
+    0,
+    1,
+    4,
+    7,
+    9,
+    10,
+    19,
+    20,
+    27,
+    28,
+    31,
+    32,
+    34,
+    36,
+    37,
+    39,
+    41,
+    49,
+    50,
+    52,
+    53,
+    54,
+    56,
+    57,
+    61,
+    64,
+    66,
+    68,
+    70,
+    79,
+    80,
+    84,
+    85,
+    90,
+    91,
+    93,
+    95,
+    96,
+    99,
+    104,
+    106,
+    112,
+    113,
+    118,
+    121,
+    123,
+    124,
+    125,
+    126,
+    127,
+    130,
+    131,
+    135,
+    139,
+    140,
+    144,
+    145,
+    148,
+    150,
+    155,
+    158,
+    162,
+    166,
+    167,
+    175,
+    176,
+    186,
+    190,
+    194,
+    195
+  ],
+  "other_JT_owners": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29,
+    30,
+    33,
+    35,
+    38,
+    40,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51,
+    55,
+    58,
+    59,
+    60,
+    62,
+    63,
+    65,
+    67,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    81,
+    82,
+    83,
+    86,
+    87,
+    88,
+    89,
+    92,
+    94,
+    97,
+    98,
+    100,
+    101,
+    102,
+    103,
+    105,
+    107,
+    108,
+    109,
+    110,
+    111,
+    114,
+    115,
+    116,
+    117,
+    119,
+    120,
+    122,
+    128,
+    129,
+    132,
+    133,
+    134,
+    136,
+    137,
+    138,
+    141,
+    142,
+    143,
+    146,
+    147,
+    149,
+    151,
+    152,
+    153,
+    154,
+    156,
+    157,
+    159,
+    160,
+    161,
+    163,
+    164,
+    165,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    187,
+    188,
+    189,
+    191,
+    192,
+    193
+  ],
+  "missing_owners": [
+    0,
+    1,
+    4,
+    7,
+    9,
+    10,
+    19,
+    20,
+    27,
+    28,
+    31,
+    32,
+    34,
+    36,
+    37,
+    39,
+    41,
+    49,
+    50,
+    52,
+    53,
+    54,
+    56,
+    57,
+    61,
+    64,
+    66,
+    68,
+    70,
+    79,
+    80,
+    84,
+    85,
+    90,
+    91,
+    93,
+    95,
+    96,
+    99,
+    104,
+    106,
+    112,
+    113,
+    118,
+    121,
+    123,
+    124,
+    125,
+    126,
+    127,
+    130,
+    131,
+    135,
+    139,
+    140,
+    144,
+    145,
+    148,
+    150,
+    155,
+    158,
+    162,
+    166,
+    167,
+    175,
+    176,
+    186,
+    190,
+    194,
+    195
+  ],
+  "unresolved_stations": []
+}

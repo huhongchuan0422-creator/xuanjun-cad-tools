@@ -1,0 +1,191 @@
+{
+  "tag": "staged",
+  "release": false,
+  "owner_count": 6,
+  "station_count": 0,
+  "new_blank_bounds_mm": [
+    [
+      1088.0,
+      91.0,
+      -20.0
+    ],
+    [
+      1442.0,
+      669.0,
+      0.0
+    ]
+  ],
+  "new_blank_required": true,
+  "stations": [],
+  "missing": [
+    {
+      "owner": 158,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 757
+      }
+    },
+    {
+      "owner": 127,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 1908,
+        "no_opposed_surface": 572
+      }
+    },
+    {
+      "owner": 125,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 158,
+        "contact_occlusion_or_gun": 341
+      }
+    },
+    {
+      "owner": 57,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 337
+      }
+    },
+    {
+      "owner": 145,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 336,
+        "no_opposed_surface": 1
+      }
+    },
+    {
+      "owner": 10,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 281,
+        "no_opposed_surface": 4
+      }
+    }
+  ],
+  "records": [
+    {
+      "owner": 158,
+      "extent_mm": [
+        24.20651912689209,
+        424.19999837875366,
+        27.940019965171814
+      ],
+      "candidates": 757,
+      "rejections": {
+        "contact_occlusion_or_gun": 757
+      }
+    },
+    {
+      "owner": 127,
+      "extent_mm": [
+        159.52181816101074,
+        220.99998593330383,
+        57.815611362457275
+      ],
+      "candidates": 2480,
+      "rejections": {
+        "contact_occlusion_or_gun": 1908,
+        "no_opposed_surface": 572
+      }
+    },
+    {
+      "owner": 125,
+      "extent_mm": [
+        35.4691743850708,
+        34.50000286102295,
+        65.85131585597992
+      ],
+      "candidates": 499,
+      "rejections": {
+        "no_opposed_surface": 158,
+        "contact_occlusion_or_gun": 341
+      }
+    },
+    {
+      "owner": 57,
+      "extent_mm": [
+        29.38520908355713,
+        1.000046730041504,
+        30.953064560890198
+      ],
+      "candidates": 337,
+      "rejections": {
+        "contact_occlusion_or_gun": 337
+      }
+    },
+    {
+      "owner": 145,
+      "extent_mm": [
+        29.38520908355713,
+        1.000046730041504,
+        30.953064560890198
+      ],
+      "candidates": 337,
+      "rejections": {
+        "contact_occlusion_or_gun": 336,
+        "no_opposed_surface": 1
+      }
+    },
+    {
+      "owner": 10,
+      "extent_mm": [
+        18.998265266418457,
+        6.700038909912109,
+        18.999814987182617
+      ],
+      "candidates": 285,
+      "rejections": {
+        "contact_occlusion_or_gun": 281,
+        "no_opposed_surface": 4
+      }
+    }
+  ],
+  "assumptions": [
+    "JT owner numbers only; not confirmed part numbers or manufacturing datums.",
+    "Exact centre-ray anchors on opposed owner facets; 0.001 mm retreat and +/-0.002 mm local witness.",
+    "Two eight-point rings at 45% and 95% radius screen holes and opposing slopes. A curved contact still needs a matched shoe.",
+    "One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.",
+    "42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.",
+    "Full JT facet prism boundaries on straight approach, weld and retreat. No robot or hoses.",
+    "No pressure, tolerances, continuous motion, compliance, clamp force or safety approval."
+  ]
+}

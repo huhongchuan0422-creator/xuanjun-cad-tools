@@ -1,0 +1,1382 @@
+{
+  "tag": "part",
+  "release": false,
+  "owner_count": 47,
+  "station_count": 2,
+  "new_blank_bounds_mm": [
+    [
+      1055.0,
+      810.0,
+      25.0
+    ],
+    [
+      1755.0,
+      832.0,
+      336.0
+    ]
+  ],
+  "new_blank_required": true,
+  "stations": [
+    {
+      "owner": 35,
+      "support": [
+        1591.9435993581833,
+        594.2004323005676,
+        158.3375776092911
+      ],
+      "clamp": [
+        1591.9435993581833,
+        593.0004119873047,
+        158.3375776092911
+      ],
+      "axis": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "base": [
+        1591.9435993581833,
+        810.0,
+        158.3375776092911
+      ],
+      "pad_radius_mm": 3.0,
+      "arm_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "arm_base": [
+        1591.9435993581833,
+        810.0,
+        106.33757760929109
+      ],
+      "locators": [],
+      "pin": null,
+      "support_height_mm": 215.79956769943237,
+      "span_mm": 1.2000203132629395
+    },
+    {
+      "owner": 57,
+      "support": [
+        1152.9258606923804,
+        602.1970510482788,
+        183.4889563383042
+      ],
+      "clamp": [
+        1152.9258606923804,
+        599.6970534324646,
+        183.4889563383042
+      ],
+      "axis": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "base": [
+        1152.9258606923804,
+        810.0,
+        183.4889563383042
+      ],
+      "pad_radius_mm": 3.0,
+      "arm_direction": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "arm_base": [
+        1100.9258606923804,
+        810.0,
+        183.4889563383042
+      ],
+      "locators": [],
+      "pin": null,
+      "support_height_mm": 207.8029489517212,
+      "span_mm": 2.499997615814209
+    }
+  ],
+  "missing": [
+    {
+      "owner": 13,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 933,
+        "contact_occlusion_or_gun": 367,
+        "base_height_edge_or_spacing": 37
+      }
+    },
+    {
+      "owner": 20,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 272,
+        "contact_occlusion_or_gun": 47
+      }
+    },
+    {
+      "owner": 25,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 272,
+        "contact_occlusion_or_gun": 47
+      }
+    },
+    {
+      "owner": 62,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 194,
+        "no_opposed_surface": 78
+      }
+    },
+    {
+      "owner": 53,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 89,
+        "no_opposed_surface": 123
+      }
+    },
+    {
+      "owner": 4,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 55,
+        "no_opposed_surface": 162
+      }
+    },
+    {
+      "owner": 28,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 54,
+        "no_opposed_surface": 163
+      }
+    },
+    {
+      "owner": 6,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 176,
+        "contact_occlusion_or_gun": 35
+      }
+    },
+    {
+      "owner": 17,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 177,
+        "contact_occlusion_or_gun": 34
+      }
+    },
+    {
+      "owner": 48,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 195,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 46,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 195,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 43,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "base_height_edge_or_spacing": 78,
+        "no_opposed_surface": 23
+      }
+    },
+    {
+      "owner": 61,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "base_height_edge_or_spacing": 78,
+        "no_opposed_surface": 23
+      }
+    },
+    {
+      "owner": 8,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 79,
+        "contact_occlusion_or_gun": 28
+      }
+    },
+    {
+      "owner": 21,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 78,
+        "contact_occlusion_or_gun": 29
+      }
+    },
+    {
+      "owner": 11,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 69,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 52,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 65,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 9,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 44,
+        "base_height_edge_or_spacing": 44,
+        "no_opposed_surface": 60
+      }
+    },
+    {
+      "owner": 22,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "base_height_edge_or_spacing": 45,
+        "contact_occlusion_or_gun": 43,
+        "no_opposed_surface": 60
+      }
+    },
+    {
+      "owner": 60,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 87,
+        "contact_occlusion_or_gun": 8
+      }
+    },
+    {
+      "owner": 47,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 87,
+        "contact_occlusion_or_gun": 8
+      }
+    },
+    {
+      "owner": 14,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 102,
+        "contact_occlusion_or_gun": 55
+      }
+    },
+    {
+      "owner": 3,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 103,
+        "contact_occlusion_or_gun": 54
+      }
+    },
+    {
+      "owner": 2,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 234,
+        "contact_occlusion_or_gun": 49
+      }
+    },
+    {
+      "owner": 45,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 232,
+        "contact_occlusion_or_gun": 51
+      }
+    },
+    {
+      "owner": 42,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 200,
+        "contact_occlusion_or_gun": 71
+      }
+    },
+    {
+      "owner": 40,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 235,
+        "contact_occlusion_or_gun": 20
+      }
+    },
+    {
+      "owner": 24,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 57,
+        "contact_occlusion_or_gun": 202
+      }
+    },
+    {
+      "owner": 12,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 224,
+        "contact_occlusion_or_gun": 31
+      }
+    },
+    {
+      "owner": 58,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 238,
+        "contact_occlusion_or_gun": 17
+      }
+    },
+    {
+      "owner": 49,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 20,
+        "base_height_edge_or_spacing": 187
+      }
+    },
+    {
+      "owner": 5,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 159,
+        "no_opposed_surface": 93
+      }
+    },
+    {
+      "owner": 51,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 118,
+        "contact_occlusion_or_gun": 83
+      }
+    },
+    {
+      "owner": 23,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 50,
+        "contact_occlusion_or_gun": 201
+      }
+    },
+    {
+      "owner": 44,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 34,
+        "contact_occlusion_or_gun": 128,
+        "base_height_edge_or_spacing": 51
+      }
+    },
+    {
+      "owner": 19,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 145,
+        "no_opposed_surface": 62
+      }
+    },
+    {
+      "owner": 32,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 219,
+        "contact_occlusion_or_gun": 34
+      }
+    },
+    {
+      "owner": 27,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 213,
+        "contact_occlusion_or_gun": 32
+      }
+    },
+    {
+      "owner": 34,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 124,
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 63,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 106,
+        "no_opposed_surface": 29,
+        "base_height_edge_or_spacing": 72
+      }
+    },
+    {
+      "owner": 41,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "base_height_edge_or_spacing": 191,
+        "no_opposed_surface": 16
+      }
+    },
+    {
+      "owner": 7,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 83,
+        "contact_occlusion_or_gun": 24
+      }
+    },
+    {
+      "owner": 36,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 91,
+        "contact_occlusion_or_gun": 24
+      }
+    },
+    {
+      "owner": 30,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 22,
+        "contact_occlusion_or_gun": 51
+      }
+    },
+    {
+      "owner": 33,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 17,
+        "no_opposed_surface": 26
+      }
+    },
+    {
+      "owner": 35,
+      "needs": [
+        "datum and hole fit",
+        "restraint rank",
+        "individual XYZ adjustment"
+      ],
+      "side_contact_count": 0,
+      "reason": "nominal contact witnesses only"
+    },
+    {
+      "owner": 57,
+      "needs": [
+        "datum and hole fit",
+        "restraint rank",
+        "individual XYZ adjustment"
+      ],
+      "side_contact_count": 0,
+      "reason": "nominal contact witnesses only"
+    }
+  ],
+  "records": [
+    {
+      "owner": 35,
+      "extent_mm": [
+        471.48585319519043,
+        35.60000658035278,
+        104.35232520103455
+      ],
+      "candidates": 3,
+      "rejections": {
+        "contact_occlusion_or_gun": 1,
+        "no_clear_arm": 1
+      }
+    },
+    {
+      "owner": 13,
+      "extent_mm": [
+        395.3958749771118,
+        41.947007179260254,
+        59.830039739608765
+      ],
+      "candidates": 1337,
+      "rejections": {
+        "no_opposed_surface": 933,
+        "contact_occlusion_or_gun": 367,
+        "base_height_edge_or_spacing": 37
+      }
+    },
+    {
+      "owner": 57,
+      "extent_mm": [
+        97.81575202941895,
+        13.999998569488525,
+        56.94045126438141
+      ],
+      "candidates": 5,
+      "rejections": {
+        "no_opposed_surface": 1,
+        "no_clear_arm": 1,
+        "contact_occlusion_or_gun": 2
+      }
+    },
+    {
+      "owner": 20,
+      "extent_mm": [
+        86.47918701171875,
+        3.6240220069885254,
+        12.203261256217957
+      ],
+      "candidates": 319,
+      "rejections": {
+        "no_opposed_surface": 272,
+        "contact_occlusion_or_gun": 47
+      }
+    },
+    {
+      "owner": 25,
+      "extent_mm": [
+        86.47918701171875,
+        3.6240220069885254,
+        12.203246355056763
+      ],
+      "candidates": 319,
+      "rejections": {
+        "no_opposed_surface": 272,
+        "contact_occlusion_or_gun": 47
+      }
+    },
+    {
+      "owner": 62,
+      "extent_mm": [
+        65.7733678817749,
+        4.999995231628418,
+        8.211463689804077
+      ],
+      "candidates": 272,
+      "rejections": {
+        "contact_occlusion_or_gun": 194,
+        "no_opposed_surface": 78
+      }
+    },
+    {
+      "owner": 53,
+      "extent_mm": [
+        65.55676460266113,
+        4.999995231628418,
+        8.209630846977234
+      ],
+      "candidates": 212,
+      "rejections": {
+        "contact_occlusion_or_gun": 89,
+        "no_opposed_surface": 123
+      }
+    },
+    {
+      "owner": 4,
+      "extent_mm": [
+        50.20797252655029,
+        16.951680183410645,
+        18.530547618865967
+      ],
+      "candidates": 217,
+      "rejections": {
+        "contact_occlusion_or_gun": 55,
+        "no_opposed_surface": 162
+      }
+    },
+    {
+      "owner": 28,
+      "extent_mm": [
+        50.20701885223389,
+        16.951143741607666,
+        18.511801958084106
+      ],
+      "candidates": 217,
+      "rejections": {
+        "contact_occlusion_or_gun": 54,
+        "no_opposed_surface": 163
+      }
+    },
+    {
+      "owner": 6,
+      "extent_mm": [
+        45.75836658477783,
+        3.028988838195801,
+        11.45404577255249
+      ],
+      "candidates": 211,
+      "rejections": {
+        "no_opposed_surface": 176,
+        "contact_occlusion_or_gun": 35
+      }
+    },
+    {
+      "owner": 17,
+      "extent_mm": [
+        45.75836658477783,
+        3.028988838195801,
+        11.454060673713684
+      ],
+      "candidates": 211,
+      "rejections": {
+        "no_opposed_surface": 177,
+        "contact_occlusion_or_gun": 34
+      }
+    },
+    {
+      "owner": 48,
+      "extent_mm": [
+        24.995088577270508,
+        38.94013166427612,
+        35.44333577156067
+      ],
+      "candidates": 201,
+      "rejections": {
+        "no_opposed_surface": 195,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 46,
+      "extent_mm": [
+        25.011658668518066,
+        38.92862796783447,
+        35.453200340270996
+      ],
+      "candidates": 201,
+      "rejections": {
+        "no_opposed_surface": 195,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 43,
+      "extent_mm": [
+        4.915595054626465,
+        5.155444145202637,
+        36.50557994842529
+      ],
+      "candidates": 101,
+      "rejections": {
+        "base_height_edge_or_spacing": 78,
+        "no_opposed_surface": 23
+      }
+    },
+    {
+      "owner": 61,
+      "extent_mm": [
+        4.915595054626465,
+        5.155444145202637,
+        36.50557994842529
+      ],
+      "candidates": 101,
+      "rejections": {
+        "base_height_edge_or_spacing": 78,
+        "no_opposed_surface": 23
+      }
+    },
+    {
+      "owner": 8,
+      "extent_mm": [
+        13.288497924804688,
+        26.611030101776123,
+        18.94858479499817
+      ],
+      "candidates": 107,
+      "rejections": {
+        "no_opposed_surface": 79,
+        "contact_occlusion_or_gun": 28
+      }
+    },
+    {
+      "owner": 21,
+      "extent_mm": [
+        13.292431831359863,
+        26.610374450683594,
+        18.958628177642822
+      ],
+      "candidates": 107,
+      "rejections": {
+        "no_opposed_surface": 78,
+        "contact_occlusion_or_gun": 29
+      }
+    },
+    {
+      "owner": 11,
+      "extent_mm": [
+        10.596275329589844,
+        24.49721097946167,
+        5.0224363803863525
+      ],
+      "candidates": 75,
+      "rejections": {
+        "no_opposed_surface": 69,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 52,
+      "extent_mm": [
+        10.584354400634766,
+        24.49554204940796,
+        5.004823207855225
+      ],
+      "candidates": 71,
+      "rejections": {
+        "no_opposed_surface": 65,
+        "contact_occlusion_or_gun": 6
+      }
+    },
+    {
+      "owner": 9,
+      "extent_mm": [
+        24.25217628479004,
+        4.999995231628418,
+        14.143943786621094
+      ],
+      "candidates": 148,
+      "rejections": {
+        "contact_occlusion_or_gun": 44,
+        "base_height_edge_or_spacing": 44,
+        "no_opposed_surface": 60
+      }
+    },
+    {
+      "owner": 22,
+      "extent_mm": [
+        24.25217628479004,
+        4.999995231628418,
+        14.143943786621094
+      ],
+      "candidates": 148,
+      "rejections": {
+        "base_height_edge_or_spacing": 45,
+        "contact_occlusion_or_gun": 43,
+        "no_opposed_surface": 60
+      }
+    },
+    {
+      "owner": 60,
+      "extent_mm": [
+        6.753206253051758,
+        7.482051849365234,
+        22.523313760757446
+      ],
+      "candidates": 95,
+      "rejections": {
+        "no_opposed_surface": 87,
+        "contact_occlusion_or_gun": 8
+      }
+    },
+    {
+      "owner": 47,
+      "extent_mm": [
+        6.763577461242676,
+        7.470428943634033,
+        22.522732615470886
+      ],
+      "candidates": 95,
+      "rejections": {
+        "no_opposed_surface": 87,
+        "contact_occlusion_or_gun": 8
+      }
+    },
+    {
+      "owner": 14,
+      "extent_mm": [
+        7.358551025390625,
+        4.168987274169922,
+        22.390037775039673
+      ],
+      "candidates": 157,
+      "rejections": {
+        "no_opposed_surface": 102,
+        "contact_occlusion_or_gun": 55
+      }
+    },
+    {
+      "owner": 3,
+      "extent_mm": [
+        7.349252700805664,
+        4.173159599304199,
+        22.38871157169342
+      ],
+      "candidates": 157,
+      "rejections": {
+        "no_opposed_surface": 103,
+        "contact_occlusion_or_gun": 54
+      }
+    },
+    {
+      "owner": 2,
+      "extent_mm": [
+        11.779546737670898,
+        5.561649799346924,
+        13.472512364387512
+      ],
+      "candidates": 283,
+      "rejections": {
+        "no_opposed_surface": 234,
+        "contact_occlusion_or_gun": 49
+      }
+    },
+    {
+      "owner": 45,
+      "extent_mm": [
+        11.70647144317627,
+        5.139291286468506,
+        13.384923338890076
+      ],
+      "candidates": 283,
+      "rejections": {
+        "no_opposed_surface": 232,
+        "contact_occlusion_or_gun": 51
+      }
+    },
+    {
+      "owner": 42,
+      "extent_mm": [
+        6.786584854125977,
+        12.90518045425415,
+        11.120602488517761
+      ],
+      "candidates": 271,
+      "rejections": {
+        "no_opposed_surface": 200,
+        "contact_occlusion_or_gun": 71
+      }
+    },
+    {
+      "owner": 40,
+      "extent_mm": [
+        12.740254402160645,
+        8.041858673095703,
+        7.906883955001831
+      ],
+      "candidates": 255,
+      "rejections": {
+        "no_opposed_surface": 235,
+        "contact_occlusion_or_gun": 20
+      }
+    },
+    {
+      "owner": 24,
+      "extent_mm": [
+        12.22240924835205,
+        9.149789810180664,
+        6.715640425682068
+      ],
+      "candidates": 259,
+      "rejections": {
+        "no_opposed_surface": 57,
+        "contact_occlusion_or_gun": 202
+      }
+    },
+    {
+      "owner": 12,
+      "extent_mm": [
+        12.20846176147461,
+        9.720385074615479,
+        6.01823627948761
+      ],
+      "candidates": 255,
+      "rejections": {
+        "no_opposed_surface": 224,
+        "contact_occlusion_or_gun": 31
+      }
+    },
+    {
+      "owner": 58,
+      "extent_mm": [
+        12.20095157623291,
+        7.392168045043945,
+        7.692009210586548
+      ],
+      "candidates": 255,
+      "rejections": {
+        "no_opposed_surface": 238,
+        "contact_occlusion_or_gun": 17
+      }
+    },
+    {
+      "owner": 49,
+      "extent_mm": [
+        7.858872413635254,
+        5.027949810028076,
+        11.912867426872253
+      ],
+      "candidates": 207,
+      "rejections": {
+        "no_opposed_surface": 20,
+        "base_height_edge_or_spacing": 187
+      }
+    },
+    {
+      "owner": 5,
+      "extent_mm": [
+        11.544585227966309,
+        8.952438831329346,
+        5.585908889770508
+      ],
+      "candidates": 252,
+      "rejections": {
+        "contact_occlusion_or_gun": 159,
+        "no_opposed_surface": 93
+      }
+    },
+    {
+      "owner": 51,
+      "extent_mm": [
+        5.522370338439941,
+        8.502423763275146,
+        11.431783437728882
+      ],
+      "candidates": 201,
+      "rejections": {
+        "no_opposed_surface": 118,
+        "contact_occlusion_or_gun": 83
+      }
+    },
+    {
+      "owner": 23,
+      "extent_mm": [
+        11.427640914916992,
+        9.551167488098145,
+        7.688209414482117
+      ],
+      "candidates": 251,
+      "rejections": {
+        "no_opposed_surface": 50,
+        "contact_occlusion_or_gun": 201
+      }
+    },
+    {
+      "owner": 44,
+      "extent_mm": [
+        9.73200798034668,
+        6.520688533782959,
+        11.296242475509644
+      ],
+      "candidates": 213,
+      "rejections": {
+        "no_opposed_surface": 34,
+        "contact_occlusion_or_gun": 128,
+        "base_height_edge_or_spacing": 51
+      }
+    },
+    {
+      "owner": 19,
+      "extent_mm": [
+        11.168837547302246,
+        9.360074996948242,
+        6.422311067581177
+      ],
+      "candidates": 207,
+      "rejections": {
+        "contact_occlusion_or_gun": 145,
+        "no_opposed_surface": 62
+      }
+    },
+    {
+      "owner": 32,
+      "extent_mm": [
+        6.682157516479492,
+        11.134862899780273,
+        9.114265441894531
+      ],
+      "candidates": 253,
+      "rejections": {
+        "no_opposed_surface": 219,
+        "contact_occlusion_or_gun": 34
+      }
+    },
+    {
+      "owner": 27,
+      "extent_mm": [
+        10.606884956359863,
+        8.291661739349365,
+        5.9481412172317505
+      ],
+      "candidates": 245,
+      "rejections": {
+        "no_opposed_surface": 213,
+        "contact_occlusion_or_gun": 32
+      }
+    },
+    {
+      "owner": 34,
+      "extent_mm": [
+        5.341172218322754,
+        7.8678131103515625,
+        10.136887431144714
+      ],
+      "candidates": 201,
+      "rejections": {
+        "no_opposed_surface": 124,
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 63,
+      "extent_mm": [
+        7.773756980895996,
+        6.512045860290527,
+        9.624332189559937
+      ],
+      "candidates": 207,
+      "rejections": {
+        "contact_occlusion_or_gun": 106,
+        "no_opposed_surface": 29,
+        "base_height_edge_or_spacing": 72
+      }
+    },
+    {
+      "owner": 41,
+      "extent_mm": [
+        6.541609764099121,
+        5.027949810028076,
+        9.561106562614441
+      ],
+      "candidates": 207,
+      "rejections": {
+        "base_height_edge_or_spacing": 191,
+        "no_opposed_surface": 16
+      }
+    },
+    {
+      "owner": 7,
+      "extent_mm": [
+        5.598902702331543,
+        4.117190837860107,
+        5.0630271434783936
+      ],
+      "candidates": 107,
+      "rejections": {
+        "no_opposed_surface": 83,
+        "contact_occlusion_or_gun": 24
+      }
+    },
+    {
+      "owner": 36,
+      "extent_mm": [
+        5.588412284851074,
+        4.047632217407227,
+        5.081340670585632
+      ],
+      "candidates": 115,
+      "rejections": {
+        "no_opposed_surface": 91,
+        "contact_occlusion_or_gun": 24
+      }
+    },
+    {
+      "owner": 30,
+      "extent_mm": [
+        2.2878646850585938,
+        4.999995231628418,
+        4.43403422832489
+      ],
+      "candidates": 73,
+      "rejections": {
+        "no_opposed_surface": 22,
+        "contact_occlusion_or_gun": 51
+      }
+    },
+    {
+      "owner": 33,
+      "extent_mm": [
+        4.930973052978516,
+        4.951953887939453,
+        0.693008303642273
+      ],
+      "candidates": 43,
+      "rejections": {
+        "contact_occlusion_or_gun": 17,
+        "no_opposed_surface": 26
+      }
+    }
+  ],
+  "assumptions": [
+    "JT owner numbers only; not confirmed part numbers or manufacturing datums.",
+    "Exact centre-ray anchors on opposed owner facets; 0.001 mm retreat and +/-0.002 mm local witness.",
+    "Two eight-point rings at 45% and 95% radius screen holes and opposing slopes. A curved contact still needs a matched shoe.",
+    "One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.",
+    "42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.",
+    "Full JT facet prism boundaries on straight approach, weld and retreat. No robot or hoses.",
+    "No pressure, tolerances, continuous motion, compliance, clamp force or safety approval."
+  ]
+}

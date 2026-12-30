@@ -1,0 +1,157 @@
+{
+  "tag": "staged",
+  "release": false,
+  "fixture_count": 0,
+  "clashes": [],
+  "contact_pairs": [],
+  "detached": [],
+  "errors": [],
+  "product_contacts": [],
+  "stations": [],
+  "poses": [
+    {
+      "id": "S05",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S08",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 12,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "S14",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 12,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    }
+  ],
+  "gun_hits": [],
+  "product_path_hits": [],
+  "limits": [
+    "Closed hardware and individual 20 mm nominal clamp withdrawal. No product loading test.",
+    "FCL triangle boundaries cannot certify containment or manufacturing tolerance.",
+    "The full torch includes the wire. Product contacts need process review.",
+    "Sweep covers straight nominal translations, not robot links, fittings or curved travel.",
+    "Gap checks and frictionless point-normal ranks do not establish stable holding.",
+    "A contact chain to the base is not proof of mechanical retention."
+  ],
+  "fixture_pairs": 0,
+  "stock_candidates": [
+    10,
+    57,
+    125,
+    127,
+    145,
+    158
+  ],
+  "other_JT_owners": [
+    5,
+    11,
+    15,
+    24,
+    29,
+    33,
+    35,
+    38,
+    43,
+    60,
+    72,
+    74,
+    86,
+    92,
+    94,
+    97,
+    98,
+    107,
+    116,
+    119,
+    129,
+    133,
+    134,
+    147,
+    153,
+    164,
+    169,
+    172,
+    173,
+    181,
+    182,
+    183,
+    193
+  ],
+  "missing_owners": [
+    10,
+    57,
+    125,
+    127,
+    145,
+    158
+  ],
+  "unresolved_stations": []
+}
