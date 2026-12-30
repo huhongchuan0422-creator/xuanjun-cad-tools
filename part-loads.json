@@ -1,0 +1,299 @@
+{
+  "label": "Part 2 | closed position | per-station influence only",
+  "release": false,
+  "verified_for_production": false,
+  "stations": {
+    "A1": {
+      "jaw_xyz_mm": [
+        1156.0,
+        599.68147217,
+        186.0
+      ],
+      "pad_y_mm": 602.21434082,
+      "opposed_axis_offset_mm": 0.0,
+      "jaw_to_pad_gap_mm": 2.53286865,
+      "contact_diameter_mm": 8.0,
+      "nominal_full_face_mean_MPa": 1.98943679,
+      "screw_nominal_diameter_mm": 10.0,
+      "screw_gross_compression_MPa": 1.27323954,
+      "screw_projection_after_nut_mm": 33.68147217,
+      "lever_to_hinge_mm": 85.0,
+      "pin_pitch_mm": 14.0,
+      "cheek_centres_mm": 32.0,
+      "one_cheek_thickness_mm": 9.0,
+      "hole_edge_ligament_mm": 4.0,
+      "pins": {
+        "hinge": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": -507.14285714,
+          "amplification": 5.07142857,
+          "double_shear_MPa": 3.2285717,
+          "bearing_in_one_cheek_MPa": 2.81746032,
+          "bearing_in_link_MPa": 2.30519481,
+          "ideal_pin_bend_MPa": 41.32571779
+        },
+        "lock": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": 607.14285714,
+          "amplification": 6.07142857,
+          "double_shear_MPa": 3.86519148,
+          "bearing_in_one_cheek_MPa": 3.37301587,
+          "bearing_in_link_MPa": 2.75974026,
+          "ideal_pin_bend_MPa": 49.47445088
+        }
+      },
+      "bridge_span_to_pin_mm": 260.0,
+      "bridge_eccentricity_mm": 118.0,
+      "bridge_width_depth_mm": [
+        34.0,
+        24.0
+      ],
+      "bridge_Ix_mm4": 39168.0,
+      "bridge_root_moment_Nmm": 11800.0,
+      "bridge_root_peak_gross_normal_MPa": 3.7377451,
+      "slide_gross_Ix_mm4": 25344.0,
+      "slide_peak_gross_bend_MPa": 3.36174242,
+      "foot_bolt_row_spacing_mm": 38.0,
+      "mounting_force_equivalents_N": [
+        180.26315789,
+        -130.26315789,
+        180.26315789,
+        -130.26315789
+      ],
+      "jaw_opening_terms_mm": {
+        "bridge_bending": 0.04621426,
+        "bridge_axial": 0.00015931,
+        "slide_bending": 0.00281779,
+        "post_axial": 0.00010764,
+        "bush_axial": 2.762e-05,
+        "pad_axial": 0.00048528
+      },
+      "estimated_pair_opening_mm": 0.0498119,
+      "estimated_pair_stiffness_N_per_mm": 2007.55221744
+    },
+    "A2": {
+      "jaw_xyz_mm": [
+        1284.0,
+        585.88154541,
+        185.0
+      ],
+      "pad_y_mm": 587.11961426,
+      "opposed_axis_offset_mm": 0.0,
+      "jaw_to_pad_gap_mm": 1.23806885,
+      "contact_diameter_mm": 6.0,
+      "nominal_full_face_mean_MPa": 3.53677651,
+      "screw_nominal_diameter_mm": 10.0,
+      "screw_gross_compression_MPa": 1.27323954,
+      "screw_projection_after_nut_mm": 19.88154541,
+      "lever_to_hinge_mm": 86.0,
+      "pin_pitch_mm": 14.0,
+      "cheek_centres_mm": 32.0,
+      "one_cheek_thickness_mm": 9.0,
+      "hole_edge_ligament_mm": 4.0,
+      "pins": {
+        "hinge": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": -514.28571429,
+          "amplification": 5.14285714,
+          "double_shear_MPa": 3.27404454,
+          "bearing_in_one_cheek_MPa": 2.85714286,
+          "bearing_in_link_MPa": 2.33766234,
+          "ideal_pin_bend_MPa": 41.90777016
+        },
+        "lock": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": 614.28571429,
+          "amplification": 6.14285714,
+          "double_shear_MPa": 3.91066432,
+          "bearing_in_one_cheek_MPa": 3.41269841,
+          "bearing_in_link_MPa": 2.79220779,
+          "ideal_pin_bend_MPa": 50.05650324
+        }
+      },
+      "bridge_span_to_pin_mm": 260.0,
+      "bridge_eccentricity_mm": 119.0,
+      "bridge_width_depth_mm": [
+        34.0,
+        24.0
+      ],
+      "bridge_Ix_mm4": 39168.0,
+      "bridge_root_moment_Nmm": 11900.0,
+      "bridge_root_peak_gross_normal_MPa": 3.76838235,
+      "slide_gross_Ix_mm4": 25344.0,
+      "slide_peak_gross_bend_MPa": 3.40909091,
+      "foot_bolt_row_spacing_mm": 38.0,
+      "mounting_force_equivalents_N": [
+        181.57894737,
+        -131.57894737,
+        181.57894737,
+        -131.57894737
+      ],
+      "jaw_opening_terms_mm": {
+        "bridge_bending": 0.04700087,
+        "bridge_axial": 0.00015931,
+        "slide_bending": 0.00293182,
+        "post_axial": 0.00010764,
+        "bush_axial": 2.762e-05,
+        "pad_axial": 0.00112965
+      },
+      "estimated_pair_opening_mm": 0.05135691,
+      "estimated_pair_stiffness_N_per_mm": 1947.1574938
+    },
+    "A3": {
+      "jaw_xyz_mm": [
+        1465.0,
+        586.98091064,
+        187.0
+      ],
+      "pad_y_mm": 588.21568359,
+      "opposed_axis_offset_mm": 0.0,
+      "jaw_to_pad_gap_mm": 1.23477295,
+      "contact_diameter_mm": 10.0,
+      "nominal_full_face_mean_MPa": 1.27323954,
+      "screw_nominal_diameter_mm": 10.0,
+      "screw_gross_compression_MPa": 1.27323954,
+      "screw_projection_after_nut_mm": 20.98091064,
+      "lever_to_hinge_mm": 84.0,
+      "pin_pitch_mm": 14.0,
+      "cheek_centres_mm": 32.0,
+      "one_cheek_thickness_mm": 9.0,
+      "hole_edge_ligament_mm": 4.0,
+      "pins": {
+        "hinge": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": -500.0,
+          "amplification": 5.0,
+          "double_shear_MPa": 3.18309886,
+          "bearing_in_one_cheek_MPa": 2.77777778,
+          "bearing_in_link_MPa": 2.27272727,
+          "ideal_pin_bend_MPa": 40.74366543
+        },
+        "lock": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": 600.0,
+          "amplification": 6.0,
+          "double_shear_MPa": 3.81971863,
+          "bearing_in_one_cheek_MPa": 3.33333333,
+          "bearing_in_link_MPa": 2.72727273,
+          "ideal_pin_bend_MPa": 48.89239852
+        }
+      },
+      "bridge_span_to_pin_mm": 260.0,
+      "bridge_eccentricity_mm": 117.0,
+      "bridge_width_depth_mm": [
+        34.0,
+        24.0
+      ],
+      "bridge_Ix_mm4": 39168.0,
+      "bridge_root_moment_Nmm": 11700.0,
+      "bridge_root_peak_gross_normal_MPa": 3.70710784,
+      "slide_gross_Ix_mm4": 25344.0,
+      "slide_peak_gross_bend_MPa": 3.31439394,
+      "foot_bolt_row_spacing_mm": 38.0,
+      "mounting_force_equivalents_N": [
+        178.94736842,
+        -128.94736842,
+        178.94736842,
+        -128.94736842
+      ],
+      "jaw_opening_terms_mm": {
+        "bridge_bending": 0.04543428,
+        "bridge_axial": 0.00015931,
+        "slide_bending": 0.00270676,
+        "post_axial": 0.00010764,
+        "bush_axial": 2.762e-05,
+        "pad_axial": 0.0003997
+      },
+      "estimated_pair_opening_mm": 0.04883531,
+      "estimated_pair_stiffness_N_per_mm": 2047.69868118
+    },
+    "S4": {
+      "jaw_xyz_mm": [
+        1648.0,
+        597.98420654,
+        183.0
+      ],
+      "pad_y_mm": 599.21641602,
+      "opposed_axis_offset_mm": 0.0,
+      "jaw_to_pad_gap_mm": 1.23220947,
+      "contact_diameter_mm": 12.0,
+      "nominal_full_face_mean_MPa": 0.88419413,
+      "screw_nominal_diameter_mm": 10.0,
+      "screw_gross_compression_MPa": 1.27323954,
+      "screw_projection_after_nut_mm": 31.98420654,
+      "lever_to_hinge_mm": 88.0,
+      "pin_pitch_mm": 14.0,
+      "cheek_centres_mm": 32.0,
+      "one_cheek_thickness_mm": 9.0,
+      "hole_edge_ligament_mm": 4.0,
+      "pins": {
+        "hinge": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": -528.57142857,
+          "amplification": 5.28571429,
+          "double_shear_MPa": 3.36499023,
+          "bearing_in_one_cheek_MPa": 2.93650794,
+          "bearing_in_link_MPa": 2.4025974,
+          "ideal_pin_bend_MPa": 43.07187488
+        },
+        "lock": {
+          "diameter_mm": 10.0,
+          "reaction_on_slide_y_N": 628.57142857,
+          "amplification": 6.28571429,
+          "double_shear_MPa": 4.00161,
+          "bearing_in_one_cheek_MPa": 3.49206349,
+          "bearing_in_link_MPa": 2.85714286,
+          "ideal_pin_bend_MPa": 51.22060797
+        }
+      },
+      "bridge_span_to_pin_mm": 260.0,
+      "bridge_eccentricity_mm": 121.0,
+      "bridge_width_depth_mm": [
+        34.0,
+        24.0
+      ],
+      "bridge_Ix_mm4": 39168.0,
+      "bridge_root_moment_Nmm": 12100.0,
+      "bridge_root_peak_gross_normal_MPa": 3.82965686,
+      "slide_gross_Ix_mm4": 25344.0,
+      "slide_peak_gross_bend_MPa": 3.50378788,
+      "foot_bolt_row_spacing_mm": 38.0,
+      "mounting_force_equivalents_N": [
+        184.21052632,
+        -134.21052632,
+        184.21052632,
+        -134.21052632
+      ],
+      "jaw_opening_terms_mm": {
+        "bridge_bending": 0.04859401,
+        "bridge_axial": 0.00015931,
+        "slide_bending": 0.00316898,
+        "post_axial": 0.00010764,
+        "bush_axial": 2.762e-05,
+        "pad_axial": 0.00022893
+      },
+      "estimated_pair_opening_mm": 0.0522865,
+      "estimated_pair_stiffness_N_per_mm": 1912.53974698
+    }
+  },
+  "reference_force_per_pair_N": 100.0,
+  "reference_modulus_MPa": 200000.0,
+  "largest_opening_station": "S4",
+  "peak_lock_reaction_station": "S4",
+  "load_path": "Work to jaw (-Y), screw, nut, locked slide, cheeks, bridge, arm foot, base, post, pad (+Y).",
+  "model": [
+    "Independent paired force per station. External reactions at B1/B2/C1 are unspecified.",
+    "Scale stress and reactions by F/100. Scale opening by (F/100)*(200000/E) for common E in MPa.",
+    "Lock reaction F*(s+a)/s, hinge F-Rlock. Pin shear Q/(2A), central point-load M=Q*span/4.",
+    "Bridge sigma=F/A+Fe/W; opening Fe^2 L/(EI)+FL/(EA). Slide opening Fa^2(a+s)/(3EI).",
+    "Pad pressure F/(pi*d^2/4) assumes full circular contact. Local edge pressure can be higher.",
+    "Foot force equivalents assume rigid symmetric bolt group; negative means interface compression."
+  ],
+  "limitations": [
+    "100 N and 200000 MPa are numerical normalizations, not recommended settings or material data.",
+    "No load sharing, torque, thread-root or nut capacity, weld stress, clearances or lock retention verified.",
+    "Rigid mounting plane. Plate, bolts, hinge, cheek, screw, contact, workpiece and joint compliance omitted.",
+    "Verify pin-hole ligament and wear, local sheet indentation, thin-web stability, pry action and fatigue.",
+    "No process forces, acceleration, thermal distortion, tolerances, proof test or safety factor supplied."
+  ]
+}

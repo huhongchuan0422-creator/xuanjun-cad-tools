@@ -1,0 +1,545 @@
+{
+  "tag": "tube",
+  "manufacturer": "AirTAC",
+  "source": "https://eu-de.airtac.com/upload/JIS-F%C3%BChrungszylinder-TACQ-Serie-202403120522380066.PDF",
+  "pages": [
+    1,
+    3
+  ],
+  "configuration": "TACQ no magnet, standard stroke, closest bore and stroke at least nominal",
+  "limits": [
+    "Nominal front plane assumed unchanged. Trial rectangular space uses max(B,BA) square by A+stroke.",
+    "Check D against OEM rod drawing. Verify KB hole pattern, threads and front guide plate. No adapter assumed.",
+    "Envelope overlap flags possible redesign, not confirmed solid interference. No clearance certification.",
+    "Existing barrel/ram excluded. Fittings, tubing, guide extension, robot and workpiece outside this static check.",
+    "Check excess travel, coupling, pressure, clamp force and retention separately before selection."
+  ],
+  "cylinders": [
+    {
+      "source": {
+        "barrel": "Tube_Near_clamp_actuator",
+        "ram": "Tube_Near_clamp_AIR_PISTON",
+        "bore_mm": 34.0,
+        "rod_mm": 20,
+        "retract_axis": [
+          0,
+          0,
+          -1
+        ],
+        "design_stroke_mm": 10,
+        "port_axes": [
+          [
+            [
+              1535.866,
+              252.0,
+              147.5030461968724
+            ],
+            [
+              1535.866,
+              252.0,
+              125.50304619687239
+            ]
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "lift_by_extension": true,
+        "linked_output": "Tube_Near_clamp_spindle"
+      },
+      "unresolved": true,
+      "candidate": "TACQ40x10",
+      "bore_mm": 40,
+      "stroke_mm": 10,
+      "catalog": {
+        "A": 46.5,
+        "B": 53,
+        "BA": 57,
+        "D": 16,
+        "KB": 40,
+        "ZA": 51,
+        "P": "1/8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 6.0,
+      "stroke_surplus_mm": 0,
+      "rod_delta_if_D_is_rod_mm": -4,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1515.8659998999997,
+          1555.8660001000003
+        ],
+        [
+          231.99999989999978,
+          272.00000010000025
+        ],
+        [
+          107.99999989999976,
+          188.0000001
+        ]
+      ],
+      "front_assumption_mm": [
+        1535.866,
+        252.0,
+        188.0030461968724
+      ],
+      "trial_box_mm": [
+        [
+          1507.366,
+          223.5,
+          131.5030461968724
+        ],
+        [
+          1564.366,
+          280.5,
+          188.0030461968724
+        ]
+      ],
+      "box_overlap_mm3": {
+        "Tube_Near_clamp_gland": 1.463981
+      },
+      "exceeds_existing_bounds_mm": [
+        [
+          8.499999899999693,
+          8.499999899999693
+        ],
+        [
+          8.499999899999779,
+          8.49999989999975
+        ],
+        [
+          0,
+          0.003046096872395765
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "Tube_Far_clamp_actuator",
+        "ram": "Tube_Far_clamp_AIR_PISTON",
+        "bore_mm": 34.0,
+        "rod_mm": 20,
+        "retract_axis": [
+          0,
+          0,
+          -1
+        ],
+        "design_stroke_mm": 10,
+        "port_axes": [
+          [
+            [
+              1535.866,
+              515.0,
+              147.5030461968724
+            ],
+            [
+              1535.866,
+              515.0,
+              125.50304619687239
+            ]
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "lift_by_extension": true,
+        "linked_output": "Tube_Far_clamp_spindle"
+      },
+      "unresolved": true,
+      "candidate": "TACQ40x10",
+      "bore_mm": 40,
+      "stroke_mm": 10,
+      "catalog": {
+        "A": 46.5,
+        "B": 53,
+        "BA": 57,
+        "D": 16,
+        "KB": 40,
+        "ZA": 51,
+        "P": "1/8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 6.0,
+      "stroke_surplus_mm": 0,
+      "rod_delta_if_D_is_rod_mm": -4,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1515.8659998999997,
+          1555.8660001000003
+        ],
+        [
+          494.99999989999975,
+          535.0000001000003
+        ],
+        [
+          107.99999989999975,
+          188.0000001
+        ]
+      ],
+      "front_assumption_mm": [
+        1535.866,
+        515.0,
+        188.0030461968724
+      ],
+      "trial_box_mm": [
+        [
+          1507.366,
+          486.5,
+          131.5030461968724
+        ],
+        [
+          1564.366,
+          543.5,
+          188.0030461968724
+        ]
+      ],
+      "box_overlap_mm3": {
+        "Tube_Far_clamp_gland": 1.463981
+      },
+      "exceeds_existing_bounds_mm": [
+        [
+          8.499999899999693,
+          8.499999899999693
+        ],
+        [
+          8.49999989999975,
+          8.499999899999693
+        ],
+        [
+          0,
+          0.003046096872395765
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "Tube_axial_clamp_nut",
+        "ram": "Tube_axial_clamp_knob",
+        "bore_mm": 22.0,
+        "rod_mm": 12,
+        "retract_axis": [
+          0,
+          1,
+          0
+        ],
+        "design_stroke_mm": 14,
+        "port_axes": [
+          [
+            [
+              1627.368179279251,
+              673.3983399008766,
+              168.945
+            ],
+            [
+              1627.368179279251,
+              699.3983399008766,
+              168.945
+            ]
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "unresolved": true,
+      "candidate": "TACQ25x15",
+      "bore_mm": 25,
+      "stroke_mm": 15,
+      "catalog": {
+        "A": 35.5,
+        "B": 41,
+        "BA": null,
+        "D": 12,
+        "KB": 28,
+        "ZA": 40,
+        "P": "M5x0.8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 3.0,
+      "stroke_surplus_mm": 1,
+      "rod_delta_if_D_is_rod_mm": 0,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1613.368179179251,
+          1641.368179396476
+        ],
+        [
+          657.8983398008767,
+          706.8983400008766
+        ],
+        [
+          154.9449999,
+          182.9450001
+        ]
+      ],
+      "front_assumption_mm": [
+        1627.368179279251,
+        657.8983399008766,
+        168.945
+      ],
+      "trial_box_mm": [
+        [
+          1606.868179279251,
+          657.8983399008766,
+          148.445
+        ],
+        [
+          1647.868179279251,
+          708.3983399008766,
+          189.445
+        ]
+      ],
+      "box_overlap_mm3": {
+        "Tube_axial_clamp_post": 1.291107,
+        "Tube_axial_clamp_stem": 1018.065509
+      },
+      "exceeds_existing_bounds_mm": [
+        [
+          6.499999899999921,
+          6.4999998827750005
+        ],
+        [
+          0,
+          1.4999999000000344
+        ],
+        [
+          6.499999900000006,
+          6.499999900000006
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "Tube_master_clock_clamp_lock",
+        "ram": "Tube_master_clock_clamp_knob",
+        "bore_mm": 22.0,
+        "rod_mm": 10,
+        "retract_axis": [
+          -1,
+          0,
+          0
+        ],
+        "design_stroke_mm": 14,
+        "port_axes": [
+          [
+            [
+              1431.0431281441636,
+              195.50001621246338,
+              130.31889498233795
+            ],
+            [
+              1405.0431281441636,
+              195.50001621246338,
+              130.31889498233795
+            ]
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "unresolved": true,
+      "candidate": "TACQ25x15",
+      "bore_mm": 25,
+      "stroke_mm": 15,
+      "catalog": {
+        "A": 35.5,
+        "B": 41,
+        "BA": null,
+        "D": 12,
+        "KB": 28,
+        "ZA": 40,
+        "P": "M5x0.8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 3.0,
+      "stroke_surplus_mm": 1,
+      "rod_delta_if_D_is_rod_mm": 2,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1397.5431280441635,
+          1446.5431282441637
+        ],
+        [
+          181.50001611246338,
+          209.50001632968832
+        ],
+        [
+          116.31889488233794,
+          144.31889508233795
+        ]
+      ],
+      "front_assumption_mm": [
+        1446.5431281441636,
+        195.50001621246338,
+        130.31889498233795
+      ],
+      "trial_box_mm": [
+        [
+          1396.0431281441636,
+          175.00001621246338,
+          109.81889498233795
+        ],
+        [
+          1446.5431281441636,
+          216.00001621246338,
+          150.81889498233795
+        ]
+      ],
+      "box_overlap_mm3": {
+        "Tube_master_clock_clamp_post": 1.136706,
+        "Tube_master_clock_clamp_screw": 864.057608
+      },
+      "exceeds_existing_bounds_mm": [
+        [
+          1.4999998999999207,
+          0
+        ],
+        [
+          6.499999900000006,
+          6.499999882775057
+        ],
+        [
+          6.499999899999992,
+          6.499999900000006
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "Tube_follow_clock_clamp_lock",
+        "ram": "Tube_follow_clock_clamp_knob",
+        "bore_mm": 22.0,
+        "rod_mm": 10,
+        "retract_axis": [
+          -1,
+          0,
+          0
+        ],
+        "design_stroke_mm": 14,
+        "port_axes": [
+          [
+            [
+              1411.145905625243,
+              556.5000176429749,
+              106.04098439216614
+            ],
+            [
+              1385.145905625243,
+              556.5000176429749,
+              106.04098439216614
+            ]
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "unresolved": true,
+      "candidate": "TACQ25x15",
+      "bore_mm": 25,
+      "stroke_mm": 15,
+      "catalog": {
+        "A": 35.5,
+        "B": 41,
+        "BA": null,
+        "D": 12,
+        "KB": 28,
+        "ZA": 40,
+        "P": "M5x0.8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 3.0,
+      "stroke_surplus_mm": 1,
+      "rod_delta_if_D_is_rod_mm": 2,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1377.6459055252428,
+          1426.645905725243
+        ],
+        [
+          542.5000175429749,
+          570.5000177601999
+        ],
+        [
+          92.04098429216614,
+          120.04098449216613
+        ]
+      ],
+      "front_assumption_mm": [
+        1426.645905625243,
+        556.5000176429749,
+        106.04098439216614
+      ],
+      "trial_box_mm": [
+        [
+          1376.145905625243,
+          536.0000176429749,
+          85.54098439216614
+        ],
+        [
+          1426.645905625243,
+          577.0000176429749,
+          126.54098439216614
+        ]
+      ],
+      "box_overlap_mm3": {
+        "Tube_follow_clock_clamp_post": 1.136706,
+        "Tube_follow_clock_clamp_screw": 864.057608
+      },
+      "exceeds_existing_bounds_mm": [
+        [
+          1.4999998999999207,
+          0
+        ],
+        [
+          6.499999900000034,
+          6.4999998827750005
+        ],
+        [
+          6.499999900000006,
+          6.499999900000006
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "Tube_Near_diag_housing",
+        "ram": "Tube_Near_diag_rod",
+        "inherited_diagonal": true
+      },
+      "unresolved": true,
+      "reason": "Inherited diagonal mechanism lacks explicit pneumatic specifications"
+    },
+    {
+      "source": {
+        "barrel": "Tube_Far_diag_housing",
+        "ram": "Tube_Far_diag_rod",
+        "inherited_diagonal": true
+      },
+      "unresolved": true,
+      "reason": "Inherited diagonal mechanism lacks explicit pneumatic specifications"
+    }
+  ],
+  "production": false
+}

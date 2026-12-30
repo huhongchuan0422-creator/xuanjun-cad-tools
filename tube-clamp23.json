@@ -1,0 +1,417 @@
+{
+  "tag": "tube",
+  "feet": [
+    {
+      "foot": "Tube_Near_V_foot",
+      "frame": "Tube_Near_V_foot_ADJ_BASE",
+      "shim": [
+        "Tube_Near_V_foot_ADJ_X",
+        "Tube_Near_V_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1613.866,
+        252.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_Near_clamp_foot",
+      "frame": "Tube_Near_clamp_foot_ADJ_BASE",
+      "shim": [
+        "Tube_Near_clamp_foot_ADJ_X",
+        "Tube_Near_clamp_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1535.866,
+        252.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_Far_V_foot",
+      "frame": "Tube_Far_V_foot_ADJ_BASE",
+      "shim": [
+        "Tube_Far_V_foot_ADJ_X",
+        "Tube_Far_V_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1613.866,
+        515.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_Far_clamp_foot",
+      "frame": "Tube_Far_clamp_foot_ADJ_BASE",
+      "shim": [
+        "Tube_Far_clamp_foot_ADJ_X",
+        "Tube_Far_clamp_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1535.866,
+        515.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_axial_stop_foot",
+      "frame": "Tube_axial_stop_foot_ADJ_BASE",
+      "shim": [
+        "Tube_axial_stop_foot_ADJ_X",
+        "Tube_axial_stop_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1627.368179279251,
+        113.10000491142273
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_axial_clamp_foot",
+      "frame": "Tube_axial_clamp_foot_ADJ_BASE",
+      "shim": [
+        "Tube_axial_clamp_foot_ADJ_X",
+        "Tube_axial_clamp_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1627.368179279251,
+        646.9000153541565
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_master_rest_foot",
+      "frame": "Tube_master_rest_foot_ADJ_BASE",
+      "shim": [
+        "Tube_master_rest_foot_ADJ_X",
+        "Tube_master_rest_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1532.7425003051758,
+        198.50002229213715
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_master_clock_clamp_foot",
+      "frame": "Tube_master_clock_clamp_foot_ADJ_BASE",
+      "shim": [
+        "Tube_master_clock_clamp_foot_ADJ_X",
+        "Tube_master_clock_clamp_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1457.5416049957275,
+        195.50001621246338
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_follow_rest_foot",
+      "frame": "Tube_follow_rest_foot_ADJ_BASE",
+      "shim": [
+        "Tube_follow_rest_foot_ADJ_X",
+        "Tube_follow_rest_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1503.7810802459717,
+        559.499979019165
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_follow_clock_clamp_foot",
+      "frame": "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      "shim": [
+        "Tube_follow_clock_clamp_foot_ADJ_X",
+        "Tube_follow_clock_clamp_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1437.6443824768066,
+        556.5000176429749
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_EQ_foot",
+      "frame": "Tube_EQ_foot_ADJ_BASE",
+      "shim": [
+        "Tube_EQ_foot_ADJ_X",
+        "Tube_EQ_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1516.0,
+        399.05555380715265
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_Near_diag_base_foot",
+      "frame": "Tube_Near_diag_base_foot_ADJ_BASE",
+      "shim": [
+        "Tube_Near_diag_base_foot_ADJ_X",
+        "Tube_Near_diag_base_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1681.80133667875,
+        252.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Tube_Far_diag_base_foot",
+      "frame": "Tube_Far_diag_base_foot_ADJ_BASE",
+      "shim": [
+        "Tube_Far_diag_base_foot_ADJ_X",
+        "Tube_Far_diag_base_foot_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1681.80133667875,
+        515.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    }
+  ],
+  "cylinders": [
+    {
+      "barrel": "Tube_Near_clamp_actuator",
+      "ram": "Tube_Near_clamp_AIR_PISTON",
+      "bore_mm": 34.0,
+      "rod_mm": 20,
+      "retract_axis": [
+        0,
+        0,
+        -1
+      ],
+      "design_stroke_mm": 10,
+      "port_axes": [
+        [
+          [
+            1535.866,
+            252.0,
+            147.5030461968724
+          ],
+          [
+            1535.866,
+            252.0,
+            125.50304619687239
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "lift_by_extension": true,
+      "linked_output": "Tube_Near_clamp_spindle"
+    },
+    {
+      "barrel": "Tube_Far_clamp_actuator",
+      "ram": "Tube_Far_clamp_AIR_PISTON",
+      "bore_mm": 34.0,
+      "rod_mm": 20,
+      "retract_axis": [
+        0,
+        0,
+        -1
+      ],
+      "design_stroke_mm": 10,
+      "port_axes": [
+        [
+          [
+            1535.866,
+            515.0,
+            147.5030461968724
+          ],
+          [
+            1535.866,
+            515.0,
+            125.50304619687239
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "lift_by_extension": true,
+      "linked_output": "Tube_Far_clamp_spindle"
+    },
+    {
+      "barrel": "Tube_axial_clamp_nut",
+      "ram": "Tube_axial_clamp_knob",
+      "bore_mm": 22.0,
+      "rod_mm": 12,
+      "retract_axis": [
+        0,
+        1,
+        0
+      ],
+      "design_stroke_mm": 14,
+      "port_axes": [
+        [
+          [
+            1627.368179279251,
+            673.3983399008766,
+            168.945
+          ],
+          [
+            1627.368179279251,
+            699.3983399008766,
+            168.945
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "Tube_master_clock_clamp_lock",
+      "ram": "Tube_master_clock_clamp_knob",
+      "bore_mm": 22.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        -1,
+        0,
+        0
+      ],
+      "design_stroke_mm": 14,
+      "port_axes": [
+        [
+          [
+            1431.0431281441636,
+            195.50001621246338,
+            130.31889498233795
+          ],
+          [
+            1405.0431281441636,
+            195.50001621246338,
+            130.31889498233795
+          ]
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "Tube_follow_clock_clamp_lock",
+      "ram": "Tube_follow_clock_clamp_knob",
+      "bore_mm": 22.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        -1,
+        0,
+        0
+      ],
+      "design_stroke_mm": 14,
+      "port_axes": [
+        [
+          [
+            1411.145905625243,
+            556.5000176429749,
+            106.04098439216614
+          ],
+          [
+            1385.145905625243,
+            556.5000176429749,
+            106.04098439216614
+          ]
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "Tube_Near_diag_housing",
+      "ram": "Tube_Near_diag_rod",
+      "inherited_diagonal": true
+    },
+    {
+      "barrel": "Tube_Far_diag_housing",
+      "ram": "Tube_Far_diag_rod",
+      "inherited_diagonal": true
+    }
+  ],
+  "release": false,
+  "limits": [
+    "Nominal shim stack, 3 mm central opening, not +/-3 mm travel.",
+    "XY (XZ for part) setting by selective packing and bolt clearance; secure before use.",
+    "Independent adjustment of shared heads, packing retention, dowelling, bolt preload and allowable range require qualification.",
+    "Air ports are pilot holes only. Seals, fittings, fastener threads, swing drive, forces and fail-safe operation not qualified."
+  ]
+}

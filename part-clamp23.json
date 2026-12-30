@@ -1,0 +1,137 @@
+{
+  "tag": "part",
+  "feet": [],
+  "cylinders": [
+    {
+      "barrel": "A1_GUIDE",
+      "ram": "A1_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1156.0,
+            515.5,
+            186.0
+          ],
+          [
+            1156.0,
+            419.5,
+            186.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "A2_GUIDE",
+      "ram": "A2_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1284.0,
+            515.5,
+            185.0
+          ],
+          [
+            1284.0,
+            419.5,
+            185.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "A3_GUIDE",
+      "ram": "A3_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1465.0,
+            515.5,
+            187.0
+          ],
+          [
+            1465.0,
+            419.5,
+            187.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "S4_GUIDE",
+      "ram": "S4_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1648.0,
+            515.5,
+            183.0
+          ],
+          [
+            1648.0,
+            419.5,
+            183.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "release": false,
+  "limits": [
+    "Nominal shim stack, 3 mm central opening, not +/-3 mm travel.",
+    "XY (XZ for part) setting by selective packing and bolt clearance; secure before use.",
+    "Independent adjustment of shared heads, packing retention, dowelling, bolt preload and allowable range require qualification.",
+    "Air ports are pilot holes only. Seals, fittings, fastener threads, swing drive, forces and fail-safe operation not qualified."
+  ]
+}

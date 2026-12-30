@@ -1,0 +1,661 @@
+{
+  "release": false,
+  "unit": "mm",
+  "fixture": "tube",
+  "joints": [
+    {
+      "foot": "Tube_EQ_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1477.5, 425.55555): annular land missing 0.023 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1477.5,
+          372.55555
+        ],
+        [
+          1477.5,
+          425.55555
+        ],
+        [
+          1554.5,
+          372.55555
+        ],
+        [
+          1554.5,
+          425.55555
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1477.5,
+          372.55555
+        ],
+        [
+          1554.5,
+          425.55555
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1477.5,
+          425.55555
+        ],
+        [
+          1554.5,
+          372.55555
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Far_V_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1588.366, 527.5): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1588.366,
+          502.5
+        ],
+        [
+          1588.366,
+          527.5
+        ],
+        [
+          1639.366,
+          502.5
+        ],
+        [
+          1639.366,
+          527.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1588.366,
+          502.5
+        ],
+        [
+          1639.366,
+          527.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1588.366,
+          527.5
+        ],
+        [
+          1639.366,
+          502.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Far_clamp_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1513.366, 531.5): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1513.366,
+          498.5
+        ],
+        [
+          1513.366,
+          531.5
+        ],
+        [
+          1558.366,
+          498.5
+        ],
+        [
+          1558.366,
+          531.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1513.366,
+          498.5
+        ],
+        [
+          1558.366,
+          531.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1513.366,
+          531.5
+        ],
+        [
+          1558.366,
+          498.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Far_diag_base_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1668.30134, 540.5): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1668.30134,
+          489.5
+        ],
+        [
+          1668.30134,
+          540.5
+        ],
+        [
+          1695.30134,
+          489.5
+        ],
+        [
+          1695.30134,
+          540.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1668.30134,
+          489.5
+        ],
+        [
+          1695.30134,
+          540.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1668.30134,
+          540.5
+        ],
+        [
+          1695.30134,
+          489.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Near_V_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1588.366, 264.5): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1588.366,
+          239.5
+        ],
+        [
+          1588.366,
+          264.5
+        ],
+        [
+          1639.366,
+          239.5
+        ],
+        [
+          1639.366,
+          264.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1588.366,
+          239.5
+        ],
+        [
+          1639.366,
+          264.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1588.366,
+          264.5
+        ],
+        [
+          1639.366,
+          239.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Near_clamp_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1513.366, 268.5): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1513.366,
+          235.5
+        ],
+        [
+          1513.366,
+          268.5
+        ],
+        [
+          1558.366,
+          235.5
+        ],
+        [
+          1558.366,
+          268.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1513.366,
+          235.5
+        ],
+        [
+          1558.366,
+          268.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1513.366,
+          268.5
+        ],
+        [
+          1558.366,
+          235.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Near_diag_base_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1668.30134, 277.5): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1668.30134,
+          226.5
+        ],
+        [
+          1668.30134,
+          277.5
+        ],
+        [
+          1695.30134,
+          226.5
+        ],
+        [
+          1695.30134,
+          277.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1668.30134,
+          226.5
+        ],
+        [
+          1695.30134,
+          277.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1668.30134,
+          277.5
+        ],
+        [
+          1695.30134,
+          226.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_axial_clamp_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1612.86818, 660.40002): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1612.86818,
+          633.40002
+        ],
+        [
+          1612.86818,
+          660.40002
+        ],
+        [
+          1641.86818,
+          633.40002
+        ],
+        [
+          1641.86818,
+          660.40002
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1612.86818,
+          633.40002
+        ],
+        [
+          1641.86818,
+          660.40002
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1612.86818,
+          660.40002
+        ],
+        [
+          1641.86818,
+          633.40002
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_axial_stop_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1612.86818, 126.6): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1612.86818,
+          99.6
+        ],
+        [
+          1612.86818,
+          126.6
+        ],
+        [
+          1641.86818,
+          99.6
+        ],
+        [
+          1641.86818,
+          126.6
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1612.86818,
+          99.6
+        ],
+        [
+          1641.86818,
+          126.6
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1612.86818,
+          126.6
+        ],
+        [
+          1641.86818,
+          99.6
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_follow_clock_clamp_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1424.14438, 570.00002): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1424.14438,
+          543.00002
+        ],
+        [
+          1424.14438,
+          570.00002
+        ],
+        [
+          1451.14438,
+          543.00002
+        ],
+        [
+          1451.14438,
+          570.00002
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1424.14438,
+          543.00002
+        ],
+        [
+          1451.14438,
+          570.00002
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1424.14438,
+          570.00002
+        ],
+        [
+          1451.14438,
+          543.00002
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_follow_rest_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1491.28108, 571.99998): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1491.28108,
+          546.99998
+        ],
+        [
+          1491.28108,
+          571.99998
+        ],
+        [
+          1516.28108,
+          546.99998
+        ],
+        [
+          1516.28108,
+          571.99998
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1491.28108,
+          546.99998
+        ],
+        [
+          1516.28108,
+          571.99998
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1491.28108,
+          571.99998
+        ],
+        [
+          1516.28108,
+          546.99998
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_master_clock_clamp_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1444.0416, 209.00002): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1444.0416,
+          182.00002
+        ],
+        [
+          1444.0416,
+          209.00002
+        ],
+        [
+          1471.0416,
+          182.00002
+        ],
+        [
+          1471.0416,
+          209.00002
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1444.0416,
+          182.00002
+        ],
+        [
+          1471.0416,
+          209.00002
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1444.0416,
+          209.00002
+        ],
+        [
+          1471.0416,
+          182.00002
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_master_rest_foot",
+      "status": "unchanged",
+      "issues": [
+        "frame edge/window at (1520.2425, 211.00002): annular land missing 0.047 mm3"
+      ],
+      "M8": [],
+      "D8": [],
+      "former_pattern": [
+        [
+          1520.2425,
+          186.00002
+        ],
+        [
+          1520.2425,
+          211.00002
+        ],
+        [
+          1545.2425,
+          186.00002
+        ],
+        [
+          1545.2425,
+          211.00002
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1520.2425,
+          186.00002
+        ],
+        [
+          1545.2425,
+          211.00002
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1520.2425,
+          211.00002
+        ],
+        [
+          1545.2425,
+          186.00002
+        ]
+      ]
+    }
+  ],
+  "spec": {
+    "thread": "M8x1.25 tapped base; mating pitch cylinders D7.188, engagement 12; through tap drill D6.8",
+    "moving_side": "D9 through, including the adjustable frame",
+    "pins": "2 x D8 per converted foot. Clamp adjusted foot, match drill and ream assembled, then insert pins. Remove pins and requalify for any adjustment.",
+    "screw": "D13 x 8 head AF6. Grip and under-head length vary; select length before release.",
+    "tool": "D10 straight shaft, 120 mm above installed head; assembled tooling only, no product or operator",
+    "scope": "New stock only. Former D9 table clearance holes cannot be retapped M8. Existing oversized holes and locator slots require replacement parts.",
+    "limits": "Nominal dimensions only; minimum wall checks are geometric screening. No strength, fit, torque, spacing, fatigue or assembly approval."
+  },
+  "unchanged": [
+    "Tube_EQ_foot",
+    "Tube_Far_V_foot",
+    "Tube_Far_clamp_foot",
+    "Tube_Far_diag_base_foot",
+    "Tube_Near_V_foot",
+    "Tube_Near_clamp_foot",
+    "Tube_Near_diag_base_foot",
+    "Tube_axial_clamp_foot",
+    "Tube_axial_stop_foot",
+    "Tube_follow_clock_clamp_foot",
+    "Tube_follow_rest_foot",
+    "Tube_master_clock_clamp_foot",
+    "Tube_master_rest_foot"
+  ],
+  "outside_scope": [
+    "Tube_R1_base_M6_1",
+    "Tube_R1_base_M6_2",
+    "Tube_R1_base_M6_3",
+    "Tube_R1_base_M6_4",
+    "Tube_R2_base_M6_1",
+    "Tube_R2_base_M6_2",
+    "Tube_R2_base_M6_3",
+    "Tube_R2_base_M6_4",
+    "Tube_R3_base_M6_1",
+    "Tube_R3_base_M6_2",
+    "Tube_R3_base_M6_3",
+    "Tube_R3_base_M6_4",
+    "Tube_R4_base_M6_1",
+    "Tube_R4_base_M6_2",
+    "Tube_R4_base_M6_3",
+    "Tube_R4_base_M6_4"
+  ],
+  "modelled": 0
+}
