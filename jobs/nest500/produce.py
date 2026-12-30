@@ -21,7 +21,7 @@ seed=urllib.request.urlopen(url,timeout=45).read()
 assert hashlib.sha256(seed).hexdigest()=='ee435cf6e52a88e5c0bc971a1ed884f863a9a19c26c78d1ab06b0d89babe2d78'
 prior={row['ID']:row for row in csv.DictReader(io.StringIO(seed.decode('utf-8-sig')))}
 assert set(prior)==set(items) and len(audit)==107 and len(items)==170
-targets=[]
+targets=[];hole_targets=[]
 for (t,mat),q in sorted(parts.items()):
     margin,gap=(6,.805) if len(q)==59 else (10,1)
     start={k:(int(float(prior[k]['ANGLE'])),float(prior[k]['X']),float(prior[k]['Y'])) for k,p in q}
@@ -59,13 +59,13 @@ for (t,mat),q in sorted(parts.items()):
                 z=af.rotate(Point(-u if mir else u,v),ang,origin=(0,0))
                 center=(z.x+x-src.bounds[0],z.y+y-src.bounds[1])
                 if s.contains(Point(center)):holes.add((*center,e.dxf.radius))
-            for u,v,rad in holes:ms.add_circle((u,v),rad,dxfattribs={'layer':'HOLE_REF'})
+            for u,v,rad in holes:hole_targets.append((u,v,rad));ms.add_circle((u,v),rad,dxfattribs={'layer':'HOLE_REF'})
             layout.append([uid,mat,t,bi+1,ang,mir,round(x-x0,4),round(y-y0,4),len(holes)])
         boards.append(dict(before=round(before,4),after=round(height(group),4),margin=margin,gap=gap,grade=mat,thickness=t,index=num,pieces=len(group),area=round(area,2),utilization=round(area/2000,3),x=x0,y=y0))
     (out/'layout-progress.json').write_text(json.dumps(dict(boards=boards,failed=failed)))
 with (out/'Nesting.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f);w.writerow(['ID','GRADE','T','BOARD','ANGLE','MIRROR','X','Y','REFERENCE_CIRCLES']);w.writerows(layout)
-source=work/'EDM-500x400-R2-review.dxf';outdoc.saveas(source)
+source=work/'EDM-500x400-R3-review.dxf';outdoc.saveas(source)
 dwg=convert(source,work/'final','DWG')
 assert dwg.read_bytes()[:6]==b'AC1021'
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
@@ -83,7 +83,18 @@ for uid,expected,bi in targets:
     seen.add(matches[0])
 assert len(seen)==len(cuts)==170
 assert len(boards)==len(parts)==25
-report=dict(release=False,boards=boards,qty=len(layout),failed=failed,sha256=hashlib.sha256(dwg.read_bytes()).hexdigest(),bytes=dwg.stat().st_size)
+from collections import Counter
+def circle_id(x,y,r):return tuple(round(float(v),5) for v in (x,y,r))
+actual_holes=Counter(circle_id(*list(e.dxf.center)[:2],e.dxf.radius) for e in check.query('CIRCLE[layer=="HOLE_REF"]'))
+assert actual_holes==Counter(circle_id(*pt) for pt in hole_targets)
+assert all(len(row['title']['numbers']) for row in audit)
+for i,b in enumerate(boards):
+    batch=[cuts[tree.nearest(expected)] for _,expected,bi in targets if bi==i]
+    b['minimum_gap']=min((a.distance(c) for a,c in itertools.combinations(batch,2)),default=None)
+    b['edge']=min(min(a.bounds[0]-b['x'],a.bounds[1]-b['y'],400+b['x']-a.bounds[2],500+b['y']-a.bounds[3]) for a in batch)
+    assert b['minimum_gap'] is None or b['minimum_gap']>=b['gap']-.0001
+    assert b['edge']>=b['margin']-.0001
+report=dict(holes=len(hole_targets),title_exceptions=title_report['exceptions'],release=False,boards=boards,qty=len(layout),failed=failed,sha256=hashlib.sha256(dwg.read_bytes()).hexdigest(),bytes=dwg.stat().st_size)
 (out/'checked.json').write_text(json.dumps(report))
 shutil.copy2(dwg,out/dwg.name)
 preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['y']+500) for i,b in enumerate(boards)],4,360,460,'nest')
@@ -92,3 +103,4 @@ preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['
 
 
 exec((here/'overview.py').read_text(encoding='utf-8-sig'))
+

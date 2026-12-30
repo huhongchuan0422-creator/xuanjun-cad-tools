@@ -22,6 +22,35 @@ def preview(doc,tiles,n,w,h,name):
     im.save(out/(name+'.png'))
 r=json.loads((out/'parts.json').read_text())
 labels=r['labels']
+grades={'45#':'C45','镀锌板':'GI','铬锆铜':'CuCrZr','40Cr':'40Cr'}
+def title_evidence(x,y,scale):
+    # Use the adjacent L/R row anchors rather than DXF entity order.
+    cells=[(s.strip(),(u-x)/scale,(v-y)/scale) for s,u,v in labels
+           if abs(u-x)<35*scale and abs(v-y)<14*scale and s.strip()]
+    marks={a:[(i,j) for s,i,j in cells if s==a and 9<i<13 and abs(j)<4] for a in ('L','R')}
+    numbers=[(s,i,j) for s,i,j in cells if s.isdigit() and 10<i<33 and abs(j)<6]
+    problems=[]
+    values={'L':None,'R':None,'total':None}
+    if all(len(row)==1 for row in marks.values()):
+        lx,ly=marks['L'][0];rx,ry=marks['R'][0]
+        for s,i,j in numbers:
+            matches=[a for a,((u,v),) in marks.items() if 3<i-u<7 and abs(j-v)<.7]
+            if 7.5<i-(lx+rx)/2<12 and abs(j-(ly+ry)/2)<.8:matches.append('total')
+            if len(matches)!=1 or values[matches[0]] is not None:
+                problems.append('ambiguous_quantity_cell')
+            else:values[matches[0]]=int(s)
+    else:problems.append('missing_or_duplicate_LR_mark')
+    if values['total'] is None:
+        if None in (values['L'],values['R']):problems.append('missing_quantity_cell')
+    elif values['L'] is not None or values['R'] is not None:
+        problems.append('mixed_total_and_split')
+    count=values['total'] if values['total'] is not None else (values['L'] or 0)+(values['R'] or 0)
+    headings=[(i,j) for s,i,j in cells if s=='材料' and abs(i)<2 and 5<j<9]
+    materials=[(s,i,j) for s,i,j in cells if s in grades and any(9<i-u<20 and abs(j-v)<2 for u,v in headings)]
+    if len(headings)!=1 or len(materials)!=1:problems.append('material_cell_not_unique')
+    return dict(anchor=[x,y],scale=scale,marks=marks,numbers=numbers,quantity_cells=values,
+                quantity=count,material_heading=headings,material_cells=materials,
+                grade=grades[materials[0][0]] if len(materials)==1 else 'CHECK',issues=problems)
 pages=[]
 for s,x,y in labels:
     if s.strip()!='件数':continue

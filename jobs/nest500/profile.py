@@ -10,9 +10,16 @@ exceptions={'P04-06':115,'P06-17':89,'P02-02':108}
 for k,x,y,f,rect,near in pages:
     if not re.match(r'^(P\d\d|BJ)-\d\d$',k) or k.endswith('-00') or k in ('BJ-01','BJ-02'):continue
     nums=[(int(a),i,j) for a,i,j in near if a.isdigit() and 10<i<37 and abs(j)<6]
-    qty=sum(t[0] for t in nums)
+    title=title_evidence(x,y,f)
+    qty=title['quantity']
+    if qty!=sum(t[0] for t in nums):title['issues'].append('quantity_window_disagreement')
     rec=dict(key=k,qty=qty,lr=nums,material=[a for a,i,j in near if a in ('45#','40Cr','铬锆铜','镀锌板')])
     audit.append(rec)
+    rec['title']=title
+    sides=title['quantity_cells']
+    paired=sides['total'] is None and sides['L']==sides['R'] and sides['L'] is not None
+    if sides['total'] is None and not paired:title['issues'].append('unresolved_source_hand')
+    title['orientation']='equal_pair_source_and_reflection_not_assigned_to_hands' if paired else 'as_drawn'
     obs=[o for o in r['objects'] if o[1] in ('DRAWING','11','12','13') and o[3]>x-335*f and o[5]<x+30*f and o[4]>y-40*f and o[6]<y+228*f]
     g=[[],[],[]]
     sx,sy={'P00-01':(-140,185),'P00-02':(-150,240),'BJ-04':(-160,116),'BJ-05':(-160,136),'BJ-06':(-140,106)}.get(k,(-117*f,exceptions.get(k,76)*f))
@@ -27,8 +34,17 @@ for k,x,y,f,rect,near in pages:
     th=round(sizes[0][1] if idx==2 else sizes[1][0],3)
     mat={'45#':'C45','镀锌板':'GI','铬锆铜':'CuCrZr','40Cr':'40Cr'}.get(next(iter(rec['material']),''),'CHECK')
     rec['measured']=th
+    if mat!=title['grade']:title['issues'].append('material_window_disagreement')
+    mat=title['grade']
     if abs(th-round(th))<.006:th=float(round(th))
     rec.update(th=th,view=idx,grade=mat)
+    dimensions=(sizes[0][1],sizes[1][1]) if idx==2 else (sizes[1][0],sizes[2][1])
+    caveats=['projection_extent_only_no_stock_specification']
+    if abs(dimensions[0]-dimensions[1])>.01:caveats.append('orthographic_disagreement')
+    if th!=rec['measured']:caveats.append('rounded_to_integer')
+    if abs(th*2-round(th*2))>.001:caveats.append('unusual_gauge')
+    rec['gauge_evidence']=dict(sources=['front_height','side_height'] if idx==2 else ['side_width','plan_height'],
+                               extents_mm=dimensions,cautions=caveats,verified_stock=False)
     lines=[];circs=[]
     for o in g[idx]:
         e=d.entitydb[o[2]]
@@ -54,11 +70,16 @@ for k,x,y,f,rect,near in pages:
     a,b,X,Y=poly.bounds
     for copy in range(qty):
         name=k+'_'+str(copy+1)
-        mirror=len(nums)==2 and copy>=nums[0][0]
+        mirror=paired and copy>=sides['L']
         s=af.translate(poly,-a,-b)
         if mirror:s=af.scale(s,-1,1,origin=((X-a)/2,0))
         parts[(th,mat)].append((name,s))
         items[name]=(k,th,poly,circs,mirror,g[idx])
+title_report=dict(parts=len(audit),quantity=sum(row['qty'] for row in audit),
+    split_pairs=[row['key'] for row in audit if row['title']['quantity_cells']['total'] is None],
+    exceptions=[row['key'] for row in audit if row['title']['issues'] or row.get('error')],
+    estimated_only=True,release=False,rows=audit)
+(out/'title-audit.json').write_text(json.dumps(title_report,ensure_ascii=False,indent=2),encoding='utf-8')
 (out/'cut.json').write_text(json.dumps(audit))
 (out/'areas.json').write_text(json.dumps({str(t):[len(q),sum(s.area for _,s in q)] for t,q in parts.items()}))
 if (here/'produce.py').exists():exec((here/'produce.py').read_text(encoding='utf-8-sig'))

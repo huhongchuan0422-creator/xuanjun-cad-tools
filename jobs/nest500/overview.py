@@ -3,7 +3,7 @@ im=Image.new('RGB',(1600,2310),'#edf2f7')
 dr=ImageDraw.Draw(im)
 def txt(x,y,text,size,color='#173752'):
     dr.text((x,y),text,font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',size,index=2),fill=color)
-txt(34,14,'线割板排版   /   R2 评审稿',40)
+txt(34,14,'线割板排版   /   R3 评审稿',40)
 txt(36,80,'500 × 400 mm     107 个图号     170 件     25 组      蓝色为零件外轮廓，浅绿色为整宽余料区',23)
 txt(36,120,'按投影视图估厚，余料区已扣上边距，未计割缝与夹持损耗。加工前须核实板厚和工艺。',20,'#8a462d')
 for i,b in enumerate(boards):
@@ -18,4 +18,5 @@ for i,b in enumerate(boards):
         if j==i:
             dr.polygon([(X+(u-b['x'])*f,Y-(v-b['y'])*f) for u,v in shape.exterior.coords],fill='#5895d9',outline='#133c6a')
     txt(x+18,y+374,f"占高 {b['before']-b['margin']:.1f} → {b['after']-b['margin']:.1f} mm",18)
-im.save(out/'R2-overview.png')
+im.save(out/'R3-overview.png')
+
