@@ -42,6 +42,40 @@ def _sweep(vertices, tris, delta, mesh):
     return fcl.CollisionObject(mesh(both,faces)), _box(both)
 
 
+def piston_check(name,solids,reached,p,n):
+    """Nominal axial capture only. Retention does not prove pneumatic holding."""
+    barrel=name[:-3]+'BARREL'
+    stand=name[:-3]+'STAND'
+    ram=solids[name]
+    body=solids[barrel]
+    guide=solids[stand]
+    def cylinder(a,b,r):
+        return cq.Solid.makeCylinder(r,b-a,tuple(p+a*n),tuple(n))
+    def volume(s):
+        if not s.isValid():raise ValueError('invalid piston boolean')
+        v=sum(abs(o.Volume()) for o in s.Solids())
+        if not math.isfinite(v):raise ValueError('piston volume')
+        return v
+    # Check the actual rod and piston against the expected coaxial material.
+    core=cylinder(16,55,8).fuse(cylinder(55,62,15.95))
+    missing=volume(core.cut(ram))
+    # Conservative union along the entire axial stroke, including the nose.
+    swept=cylinder(-.01,16,4).fuse(cylinder(16,55,8),cylinder(55,82,15.95))
+    extra=volume(ram.cut(swept))
+    interference=[volume(swept.intersect(s)) for s in (body,guide)]
+    gaps=[swept.distance(s) for s in (body,guide)]
+    def stop(t):
+        return volume(ram.translate(tuple(t*n)).intersect(body))
+    free=[stop(t) for t in (-4.99,28.99)]
+    blocked=[stop(t) for t in (-5.01,29.01)]
+    supported=barrel in reached and stand in reached
+    ok=(supported and len(ram.Solids())==1 and max([missing,extra,*interference,*free])<1e-6
+        and min(gaps)>.001 and min(blocked)>1.)
+    return dict(axial_capture_only=bool(ok),body_supported=supported,missing_mm3=missing,
+                outside_mm3=extra,stroke_interference_mm3=interference,stroke_min_gaps_mm=gaps,
+                before_stop_mm3=free,beyond_stop_mm3=blocked,stop_brackets_mm=[[-5.01,-4.99],[28.99,29.01]])
+
+
 def audit(tag,study,hardware,report,local,gt,mesh,out):
     table = '__BASE__'
     solids = {**hardware,table:study['table']}
@@ -119,7 +153,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                 if d<=.1:
                     data['product_contacts'].append(dict(key=name,owner=i,stock=i in pieces,
                         gap_mm=d,surface_intersection=d==0.,expected_pad_name=bool(
-                            re.fullmatch('F'+str(i)+'_(SUPPORT|CLAMP|SIDE[0-9]+)_PAD',name))))
+                            re.fullmatch('F'+str(i)+'_(SUPPORT|CLAMP|SIDE[0-9]+|REST[0-9]+)_PAD',name))))
             except Exception as e:
                 issue('product_pair',[name,i],e)
     stations=report['stations']
@@ -131,6 +165,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
         try:
             axis=np.asarray(station['axis'],float)
             expected=[('SUPPORT',station['support'],-axis),('CLAMP',station['clamp'],axis)]
+            expected += [('REST'+str(j),r['point'],-axis) for j,r in enumerate(station.get('rests',[]))]
             expected += [('SIDE'+str(j),p['point'],p['outward'])
                          for j,p in enumerate(station.get('locators',[]))]
             center=bounds[i].mean(axis=0)
@@ -159,6 +194,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                 if kind=='CLAMP':
                     motion=dict(stroke_mm=20.,product_hits=[],fixture_hits=[],exact_overlaps=[])
                     row['withdrawal']=motion
+                    motion['piston']=piston_check(name,solids,reached,point,n)
                     v,t=triangles[name]
                     sweep,swept=_sweep(v+.002*n,t,19.998*n,mesh)
                     for index,part in parts.items():

@@ -162,6 +162,8 @@ def build(cq, tag, study, report, out):
             except Exception as e:row['reason']=str(e)[:180]
         o=np.array(st['base'],float)
         add(k+'_SUPPORT','support',o,st['support'],st['pad_radius_mm'],-z)
+        for j,rest in enumerate(st.get('rests',[])):
+            add(k+'_REST'+str(j),'support',rest['base'],rest['point'],rest['radius_mm'],-z)
         if st.get('arm_direction') is not None:
             a=unit(st['arm_direction'])
             add(k+'_CLAMP','clamp',o+52*a,st['clamp'],st['pad_radius_mm'],z)

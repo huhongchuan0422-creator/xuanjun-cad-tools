@@ -74,6 +74,21 @@ def _points(v,tri,axis):
             yield p.copy()
 
 
+def _end_ring(tri):
+    # A projection of the transverse shaft can pick a recessed shoulder and
+    # leave the larger shank intersecting the flange. Start on the two
+    # extremal end faces. Normalised barycentric samples stay in that face.
+    y=tri[:,:,1]
+    for sign,bound in ((-1,y.min()),(1,y.max())):
+        band=tri[np.max(abs(y-bound),axis=1)<.01]
+        if not len(band):continue
+        areas=np.abs(np.cross(band[:,1]-band[:,0],band[:,2]-band[:,0])[:,1])
+        band=band[np.argsort(-areas,kind='stable')]
+        for weights in ((1/3,1/3,1/3),(.5,.25,.25),(.25,.5,.25),(.25,.25,.5)):
+            for p in np.einsum('ijk,j->ik',band,weights):
+                yield p,sign
+
+
 def run(out,tag,study,local,gt,mesh):
     pv,pt,owner=[np.asarray(study[k]) for k in ('pv','pt','owner')]
     assert len(pt)==len(owner)
@@ -181,13 +196,16 @@ def run(out,tag,study,local,gt,mesh):
         for s in (-15.5,15.5):
             probes.append(cyl_probe(p+s*(d+np.cross(n,d)),n,22,30,6.5))
         return admit(probes)
-    def tip(p,outward,length,r,body,cast):
+    def tip(p,outward,length,r,body,cast,end_ring=False):
         if length<=.002:return None
         # Ball end allows local draft on the product. Find first contact
         # on the requested owner before checking every other component.
         j=int(np.argmax(np.abs(outward)))
         side=int(outward[j]>0)
-        for fraction in (.8,):
+        # The end ring can be narrower than the full ball diameter.
+        # Verify the local bearing patch plus the complete ball and stem.
+        # Do not allow an off-axis contact to masquerade as an axial stop.
+        for fraction in ((.35,) if end_ring else (.8,)):
             depths=[]
             for angle in np.arange(8)*np.pi/4:
                 pt=p.copy()
@@ -196,7 +214,7 @@ def run(out,tag,study,local,gt,mesh):
                 ray=cast(pt)
                 if ray is None:return None
                 depths.append((p[j]-ray[side])*outward[j])
-            if max(map(abs,depths))>.55*r:return None
+            if max(map(abs,depths))>(.01 if end_ring else .55*r):return None
         def sphere(s):
             return fcl.CollisionObject(fcl.Sphere(r),fcl.Transform(np.eye(3),p+(r+s)*outward))
         if not touches(sphere(-.002),body) or touches(sphere(.6*r),body):return None
@@ -213,7 +231,61 @@ def run(out,tag,study,local,gt,mesh):
         if blocked(obj,start,end,r) or blocked(bead,start,start,r):return None
         p+=high*outward
         return [obj,bead]
+    def tube_stops(tri,vertices,body):
+        chosen=[]
+        rows=[]
+        center=(vertices.min(0)+vertices.max(0))/2
+        traces={j:_raycast(tri,j) for j in (0,1)}
+        def attempt(p,j,sign,end_ring=False):
+            limits=traces[j](p)
+            if limits is None:return False
+            pole=p.copy()
+            pole[j]=limits[int(sign>0)]
+            if end_ring and abs(p[j]-pole[j])>.01:return False
+            d=np.eye(3)[j]*sign
+            for radius in ((1.5,2.) if end_ring else (2.,1.5)):
+                q=pole.copy()
+                pad=tip(q,d,13.,radius,body,traces[j],end_ring)
+                if pad is None:continue
+                # A nominally identical normal adds yaw restraint only with
+                # a lever arm. Explicitly require a gain in planar rank.
+                jac=[d[0],d[1],np.cross(q-center,d)[2]/100.]
+                if np.linalg.matrix_rank(rows+[jac],tol=1.e-6)!=len(rows)+1:continue
+                for offset in (40.,52.,34.,46.,58.):
+                    base=plate_point(q+offset*d)
+                    if not separated(base) or not landing(base):continue
+                    post=passive_post(base,q,d,radius,True)
+                    if post is None or conflict(pad+post):continue
+                    chosen.append(dict(point=q.tolist(),outward=d.tolist(),base=base.tolist(),
+                            offset_mm=offset,radius_mm=radius,
+                            witness='end_ring' if end_ring else 'side',
+                            planar_row=jac,planar_rank_after=len(rows)+1))
+                    rows.append(jac);hardware.extend(pad+post);feet.append(base)
+                    return True
+            return False
+        # First reserve a genuine axial datum rather than using two parallel
+        # radial normals as evidence for both X and Y.
+        for p,s in _end_ring(tri):
+            if attempt(p,1,s,True):break
+        if not chosen:
+            for p in _points(vertices,tri,1):
+                if any(attempt(p,1,s) for s in (-1,1)):break
+        # Spread radial stops along the shaft. Try the longest usable
+        # baseline first to protect yaw conditioning. If one side is blocked
+        # retain the proven central contact as a fallback.
+        candidates=list(_points(vertices,tri,0))
+        candidates.extend(center+v*dy for dy in np.arange(-160.,161.,4.))
+        candidates.sort(key=lambda p:abs(abs(p[1]-center[1])-90.))
+        first_y=None
+        for p in candidates:
+            if first_y is not None and abs(p[1]-first_y)<70.:continue
+            if any(attempt(p,0,s) for s in (-1,1)):
+                if first_y is not None:break
+                first_y=p[1]
+        return chosen
     def lateral(tri,vertices,body):
+        if tag=='tube' and np.ptp(vertices[:,1])>400:
+            return tube_stops(tri,vertices,body)
         result=[]
         for j in (0,3-axis):
             cast=_raycast(tri,j)
@@ -306,8 +378,49 @@ def run(out,tag,study,local,gt,mesh):
         idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
         body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
         station['locators']=lateral(tri,np.unique(tri.reshape(-1,3),axis=0),body)
+        if tag=='tube':
+            normals=[r['outward'][:2] for r in station['locators']]
+            station['side_translation_rank']=int(np.linalg.matrix_rank(normals)) if normals else 0
+            station['axial_stop_present']=any(abs(d[1])>.99 for d in normals)
         missing.append(dict(owner=i,needs=['datum and hole fit','restraint rank','individual XYZ adjustment'],
                             side_contact_count=len(station['locators']),reason='nominal contact witnesses only'))
+    # Preserve the opposed stations and side stops first. Spread two remaining
+    # primary rests by baseline length, then height above that line in plan.
+    for st in stations:
+        i=st['owner']
+        tri=groups[i]
+        idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+        body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+        cast=_raycast(tri,axis)
+        rests=st['rests']=[]
+        origin=np.array(st['base'])
+        candidates=[plate_point(p) for p in _points(pv[idx],tri,axis)]
+        for j in range(2):
+            if j:
+                baseline=np.array(rests[0]['base'])-origin
+                transverse=np.cross(n,baseline)/np.linalg.norm(baseline)
+            def score(q):
+                return abs((q-origin)@transverse) if j else np.linalg.norm(q-origin)
+            for base in sorted(candidates,key=score,reverse=True):
+                if score(base)<5 or not separated(base):continue
+                limits=cast(base)
+                if limits is None:continue
+                p=base.copy()
+                p[axis]=limits[::int(n[axis])][0]
+                if (p-base)@n<30 or not landing(base):continue
+                for r in (3.,2.,1.5):
+                    q=p.copy()
+                    pad=tip(q,-n,13.,r,body,cast)
+                    if pad is None:continue
+                    post=passive_post(base,q,-n,r)
+                    if post is None or conflict(pad+post):continue
+                    rests.append(dict(point=q.tolist(),base=base.tolist(),radius_mm=r,
+                                      spread_mm=float(score(base))))
+                    hardware.extend(pad+post)
+                    feet.append(base)
+                    break
+                if len(rests)>j:break
+            if len(rests)==j:break
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
