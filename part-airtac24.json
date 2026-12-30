@@ -1,0 +1,412 @@
+{
+  "tag": "part",
+  "manufacturer": "AirTAC",
+  "source": "https://eu-de.airtac.com/upload/JIS-F%C3%BChrungszylinder-TACQ-Serie-202403120522380066.PDF",
+  "pages": [
+    1,
+    3
+  ],
+  "configuration": "TACQ no magnet, standard stroke, closest bore and stroke at least nominal",
+  "limits": [
+    "Nominal front plane assumed unchanged. Trial rectangular space uses max(B,BA) square by A+stroke.",
+    "Check D against OEM rod drawing. Verify KB hole pattern, threads and front guide plate. No adapter assumed.",
+    "Envelope overlap flags possible redesign, not confirmed solid interference. No clearance certification.",
+    "Existing barrel/ram excluded. Fittings, tubing, guide extension, robot and workpiece outside this static check.",
+    "Check excess travel, coupling, pressure, clamp force and retention separately before selection."
+  ],
+  "cylinders": [
+    {
+      "source": {
+        "barrel": "A1_GUIDE",
+        "ram": "A1_CLAMP_BODY",
+        "bore_mm": 26.0,
+        "rod_mm": 10,
+        "retract_axis": [
+          0,
+          -1,
+          0
+        ],
+        "design_stroke_mm": 84,
+        "port_axes": [
+          [
+            [
+              1156.0,
+              515.5,
+              186.0
+            ],
+            [
+              1156.0,
+              419.5,
+              186.0
+            ]
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "unresolved": true,
+      "candidate": "TACQ32x100",
+      "bore_mm": 32,
+      "stroke_mm": 100,
+      "catalog": {
+        "A": 50,
+        "B": 45,
+        "BA": 49.5,
+        "D": 16,
+        "KB": 34,
+        "ZA": 43,
+        "P": "1/8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 6.0,
+      "stroke_surplus_mm": 16,
+      "rod_delta_if_D_is_rod_mm": 6,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1139.9999999,
+          1172.000000115265
+        ],
+        [
+          411.9999999,
+          548.0
+        ],
+        [
+          169.9999999,
+          202.0000001
+        ]
+      ],
+      "front_assumption_mm": [
+        1156.0,
+        524.0,
+        186.0
+      ],
+      "trial_box_mm": [
+        [
+          1131.25,
+          374.0,
+          161.25
+        ],
+        [
+          1180.75,
+          524.0,
+          210.75
+        ]
+      ],
+      "box_overlap_mm3": {},
+      "exceeds_existing_bounds_mm": [
+        [
+          8.74999989999992,
+          8.749999884734962
+        ],
+        [
+          37.99999989999998,
+          0
+        ],
+        [
+          8.749999900000006,
+          8.749999900000006
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "A2_GUIDE",
+        "ram": "A2_CLAMP_BODY",
+        "bore_mm": 26.0,
+        "rod_mm": 10,
+        "retract_axis": [
+          0,
+          -1,
+          0
+        ],
+        "design_stroke_mm": 84,
+        "port_axes": [
+          [
+            [
+              1284.0,
+              515.5,
+              185.0
+            ],
+            [
+              1284.0,
+              419.5,
+              185.0
+            ]
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "unresolved": true,
+      "candidate": "TACQ32x100",
+      "bore_mm": 32,
+      "stroke_mm": 100,
+      "catalog": {
+        "A": 50,
+        "B": 45,
+        "BA": 49.5,
+        "D": 16,
+        "KB": 34,
+        "ZA": 43,
+        "P": "1/8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 6.0,
+      "stroke_surplus_mm": 16,
+      "rod_delta_if_D_is_rod_mm": 6,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1267.9999999,
+          1300.000000115265
+        ],
+        [
+          411.9999999,
+          548.0
+        ],
+        [
+          168.9999999,
+          201.0000001
+        ]
+      ],
+      "front_assumption_mm": [
+        1284.0,
+        524.0,
+        185.0
+      ],
+      "trial_box_mm": [
+        [
+          1259.25,
+          374.0,
+          160.25
+        ],
+        [
+          1308.75,
+          524.0,
+          209.75
+        ]
+      ],
+      "box_overlap_mm3": {},
+      "exceeds_existing_bounds_mm": [
+        [
+          8.74999989999992,
+          8.749999884734962
+        ],
+        [
+          37.99999989999998,
+          0
+        ],
+        [
+          8.749999900000006,
+          8.749999900000006
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "A3_GUIDE",
+        "ram": "A3_CLAMP_BODY",
+        "bore_mm": 26.0,
+        "rod_mm": 10,
+        "retract_axis": [
+          0,
+          -1,
+          0
+        ],
+        "design_stroke_mm": 84,
+        "port_axes": [
+          [
+            [
+              1465.0,
+              515.5,
+              187.0
+            ],
+            [
+              1465.0,
+              419.5,
+              187.0
+            ]
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "unresolved": true,
+      "candidate": "TACQ32x100",
+      "bore_mm": 32,
+      "stroke_mm": 100,
+      "catalog": {
+        "A": 50,
+        "B": 45,
+        "BA": 49.5,
+        "D": 16,
+        "KB": 34,
+        "ZA": 43,
+        "P": "1/8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 6.0,
+      "stroke_surplus_mm": 16,
+      "rod_delta_if_D_is_rod_mm": 6,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1448.9999999,
+          1481.000000115265
+        ],
+        [
+          411.9999999,
+          548.0
+        ],
+        [
+          170.9999999,
+          203.0000001
+        ]
+      ],
+      "front_assumption_mm": [
+        1465.0,
+        524.0,
+        187.0
+      ],
+      "trial_box_mm": [
+        [
+          1440.25,
+          374.0,
+          162.25
+        ],
+        [
+          1489.75,
+          524.0,
+          211.75
+        ]
+      ],
+      "box_overlap_mm3": {},
+      "exceeds_existing_bounds_mm": [
+        [
+          8.74999989999992,
+          8.749999884734962
+        ],
+        [
+          37.99999989999998,
+          0
+        ],
+        [
+          8.749999900000006,
+          8.749999900000006
+        ]
+      ]
+    },
+    {
+      "source": {
+        "barrel": "S4_GUIDE",
+        "ram": "S4_CLAMP_BODY",
+        "bore_mm": 26.0,
+        "rod_mm": 10,
+        "retract_axis": [
+          0,
+          -1,
+          0
+        ],
+        "design_stroke_mm": 84,
+        "port_axes": [
+          [
+            [
+              1648.0,
+              515.5,
+              183.0
+            ],
+            [
+              1648.0,
+              419.5,
+              183.0
+            ]
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "unresolved": true,
+      "candidate": "TACQ32x100",
+      "bore_mm": 32,
+      "stroke_mm": 100,
+      "catalog": {
+        "A": 50,
+        "B": 45,
+        "BA": 49.5,
+        "D": 16,
+        "KB": 34,
+        "ZA": 43,
+        "P": "1/8",
+        "K": "M6x1.0 through 5.2",
+        "J": 9,
+        "JA": 5.5
+      },
+      "bore_delta_mm": 6.0,
+      "stroke_surplus_mm": 16,
+      "rod_delta_if_D_is_rod_mm": 6,
+      "original_body_with_mount_bounds_mm": [
+        [
+          1631.9999999,
+          1664.000000115265
+        ],
+        [
+          411.9999999,
+          548.0
+        ],
+        [
+          166.9999999,
+          199.0000001
+        ]
+      ],
+      "front_assumption_mm": [
+        1648.0,
+        524.0,
+        183.0
+      ],
+      "trial_box_mm": [
+        [
+          1623.25,
+          374.0,
+          158.25
+        ],
+        [
+          1672.75,
+          524.0,
+          207.75
+        ]
+      ],
+      "box_overlap_mm3": {},
+      "exceeds_existing_bounds_mm": [
+        [
+          8.74999989999992,
+          8.749999884734962
+        ],
+        [
+          37.99999989999998,
+          0
+        ],
+        [
+          8.749999900000006,
+          8.749999900000006
+        ]
+      ]
+    }
+  ],
+  "production": false
+}
