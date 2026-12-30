@@ -1,5 +1,5 @@
 from pathlib import Path
-source=Path('jobs/ug10-seat/ci.py').read_text().split('root=P(__file__)')[0]
+source=Path('jobs/ug10-seat/ci.py').read_text(encoding='utf-8-sig').split('root=P(__file__)')[0]
 exec(compile(source.replace("('JT',)","('JT','DisplayJT')"),'reader','exec'))
 base='https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/releases/download/'
 refs={'part':(base+'ug10-2-source-v1/2-reference.prt','7fd2ceae74687d7963ce6d39c130b80932f4c64ee57def01c3a421e36cea0040'),
@@ -48,3 +48,4 @@ for tag,(url,h) in refs.items():
         summary[key]=dict(source=h,owners=len(np.unique(o)),rims=len(rings),diameters=counts.most_common(12),scope='axis-aligned JT rims only, no identification of holes, pins, threads or fits')
         save('references.json',summary)
 assert len({k.split('-')[0] for k in summary})==3
+
