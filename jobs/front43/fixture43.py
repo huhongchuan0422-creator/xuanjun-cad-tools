@@ -93,11 +93,11 @@ def build(cq, tag, study, report, out):
         lateral=abs(axis@z)<1.e-8
         length=float(np.linalg.norm(d))
         if lateral:
-            if tag!='tube' or abs(axis@ex)>1.e-8 or np.linalg.norm(d-(37-r)*axis)>.005:
+            if np.linalg.norm(d-(37-r)*axis)>.005:
                 raise ValueError('ear support must be under the side flange')
             if h+r<46.:raise ValueError('side actuator too low')
         elif length<43. or h<30.:raise ValueError('insufficient clamp clearance')
-        u=ex if lateral else unit(d/length)
+        u=(ex if abs(axis@ex)<.5 else ey) if lateral else unit(d/length)
         v=np.cross(z,u)
         def b(*bounds):return box(p,u,v,z,*bounds)
         inclined=np.linalg.norm(axis-z)>1.e-8
@@ -105,7 +105,7 @@ def build(cq, tag, study, report, out):
         if lateral:
             # The post stays vertical. Rotate the flange and its drill pattern
             # with the barrel, then join the post below the flange shoulder.
-            def stem(*bounds):return box(p+d,ex,ey,z,*bounds)
+            def stem(*bounds):return box(p+d,u,v,z,*bounds)
             column=stem(-9,9,-10,10,15-h,r-22.5).fuse(stem(-9,9,-6,6,r-24,r-18))
             carrier=boss
         else:
@@ -179,10 +179,11 @@ def build(cq, tag, study, report, out):
         extra[prefix+'_SHIM_'+('Y' if side else 'Z')]=solid(frame)
         if role=='clamp':
             h=float((p-o)@z)
-            pole=p+r*(d-z)
+            ext=row.get('extension',0.)
+            pole=p+r*(d-z)+ext*d
             tower=clamp(pole,o+((pole-o)@z)*z-pole,float((pole-o)@z),extra,prefix,d,r)
             stand=solid(foot.fuse(tower))
-            tip=solid(rounded(p,d,r,16).fuse(cyl(p,d,16,55,8),cyl(p,d,55,62,15.95)))
+            tip=solid(rounded(p,d,r,16).fuse(cyl(p,d,16,55+ext,8),cyl(p,d,55+ext,62+ext,15.95)))
         else:
             tower,tip,bore=contact_post(o,p,d,r,row.get('elbow_depth_mm'),row)
             stand=solid(foot.fuse(tower).cut(bore))
@@ -198,7 +199,7 @@ def build(cq, tag, study, report, out):
         k='F'+str(st['owner'])
         def add(prefix,role,origin,point,r,d,depth=None,details=None):
             row=dict(owner=int(st['owner']),prefix=prefix,role=role,installed=False,elbow_depth_mm=depth)
-            if details:row.update({f:details[f] for f in ('dogleg_mm','collar_radius_mm','neck_mm') if f in details})
+            if details:row.update({f:details[f] for f in ('dogleg_mm','collar_radius_mm','neck_mm','extension') if f in details})
             rows.append(row)
             try:mount(prefix,role,origin,point,float(r),d,row)
             except Exception as e:row['reason']=str(e)[:180]
@@ -206,7 +207,7 @@ def build(cq, tag, study, report, out):
         if 'point' in st and 'radius_mm' in st:
             axis=unit(st['axis'])
             add(k+'_EARBACK','side',o,st['support'],st['radius_mm'],-axis)
-            add(k+'_EARCLAMP','clamp',st['arm_base'],st['point'],st['radius_mm'],axis)
+            add(k+'_EARCLAMP','clamp',st['arm_base'],st['point'],st['radius_mm'],axis,details=st)
             continue
         add(k+'_SUPPORT','support',o,st['support'],st['pad_radius_mm'],-z)
         for j,rest in enumerate(st.get('rests',[])):

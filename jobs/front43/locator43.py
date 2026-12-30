@@ -882,34 +882,33 @@ def run(out,tag,study,local,gt,mesh):
         st['clamp']=(np.asarray(st['clamp'])+st['pad_radius_mm']*(n-ram)).tolist()
     ears=[]
     ear_search={}
-    if tag=='tube':
-        def side_station(i):
+    if tag in ('tube','staged','seat'):
+        def side_station(i,j):
             tri=groups[i]
             idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
             body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
             vertices=pv[idx]
-            cast=_raycast(tri,1)
+            cast=_raycast(tri,j)
             stats=ear_search[str(i)]=Counter()
             lo,hi=vertices.min(0),vertices.max(0)
             center=(lo+hi)*.5
             # Both clocking plates lie to opposite sides of the tube centre.
             # First approach from between the plates, leaving the outer
             # shoulders and the axial ends accessible where possible.
-            tube_center=np.mean(np.array([groups[3][:,:,1].min(),groups[3][:,:,1].max()]))
-            preferred=1. if center[1]<tube_center else -1.
-            candidates=list(_points(vertices,tri,1))
+            preferred=1. if center[j]<np.mean(pv[:,j]) else -1.
+            candidates=list(_points(vertices,tri,j))
             # Include face centroids on thin vertical returns and narrow lands.
             edges=tri[:,1:]-tri[:,0,None]
             norms=np.cross(edges[:,0],edges[:,1])
             area=np.linalg.norm(norms,axis=1)
-            eligible=np.flatnonzero((area>1e-5)&(abs(norms[:,1])>.965*area))
+            eligible=np.flatnonzero((area>1e-5)&(abs(norms[:,j])>.965*area))
             chosen=eligible[np.argsort(-area[eligible],kind='stable')[:120]]
             for w in ((.5,.25,.25),(.25,.5,.25),(.25,.25,.5)):
                 candidates.extend(np.einsum('ijk,j->ik',tri[chosen],w))
             candidates.sort(key=lambda p:(p[2]>center[2]+10.,abs(p[2]-center[2]),-p[0]))
             sites=[];seen=set()
             for seed in candidates:
-                key=tuple(np.round(seed[[0,2]],3))
+                key=tuple(np.round(seed[[1-j,2]],3))
                 if key in seen:continue
                 seen.add(key)
                 if seed@n-plane<45.:continue
@@ -917,13 +916,14 @@ def run(out,tag,study,local,gt,mesh):
                 if span is None or span[1]-span[0]<.2:continue
                 sites.append((seed,span))
             stats['opposed_rays']=len(sites)
-            for sign in (preferred,-preferred):
-                d=np.array([0.,sign,0.])
+            for extension,sign in product((0.,16.,32.,48.),(preferred,-preferred)):
+                d=np.eye(3)[j]*sign
+                width=np.eye(3)[1-j]
                 for seed,span in sites:
                     pressure=seed.copy();support=seed.copy()
-                    pressure[1]=span[int(sign>0)]
-                    support[1]=span[int(sign<0)]
-                    arm_base=plate_point(pressure+37*d)
+                    pressure[j]=span[int(sign>0)]
+                    support[j]=span[int(sign<0)]
+                    arm_base=plate_point(pressure+(37+extension)*d)
                     if not separated(arm_base) or not landing(arm_base):continue
                     stats['arm_foot_room']+=1
                     for radius,narrow,limit in ((3.,False,12.),(2.,False,20.),(1.5,True,15.)):
@@ -935,18 +935,18 @@ def run(out,tag,study,local,gt,mesh):
                         break
                     else:continue
                     stats['both_tips_clear']+=1
-                    arm_base=plate_point(p+37*d)
+                    arm_base=plate_point(p+(37+extension)*d)
                     if not separated(arm_base) or not landing(arm_base):continue
                     h=float((p-arm_base)@n)
                     # Keep the support column below the shaft. The nominal
                     # swept piston is internal to the 45 mm square envelope.
                     probes=[mount_probe(arm_base),
-                            box_probe(arm_base+n*((15+h-22.5)/2),np.array([18.,20.,h-37.5])),
-                            box_probe(arm_base+n*(h-20.25),np.array([18.,12.,4.5])),
-                            box_probe(p+63.5*d,np.array([45.,67.,45.])),
-                            cyl_probe(p,d,16.,75.,8.),cyl_probe(p,d,55.,82.,15.95)]
+                            box_probe(arm_base+n*((15+h-22.5)/2),18*width+20*abs(d)+(h-37.5)*n),
+                            box_probe(arm_base+n*(h-20.25),18*width+12*abs(d)+4.5*n),
+                            box_probe(p+(63.5+extension)*d,45*(width+n)+67*abs(d)),
+                            cyl_probe(p,d,16.,75.+extension,8.),cyl_probe(p,d,55.+extension,82.+extension,15.95)]
                     for sx in (-15.5,15.5):
-                        probes.append(cyl_probe(p+sx*(u+np.cross(d,u)),d,22.,30.,6.5))
+                        probes.append(cyl_probe(p+sx*(width+np.cross(d,width)),d,22.+extension,30.+extension,6.5))
                     drive=admit(probes)
                     if drive is None or conflict(drive):continue
                     stats['drive_clear']+=1
@@ -959,13 +959,17 @@ def run(out,tag,study,local,gt,mesh):
                         if any(touches(x,y) for x in post+back for y in drive+pad):continue
                         ears.append(dict(owner=i,point=p.tolist(),support=q.tolist(),
                             axis=d.tolist(),radius_mm=radius,base=base.tolist(),arm_base=arm_base.tolist(),
-                            offset_mm=offset,arm_offset_mm=37.,span_mm=float((p-q)@d),
+                            offset_mm=offset,arm_offset_mm=37.+extension,extension=extension,span_mm=float((p-q)@d),
                             screen_angle_deg=limit,narrow=narrow,release=False))
                         hardware.extend(back+pad+post+drive);feet.extend([base,arm_base])
                         stats['accepted']=1
                         return
-        for i in (13,14):
-            if i in groups:side_station(i)
+        targets={'tube':[13,14],'staged':[127],'seat':[37,158,41,124,135,125]}[tag]
+        for i in targets:
+            if i not in groups or any(s['owner']==i for s in stations):continue
+            for j in (1,0):
+                side_station(i,j)
+                if any(e['owner']==i for e in ears):break
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 ears=ears,ear_search=ear_search,
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,

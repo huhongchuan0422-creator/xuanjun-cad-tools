@@ -70,7 +70,7 @@ def sphere_witness(tri,point,n,r):
                 axis_error_deg=float(np.degrees(np.arccos(np.clip(n@normal,-1.,1.)))))
 
 
-def piston_check(name,solids,reached,p,n):
+def piston_check(name,solids,reached,p,n,ext=0.):
     """Nominal axial capture only. Retention does not prove pneumatic holding."""
     barrel=name[:-3]+'BARREL'
     stand=name[:-3]+'STAND'
@@ -85,10 +85,10 @@ def piston_check(name,solids,reached,p,n):
         if not math.isfinite(v):raise ValueError('piston volume')
         return v
     # Check the actual rod and piston against the expected coaxial material.
-    core=cylinder(16,55,8).fuse(cylinder(55,62,15.95))
+    core=cylinder(16,55+ext,8).fuse(cylinder(55+ext,62+ext,15.95))
     missing=volume(core.cut(ram))
     # Conservative union along the entire axial stroke, including the nose.
-    swept=cylinder(-.01,16,4).fuse(cylinder(16,55,8),cylinder(55,82,15.95))
+    swept=cylinder(-.01,16,4).fuse(cylinder(16,55+ext,8),cylinder(55+ext,82+ext,15.95))
     extra=volume(ram.cut(swept))
     interference=[volume(swept.intersect(s)) for s in (body,guide)]
     gaps=[swept.distance(s) for s in (body,guide)]
@@ -242,7 +242,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                 if kind=='CLAMP':
                     motion=dict(stroke_mm=20.,product_hits=[],fixture_hits=[],exact_overlaps=[])
                     row['withdrawal']=motion
-                    motion['piston']=piston_check(name,solids,reached,point,n)
+                    motion['piston']=piston_check(name,solids,reached,point,n,station.get('extension',0.))
                     v,t=triangles[name]
                     sweep,swept=_sweep(v+.002*n,t,19.998*n,mesh)
                     for index,part in parts.items():
