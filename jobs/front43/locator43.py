@@ -1038,6 +1038,99 @@ def run(out,tag,study,local,gt,mesh):
     for st in ears:supplement(st)
     for st in stations:
         if tag=='staged' and st['owner']==125:supplement(st)
+    def independent(st):
+        i=st['owner']
+        tri=groups[i]
+        idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+        body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+        origin=np.asarray(st['support'])
+        axis=np.asarray(st['axis'])
+        def row(p,d):return np.r_[d,np.cross(np.asarray(p)-origin,d)/100.]
+        rows=[row(origin,-axis),row(st.get('clamp',st.get('point')),st.get('clamp_axis',axis))]
+        rows.extend(row(r['point'],r['outward']) for r in st['locators'])
+        rows.extend(row(r['point'],-n) for r in st.get('rests',[]))
+        stats=st['supplement65']=Counter()
+        normals=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+        area=np.linalg.norm(normals,axis=1)
+        for j in (0,1,2,0,1,2):
+            rank=int(np.linalg.matrix_rank(rows,tol=1.e-6))
+            stats.setdefault('before',rank)
+            if rank==6:break
+            free=np.linalg.svd(rows,full_matrices=True)[2][rank:]
+            basis=np.eye(3)[j]
+            cast=_raycast(tri,j)
+            sel=np.flatnonzero(abs(normals[:,j])>.94*area)
+            ends=tri[sel[np.argsort(-area[sel])[:100]]]
+            points=list(_points(pv[idx],tri,j))
+            for weights in ((1/3,)*3,(.5,.25,.25),(.25,.5,.25),(.25,.25,.5)):
+                points.extend(np.einsum('ijk,j->ik',ends,weights))
+            if not points:continue
+            P=np.asarray(points)
+            gain=np.linalg.norm(np.cross(P-origin,basis)@free[:,3:].T/100.+free[:,j],axis=1)
+            seen=set()
+            found=False
+            attempts=0
+            for k in np.argsort(-gain):
+                if gain[k]<.018 or len(seen)>=360 or attempts>=32:break
+                p=P[k]
+                key=tuple(np.round(np.cross(p,basis)*4))
+                if key in seen:continue
+                seen.add(key)
+                limits=cast(p)
+                if limits is None:continue
+                for sign in ((-1,) if j==2 else (-1,1)):
+                    d=sign*basis
+                    a=p.copy();a[j]=limits[int(sign>0)]
+                    if a@n-plane<30:continue
+                    pad=tip(a,d,13.,1.5,body,cast,narrow=True,limit_deg=18.)
+                    if pad is None or conflict(pad):continue
+                    attempts+=1
+                    stats['tips']+=1
+                    h=float(a@n-plane)
+                    if j!=2:
+                        tangent=np.cross(n,d)
+                        for reach in (26.,34.,44.,54.,66.,78.):
+                            joint=a+reach*d
+                            nose=admit([cyl_probe(a,d,13,14,4.5),cyl_probe(a,d,14,reach+4,6)])
+                            if nose is None or conflict(nose):break
+                            for shift in (24.,-24.,36.,-36.,48.,-48.,60.,-60.,72.,-72.,0.):
+                                base=plate_point(joint+shift*tangent)
+                                if not separated(base) or not landing(base):continue
+                                probes=[mount_probe(base),cyl_probe(base,n,15,h+3,8)]
+                                if shift:probes.append(cyl_probe(joint,np.sign(shift)*tangent,-5,abs(shift)+5,7))
+                                else:probes.append(cyl_probe(a,d,14,reach+6,6))
+                                post=admit(probes)
+                                if post is None or conflict(post):continue
+                                post+=nose
+                                st['locators'].append(dict(point=a.tolist(),base=base.tolist(),outward=d.tolist(),
+                                    radius_mm=1.5,offset_mm=reach,dogleg_mm=shift))
+                                found=True
+                                break
+                            if found:break
+                    else:
+                        for depth,reach,t in product((30.,46.,66.,90.),(30.,46.,64.,84.),np.arange(12)*np.pi/6):
+                            if h-depth<32:continue
+                            arm=np.cos(t)*u+np.sin(t)*v
+                            base=plate_point(a+reach*arm)
+                            if not separated(base) or not landing(base):continue
+                            mid=a-depth*n
+                            post=admit([mount_probe(base),cyl_probe(a,-n,13,14,4.5),
+                                cyl_probe(a,-n,14,depth+4,8),cyl_probe(base,n,15,h-depth+4,8),
+                                cyl_probe(mid,arm,-6,reach+6,8)])
+                            if post is None or conflict(post):continue
+                            st.setdefault('rests',[]).append(dict(point=a.tolist(),base=base.tolist(),
+                                radius_mm=1.5,elbow_depth_mm=depth,reach_mm=reach))
+                            found=True
+                            break
+                    if found:
+                        hardware.extend(pad+post);feet.append(base)
+                        rows.append(row(a,d))
+                        break
+                if found:break
+        stats['after']=int(np.linalg.matrix_rank(rows,tol=1.e-6))
+    for st in ears+stations:
+        if st['owner'] in {'seat':(37,124),'staged':(125,127),'tube':(13,14)}.get(tag,()):
+            independent(st)
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 ears=ears,ear_search=ear_search,
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,

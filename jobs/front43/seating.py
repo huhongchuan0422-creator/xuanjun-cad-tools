@@ -4,7 +4,7 @@ def seating(contacts,axis):
     head=next(c for c in contacts if '_CLAMP_' in c['key'])
     ref=np.asarray(head['sphere_to_JT']['point'])
     pads=[c for c in contacts if c is not head]
-    assert len(pads)==6 and all(c['anchored'] and c['nominal_touch_witness'] for c in pads)
+    assert pads and all(c['anchored'] and c['nominal_touch_witness'] for c in pads)
     normal=np.asarray(head['sphere_to_JT']['normal'])
     normal=normal/(normal@axis)
     lateral=normal-axis

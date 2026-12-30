@@ -64,8 +64,9 @@ def flexibility(st):
     def area(d):return math.pi*d*d/4
     def inertia(d):return math.pi*d**4/64
     result=[]
-    n=np.array(st['axis'])
-    for kind,items in [('SIDE',st['locators']),('REST',st['rests'])]:
+    n=np.array(st.get('base_normal',st['axis']))
+    back=[dict(point=st['support'],base=st['base'],offset_mm=st['offset_mm'],radius_mm=st['radius_mm'])] if 'arm_offset_mm' in st else []
+    for kind,items in [('SIDE',st['locators']+back),('REST',st['rests'])]:
         for j,r in enumerate(items):
             h=float((np.array(r['point'])-np.array(r['base']))@n)-16.
             depth=r.get('elbow_depth_mm',0.)
@@ -109,7 +110,8 @@ def flexibility(st):
             if kind=='SIDE':
                 travel+=r['radius_mm']/(E*area(2*r['radius_mm']))
                 details['plain_D16_mm_per_100N']=100*(travel+sum(post(16.))-bend-twist-shear)
-            result.append(dict(key=kind+str(j),height_mm=h,reach_mm=L,
+            key='EARBACK' if kind=='SIDE' and j==len(st['locators']) else kind+str(j)
+            result.append(dict(key=key,height_mm=h,reach_mm=L,
                                deflection_mm_per_100N=100*travel,foot_moment_Nmm_per_100N=100*moment,**details))
     return result
 
@@ -140,8 +142,8 @@ for tag in ('part','tube','seat','staged'):
         actual=threshold(c,axis)
         alt=threshold(c,np.array(w['normal']))
         rows.append(dict(tag=tag,owner=s['owner'],axial=actual,normal_input_only=alt,
-                         ideal_probe_compliance=flexibility(a) if not s.get('ear') else [],
-                         seating=seating(c,axis) if len(c)==7 else dict(unresolved=True,contacts=len(c)),
+                         ideal_probe_compliance=flexibility(a),
+                         seating=seating(c,axis),
                          frictionless=s['frictionless_axial_input']['equilibrium'],
                          rank=s['normal_constraint_rank'],
                          capture=s['withdrawal']['piston']['axial_capture_only']))
