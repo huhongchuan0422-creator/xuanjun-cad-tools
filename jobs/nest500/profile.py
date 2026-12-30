@@ -5,8 +5,8 @@ from collections import defaultdict
 from ezdxf.path import make_path
 from ezdxf.math import Matrix44
 d=docs['parts'];parts=defaultdict(list);audit=[];items={}
-bottoms={'P05-03','P05-09','P05-20','P06-17','P07-06','P03-07'}
-exceptions={'P04-06':94,'P06-17':89,'P02-02':108}
+bottoms={'P03-03','P03-11','P02-02','P07-11','P01-10','P01-09','P05-04','P05-08','P05-20','P06-17','P07-06','P03-07'}
+exceptions={'P04-06':115,'P06-17':89,'P02-02':108}
 for k,x,y,f,rect,near in pages[19:]:
     nums=[(int(a),i,j) for a,i,j in near if a.isdigit() and 10<i<37 and abs(j)<6]
     qty=sum(t[0] for t in nums)
@@ -30,6 +30,15 @@ for k,x,y,f,rect,near in pages[19:]:
         if e.dxftype()=='CIRCLE':circs.append(e);continue
         vs=[(round(v.x,4),round(v.y,4)) for v in make_path(e).flattening(.003,8)]
         if len(vs)>1:lines.append(LineString(vs))
+    nodes=[];snapped=[]
+    for line in lines:
+        pts=list(line.coords)
+        for j in (0,-1):
+            node=next((u for u in nodes if math.dist(u,pts[j])<.005),None)
+            if node is None:nodes.append(pts[j])
+            else:pts[j]=node
+        snapped.append(LineString(pts))
+    lines=snapped
     polys=list(polygonize(unary_union(lines)))
     if not polys:rec['error']='open';continue
     shape=max(unary_union(polys).geoms if unary_union(polys).geom_type=='MultiPolygon' else [unary_union(polys)],key=lambda s:s.area)
@@ -48,3 +57,4 @@ for k,x,y,f,rect,near in pages[19:]:
 (out/'cut.json').write_text(json.dumps(audit))
 (out/'areas.json').write_text(json.dumps({str(t):[len(q),sum(s.area for _,s in q)] for t,q in parts.items()}))
 if (here/'produce.py').exists():exec((here/'produce.py').read_text(encoding='utf-8-sig'))
+
