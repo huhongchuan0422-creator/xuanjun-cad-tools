@@ -1,0 +1,185 @@
+{
+  "tag": "tube",
+  "release": false,
+  "owner_count": 3,
+  "station_count": 1,
+  "new_blank_bounds_mm": [
+    [
+      1390.0,
+      60.0,
+      0.0
+    ],
+    [
+      1710.0,
+      700.0,
+      24.0
+    ]
+  ],
+  "new_blank_required": true,
+  "stations": [
+    {
+      "owner": 3,
+      "support": [
+        1534.4906039536,
+        380.0000101327896,
+        202.2073671636996
+      ],
+      "clamp": [
+        1534.4906039536,
+        380.0000101327896,
+        232.14286232614666
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "base": [
+        1534.4906039536,
+        380.0000101327896,
+        24.0
+      ],
+      "pad_radius_mm": 3.0,
+      "arm_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "arm_base": [
+        1586.4906039536,
+        380.0000101327896,
+        24.0
+      ],
+      "locators": [
+        {
+          "point": [
+            1519.7236959857225,
+            380.0000101327896,
+            217.18993037939072
+          ],
+          "outward": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "radius_mm": 2.0,
+          "base": [
+            1479.7443300055743,
+            380.0000101327896,
+            24.0
+          ],
+          "offset_mm": 40.0
+        },
+        {
+          "point": [
+            1525.1288525760174,
+            171.70000044059753,
+            203.1473144888878
+          ],
+          "outward": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "radius_mm": 2.0,
+          "base": [
+            1525.1288525760174,
+            119.70000076293945,
+            24.0
+          ],
+          "offset_mm": 52.0
+        }
+      ],
+      "pin": null,
+      "support_height_mm": 178.20770693020197,
+      "span_mm": 29.93549516244707
+    }
+  ],
+  "missing": [
+    {
+      "owner": 13,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 630,
+        "no_opposed_surface": 299
+      }
+    },
+    {
+      "owner": 14,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 672,
+        "no_opposed_surface": 163
+      }
+    },
+    {
+      "owner": 3,
+      "needs": [
+        "datum and hole fit",
+        "restraint rank",
+        "individual XYZ adjustment"
+      ],
+      "side_contact_count": 2,
+      "reason": "nominal contact witnesses only"
+    }
+  ],
+  "records": [
+    {
+      "owner": 3,
+      "extent_mm": [
+        37.4470055103302,
+        447.80001044273376,
+        37.44697570800781
+      ],
+      "candidates": 1,
+      "rejections": {}
+    },
+    {
+      "owner": 13,
+      "extent_mm": [
+        90.93142300844193,
+        48.99996519088745,
+        129.7825574874878
+      ],
+      "candidates": 929,
+      "rejections": {
+        "contact_occlusion_or_gun": 630,
+        "no_opposed_surface": 299
+      }
+    },
+    {
+      "owner": 14,
+      "extent_mm": [
+        77.22743600606918,
+        49.300000071525574,
+        109.87067222595215
+      ],
+      "candidates": 835,
+      "rejections": {
+        "contact_occlusion_or_gun": 672,
+        "no_opposed_surface": 163
+      }
+    }
+  ],
+  "assumptions": [
+    "JT owner numbers only; not confirmed part numbers or manufacturing datums.",
+    "Ball-end axial approach; tip coordinates are axial poles. Verify point loading separately.",
+    "Two eight-point rings at 45% and 95% radius screen holes and opposing slopes. A curved contact still needs a matched shoe.",
+    "One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.",
+    "42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.",
+    "Full JT facet prism boundaries on straight approach, weld and retreat. No robot or hoses.",
+    "No pressure, tolerances, continuous motion, compliance, clamp force or safety approval."
+  ]
+}
