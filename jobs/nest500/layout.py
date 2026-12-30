@@ -37,3 +37,4 @@ for i in range(0,len(pages),30):preview(docs['parts'],[(p[0],*p[4]) for p in pag
 b=json.loads((out/'sample.json').read_text())
 rects=[o[3:7] for o in b['objects'] if o[0]=='LWPOLYLINE' and o[5]-o[3]>300]
 preview(docs['sample'],[(str(i),*r) for i,r in enumerate(rects[:8])],4,330,420,'template')
+exec((here/'profile.py').read_text(encoding='utf-8-sig'))

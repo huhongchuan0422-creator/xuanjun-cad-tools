@@ -1,0 +1,50 @@
+from shapely.geometry import LineString,Polygon,box
+from shapely.ops import polygonize,unary_union
+from shapely import affinity as af
+from collections import defaultdict
+from ezdxf.path import make_path
+from ezdxf.math import Matrix44
+d=docs['parts'];parts=defaultdict(list);audit=[];items={}
+bottoms={'P05-03','P05-09','P05-20','P06-17','P07-06','P03-07'}
+exceptions={'P04-06':94,'P06-17':89,'P02-02':108}
+for k,x,y,f,rect,near in pages[19:]:
+    nums=[(int(a),i,j) for a,i,j in near if a.isdigit() and 10<i<37 and abs(j)<6]
+    qty=sum(t[0] for t in nums)
+    rec=dict(key=k,qty=qty,lr=nums,material=[a for a,i,j in near if a in ('45#','40Cr')])
+    audit.append(rec)
+    obs=[o for o in r['objects'] if o[1]=='DRAWING' and o[3]>x-335*f and o[5]<x+30*f and o[4]>y-40*f and o[6]<y+228*f]
+    g=[[],[],[]]
+    for o in obs:g[1 if (o[3]+o[5])/2>x-117*f else 0 if (o[4]+o[6])/2>y+exceptions.get(k,76)*f else 2].append(o)
+    def bounds(gr):
+        return [min(o[3] for o in gr),min(o[4] for o in gr),max(o[5] for o in gr),max(o[6] for o in gr)]
+    if not all(g):rec['error']='views';continue
+    B=[bounds(group) for group in g]
+    sizes=[(round(X-a,3),round(Y-b,3)) for a,b,X,Y in B]
+    rec['sizes']=sizes
+    idx=2 if k in bottoms else 0
+    th=round(sizes[0][1] if idx==2 else sizes[1][0],3)
+    rec.update(th=th,view=idx)
+    lines=[];circs=[]
+    for o in g[idx]:
+        e=d.entitydb[o[2]]
+        if e.dxftype()=='CIRCLE':circs.append(e);continue
+        vs=[(round(v.x,4),round(v.y,4)) for v in make_path(e).flattening(.003,8)]
+        if len(vs)>1:lines.append(LineString(vs))
+    polys=list(polygonize(unary_union(lines)))
+    if not polys:rec['error']='open';continue
+    shape=max(unary_union(polys).geoms if unary_union(polys).geom_type=='MultiPolygon' else [unary_union(polys)],key=lambda s:s.area)
+    poly=Polygon(shape.exterior)
+    rec.update(area=round(poly.area,3),bbox=[round(m-n,4) for m,n in zip(poly.bounds,B[idx])],holes=len(circs))
+    if max(map(abs,rec['bbox']))>.015 or not qty:rec['error']='bounds or qty';continue
+    if abs(sizes[2][1]-sizes[1][0])>.01 or abs(sizes[1][1]-sizes[0][1])>.01:rec['error']='view mismatch';continue
+    a,b,X,Y=poly.bounds
+    for copy in range(qty):
+        name=k+'_'+str(copy+1)
+        mirror=len(nums)==2 and copy>=nums[0][0]
+        s=af.translate(poly,-a,-b)
+        if mirror:s=af.scale(s,-1,1,origin=((X-a)/2,0))
+        parts[th].append((name,s))
+        items[name]=(k,th,poly,circs,mirror,g[idx])
+(out/'cut.json').write_text(json.dumps(audit))
+(out/'areas.json').write_text(json.dumps({str(t):[len(q),sum(s.area for _,s in q)] for t,q in parts.items()}))
+if (here/'produce.py').exists():exec((here/'produce.py').read_text(encoding='utf-8-sig'))
