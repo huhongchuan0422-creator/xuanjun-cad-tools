@@ -828,6 +828,7 @@ def run(out,tag,study,local,gt,mesh):
                                 probes.append(cyl_probe(joint,np.sign(delta)*side,-5,abs(delta)+5,7))
                             post=admit(probes)
                             if post is None or conflict(nose+post):continue
+                            upright_probes.setdefault(tuple(np.round(base,5)),[]).append(post[1])
                             st['locators'].append(dict(point=q.tolist(),outward=d.tolist(),base=base.tolist(),
                                 radius_mm=1.5,offset_mm=reach,dogleg_mm=delta,lever_ratio=float(leverage(q))))
                             hardware.extend(nose+post+pad);feet.append(base)
@@ -846,11 +847,21 @@ def run(out,tag,study,local,gt,mesh):
             h=float(np.array(loc['point'])@n-plane)
             if h<60:continue
             own=upright_probes.get(tuple(np.round(base,5)),[])
-            for rad in (14.,12.,10.):
-                sleeve,a,b,r=cyl_probe(base,n,16.01,h-18,rad)
+            # Shorter collars can clear near-head obstructions. Compare
+            # bending and eccentric torsion using the actual remaining neck.
+            options=[]
+            length=h-16
+            shift=loc.get('dogleg_mm',0.)
+            for rad,neck in product((12.5,12.,11.,10.,9.),(18.,28.,40.,56.,72.,88.,104.,120.)):
+                if neck>length-15:continue
+                benefit=(1-(8/rad)**4)*((length**3-neck**3)/3+1.3*shift**2*(length-neck))
+                options.append((benefit,rad,neck))
+            for _,rad,neck in sorted(options,reverse=True):
+                sleeve,a,b,r=cyl_probe(base,n,16.01,h-neck,rad)
                 if touches(sleeve,stock) or blocked(sleeve,a,b,r) or conflict([sleeve]):continue
                 if any(touches(sleeve,obj) for obj in hardware if obj not in own):continue
                 loc['collar_radius_mm']=rad
+                loc['neck_mm']=neck
                 hardware.append(sleeve)
                 break
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
