@@ -107,7 +107,7 @@ def upgrade(cq,tag,solids,out):
             # Replace former screw head with a piston. Retain the stepped end.
             S[k]=one(S[k].cut(box([x-15,517,z-15],[x+15,523,z+15])))
             guide=pre+'GUIDE'
-            actuator(guide,k,(x,524,z),(0,-1,0),16,5,84,1,opening=S[guide])
+            actuator(guide,k,(x,524,z),(0,-1,0),16,5,50,1,opening=S[guide])
             S[pre+'NUT']=one(S[pre+'NUT'].cut(cq.Solid.makeCylinder(5.15,14,(x,547,z),(0,1,0))))
         if tag=='staged' and k.endswith('_screw'):
             S[k]=cq.Solid.makeCylinder(5,37,(x,y,250))

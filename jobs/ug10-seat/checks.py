@@ -99,6 +99,9 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     import clamp23,collision23
     original=dict(solids)
     report23=clamp23.upgrade(cq,tag,solids,out)
+    if tag=='part':
+        import stop41
+        stop41.upgrade(cq,solids,out,report23)
     import joint24,interfaces24
     connections=joint24.upgrade(cq,tag,solids,out)
     import access28
@@ -234,4 +237,7 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     elif tag=='part':
         import importlib
         importlib.import_module(tag+'motion').run(sections,pv,pt,out,mesh)
+        importlib.import_module(tag+'motion').run(solids,pv,pt,out,mesh,air=True)
+        import envelope41
+        envelope41.run(solids,pv,pt,mesh,out)
     return fixture

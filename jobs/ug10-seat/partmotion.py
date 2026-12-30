@@ -1,8 +1,4 @@
-"""B561-independent part-2 screw and rigid-workpiece motion screen, mm.
-
-The model has four threaded spindles, no hinges. Only existing modelled
-degrees of freedom are used. Never infer a loading path by hiding a fixture.
-"""
+"""Part 2 rigid motion screen in mm, original and as-built pneumatic layouts."""
 import json
 import math
 
@@ -10,7 +6,62 @@ import fcl
 import numpy as np
 
 
-def run(solids, pv, pt, out, mesh):
+def _air_travel(solids,k):
+    """Recover stroke from the actual end faces and verify the sliding pair."""
+    import cadquery as cq
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    def bb(s):
+        b=Bnd_Box()
+        BRepBndLib.AddOptimal_s(s.wrapped,b,False,False)
+        return b.Get()
+    def axes(s):
+        for f in s.Faces():
+            if f.geomType()!='CYLINDER':continue
+            c=BRepAdaptor_Surface(f.wrapped).Cylinder()
+            if abs(c.Axis().Direction().Y())<.999999:continue
+            x,y,z=c.Location().Coord()
+            box=bb(f)
+            yield c.Radius(),x,z,box[1],box[4]
+    lead,stop,guide,nut,jaw=[solids[k+'_'+name] for name in
+                            ('CLAMP_BODY','STOP_SLEEVE','GUIDE','NUT','JAW')]
+    available=bb(jaw)[1]-bb(nut)[4]
+    stroke=bb(lead)[1]-bb(stop)[4]
+    if not 0<stroke<500:raise ValueError((k,'invalid stop position',stroke))
+    r,x,z,front,rear=max(axes(lead))
+    rod_r=max(q[0] for q in axes(lead) if q[3]>=rear-1e-5)
+    bore,bx,bz,lo,hi=min(q for q in axes(guide)
+                         if q[0]>=r-1e-6 and q[3]<=front+1e-6 and q[4]>=rear-1e-6)
+    radial=bore-r-math.hypot(bx-x,bz-z)
+    def common(a,b):
+        return sum(abs(s.Volume()) for s in a.intersect(b).Solids())
+    def cyl(a,b,radius):
+        return cq.Solid.makeCylinder(radius,b-a,(x,a,z),(0,1,0))
+    # Bound every position of the piston and shank during the axial stroke.
+    piston=cyl(front-stroke,rear,r)
+    rod=cyl(rear-stroke,bb(lead)[4],rod_r)
+    body_hits={name:sum(common(q,s) for q in (piston,rod))
+               for name,s in [('guide',guide),('nut',nut),('stop',stop)]}
+    endpoint=lead.translate((0,-stroke,0))
+    stop_gap=endpoint.distance(stop)
+    penetration=common(endpoint,stop)
+    beyond=common(lead.translate((0,-stroke-.01,0)),stop)
+    shoulder=available-stroke
+    result=dict(stroke_mm=stroke,radial_clearance_mm=radial,
+                piston_diameter_mm=2*r,bore_diameter_mm=2*bore,
+                rear_room_mm=front-lo-stroke,front_room_mm=hi-rear,
+                rod_diameter_mm=2*rod_r,swept_overlap_mm3=body_hits,
+                stop_gap_mm=stop_gap,stop_common_mm3=penetration,
+                extra_001_mm_common_mm3=beyond,
+                shoulder_clearance_mm=shoulder,
+                clear=bool(radial>0 and front-lo-stroke>=-1e-6 and hi-rear>=-1e-6
+                           and shoulder>0 and max(body_hits.values())<1e-6
+                           and stop_gap<1e-6 and penetration<1e-6 and beyond>.001))
+    return available,stroke,result
+
+
+def run(solids, pv, pt, out, mesh,air=False):
     keys = ('A1','A2','A3','S4')
     rigid = {k:(k+'_CLAMP_BODY', k+'_JAW') for k in keys}
     moving = {n for pair in rigid.values() for n in pair}
@@ -54,12 +105,15 @@ def run(solids, pv, pt, out, mesh):
     product = obj(prod,zero)
     offsets = {n:zero for n in geom}
     actuators = {}
+    pneumatic={}
     for k in keys:
         lead,jaw = rigid[k]
         nut = k+'_NUT'
-        available = float(solids[jaw].BoundingBox().ymin-solids[nut].BoundingBox().ymax)
-        # Retain at least 1 mm of shoulder clearance and the whole nut length.
-        travel = max(0.,math.floor((available-1.)*2)/2)
+        if air:
+            available,travel,pneumatic[k]=_air_travel(solids,k)
+        else:
+            available = float(solids[jaw].BoundingBox().ymin-solids[nut].BoundingBox().ymax)
+            travel = max(0.,math.floor((available-1.)*2)/2)
         delta = np.array([0.,-travel,0.])
         samples = max(1,math.ceil(travel/.5))
         # Nominal-thread diameters coincide by design. Check the one mating
@@ -75,7 +129,8 @@ def run(solids, pv, pt, out, mesh):
             a,b = bounds[n]
             c,d = a+np.minimum(zero,delta), b+np.maximum(zero,delta)
             pairs = [(m,ob) for m,ob in closed.items() if m not in rigid[k]
-                     and not (n==lead and m==nut) and overlap(c,d,*bounds[m])]
+                     and not (n==lead and (m==nut or (air and m in (k+'_GUIDE',k+'_STOP_SLEEVE'))))
+                     and overlap(c,d,*bounds[m])]
             pairs.append(('PRODUCT',product))
             for m,ob in pairs:
                 for j in range(samples+1):
@@ -93,7 +148,8 @@ def run(solids, pv, pt, out, mesh):
             samples=samples+1, first_hits=contacts, sweep_hits=swept_hits,
             nominal_nut_pair_overlap_mm3=engagement, closed_jaw_gap_mm=dist(jaw,zero),
             open_jaw_gap_mm=dist(jaw,delta), open_shift_mm=xyz(delta),
-            clear=bool(travel>0 and not contacts and not swept_hits and max(engagement)<.001))
+            clear=bool(travel>0 and not contacts and not swept_hits and max(engagement)<.001
+                       and (not air or pneumatic[k]['clear'])))
 
     # All clamps open together. Keep locating buttons, rails, bridges, feet
     # and stops in place. Run reverse loading along the same paths by symmetry.
@@ -108,6 +164,7 @@ def run(solids, pv, pt, out, mesh):
         overlap_pin=0.
         overlap_hinge=0.
         end=pin+'_END'
+        cheeks=(k+'_BRIDGE',) if air else (k+'_LEFT',k+'_RIGHT')
         # Check axial withdrawal at nominal thread and left cheek, followed
         # by a lateral transfer past the forward edge of the fixture.
         for mm in range(25):
@@ -115,13 +172,14 @@ def run(solids, pv, pt, out, mesh):
             pr=obj(geom[end],pos)
             if hit(pr,product):pinhits.append('nut vs product')
             for n,b in op.items():
-                if n in (end,pin,k+'_LEFT'):continue
+                if n in (end,pin,*cheeks):continue
                 if hit(pr,b):pinhits.append('nut vs '+n)
             nutbody=solids[end].translate(tuple(pos))
-            for mate in (pin,k+'_LEFT'):
+            for mate in (pin,*cheeks):
                 overlap_pin=max(overlap_pin,abs(nutbody.intersect(solids[mate]).Volume()))
         def park(name,xout):
-            for dy in range(131):
+            extent=math.ceil(bounds[name][1][1]-min(lo[1],*(p[0][1] for p in obox.values()))+2) if air else 130
+            for dy in range(extent+1):
                 pr=obj(geom[name],np.array([xout,-float(dy),0.]))
                 if hit(pr,product):pinhits.append(name+' vs product')
                 for n,b in op.items():
@@ -132,12 +190,13 @@ def run(solids, pv, pt, out, mesh):
             pr=obj(geom[pin],np.array([float(mm),0.,0.]))
             if hit(pr,product):pinhits.append('product')
             translated=solids[pin].translate((float(mm),0.,0.))
-            for mate in (k+'_LEFT',k+'_RIGHT',k+'_SLIDE'):
+            for mate in (*cheeks,k+'_SLIDE'):
                 overlap_pin=max(overlap_pin,abs(translated.intersect(solids[mate]).Volume()))
             for n,b in op.items():
-                if n not in (pin,k+'_LEFT',k+'_RIGHT',k+'_SLIDE') and hit(pr,b):pinhits.append(n)
+                if n not in (pin,*cheeks,k+'_SLIDE') and hit(pr,b):pinhits.append(n)
         park(pin,60.)
         group=[k+'_'+s for s in ('SLIDE','GUIDE','NUT','CLAMP_BODY','JAW')]
+        if air:group.append(k+'_STOP_SLEEVE')
         failures={}
         for angle in range(97):
             R=Rotation.from_euler('x',-angle,degrees=True).as_matrix()
@@ -234,6 +293,12 @@ def run(solids, pv, pt, out, mesh):
           'Translation-only paths; no removal of bolted members, no assumed swing hinge or flexible product.',
           'Failed candidates do not exclude other paths. Loading is the reverse of rigid unloading only.',
           'No robot links, hoses, weld shrinkage, tolerances, safety margin or physical tests.'])
-    (out/'part-motion.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+    if air:
+        report.update(scope='Final pneumatic solids, withdrawal to hard stops, sequential pin removal, 96 degree swing and rigid egress',
+                      travel_is_estimated=False, pneumatic=pneumatic,fixture_members=len(solids),
+                      limitations=['Stroke from modeled stop faces. Pneumatic fittings, tubing, seals, pressure and tolerances not validated.',
+                                   'Pin withdrawal at 1 mm and rigid swing at 1 degree increments. No continuous rotational sweep or parked pin storage assumed.',
+                                   'Unloading paths screened by translation of the rigid JT mesh. No robot, operator, hot part or deformation envelope.'])
+    (out/('part-air-motion.json' if air else 'part-motion.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     print('PART_MOTION opening',clear,'candidate paths',report['clearance_candidate_paths'],flush=True)
     return report
