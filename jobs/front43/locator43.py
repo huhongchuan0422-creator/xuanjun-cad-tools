@@ -3,41 +3,22 @@ import json
 from collections import Counter
 from itertools import product
 import numpy as np
-from scipy.spatial import ConvexHull
+import cadquery as cq
+from inspect43 import _sweep
 import fcl
 
 
-def _sweeps(local,gt,zones):
-    # The hull of the union of both end positions bounds the entire
-    # fixed-attitude straight translation, including all gun facets.
-    verts=local[np.unique(gt)]
-    verts=verts[ConvexHull(verts).vertices]
+def _sweeps(local,gt,zones,mesh):
+    # Preserve all open spaces in the original torch. Each individual
+    # triangle is translated to make a prism for a constant attitude leg.
     for z in zones:
         a,b=z['path_span']
         at=np.asarray(z['tip'])
-        gun=verts@np.asarray(z['matrix']).T+at
+        gun=local@np.asarray(z['matrix']).T+at
         rail=np.asarray(z['tangent'])
         retreat=60*np.asarray(z['axis'])
         for h,k in [(a*rail,b*rail)]+[(j*rail,j*rail+retreat) for j in (a,0.,b)]:
-            cloud=np.vstack((gun+h,gun+k))
-            yield cloud.min(0),cloud.max(0),ConvexHull(cloud).equations
-
-
-def _gun_exclusion(sweeps,p,q,r):
-    lo=np.minimum(p,q)-r
-    hi=np.maximum(p,q)+r
-    for a,b,planes in sweeps:
-        if (lo>b).any() or (hi<a).any():continue
-        # Clip the segment against the outward-offset hull halfspaces.
-        u=planes[:,:3]@p+planes[:,3]-r
-        v=planes[:,:3]@q+planes[:,3]-r
-        if np.any((u>0)&(v>0)):continue
-        start=u>0
-        stop=v>0
-        first=np.max(u[start]/(u[start]-v[start]),initial=0.)
-        last=np.min(u[stop]/(u[stop]-v[stop]),initial=1.)
-        if first<=last:return True
-    return False
+            yield _sweep(gun+h,gt,k-h,mesh)
 
 
 def _raycast(tri,axis):
@@ -68,18 +49,25 @@ def _points(v,tri,axis):
     i,j=(axis+1)%3,(axis+2)%3
     edges=tri[:,1:]-tri[:,0,None]
     areas=np.abs(np.cross(edges[:,0],edges[:,1])[:,axis])
-    top=np.argsort(-areas,kind='stable')[:36]
+    top=np.argsort(-areas,kind='stable')[:120]
     samples=tri[top].mean(1)
     w=np.linalg.norm(tri[top][:,[1,2,0]]-tri[top][:,[2,0,1]],axis=2)
     inc=(w[:,:,None]*tri[top]).sum(1)/np.maximum(w.sum(1)[:,None],1.e-15)
     center=(lo+hi)/2
-    ranges=[np.linspace(lo[d],hi[d],min(17,3+int((hi[d]-lo[d])/8)))[1:-1] for d in (i,j)]
+    ranges=[np.linspace(lo[d],hi[d],min(49,5+int((hi[d]-lo[d])/3)))[1:-1] for d in (i,j)]
     grid=[]
     for x,y in product(*ranges):
         p=center.copy();p[i]=x;p[j]=y;grid.append(p)
     grid.sort(key=lambda p:np.linalg.norm(p-center))
     seen=set()
-    for p in [center,*inc[:10],*samples[:10],*grid,*inc[10:],*samples[10:]]:
+    # Include the exact transverse extremal generators of faceted tubes.
+    ridge=[]
+    for extreme in (lo[axis],hi[axis]):
+        edge=v[abs(v[:,axis]-extreme)<1.e-4]
+        if len(edge)>1:
+            d=int(np.ptp(edge,axis=0).argmax())
+            ridge.extend(np.linspace(edge[np.argmin(edge[:,d])],edge[np.argmax(edge[:,d])],31))
+    for p in [center,*inc[:18],*samples[:18],*ridge,*grid,*inc[18:],*samples[18:]]:
         key=round(p[i],4),round(p[j],4)
         if key not in seen:
             seen.add(key)
@@ -92,21 +80,29 @@ def run(out,tag,study,local,gt,mesh):
     axis=1 if tag=='part' else 2
     n=np.eye(3)[axis]*(-1 if axis==1 else 1)
     u,v=np.eye(3)[0],np.cross(n,np.eye(3)[0])
-    table=study['table']
-    vertices,faces=table.tessellate(.04,.1)
-    tv=np.asarray([a.toTuple() for a in vertices])
-    plane=float(np.max(tv@n))
-    plate_cast=_raycast(tv[np.asarray(faces)],axis)
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+    bb=Bnd_Box()
+    BRepBndLib.AddOptimal_s(study['table'].wrapped,bb,False,False)
+    bounds=np.asarray(bb.Get()).reshape(2,3)
+    plane=float(np.max(bounds@n))
+    # New unbored blank, same mounting datum. Allow space for rear towers.
+    for j in (0,3-axis):
+        bounds[0,j]=min(bounds[0,j],np.floor(pv[:,j].min()-76))
+        bounds[1,j]=max(bounds[1,j],np.ceil(pv[:,j].max()+76))
+    study['table']=cq.Solid.makeBox(*(bounds[1]-bounds[0]),tuple(bounds[0]))
     def plate_point(p):return p+n*(plane-p@n)
     def landing(p):
-        for i,j in product((-21,0,21),(-20,0,20)):
-            hit=plate_cast(p+i*u+j*v)
-            if hit is None or abs(hit[1 if axis==2 else 0]*n[axis]-plane)>.001:return False
-        return True
-    sweeps=list(_sweeps(local,gt,study['zones']))
+        return all(bounds[0,j]+r<=p[j]<=bounds[1,j]-r for j,r in ((0,21),(3-axis,20)))
+    sweeps=list(_sweeps(local,gt,study['zones'],mesh))
+    boxes=np.asarray([x[1] for x in sweeps])
     stock=fcl.CollisionObject(mesh(pv,pt))
     def touches(a,b):
         return bool(fcl.collide(a,b,fcl.CollisionRequest(),fcl.CollisionResult()))
+    def blocked(obj,p,q,r):
+        lo=np.minimum(p,q)-r;hi=np.maximum(p,q)+r
+        near=np.flatnonzero(np.all((boxes[:,0]<=hi)&(boxes[:,1]>=lo),axis=1))
+        return any(touches(obj,sweeps[i][0]) for i in near)
     def cylinder(p,q,r):
         delta=q-p
         length=np.linalg.norm(delta)
@@ -126,17 +122,34 @@ def run(out,tag,study,local,gt,mesh):
         return not touches(obj,stock) and not any(touches(obj,h) for h in hardware)
     def post(base,h):
         # Bounding cylinder around an 18 x 20 mm section.
-        if h<=30 or _gun_exclusion(sweeps,base,base+h*n,14.):return None
+        if h<=30:return None
         obj=cylinder(base,base+h*n,13.46)
-        if not clear(obj):return None
+        if not clear(obj) or blocked(obj,base,base+h*n,13.46):return None
         return obj
-    def tip(p,outward,length,r,body):
-        if length<=.002 or _gun_exclusion(sweeps,p,p+outward*length,r+1.):return None
+    def tip(p,outward,length,r,body,cast):
+        if length<=.002:return None
         obj=cylinder(p+.001*outward,p+length*outward,r)
         if not clear(obj):return None
         # Require the opposing side of the same face to intersect the
         # intended owner, not an adjacent part or a gap in the mesh.
         if not touches(cylinder(p-.002*outward,p+.002*outward,r),body):return None
+        if blocked(obj,p,p+outward*length,r):return None
+        # Reject an isolated edge or breakthrough on the owner's own mesh.
+        # Permit small symmetric recesses on a curved tube, never a tilted
+        # face crossing the flat pad or a jump to the far wall of a hole.
+        j=int(np.argmax(np.abs(outward)))
+        side=int(outward[j]>0)
+        for fraction in (.45,.95):
+            depths=[]
+            for angle in np.arange(8)*np.pi/4:
+                pt=p.copy()
+                pt[(j+1)%3]+=fraction*r*np.cos(angle)
+                pt[(j+2)%3]+=fraction*r*np.sin(angle)
+                ray=cast(pt)
+                if ray is None:return None
+                depths.append((p[j]-ray[side])*outward[j])
+            if min(depths)<-.001 or max(depths)>.16*r:return None
+            if np.max(np.abs(np.asarray(depths[:4])-depths[4:]))>.065*r:return None
         return obj
     def lateral(tri,vertices,body):
         result=[]
@@ -154,7 +167,7 @@ def run(out,tag,study,local,gt,mesh):
                         center=p+offset*direction
                         base=plate_point(center)
                         if not separated(base) or not landing(base):continue
-                        pad=tip(p,direction,offset,2.,body)
+                        pad=tip(p,direction,offset,2.,body,cast)
                         if pad is None:continue
                         support=post(base,float(center@n-plane)+3)
                         if support is None:continue
@@ -190,10 +203,10 @@ def run(out,tag,study,local,gt,mesh):
             height=float((support-base)@n)
             if height<30 or not separated(base) or not landing(base):
                 why['base_height_edge_or_spacing']+=1;continue
-            for radius in (3.,2.):
-                foot=tip(support,-n,height,radius,body)
+            for radius in (3.,2.,1.5):
+                foot=tip(support,-n,height,radius,body,cast)
                 if foot is None:continue
-                head=tip(clamp,n,30.,radius,body)
+                head=tip(clamp,n,30.,radius,body,cast)
                 if head is not None:break
             else:
                 why['contact_occlusion_or_gun']+=1;continue
@@ -204,9 +217,8 @@ def run(out,tag,study,local,gt,mesh):
                 riser=post(rear,h)
                 if riser is None:continue
                 end=clamp+30*n
-                if _gun_exclusion(sweeps,end,end+52*direction,14):continue
                 arm=cylinder(end,end+52*direction,13.46)
-                if not clear(arm):continue
+                if not clear(arm) or blocked(arm,end,end+52*direction,13.46):continue
                 selected=dict(owner=i,support=support.tolist(),clamp=clamp.tolist(),
                         axis=n.tolist(),base=base.tolist(),pad_radius_mm=radius,
                         arm_direction=direction.tolist(),arm_base=rear.tolist(),locators=[],pin=None,
@@ -228,12 +240,14 @@ def run(out,tag,study,local,gt,mesh):
         missing.append(dict(owner=i,needs=['datum and hole fit','restraint rank','individual XYZ adjustment'],
                             side_contact_count=len(station['locators']),reason='nominal contact witnesses only'))
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
+                new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
                 assumptions=['JT owner numbers only; not confirmed part numbers or manufacturing datums.',
                 'Exact centre-ray anchors on opposed owner facets; 0.001 mm retreat and +/-0.002 mm local witness.',
+                'Two eight-point rings at 45% and 95% radius screen holes and opposing slopes. A curved contact still needs a matched shoe.',
                 'One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.',
-                'Nine-point base test for 42x40 feet. Verify solid seats, dowels and bore walls on the final CAD.',
-                'Tool excluded by conservative hulls on straight approach, weld and retreat. No robot or hoses.',
+                '42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.',
+                'Full JT facet prism boundaries on straight approach, weld and retreat. No robot or hoses.',
                 'No pressure, tolerances, continuous motion, compliance, clamp force or safety approval.'])
     assert {r['owner'] for r in missing}==set(owners)
     (out/(tag+'-locator43.json')).write_text(json.dumps(report,indent=2,allow_nan=False))
