@@ -1,0 +1,1981 @@
+{
+  "candidate_pairs": 8787,
+  "changed": [
+    "A1_ARM_D8_MATCH_1",
+    "A1_ARM_D8_MATCH_2",
+    "A1_ARM_M8_1",
+    "A1_ARM_M8_2",
+    "A1_BRIDGE",
+    "A1_BRIDGE_ADJ_BASE",
+    "A1_BRIDGE_ADJ_X",
+    "A1_BRIDGE_ADJ_Z",
+    "A1_CLAMP_BODY",
+    "A1_D8_MATCH_1",
+    "A1_D8_MATCH_2",
+    "A1_GUIDE",
+    "A1_M8_1",
+    "A1_M8_2",
+    "A1_NUT",
+    "A1_POST",
+    "A1_POST_ADJ_BASE",
+    "A1_POST_ADJ_X",
+    "A1_POST_ADJ_Z",
+    "A2_ARM_D8_MATCH_1",
+    "A2_ARM_D8_MATCH_2",
+    "A2_ARM_M8_1",
+    "A2_ARM_M8_2",
+    "A2_BRIDGE",
+    "A2_BRIDGE_ADJ_BASE",
+    "A2_BRIDGE_ADJ_X",
+    "A2_BRIDGE_ADJ_Z",
+    "A2_CLAMP_BODY",
+    "A2_D8_MATCH_1",
+    "A2_D8_MATCH_2",
+    "A2_GUIDE",
+    "A2_M8_1",
+    "A2_M8_2",
+    "A2_NUT",
+    "A2_POST",
+    "A2_POST_ADJ_BASE",
+    "A2_POST_ADJ_X",
+    "A2_POST_ADJ_Z",
+    "A3_ARM_D8_MATCH_1",
+    "A3_ARM_D8_MATCH_2",
+    "A3_ARM_M8_1",
+    "A3_ARM_M8_2",
+    "A3_BRIDGE",
+    "A3_BRIDGE_ADJ_BASE",
+    "A3_BRIDGE_ADJ_X",
+    "A3_BRIDGE_ADJ_Z",
+    "A3_CLAMP_BODY",
+    "A3_D8_MATCH_1",
+    "A3_D8_MATCH_2",
+    "A3_GUIDE",
+    "A3_M8_1",
+    "A3_M8_2",
+    "A3_NUT",
+    "A3_POST",
+    "A3_POST_ADJ_BASE",
+    "A3_POST_ADJ_X",
+    "A3_POST_ADJ_Z",
+    "B1_D8_MATCH_1",
+    "B1_D8_MATCH_2",
+    "B1_M8_1",
+    "B1_M8_2",
+    "B1_REST",
+    "B1_REST_ADJ_BASE",
+    "B1_REST_ADJ_X",
+    "B1_REST_ADJ_Z",
+    "B2_D8_MATCH_1",
+    "B2_D8_MATCH_2",
+    "B2_M8_1",
+    "B2_M8_2",
+    "B2_REST",
+    "B2_REST_ADJ_BASE",
+    "B2_REST_ADJ_X",
+    "B2_REST_ADJ_Z",
+    "BASE",
+    "C1_D8_MATCH_1",
+    "C1_D8_MATCH_2",
+    "C1_M8_1",
+    "C1_M8_2",
+    "C1_REST",
+    "C1_REST_ADJ_BASE",
+    "C1_REST_ADJ_X",
+    "C1_REST_ADJ_Z",
+    "S4_ARM_D8_MATCH_1",
+    "S4_ARM_D8_MATCH_2",
+    "S4_ARM_M8_1",
+    "S4_ARM_M8_2",
+    "S4_BRIDGE",
+    "S4_BRIDGE_ADJ_BASE",
+    "S4_BRIDGE_ADJ_X",
+    "S4_BRIDGE_ADJ_Z",
+    "S4_CLAMP_BODY",
+    "S4_D8_MATCH_1",
+    "S4_D8_MATCH_2",
+    "S4_GUIDE",
+    "S4_M8_1",
+    "S4_M8_2",
+    "S4_NUT",
+    "S4_POST",
+    "S4_POST_ADJ_BASE",
+    "S4_POST_ADJ_X",
+    "S4_POST_ADJ_Z"
+  ],
+  "common_mm3": [],
+  "exact_pairs": 292,
+  "limitations": "Static nominal geometry only. Mesh distances cannot certify containment or tolerances. Contact paths do not establish fastening.",
+  "nearby_mm": [
+    [
+      "BASE_STAND_1075_55",
+      "BASE",
+      0.0
+    ],
+    [
+      "BASE_STAND_1075_317",
+      "BASE",
+      0.0
+    ],
+    [
+      "BASE_STAND_1405_55",
+      "BASE",
+      0.0
+    ],
+    [
+      "BASE_STAND_1405_317",
+      "BASE",
+      0.0
+    ],
+    [
+      "BASE_STAND_1735_55",
+      "BASE",
+      0.0
+    ],
+    [
+      "BASE_STAND_1735_317",
+      "BASE",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "A1_PAD",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "BASE",
+      3.0
+    ],
+    [
+      "A1_POST",
+      "A1_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "A1_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "A1_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "A1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "A1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "A1_M8_1",
+      0.0
+    ],
+    [
+      "A1_POST",
+      "A1_M8_2",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_HINGE",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_HINGE_END",
+      0.20000000000004547
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_LOCKPIN",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_LOCKPIN_END",
+      0.20000000000004547
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_SLIDE",
+      0.5
+    ],
+    [
+      "A1_BRIDGE",
+      "BASE",
+      3.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_ARM_M8_1",
+      0.0
+    ],
+    [
+      "A1_BRIDGE",
+      "A1_ARM_M8_2",
+      0.0
+    ],
+    [
+      "A1_SLIDE",
+      "A1_GUIDE",
+      0.0
+    ],
+    [
+      "A1_SLIDE",
+      "A1_NUT",
+      0.0
+    ],
+    [
+      "A1_SLIDE",
+      "A1_CLAMP_BODY",
+      1.9999999999998312
+    ],
+    [
+      "A1_GUIDE",
+      "A1_NUT",
+      0.0
+    ],
+    [
+      "A1_GUIDE",
+      "A1_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "A1_NUT",
+      "A1_CLAMP_BODY",
+      0.1499999999999621
+    ],
+    [
+      "A1_CLAMP_BODY",
+      "A1_JAW",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "A2_PAD",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "BASE",
+      3.0
+    ],
+    [
+      "A2_POST",
+      "A2_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "A2_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "A2_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "A2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "A2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "A2_M8_1",
+      0.0
+    ],
+    [
+      "A2_POST",
+      "A2_M8_2",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_HINGE",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_HINGE_END",
+      0.20000000000004547
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_LOCKPIN",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_LOCKPIN_END",
+      0.20000000000004547
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_SLIDE",
+      0.5
+    ],
+    [
+      "A2_BRIDGE",
+      "BASE",
+      3.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_ARM_M8_1",
+      0.0
+    ],
+    [
+      "A2_BRIDGE",
+      "A2_ARM_M8_2",
+      0.0
+    ],
+    [
+      "A2_SLIDE",
+      "A2_GUIDE",
+      0.0
+    ],
+    [
+      "A2_SLIDE",
+      "A2_NUT",
+      0.0
+    ],
+    [
+      "A2_SLIDE",
+      "A2_CLAMP_BODY",
+      1.99999999999981
+    ],
+    [
+      "A2_GUIDE",
+      "A2_NUT",
+      0.0
+    ],
+    [
+      "A2_GUIDE",
+      "A2_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "A2_NUT",
+      "A2_CLAMP_BODY",
+      0.14999999999995015
+    ],
+    [
+      "A2_CLAMP_BODY",
+      "A2_JAW",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "A3_PAD",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "BASE",
+      3.0
+    ],
+    [
+      "A3_POST",
+      "A3_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "A3_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "A3_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "A3_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "A3_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "A3_M8_1",
+      0.0
+    ],
+    [
+      "A3_POST",
+      "A3_M8_2",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_HINGE",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_HINGE_END",
+      0.20000000000004547
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_LOCKPIN",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_LOCKPIN_END",
+      0.20000000000004547
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_SLIDE",
+      0.5
+    ],
+    [
+      "A3_BRIDGE",
+      "BASE",
+      3.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_ARM_M8_1",
+      0.0
+    ],
+    [
+      "A3_BRIDGE",
+      "A3_ARM_M8_2",
+      0.0
+    ],
+    [
+      "A3_SLIDE",
+      "A3_GUIDE",
+      0.0
+    ],
+    [
+      "A3_SLIDE",
+      "A3_NUT",
+      0.0
+    ],
+    [
+      "A3_SLIDE",
+      "A3_CLAMP_BODY",
+      1.9999999999998481
+    ],
+    [
+      "A3_GUIDE",
+      "A3_NUT",
+      0.0
+    ],
+    [
+      "A3_GUIDE",
+      "A3_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "A3_NUT",
+      "A3_CLAMP_BODY",
+      0.1499999999999772
+    ],
+    [
+      "A3_CLAMP_BODY",
+      "A3_JAW",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "S4_PAD",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "BASE",
+      3.0
+    ],
+    [
+      "S4_POST",
+      "S4_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "S4_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "S4_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "S4_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "S4_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "S4_M8_1",
+      0.0
+    ],
+    [
+      "S4_POST",
+      "S4_M8_2",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_HINGE",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_HINGE_END",
+      0.20000000000004547
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_LOCKPIN",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_LOCKPIN_END",
+      0.20000000000004547
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_SLIDE",
+      0.5
+    ],
+    [
+      "S4_BRIDGE",
+      "BASE",
+      3.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_ARM_M8_1",
+      0.0
+    ],
+    [
+      "S4_BRIDGE",
+      "S4_ARM_M8_2",
+      0.0
+    ],
+    [
+      "S4_SLIDE",
+      "S4_GUIDE",
+      0.0
+    ],
+    [
+      "S4_SLIDE",
+      "S4_NUT",
+      0.0
+    ],
+    [
+      "S4_SLIDE",
+      "S4_CLAMP_BODY",
+      1.999999999999852
+    ],
+    [
+      "S4_GUIDE",
+      "S4_NUT",
+      0.0
+    ],
+    [
+      "S4_GUIDE",
+      "S4_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "S4_NUT",
+      "S4_CLAMP_BODY",
+      0.15000000000000197
+    ],
+    [
+      "S4_CLAMP_BODY",
+      "S4_JAW",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "B1_STOP",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "BASE",
+      3.0
+    ],
+    [
+      "B1_REST",
+      "B1_REST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "B1_REST_ADJ_X",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "B1_REST_ADJ_Z",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "B1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "B1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "B1_M8_1",
+      0.0
+    ],
+    [
+      "B1_REST",
+      "B1_M8_2",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "B2_STOP",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "BASE",
+      3.0
+    ],
+    [
+      "B2_REST",
+      "B2_REST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "B2_REST_ADJ_X",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "B2_REST_ADJ_Z",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "B2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "B2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "B2_M8_1",
+      0.0
+    ],
+    [
+      "B2_REST",
+      "B2_M8_2",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "C1_STOP",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "BASE",
+      3.0
+    ],
+    [
+      "C1_REST",
+      "C1_REST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "C1_REST_ADJ_X",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "C1_REST_ADJ_Z",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "C1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "C1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "C1_M8_1",
+      0.0
+    ],
+    [
+      "C1_REST",
+      "C1_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_BRIDGE_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "A1_BRIDGE_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "A1_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_POST_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "A1_POST_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "A2_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_BRIDGE_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "A2_BRIDGE_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "A2_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_POST_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "A2_POST_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "A3_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_BRIDGE_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "A3_BRIDGE_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "A3_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_POST_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "A3_POST_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "S4_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_BRIDGE_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "S4_BRIDGE_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "S4_POST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_POST_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "S4_POST_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "B1_REST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "B1_REST_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "B1_REST_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "B2_REST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "B2_REST_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "B2_REST_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "C1_REST_ADJ_BASE",
+      0.0
+    ],
+    [
+      "BASE",
+      "C1_REST_ADJ_X",
+      3.0
+    ],
+    [
+      "BASE",
+      "C1_REST_ADJ_Z",
+      3.0
+    ],
+    [
+      "BASE",
+      "A1_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_ARM_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_ARM_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A1_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_ARM_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_ARM_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A2_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_ARM_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_ARM_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "A3_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "B1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "B1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "B1_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "B1_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "B2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "B2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "B2_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "B2_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "C1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "C1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "C1_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "C1_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_ARM_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_ARM_M8_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_M8_1",
+      0.0
+    ],
+    [
+      "BASE",
+      "S4_M8_2",
+      0.0
+    ],
+    [
+      "A1_BRIDGE_ADJ_BASE",
+      "A1_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "A1_BRIDGE_ADJ_BASE",
+      "A1_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "A1_BRIDGE_ADJ_BASE",
+      "A1_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A1_BRIDGE_ADJ_BASE",
+      "A1_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A1_BRIDGE_ADJ_BASE",
+      "A1_ARM_M8_1",
+      0.49999999999987255
+    ],
+    [
+      "A1_BRIDGE_ADJ_BASE",
+      "A1_ARM_M8_2",
+      0.49999999999987255
+    ],
+    [
+      "A1_POST_ADJ_BASE",
+      "A1_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "A1_POST_ADJ_BASE",
+      "A1_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "A1_POST_ADJ_BASE",
+      "A1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A1_POST_ADJ_BASE",
+      "A1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A1_POST_ADJ_BASE",
+      "A1_M8_1",
+      0.49999999999987926
+    ],
+    [
+      "A1_POST_ADJ_BASE",
+      "A1_M8_2",
+      0.49999999999987926
+    ],
+    [
+      "A2_BRIDGE_ADJ_BASE",
+      "A2_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "A2_BRIDGE_ADJ_BASE",
+      "A2_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "A2_BRIDGE_ADJ_BASE",
+      "A2_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A2_BRIDGE_ADJ_BASE",
+      "A2_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A2_BRIDGE_ADJ_BASE",
+      "A2_ARM_M8_1",
+      0.49999999999987255
+    ],
+    [
+      "A2_BRIDGE_ADJ_BASE",
+      "A2_ARM_M8_2",
+      0.49999999999987255
+    ],
+    [
+      "A2_POST_ADJ_BASE",
+      "A2_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "A2_POST_ADJ_BASE",
+      "A2_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "A2_POST_ADJ_BASE",
+      "A2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A2_POST_ADJ_BASE",
+      "A2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A2_POST_ADJ_BASE",
+      "A2_M8_1",
+      0.49999999999987926
+    ],
+    [
+      "A2_POST_ADJ_BASE",
+      "A2_M8_2",
+      0.49999999999987926
+    ],
+    [
+      "A3_BRIDGE_ADJ_BASE",
+      "A3_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "A3_BRIDGE_ADJ_BASE",
+      "A3_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "A3_BRIDGE_ADJ_BASE",
+      "A3_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A3_BRIDGE_ADJ_BASE",
+      "A3_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A3_BRIDGE_ADJ_BASE",
+      "A3_ARM_M8_1",
+      0.49999999999987255
+    ],
+    [
+      "A3_BRIDGE_ADJ_BASE",
+      "A3_ARM_M8_2",
+      0.49999999999987255
+    ],
+    [
+      "A3_POST_ADJ_BASE",
+      "A3_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "A3_POST_ADJ_BASE",
+      "A3_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "A3_POST_ADJ_BASE",
+      "A3_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "A3_POST_ADJ_BASE",
+      "A3_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "A3_POST_ADJ_BASE",
+      "A3_M8_1",
+      0.49999999999987926
+    ],
+    [
+      "A3_POST_ADJ_BASE",
+      "A3_M8_2",
+      0.49999999999987926
+    ],
+    [
+      "S4_BRIDGE_ADJ_BASE",
+      "S4_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "S4_BRIDGE_ADJ_BASE",
+      "S4_BRIDGE_ADJ_Z",
+      0.0
+    ],
+    [
+      "S4_BRIDGE_ADJ_BASE",
+      "S4_ARM_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "S4_BRIDGE_ADJ_BASE",
+      "S4_ARM_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "S4_BRIDGE_ADJ_BASE",
+      "S4_ARM_M8_1",
+      0.49999999999987255
+    ],
+    [
+      "S4_BRIDGE_ADJ_BASE",
+      "S4_ARM_M8_2",
+      0.49999999999987255
+    ],
+    [
+      "S4_POST_ADJ_BASE",
+      "S4_POST_ADJ_X",
+      0.0
+    ],
+    [
+      "S4_POST_ADJ_BASE",
+      "S4_POST_ADJ_Z",
+      0.0
+    ],
+    [
+      "S4_POST_ADJ_BASE",
+      "S4_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "S4_POST_ADJ_BASE",
+      "S4_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "S4_POST_ADJ_BASE",
+      "S4_M8_1",
+      0.49999999999987926
+    ],
+    [
+      "S4_POST_ADJ_BASE",
+      "S4_M8_2",
+      0.49999999999987926
+    ],
+    [
+      "B1_REST_ADJ_BASE",
+      "B1_REST_ADJ_X",
+      0.0
+    ],
+    [
+      "B1_REST_ADJ_BASE",
+      "B1_REST_ADJ_Z",
+      0.0
+    ],
+    [
+      "B1_REST_ADJ_BASE",
+      "B1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "B1_REST_ADJ_BASE",
+      "B1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "B1_REST_ADJ_BASE",
+      "B1_M8_1",
+      0.4999999999998576
+    ],
+    [
+      "B1_REST_ADJ_BASE",
+      "B1_M8_2",
+      0.4999999999998762
+    ],
+    [
+      "B2_REST_ADJ_BASE",
+      "B2_REST_ADJ_X",
+      0.0
+    ],
+    [
+      "B2_REST_ADJ_BASE",
+      "B2_REST_ADJ_Z",
+      0.0
+    ],
+    [
+      "B2_REST_ADJ_BASE",
+      "B2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "B2_REST_ADJ_BASE",
+      "B2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "B2_REST_ADJ_BASE",
+      "B2_M8_1",
+      0.4999999999998576
+    ],
+    [
+      "B2_REST_ADJ_BASE",
+      "B2_M8_2",
+      0.4999999999998762
+    ],
+    [
+      "C1_REST_ADJ_BASE",
+      "C1_REST_ADJ_X",
+      0.0
+    ],
+    [
+      "C1_REST_ADJ_BASE",
+      "C1_REST_ADJ_Z",
+      0.0
+    ],
+    [
+      "C1_REST_ADJ_BASE",
+      "C1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "C1_REST_ADJ_BASE",
+      "C1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "C1_REST_ADJ_BASE",
+      "C1_M8_1",
+      0.49999999999987926
+    ],
+    [
+      "C1_REST_ADJ_BASE",
+      "C1_M8_2",
+      0.49999999999987926
+    ]
+  ],
+  "no_contact_path_to_unchanged": [],
+  "product_mesh": {
+    "A1_ARM_D8_MATCH_1": {
+      "gap_mm": 202.16901250418601,
+      "surface_hit": false
+    },
+    "A1_ARM_D8_MATCH_2": {
+      "gap_mm": 177.92443396061134,
+      "surface_hit": false
+    },
+    "A1_ARM_M8_1": {
+      "gap_mm": 180.24610104965876,
+      "surface_hit": false
+    },
+    "A1_ARM_M8_2": {
+      "gap_mm": 180.37404476050745,
+      "surface_hit": false
+    },
+    "A1_BRIDGE": {
+      "gap_mm": 46.02138107783559,
+      "surface_hit": false
+    },
+    "A1_BRIDGE_ADJ_BASE": {
+      "gap_mm": 185.2669305984363,
+      "surface_hit": false
+    },
+    "A1_BRIDGE_ADJ_X": {
+      "gap_mm": 200.98520695818087,
+      "surface_hit": false
+    },
+    "A1_BRIDGE_ADJ_Z": {
+      "gap_mm": 188.82850393267645,
+      "surface_hit": false
+    },
+    "A1_CLAMP_BODY": {
+      "gap_mm": 2.015581264495836,
+      "surface_hit": false
+    },
+    "A1_D8_MATCH_1": {
+      "gap_mm": 181.65131686538723,
+      "surface_hit": false
+    },
+    "A1_D8_MATCH_2": {
+      "gap_mm": 173.24121050061618,
+      "surface_hit": false
+    },
+    "A1_GUIDE": {
+      "gap_mm": 51.6970534324646,
+      "surface_hit": false
+    },
+    "A1_M8_1": {
+      "gap_mm": 172.62728325247366,
+      "surface_hit": false
+    },
+    "A1_M8_2": {
+      "gap_mm": 167.43915168328064,
+      "surface_hit": false
+    },
+    "A1_NUT": {
+      "gap_mm": 39.6970534324646,
+      "surface_hit": false
+    },
+    "A1_POST": {
+      "gap_mm": 33.93435237744324,
+      "surface_hit": false
+    },
+    "A1_POST_ADJ_BASE": {
+      "gap_mm": 180.75183030765268,
+      "surface_hit": false
+    },
+    "A1_POST_ADJ_X": {
+      "gap_mm": 188.17541005983992,
+      "surface_hit": false
+    },
+    "A1_POST_ADJ_Z": {
+      "gap_mm": 182.82985892711443,
+      "surface_hit": false
+    },
+    "A2_ARM_D8_MATCH_1": {
+      "gap_mm": 179.6815758863696,
+      "surface_hit": false
+    },
+    "A2_ARM_D8_MATCH_2": {
+      "gap_mm": 168.40584423635985,
+      "surface_hit": false
+    },
+    "A2_ARM_M8_1": {
+      "gap_mm": 158.32133453622328,
+      "surface_hit": false
+    },
+    "A2_ARM_M8_2": {
+      "gap_mm": 171.86717367825588,
+      "surface_hit": false
+    },
+    "A2_BRIDGE": {
+      "gap_mm": 31.345519504782473,
+      "surface_hit": false
+    },
+    "A2_BRIDGE_ADJ_BASE": {
+      "gap_mm": 173.16406320429667,
+      "surface_hit": false
+    },
+    "A2_BRIDGE_ADJ_X": {
+      "gap_mm": 178.39284872056518,
+      "surface_hit": false
+    },
+    "A2_BRIDGE_ADJ_Z": {
+      "gap_mm": 174.01425777547504,
+      "surface_hit": false
+    },
+    "A2_CLAMP_BODY": {
+      "gap_mm": 2.0188805007934434,
+      "surface_hit": false
+    },
+    "A2_D8_MATCH_1": {
+      "gap_mm": 167.7227531011463,
+      "surface_hit": false
+    },
+    "A2_D8_MATCH_2": {
+      "gap_mm": 168.6574646480266,
+      "surface_hit": false
+    },
+    "A2_GUIDE": {
+      "gap_mm": 36.65971526568114,
+      "surface_hit": false
+    },
+    "A2_M8_1": {
+      "gap_mm": 158.9634165245025,
+      "surface_hit": false
+    },
+    "A2_M8_2": {
+      "gap_mm": 157.7743539600646,
+      "surface_hit": false
+    },
+    "A2_NUT": {
+      "gap_mm": 24.294564396190964,
+      "surface_hit": false
+    },
+    "A2_POST": {
+      "gap_mm": 47.57567867249625,
+      "surface_hit": false
+    },
+    "A2_POST_ADJ_BASE": {
+      "gap_mm": 173.31812492506174,
+      "surface_hit": false
+    },
+    "A2_POST_ADJ_X": {
+      "gap_mm": 177.96678280227425,
+      "surface_hit": false
+    },
+    "A2_POST_ADJ_Z": {
+      "gap_mm": 174.4604489493408,
+      "surface_hit": false
+    },
+    "A3_ARM_D8_MATCH_1": {
+      "gap_mm": 186.72176219492093,
+      "surface_hit": false
+    },
+    "A3_ARM_D8_MATCH_2": {
+      "gap_mm": 172.92969538422793,
+      "surface_hit": false
+    },
+    "A3_ARM_M8_1": {
+      "gap_mm": 162.4560877911701,
+      "surface_hit": false
+    },
+    "A3_ARM_M8_2": {
+      "gap_mm": 179.62076434269036,
+      "surface_hit": false
+    },
+    "A3_BRIDGE": {
+      "gap_mm": 46.757194871757065,
+      "surface_hit": false
+    },
+    "A3_BRIDGE_ADJ_BASE": {
+      "gap_mm": 177.08089678826946,
+      "surface_hit": false
+    },
+    "A3_BRIDGE_ADJ_X": {
+      "gap_mm": 183.85138744484718,
+      "surface_hit": false
+    },
+    "A3_BRIDGE_ADJ_Z": {
+      "gap_mm": 178.26985271456633,
+      "surface_hit": false
+    },
+    "A3_CLAMP_BODY": {
+      "gap_mm": 2.0195189857482774,
+      "surface_hit": false
+    },
+    "A3_D8_MATCH_1": {
+      "gap_mm": 164.71272895586839,
+      "surface_hit": false
+    },
+    "A3_D8_MATCH_2": {
+      "gap_mm": 171.1033433268773,
+      "surface_hit": false
+    },
+    "A3_GUIDE": {
+      "gap_mm": 39.00042963027954,
+      "surface_hit": false
+    },
+    "A3_M8_1": {
+      "gap_mm": 161.65943928454948,
+      "surface_hit": false
+    },
+    "A3_M8_2": {
+      "gap_mm": 155.1939725871128,
+      "surface_hit": false
+    },
+    "A3_NUT": {
+      "gap_mm": 27.00042963027954,
+      "surface_hit": false
+    },
+    "A3_POST": {
+      "gap_mm": 32.04650859685834,
+      "surface_hit": false
+    },
+    "A3_POST_ADJ_BASE": {
+      "gap_mm": 173.47154613300566,
+      "surface_hit": false
+    },
+    "A3_POST_ADJ_X": {
+      "gap_mm": 173.4165857523436,
+      "surface_hit": false
+    },
+    "A3_POST_ADJ_Z": {
+      "gap_mm": 177.10629698814202,
+      "surface_hit": false
+    },
+    "B1_D8_MATCH_1": {
+      "gap_mm": 162.21294279585882,
+      "surface_hit": false
+    },
+    "B1_D8_MATCH_2": {
+      "gap_mm": 169.29273104550532,
+      "surface_hit": false
+    },
+    "B1_M8_1": {
+      "gap_mm": 160.3241961492147,
+      "surface_hit": false
+    },
+    "B1_M8_2": {
+      "gap_mm": 152.81219904873544,
+      "surface_hit": false
+    },
+    "B1_REST": {
+      "gap_mm": 30.343145311818724,
+      "surface_hit": false
+    },
+    "B1_REST_ADJ_BASE": {
+      "gap_mm": 171.0647847658319,
+      "surface_hit": false
+    },
+    "B1_REST_ADJ_X": {
+      "gap_mm": 171.04115792009327,
+      "surface_hit": false
+    },
+    "B1_REST_ADJ_Z": {
+      "gap_mm": 176.3959317246339,
+      "surface_hit": false
+    },
+    "B2_D8_MATCH_1": {
+      "gap_mm": 161.33273250460024,
+      "surface_hit": false
+    },
+    "B2_D8_MATCH_2": {
+      "gap_mm": 167.12305760738298,
+      "surface_hit": false
+    },
+    "B2_M8_1": {
+      "gap_mm": 158.09485822336433,
+      "surface_hit": false
+    },
+    "B2_M8_2": {
+      "gap_mm": 152.0454290633532,
+      "surface_hit": false
+    },
+    "B2_REST": {
+      "gap_mm": 23.00990310125307,
+      "surface_hit": false
+    },
+    "B2_REST_ADJ_BASE": {
+      "gap_mm": 169.5606827853975,
+      "surface_hit": false
+    },
+    "B2_REST_ADJ_X": {
+      "gap_mm": 169.54137570846396,
+      "surface_hit": false
+    },
+    "B2_REST_ADJ_Z": {
+      "gap_mm": 174.12811350050464,
+      "surface_hit": false
+    },
+    "BASE": {
+      "gap_mm": 173.552987575531,
+      "surface_hit": false
+    },
+    "C1_D8_MATCH_1": {
+      "gap_mm": 184.69506986148596,
+      "surface_hit": false
+    },
+    "C1_D8_MATCH_2": {
+      "gap_mm": 187.89060923208228,
+      "surface_hit": false
+    },
+    "C1_M8_1": {
+      "gap_mm": 173.82678282744433,
+      "surface_hit": false
+    },
+    "C1_M8_2": {
+      "gap_mm": 180.136802524892,
+      "surface_hit": false
+    },
+    "C1_REST": {
+      "gap_mm": 18.261903762817383,
+      "surface_hit": false
+    },
+    "C1_REST_ADJ_BASE": {
+      "gap_mm": 189.03285440195344,
+      "surface_hit": false
+    },
+    "C1_REST_ADJ_X": {
+      "gap_mm": 189.3537182717902,
+      "surface_hit": false
+    },
+    "C1_REST_ADJ_Z": {
+      "gap_mm": 190.893856632443,
+      "surface_hit": false
+    },
+    "S4_ARM_D8_MATCH_1": {
+      "gap_mm": 209.19310498818814,
+      "surface_hit": false
+    },
+    "S4_ARM_D8_MATCH_2": {
+      "gap_mm": 201.5475802861612,
+      "surface_hit": false
+    },
+    "S4_ARM_M8_1": {
+      "gap_mm": 185.66827315808786,
+      "surface_hit": false
+    },
+    "S4_ARM_M8_2": {
+      "gap_mm": 206.56045201144426,
+      "surface_hit": false
+    },
+    "S4_BRIDGE": {
+      "gap_mm": 51.20450780140351,
+      "surface_hit": false
+    },
+    "S4_BRIDGE_ADJ_BASE": {
+      "gap_mm": 201.79150418402136,
+      "surface_hit": false
+    },
+    "S4_BRIDGE_ADJ_X": {
+      "gap_mm": 206.75539059928252,
+      "surface_hit": false
+    },
+    "S4_BRIDGE_ADJ_Z": {
+      "gap_mm": 202.90229196311358,
+      "surface_hit": false
+    },
+    "S4_CLAMP_BODY": {
+      "gap_mm": 2.016200675964342,
+      "surface_hit": false
+    },
+    "S4_D8_MATCH_1": {
+      "gap_mm": 185.58602173586783,
+      "surface_hit": false
+    },
+    "S4_D8_MATCH_2": {
+      "gap_mm": 181.9995732307434,
+      "surface_hit": false
+    },
+    "S4_GUIDE": {
+      "gap_mm": 42.90025843802181,
+      "surface_hit": false
+    },
+    "S4_M8_1": {
+      "gap_mm": 174.49817887435782,
+      "surface_hit": false
+    },
+    "S4_M8_2": {
+      "gap_mm": 175.55613097806634,
+      "surface_hit": false
+    },
+    "S4_NUT": {
+      "gap_mm": 30.572685485971366,
+      "surface_hit": false
+    },
+    "S4_POST": {
+      "gap_mm": 38.608018329238554,
+      "surface_hit": false
+    },
+    "S4_POST_ADJ_BASE": {
+      "gap_mm": 188.23509231003175,
+      "surface_hit": false
+    },
+    "S4_POST_ADJ_X": {
+      "gap_mm": 191.1568576614092,
+      "surface_hit": false
+    },
+    "S4_POST_ADJ_Z": {
+      "gap_mm": 188.24451060292031,
+      "surface_hit": false
+    }
+  },
+  "release": false,
+  "tag": "part",
+  "unresolved": []
+}

@@ -1,0 +1,347 @@
+{
+  "tag": "part",
+  "feet": [
+    {
+      "foot": "A1_BRIDGE",
+      "original": "A1_ARM_FOOT",
+      "frame": "A1_BRIDGE_ADJ_BASE",
+      "shim": [
+        "A1_BRIDGE_ADJ_X",
+        "A1_BRIDGE_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1156.0,
+        304.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "A1_POST",
+      "original": "A1_FOOT",
+      "frame": "A1_POST_ADJ_BASE",
+      "shim": [
+        "A1_POST_ADJ_X",
+        "A1_POST_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1156.0,
+        186.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "A2_BRIDGE",
+      "original": "A2_ARM_FOOT",
+      "frame": "A2_BRIDGE_ADJ_BASE",
+      "shim": [
+        "A2_BRIDGE_ADJ_X",
+        "A2_BRIDGE_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1284.0,
+        304.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "A2_POST",
+      "original": "A2_FOOT",
+      "frame": "A2_POST_ADJ_BASE",
+      "shim": [
+        "A2_POST_ADJ_X",
+        "A2_POST_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1284.0,
+        185.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "A3_BRIDGE",
+      "original": "A3_ARM_FOOT",
+      "frame": "A3_BRIDGE_ADJ_BASE",
+      "shim": [
+        "A3_BRIDGE_ADJ_X",
+        "A3_BRIDGE_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1465.0,
+        304.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "A3_POST",
+      "original": "A3_FOOT",
+      "frame": "A3_POST_ADJ_BASE",
+      "shim": [
+        "A3_POST_ADJ_X",
+        "A3_POST_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1465.0,
+        187.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "S4_BRIDGE",
+      "original": "S4_ARM_FOOT",
+      "frame": "S4_BRIDGE_ADJ_BASE",
+      "shim": [
+        "S4_BRIDGE_ADJ_X",
+        "S4_BRIDGE_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1648.0,
+        304.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "S4_POST",
+      "original": "S4_FOOT",
+      "frame": "S4_POST_ADJ_BASE",
+      "shim": [
+        "S4_POST_ADJ_X",
+        "S4_POST_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1648.0,
+        183.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "B1_REST",
+      "original": "B1_FOOT",
+      "frame": "B1_REST_ADJ_BASE",
+      "shim": [
+        "B1_REST_ADJ_X",
+        "B1_REST_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1280.0,
+        70.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "B2_REST",
+      "original": "B2_FOOT",
+      "frame": "B2_REST_ADJ_BASE",
+      "shim": [
+        "B2_REST_ADJ_X",
+        "B2_REST_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1490.0,
+        70.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "C1_REST",
+      "original": "C1_FOOT",
+      "frame": "C1_REST_ADJ_BASE",
+      "shim": [
+        "C1_REST_ADJ_X",
+        "C1_REST_ADJ_Z"
+      ],
+      "normal": "Y",
+      "centre": [
+        1703.0,
+        178.07415127754211
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    }
+  ],
+  "cylinders": [
+    {
+      "barrel": "A1_GUIDE",
+      "ram": "A1_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1156.0,
+            515.5,
+            186.0
+          ],
+          [
+            1156.0,
+            419.5,
+            186.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "A2_GUIDE",
+      "ram": "A2_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1284.0,
+            515.5,
+            185.0
+          ],
+          [
+            1284.0,
+            419.5,
+            185.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "A3_GUIDE",
+      "ram": "A3_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1465.0,
+            515.5,
+            187.0
+          ],
+          [
+            1465.0,
+            419.5,
+            187.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "S4_GUIDE",
+      "ram": "S4_CLAMP_BODY",
+      "bore_mm": 26.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        -1,
+        0
+      ],
+      "design_stroke_mm": 84,
+      "port_axes": [
+        [
+          [
+            1648.0,
+            515.5,
+            183.0
+          ],
+          [
+            1648.0,
+            419.5,
+            183.0
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "release": false,
+  "limits": [
+    "Nominal shim stack, 3 mm central opening, not +/-3 mm travel.",
+    "XY (XZ for part) setting by selective packing and bolt clearance; secure before use.",
+    "Independent adjustment of shared heads, packing retention, dowelling, bolt preload and allowable range require qualification.",
+    "Air ports are pilot holes only. Seals, fittings, fastener threads, swing drive, forces and fail-safe operation not qualified."
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "release": false,
+  "unit": "mm",
+  "fixture": "seat",
+  "joints": [
+    {
+      "foot": "SF_A1P_RISER",
+      "status": "modelled",
+      "issues": [
+        "SF_A1P_M8_1 blocked tool path",
+        "SF_A1P_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "SF_A1P_M8_1",
+          "uv": [
+            1691.868,
+            226.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A1P_FLANGE"
+          ]
+        },
+        {
+          "name": "SF_A1P_M8_2",
+          "uv": [
+            1735.868,
+            266.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A1P_FLANGE"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_A1P_D8_MATCH_1",
+          "uv": [
+            1691.868,
+            266.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_A1P_D8_MATCH_2",
+          "uv": [
+            1735.868,
+            226.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1691.868,
+          226.0
+        ],
+        [
+          1691.868,
+          266.0
+        ],
+        [
+          1735.868,
+          226.0
+        ],
+        [
+          1735.868,
+          266.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1691.868,
+          226.0
+        ],
+        [
+          1735.868,
+          266.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1691.868,
+          266.0
+        ],
+        [
+          1735.868,
+          226.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_A1_COLUMN",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "SF_A1_M8_1",
+          "uv": [
+            1591.868,
+            226.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_A1_M8_2",
+          "uv": [
+            1635.868,
+            266.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_A1_D8_MATCH_1",
+          "uv": [
+            1591.868,
+            266.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_A1_D8_MATCH_2",
+          "uv": [
+            1635.868,
+            226.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1591.868,
+          226.0
+        ],
+        [
+          1591.868,
+          266.0
+        ],
+        [
+          1635.868,
+          226.0
+        ],
+        [
+          1635.868,
+          266.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1591.868,
+          226.0
+        ],
+        [
+          1635.868,
+          266.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1591.868,
+          266.0
+        ],
+        [
+          1635.868,
+          226.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_A2P_RISER",
+      "status": "modelled",
+      "issues": [
+        "SF_A2P_M8_1 blocked tool path",
+        "SF_A2P_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "SF_A2P_M8_1",
+          "uv": [
+            1691.868,
+            450.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A2P_FLANGE"
+          ]
+        },
+        {
+          "name": "SF_A2P_M8_2",
+          "uv": [
+            1735.868,
+            490.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A2P_FLANGE"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_A2P_D8_MATCH_1",
+          "uv": [
+            1691.868,
+            490.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_A2P_D8_MATCH_2",
+          "uv": [
+            1735.868,
+            450.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1691.868,
+          450.0
+        ],
+        [
+          1691.868,
+          490.0
+        ],
+        [
+          1735.868,
+          450.0
+        ],
+        [
+          1735.868,
+          490.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1691.868,
+          450.0
+        ],
+        [
+          1735.868,
+          490.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1691.868,
+          490.0
+        ],
+        [
+          1735.868,
+          450.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_A2_COLUMN",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "SF_A2_M8_1",
+          "uv": [
+            1591.868,
+            450.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_A2_M8_2",
+          "uv": [
+            1635.868,
+            490.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_A2_D8_MATCH_1",
+          "uv": [
+            1591.868,
+            490.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_A2_D8_MATCH_2",
+          "uv": [
+            1635.868,
+            450.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1591.868,
+          450.0
+        ],
+        [
+          1591.868,
+          490.0
+        ],
+        [
+          1635.868,
+          450.0
+        ],
+        [
+          1635.868,
+          490.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1591.868,
+          450.0
+        ],
+        [
+          1635.868,
+          490.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1591.868,
+          490.0
+        ],
+        [
+          1635.868,
+          450.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_A3P_BRIDGE",
+      "status": "modelled",
+      "issues": [
+        "SF_A3P_M8_1 blocked tool path",
+        "SF_A3P_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "SF_A3P_M8_1",
+          "uv": [
+            1072.17,
+            528.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A3P_BRIDGE"
+          ]
+        },
+        {
+          "name": "SF_A3P_M8_2",
+          "uv": [
+            1116.17,
+            568.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A3P_BRIDGE"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_A3P_D8_MATCH_1",
+          "uv": [
+            1072.17,
+            568.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_A3P_D8_MATCH_2",
+          "uv": [
+            1116.17,
+            528.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1072.17,
+          528.0
+        ],
+        [
+          1072.17,
+          568.0
+        ],
+        [
+          1116.17,
+          528.0
+        ],
+        [
+          1116.17,
+          568.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1072.17,
+          528.0
+        ],
+        [
+          1116.17,
+          568.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1072.17,
+          568.0
+        ],
+        [
+          1116.17,
+          528.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_A3_BRIDGE",
+      "status": "modelled",
+      "issues": [
+        "SF_A3_M8_1 blocked tool path",
+        "SF_A3_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "SF_A3_M8_1",
+          "uv": [
+            1232.17,
+            528.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A3_BRIDGE"
+          ]
+        },
+        {
+          "name": "SF_A3_M8_2",
+          "uv": [
+            1276.17,
+            568.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": [
+            "SF_A3_BRIDGE"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_A3_D8_MATCH_1",
+          "uv": [
+            1232.17,
+            568.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_A3_D8_MATCH_2",
+          "uv": [
+            1276.17,
+            528.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1232.17,
+          528.0
+        ],
+        [
+          1232.17,
+          568.0
+        ],
+        [
+          1276.17,
+          528.0
+        ],
+        [
+          1276.17,
+          568.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1232.17,
+          528.0
+        ],
+        [
+          1276.17,
+          568.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1232.17,
+          568.0
+        ],
+        [
+          1276.17,
+          528.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_B1_COLUMN",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "SF_B1_M8_1",
+          "uv": [
+            1518.868,
+            226.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_B1_M8_2",
+          "uv": [
+            1562.868,
+            266.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_B1_D8_MATCH_1",
+          "uv": [
+            1518.868,
+            266.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_B1_D8_MATCH_2",
+          "uv": [
+            1562.868,
+            226.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1518.868,
+          226.0
+        ],
+        [
+          1518.868,
+          266.0
+        ],
+        [
+          1562.868,
+          226.0
+        ],
+        [
+          1562.868,
+          266.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1518.868,
+          226.0
+        ],
+        [
+          1562.868,
+          266.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1518.868,
+          266.0
+        ],
+        [
+          1562.868,
+          226.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_B2_COLUMN",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "SF_B2_M8_1",
+          "uv": [
+            1518.868,
+            450.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_B2_M8_2",
+          "uv": [
+            1562.868,
+            490.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_B2_D8_MATCH_1",
+          "uv": [
+            1518.868,
+            490.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_B2_D8_MATCH_2",
+          "uv": [
+            1562.868,
+            450.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1518.868,
+          450.0
+        ],
+        [
+          1518.868,
+          490.0
+        ],
+        [
+          1562.868,
+          450.0
+        ],
+        [
+          1562.868,
+          490.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1518.868,
+          450.0
+        ],
+        [
+          1562.868,
+          490.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1518.868,
+          490.0
+        ],
+        [
+          1562.868,
+          450.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_C1_COLUMN",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "SF_C1_M8_1",
+          "uv": [
+            1487.38606262,
+            65.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_C1_M8_2",
+          "uv": [
+            1531.38606262,
+            105.0
+          ],
+          "under_head": 26,
+          "head_height": 22,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_C1_D8_MATCH_1",
+          "uv": [
+            1487.38606262,
+            105.0
+          ],
+          "length": 25.0
+        },
+        {
+          "name": "SF_C1_D8_MATCH_2",
+          "uv": [
+            1531.38606262,
+            65.0
+          ],
+          "length": 25.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1487.38606262,
+          65.0
+        ],
+        [
+          1487.38606262,
+          105.0
+        ],
+        [
+          1531.38606262,
+          65.0
+        ],
+        [
+          1531.38606262,
+          105.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1487.38606262,
+          65.0
+        ],
+        [
+          1531.38606262,
+          105.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1487.38606262,
+          105.0
+        ],
+        [
+          1531.38606262,
+          65.0
+        ]
+      ],
+      "new_blank_required": true
+    },
+    {
+      "foot": "SF_GB_SHOULDER",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "SF_GB_M8_1",
+          "uv": [
+            1478.0,
+            291.0
+          ],
+          "under_head": 30,
+          "head_height": 26,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_GB_M8_2",
+          "uv": [
+            1478.0,
+            329.0
+          ],
+          "under_head": 30,
+          "head_height": 26,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_GB_M8_3",
+          "uv": [
+            1508.0,
+            291.0
+          ],
+          "under_head": 30,
+          "head_height": 26,
+          "driver_hits": []
+        },
+        {
+          "name": "SF_GB_M8_4",
+          "uv": [
+            1508.0,
+            329.0
+          ],
+          "under_head": 30,
+          "head_height": 26,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "SF_GB_D8_MATCH_1",
+          "uv": [
+            1478.0,
+            310.0
+          ],
+          "length": 29.0
+        },
+        {
+          "name": "SF_GB_D8_MATCH_2",
+          "uv": [
+            1508.0,
+            310.0
+          ],
+          "length": 29.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1478.0,
+          291.0
+        ],
+        [
+          1478.0,
+          329.0
+        ],
+        [
+          1508.0,
+          291.0
+        ],
+        [
+          1508.0,
+          329.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1478.0,
+          291.0
+        ],
+        [
+          1478.0,
+          329.0
+        ],
+        [
+          1508.0,
+          291.0
+        ],
+        [
+          1508.0,
+          329.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1478.0,
+          310.0
+        ],
+        [
+          1508.0,
+          310.0
+        ]
+      ],
+      "new_blank_required": true
+    }
+  ],
+  "spec": {
+    "thread": "M8x1.25 tapped base; mating pitch cylinders D7.188, engagement 12; through tap drill D6.8",
+    "moving_side": "D9 through, including the adjustable frame",
+    "pins": "2 x D8 per converted foot. Clamp adjusted foot, match drill and ream assembled, then insert pins. Remove pins and requalify for any adjustment.",
+    "screw": "D13 x 8 head AF6. Grip and under-head length vary; select length before release.",
+    "tool": "D10 straight shaft, 120 mm above installed head; assembled tooling only, no product or operator",
+    "scope": "New stock only. Former D9 table clearance holes cannot be retapped M8. Existing oversized holes and locator slots require replacement parts.",
+    "limits": "Nominal dimensions only; minimum wall checks are geometric screening. No strength, fit, torque, spacing, fatigue or assembly approval."
+  },
+  "unchanged": [],
+  "outside_scope": [],
+  "modelled": 10
+}

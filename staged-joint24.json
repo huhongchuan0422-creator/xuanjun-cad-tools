@@ -1,0 +1,849 @@
+{
+  "release": false,
+  "unit": "mm",
+  "fixture": "staged",
+  "joints": [
+    {
+      "foot": "Gauge_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Gauge_M8_1",
+          "uv": [
+            1194.17,
+            437.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "Gauge_M8_2",
+          "uv": [
+            1218.17,
+            473.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Gauge_D8_MATCH_1",
+          "uv": [
+            1194.17,
+            473.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "Gauge_D8_MATCH_2",
+          "uv": [
+            1218.17,
+            437.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1194.17,
+          437.0
+        ],
+        [
+          1194.17,
+          473.0
+        ],
+        [
+          1218.17,
+          437.0
+        ],
+        [
+          1218.17,
+          473.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1194.17,
+          437.0
+        ],
+        [
+          1218.17,
+          473.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1194.17,
+          473.0
+        ],
+        [
+          1218.17,
+          437.0
+        ]
+      ]
+    },
+    {
+      "foot": "Rail0P_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Rail0P_M8_1",
+          "uv": [
+            1141.17,
+            267.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "Rail0P_M8_2",
+          "uv": [
+            1175.17,
+            293.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Rail0P_D8_MATCH_1",
+          "uv": [
+            1141.17,
+            293.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "Rail0P_D8_MATCH_2",
+          "uv": [
+            1175.17,
+            267.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1141.17,
+          267.0
+        ],
+        [
+          1141.17,
+          293.0
+        ],
+        [
+          1175.17,
+          267.0
+        ],
+        [
+          1175.17,
+          293.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1141.17,
+          267.0
+        ],
+        [
+          1175.17,
+          293.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1141.17,
+          293.0
+        ],
+        [
+          1175.17,
+          267.0
+        ]
+      ]
+    },
+    {
+      "foot": "Rail0_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Rail0_M8_1",
+          "uv": [
+            1237.17,
+            267.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "Rail0_M8_2",
+          "uv": [
+            1271.17,
+            293.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Rail0_D8_MATCH_1",
+          "uv": [
+            1237.17,
+            293.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "Rail0_D8_MATCH_2",
+          "uv": [
+            1271.17,
+            267.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1237.17,
+          267.0
+        ],
+        [
+          1237.17,
+          293.0
+        ],
+        [
+          1271.17,
+          267.0
+        ],
+        [
+          1271.17,
+          293.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1237.17,
+          267.0
+        ],
+        [
+          1271.17,
+          293.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1237.17,
+          293.0
+        ],
+        [
+          1271.17,
+          267.0
+        ]
+      ]
+    },
+    {
+      "foot": "Rail1P_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Rail1P_M8_1",
+          "uv": [
+            1141.17,
+            453.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "Rail1P_M8_2",
+          "uv": [
+            1175.17,
+            479.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Rail1P_D8_MATCH_1",
+          "uv": [
+            1141.17,
+            479.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "Rail1P_D8_MATCH_2",
+          "uv": [
+            1175.17,
+            453.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1141.17,
+          453.0
+        ],
+        [
+          1141.17,
+          479.0
+        ],
+        [
+          1175.17,
+          453.0
+        ],
+        [
+          1175.17,
+          479.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1141.17,
+          453.0
+        ],
+        [
+          1175.17,
+          479.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1141.17,
+          479.0
+        ],
+        [
+          1175.17,
+          453.0
+        ]
+      ]
+    },
+    {
+      "foot": "Rail1_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Rail1_M8_1",
+          "uv": [
+            1237.17,
+            453.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "Rail1_M8_2",
+          "uv": [
+            1271.17,
+            479.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Rail1_D8_MATCH_1",
+          "uv": [
+            1237.17,
+            479.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "Rail1_D8_MATCH_2",
+          "uv": [
+            1271.17,
+            453.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1237.17,
+          453.0
+        ],
+        [
+          1237.17,
+          479.0
+        ],
+        [
+          1271.17,
+          453.0
+        ],
+        [
+          1271.17,
+          479.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1237.17,
+          453.0
+        ],
+        [
+          1271.17,
+          479.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1237.17,
+          479.0
+        ],
+        [
+          1271.17,
+          453.0
+        ]
+      ]
+    },
+    {
+      "foot": "ShortL_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "ShortL_M8_1",
+          "uv": [
+            1158.0,
+            527.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "ShortL_M8_2",
+          "uv": [
+            1192.0,
+            553.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "ShortL_D8_MATCH_1",
+          "uv": [
+            1158.0,
+            553.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "ShortL_D8_MATCH_2",
+          "uv": [
+            1192.0,
+            527.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1158.0,
+          527.0
+        ],
+        [
+          1158.0,
+          553.0
+        ],
+        [
+          1192.0,
+          527.0
+        ],
+        [
+          1192.0,
+          553.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1158.0,
+          527.0
+        ],
+        [
+          1192.0,
+          553.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1158.0,
+          553.0
+        ],
+        [
+          1192.0,
+          527.0
+        ]
+      ]
+    },
+    {
+      "foot": "ShortR_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "ShortR_M8_1",
+          "uv": [
+            1333.0,
+            527.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "ShortR_M8_2",
+          "uv": [
+            1367.0,
+            553.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "ShortR_D8_MATCH_1",
+          "uv": [
+            1333.0,
+            553.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "ShortR_D8_MATCH_2",
+          "uv": [
+            1367.0,
+            527.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1333.0,
+          527.0
+        ],
+        [
+          1333.0,
+          553.0
+        ],
+        [
+          1367.0,
+          527.0
+        ],
+        [
+          1367.0,
+          553.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1333.0,
+          527.0
+        ],
+        [
+          1367.0,
+          553.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1333.0,
+          553.0
+        ],
+        [
+          1367.0,
+          527.0
+        ]
+      ]
+    },
+    {
+      "foot": "SideR_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "SideR_M8_1",
+          "uv": [
+            1323.0,
+            453.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "SideR_M8_2",
+          "uv": [
+            1357.0,
+            479.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "SideR_D8_MATCH_1",
+          "uv": [
+            1323.0,
+            479.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "SideR_D8_MATCH_2",
+          "uv": [
+            1357.0,
+            453.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1323.0,
+          453.0
+        ],
+        [
+          1323.0,
+          479.0
+        ],
+        [
+          1357.0,
+          453.0
+        ],
+        [
+          1357.0,
+          479.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1323.0,
+          453.0
+        ],
+        [
+          1357.0,
+          479.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1323.0,
+          479.0
+        ],
+        [
+          1357.0,
+          453.0
+        ]
+      ]
+    },
+    {
+      "foot": "WideL_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "WideL_M8_1",
+          "uv": [
+            1115.0,
+            329.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "WideL_M8_2",
+          "uv": [
+            1149.0,
+            355.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "WideL_D8_MATCH_1",
+          "uv": [
+            1115.0,
+            355.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "WideL_D8_MATCH_2",
+          "uv": [
+            1149.0,
+            329.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1115.0,
+          329.0
+        ],
+        [
+          1115.0,
+          355.0
+        ],
+        [
+          1149.0,
+          329.0
+        ],
+        [
+          1149.0,
+          355.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1115.0,
+          329.0
+        ],
+        [
+          1149.0,
+          355.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1115.0,
+          355.0
+        ],
+        [
+          1149.0,
+          329.0
+        ]
+      ]
+    },
+    {
+      "foot": "WideR_tower",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "WideR_M8_1",
+          "uv": [
+            1275.0,
+            329.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        },
+        {
+          "name": "WideR_M8_2",
+          "uv": [
+            1309.0,
+            355.0
+          ],
+          "under_head": 24,
+          "head_height": 20,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "WideR_D8_MATCH_1",
+          "uv": [
+            1275.0,
+            355.0
+          ],
+          "length": 23.0
+        },
+        {
+          "name": "WideR_D8_MATCH_2",
+          "uv": [
+            1309.0,
+            329.0
+          ],
+          "length": 23.0
+        }
+      ],
+      "former_pattern": [
+        [
+          1275.0,
+          329.0
+        ],
+        [
+          1275.0,
+          355.0
+        ],
+        [
+          1309.0,
+          329.0
+        ],
+        [
+          1309.0,
+          355.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1275.0,
+          329.0
+        ],
+        [
+          1309.0,
+          355.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1275.0,
+          355.0
+        ],
+        [
+          1309.0,
+          329.0
+        ]
+      ]
+    }
+  ],
+  "spec": {
+    "thread": "M8x1.25 tapped base; mating pitch cylinders D7.188, engagement 12; through tap drill D6.8",
+    "moving_side": "D9 through, including the adjustable frame",
+    "pins": "2 x D8 per converted foot. Clamp adjusted foot, match drill and ream assembled, then insert pins. Remove pins and requalify for any adjustment.",
+    "screw": "D13 x 8 head AF6. Grip and under-head length vary; select length before release.",
+    "tool": "D10 straight shaft, 120 mm above installed head; assembled tooling only, no product or operator",
+    "scope": "New stock only. Former D9 table clearance holes cannot be retapped M8. Existing oversized holes and locator slots require replacement parts.",
+    "limits": "Nominal dimensions only; minimum wall checks are geometric screening. No strength, fit, torque, spacing, fatigue or assembly approval."
+  },
+  "unchanged": [],
+  "outside_scope": [],
+  "modelled": 10
+}
