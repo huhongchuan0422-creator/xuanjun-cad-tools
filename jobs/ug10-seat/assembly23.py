@@ -34,7 +34,7 @@ def components(vertices, faces, budget):
 
 
 def embed(out,tag,pv,pt,local,gt,zones):
-    z = min(zones,key=lambda q:sum(h>0 for h in q['hits']))
+    z = min(zones,key=lambda q:sum(bool(h) for h in q['hits']))
     gun = local @ np.asarray(z['matrix']).T + np.asarray(z['tip'])
     base = (out/(tag+'-REVIEW-ONLY.stp')).read_bytes().decode('latin1')
     head,tail = base.rsplit('ENDSEC;',1)

@@ -124,6 +124,8 @@ for tag in ('part','seat','staged','tube'):
         minimum_mm=min(p['gap_mm'] for p in poses),release=False,
         pending=['physical adjustment and mounting','dynamic actuation and hoses','loss of pressure','NX import','trial weld'])
     (out/'R23.json').write_text(json.dumps(summary,indent=2))
+for tag in summary:
+    sp.run([sys.executable,root/'reopen23.py',out/(tag+'-R23-ASSEMBLY.stp')],check=False)
 sp.run([sys.executable,root/'report.py',out.resolve()],check=True)
 sp.run([sys.executable,root/'thermal.py',tmp,out.resolve()],check=True)
 sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)

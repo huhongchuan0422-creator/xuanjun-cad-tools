@@ -74,7 +74,7 @@ for tag in ('part','seat','tube'):
             fixtures=make_fixture(importlib.import_module(name),tag,pv,pt,out,mesh)
         except Exception as e:
             traceback.print_exc()
-            diagnostics[tag]={'build_error':str(e)}
+            diagnostics[tag]={'build_error':str(e),'frames':[(f.name,f.lineno) for f in traceback.extract_tb(e.__traceback__)]}
             continue
     if fixtures:
         whole=np.load(tmp/(tag+'-layout.npz'))
