@@ -1,0 +1,715 @@
+{
+  "source": "1ef21ad0c344ad6278851773539ed3c8c54fb043",
+  "inputs": {
+    "part-inspect43.json": {
+      "bytes": 54532,
+      "sha256": "a5d9f902f54301bb5c7096f12df55d7a942508f1d33db30b7a6056bc211e2e05"
+    },
+    "part-build43.json": {
+      "bytes": 30492,
+      "sha256": "95737c7bedfd59e3ce39a74cf8f77b2b03b70e2db5503c67959776cf08d7939b"
+    },
+    "part-locator43.json": {
+      "bytes": 36918,
+      "sha256": "02581cdf9b22c0c0e283fa6012c776937dd95074cfea987e9622198c2f3eefc7"
+    },
+    "tube-inspect43.json": {
+      "bytes": 21118,
+      "sha256": "6ad37a4a9f769419d9c34fa5afbffd3f467b76db561f23e8314e5c0f63878f17"
+    },
+    "tube-build43.json": {
+      "bytes": 10884,
+      "sha256": "81f9826991df053491b4d0e295beaa0929e434d31ce68be4d516e9155a1f38f8"
+    },
+    "tube-locator43.json": {
+      "bytes": 5940,
+      "sha256": "2f063f7d037cd9f8c4446aec7655a9818c199375ea4722beb0d20a6c62885340"
+    },
+    "seat-inspect43.json": {
+      "bytes": 118376,
+      "sha256": "4722e2e9529b492bb314a31639b83f57ad4b7af82b4c68e1cd0349c8a4e90167"
+    },
+    "seat-build43.json": {
+      "bytes": 61768,
+      "sha256": "9f7251d63b36150cd3fdb1461795ade42e12a11df1e247360e06e6b89cf7e012"
+    },
+    "seat-locator43.json": {
+      "bytes": 58655,
+      "sha256": "7e01556c613fb16bccff3c0cf0e6cc6b2a900fd72f72d52600d9bc8bb36585d5"
+    },
+    "staged-inspect43.json": {
+      "bytes": 38058,
+      "sha256": "059be46218ba8293e4bdf2999e727a4d2a8fbfae3e42211667e45aa16b63efdb"
+    },
+    "staged-build43.json": {
+      "bytes": 21541,
+      "sha256": "b517bb5a33ad07450a94c441037cfcaa34015eb54fd1ad0ae9c9f6227efacd58"
+    },
+    "staged-locator43.json": {
+      "bytes": 10127,
+      "sha256": "48cfd26963704cde34821cc88081c05e1c33630cc955f6401b40d186db17b211"
+    }
+  },
+  "release": false,
+  "rows": [
+    {
+      "tag": "part",
+      "owner": 35,
+      "axial": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "normal_input_only": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 209.8529122670492,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.4565155756735413,
+          "foot_moment_Nmm_per_100N": 20985.291226704918
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 196.7995765209198,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.3766079182162731,
+          "foot_moment_Nmm_per_100N": 19679.95765209198
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 209.8529122670492,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.45683135929078705,
+          "foot_moment_Nmm_per_100N": 20985.291226704918
+        },
+        {
+          "key": "REST0",
+          "height_mm": 212.8995953788757,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0006394871819288141,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 193.35970841276173,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0011995139056402914,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": true,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "part",
+      "owner": 13,
+      "axial": {
+        "lower": 0.154290681618792,
+        "upper": 0.154290681618792,
+        "tip": 0.154290681618792,
+        "passive_upper": 0.11572265625
+      },
+      "normal_input_only": {
+        "lower": 0.29915068230350156,
+        "upper": 0.3006591796875,
+        "tip": 1.4901161193847656e-08,
+        "passive_upper": 0.3006591796875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 169.89034262825464,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.2424707747727464,
+          "foot_moment_Nmm_per_100N": 16989.034262825466
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 160.1842714804469,
+          "reach_mm": 52.0,
+          "deflection_mm_per_100N": 0.20337742993500169,
+          "foot_moment_Nmm_per_100N": 16018.427148044691
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 162.48792959662046,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.2125187310738428,
+          "foot_moment_Nmm_per_100N": 16248.792959662045
+        },
+        {
+          "key": "REST0",
+          "height_mm": 157.5569641401679,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0007568314053920724,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 194.4865809926987,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0008442946653410312,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "part",
+      "owner": 57,
+      "axial": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "normal_input_only": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 181.96961307525635,
+          "reach_mm": 70.0,
+          "deflection_mm_per_100N": 0.29831826161302544,
+          "foot_moment_Nmm_per_100N": 18196.961307525635
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 188.54999566078186,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.33162608232961005,
+          "foot_moment_Nmm_per_100N": 18854.999566078186
+        },
+        {
+          "key": "REST0",
+          "height_mm": 187.299996424675,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0011851622223572969,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 180.3029475698471,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.015189900854105019,
+          "foot_moment_Nmm_per_100N": 3000.0
+        }
+      ],
+      "frictionless": true,
+      "rank": 5,
+      "capture": true
+    },
+    {
+      "tag": "tube",
+      "owner": 3,
+      "axial": {
+        "lower": 0.04093359236052131,
+        "upper": 0.04093359236052131,
+        "tip": 0.04093359236052131,
+        "passive_upper": 0.01507568359375
+      },
+      "normal_input_only": {
+        "lower": 0.045009270169927854,
+        "upper": 0.0452880859375,
+        "tip": 0.0,
+        "passive_upper": 0.0452880859375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 165.759696662426,
+          "reach_mm": 58.0,
+          "deflection_mm_per_100N": 0.22568242707891956,
+          "foot_moment_Nmm_per_100N": 16575.9696662426
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 183.3563487728437,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.30504095719378427,
+          "foot_moment_Nmm_per_100N": 18335.63487728437
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 174.84949439764023,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.2642825585535856,
+          "foot_moment_Nmm_per_100N": 17484.949439764023
+        },
+        {
+          "key": "REST0",
+          "height_mm": 163.74708378067953,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0005230754976098462,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 174.46154980124155,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0011547559389980576,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 194,
+      "axial": {
+        "lower": 0.20712768053907418,
+        "upper": 0.20819091796875,
+        "tip": 0.1535495584099113,
+        "passive_upper": 0.20819091796875
+      },
+      "normal_input_only": {
+        "lower": 0.3006084724304628,
+        "upper": 0.3021240234375,
+        "tip": 0.0,
+        "passive_upper": 0.3021240234375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 168.26819694669624,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.235606339900103,
+          "foot_moment_Nmm_per_100N": 16826.819694669623
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 173.76041674613953,
+          "reach_mm": 52.0,
+          "deflection_mm_per_100N": 0.25943517615068007,
+          "foot_moment_Nmm_per_100N": 17376.041674613953
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 176.5065266458612,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.27216841164802985,
+          "foot_moment_Nmm_per_100N": 17650.65266458612
+        },
+        {
+          "key": "REST0",
+          "height_mm": 162.5209118944255,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.000520171460157798,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 143.80747873985328,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0010821555381749898,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 27,
+      "axial": {
+        "lower": 0.11644507671951457,
+        "upper": 0.11644507671951457,
+        "tip": 0.11644507671951457,
+        "passive_upper": 0.05767822265625
+      },
+      "normal_input_only": {
+        "lower": 0.2676867120632551,
+        "upper": 0.26904296875,
+        "tip": 0.0,
+        "passive_upper": 0.26904296875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 152.94447803497314,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.1770532595300867,
+          "foot_moment_Nmm_per_100N": 15294.447803497314
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 143.43961590528488,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.1465028312557476,
+          "foot_moment_Nmm_per_100N": 14343.961590528488
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 156.18745251496634,
+          "reach_mm": 64.0,
+          "deflection_mm_per_100N": 0.1889810010276498,
+          "foot_moment_Nmm_per_100N": 15618.745251496634
+        },
+        {
+          "key": "REST0",
+          "height_mm": 134.22101955509186,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0010594511874904141,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 146.46932388420157,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.00048215524622473646,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 0,
+      "axial": {
+        "lower": 0.10034455373916439,
+        "upper": 0.10089111328125,
+        "tip": 0.06450887105564596,
+        "passive_upper": 0.10089111328125
+      },
+      "normal_input_only": {
+        "lower": 0.2775267954202434,
+        "upper": 0.2789306640625,
+        "tip": 2.1073424255447017e-08,
+        "passive_upper": 0.2789306640625
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 117.06348544100058,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.07968050770409317,
+          "foot_moment_Nmm_per_100N": 11706.348544100058
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 98.38715010567277,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.047518396357738565,
+          "foot_moment_Nmm_per_100N": 9838.715010567277
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 91.05042468464893,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.03808602366904643,
+          "foot_moment_Nmm_per_100N": 9105.042468464893
+        },
+        {
+          "key": "REST0",
+          "height_mm": 95.677209422787,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0006102768095500306,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 5,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 127,
+      "axial": {
+        "lower": 0.08748974442459817,
+        "upper": 0.0875244140625,
+        "tip": 0.08748974442459817,
+        "passive_upper": 0.0875244140625
+      },
+      "normal_input_only": {
+        "lower": 0.018283117842305376,
+        "upper": 0.0184326171875,
+        "tip": 0.0,
+        "passive_upper": 0.0184326171875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 161.0353529084668,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.20657663361858267,
+          "foot_moment_Nmm_per_100N": 16103.53529084668
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 161.0506920235826,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.2066355200191171,
+          "foot_moment_Nmm_per_100N": 16105.06920235826
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 169.30442533285722,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.24029192963603252,
+          "foot_moment_Nmm_per_100N": 16930.44253328572
+        },
+        {
+          "key": "REST0",
+          "height_mm": 141.6563115026057,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.00047075621777691674,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 147.65478552296247,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.001091267411569674,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 118,
+      "axial": {
+        "lower": 0.397272065348049,
+        "upper": 0.397272065348049,
+        "tip": 0.397272065348049,
+        "passive_upper": 0.09442138671875
+      },
+      "normal_input_only": {
+        "lower": 0.03267879534604748,
+        "upper": 0.03289794921875,
+        "tip": 0.0,
+        "passive_upper": 0.03289794921875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 98.94231405444758,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.04831837272943632,
+          "foot_moment_Nmm_per_100N": 9894.231405444758
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 93.57882776856422,
+          "reach_mm": 44.0,
+          "deflection_mm_per_100N": 0.04133463710201839,
+          "foot_moment_Nmm_per_100N": 9357.882776856422
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 91.16813243925571,
+          "reach_mm": 66.0,
+          "deflection_mm_per_100N": 0.0383822307513791,
+          "foot_moment_Nmm_per_100N": 9116.813243925571
+        },
+        {
+          "key": "REST0",
+          "height_mm": 79.10148508446261,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0009289073426701052,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 135.03464309692382,
+          "reach_mm": 66.0,
+          "deflection_mm_per_100N": 0.08328152886099541,
+          "foot_moment_Nmm_per_100N": 6600.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 121,
+      "axial": {
+        "lower": 0.3456221986519312,
+        "upper": 0.3456221986519312,
+        "tip": 0.3456221986519312,
+        "passive_upper": 0.33917236328125
+      },
+      "normal_input_only": {
+        "lower": 0.028487648731033956,
+        "upper": 0.0286865234375,
+        "tip": 0.0,
+        "passive_upper": 0.0286865234375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 105.57189875350525,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.058583309819106325,
+          "foot_moment_Nmm_per_100N": 10557.189875350525
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 135.21691108777605,
+          "reach_mm": 52.0,
+          "deflection_mm_per_100N": 0.12291865850930468,
+          "foot_moment_Nmm_per_100N": 13521.691108777606
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 115.92444816231728,
+          "reach_mm": 82.0,
+          "deflection_mm_per_100N": 0.07792711281409828,
+          "foot_moment_Nmm_per_100N": 11592.444816231728
+        },
+        {
+          "key": "REST0",
+          "height_mm": 134.5402222235691,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0004539026346780787,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 125.85022110228354,
+          "reach_mm": 78.0,
+          "deflection_mm_per_100N": 0.1119101994795223,
+          "foot_moment_Nmm_per_100N": 7800.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "staged",
+      "owner": 158,
+      "axial": {
+        "lower": 0.2346889114459613,
+        "upper": 0.2347412109375,
+        "tip": 0.2346889114459613,
+        "passive_upper": 0.2347412109375
+      },
+      "normal_input_only": {
+        "lower": 0.3696712796952509,
+        "upper": 0.37152099609375,
+        "tip": 0.0,
+        "passive_upper": 0.37152099609375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 145.94241665876828,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.15390118095319583,
+          "foot_moment_Nmm_per_100N": 14594.241665876829
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 140.11274912953377,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.13660379829851665,
+          "foot_moment_Nmm_per_100N": 14011.274912953377
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 145.94241665876828,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.15421696457044165,
+          "foot_moment_Nmm_per_100N": 14594.241665876829
+        },
+        {
+          "key": "REST0",
+          "height_mm": 139.87759115437026,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0004665435371846578,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 143.0338034015459,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0010803231831982053,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "staged",
+      "owner": 127,
+      "axial": {
+        "lower": 0.08748973763671207,
+        "upper": 0.0875244140625,
+        "tip": 0.08748973763671207,
+        "passive_upper": 0.0875244140625
+      },
+      "normal_input_only": {
+        "lower": 6.074125529005108e-05,
+        "upper": 0.0001220703125,
+        "tip": 1.4901161193847656e-08,
+        "passive_upper": 0.0001220703125
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 193.70083145012998,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.3591211790118615,
+          "foot_moment_Nmm_per_100N": 19370.083145013
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 200.5140924246415,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.3983075704023581,
+          "foot_moment_Nmm_per_100N": 20051.40924246415
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 182.91803679258928,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.30282280942539547,
+          "foot_moment_Nmm_per_100N": 18291.803679258926
+        },
+        {
+          "key": "REST0",
+          "height_mm": 205.5641935713212,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.001228418729165238,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 208.02838933344555,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0008763667745052115,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    }
+  ],
+  "limits": "Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical. Probe comparison only: E=210000 MPa, fixed foot, rigid elbow, no joint or shear compliance, 100 N per probe separately, not actual loads."
+}
