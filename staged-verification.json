@@ -1,0 +1,966 @@
+{
+  "summary": {
+    "feet": 10,
+    "gaps": 10,
+    "pins": 20,
+    "pin_matches": 20,
+    "bolts": 20,
+    "bolt_matches": 20,
+    "back": 0,
+    "two_pins": 10
+  },
+  "rows": [
+    {
+      "foot": "Gauge_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "Gauge_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Gauge_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "Gauge_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Gauge_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Gauge_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Gauge_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "Rail0P_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "Rail0P_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail0P_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "Rail0P_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail0P_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail0P_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail0P_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "Rail0_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "Rail0_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail0_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "Rail0_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail0_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail0_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail0_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "Rail1P_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "Rail1P_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail1P_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "Rail1P_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail1P_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail1P_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail1P_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "Rail1_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "Rail1_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail1_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "Rail1_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail1_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Rail1_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "Rail1_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "ShortL_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "ShortL_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "ShortL_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "ShortL_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "ShortL_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "ShortL_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "ShortL_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "ShortR_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "ShortR_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "ShortR_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "ShortR_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "ShortR_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "ShortR_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "ShortR_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SideR_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SideR_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SideR_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SideR_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "SideR_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SideR_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "SideR_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "WideL_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "WideL_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "WideL_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "WideL_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "WideL_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "WideL_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "WideL_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "WideR_tower",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "WideR_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "WideR_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "WideR_M8_1",
+          "back": false,
+          "tapped": "Plate",
+          "through": "WideR_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "WideR_M8_2",
+          "back": false,
+          "tapped": "Plate",
+          "through": "WideR_tower",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "release": false,
+  "limits": "Nominal coaxial cylinder diameters and a 0.5mm centre probe only. No thread, fit, locking, torque or adjustability certification."
+}

@@ -1,0 +1,1020 @@
+{
+  "summary": {
+    "feet": 10,
+    "gaps": 9,
+    "pins": 20,
+    "pin_matches": 20,
+    "bolts": 22,
+    "bolt_matches": 22,
+    "back": 8,
+    "two_pins": 10
+  },
+  "rows": [
+    {
+      "foot": "SF_A1P_RISER",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_A1P_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A1P_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_A1P_M8_1",
+          "back": true,
+          "tapped": "SF_A1P_RISER",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A1P_M8_2",
+          "back": true,
+          "tapped": "SF_A1P_RISER",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_A1_COLUMN",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_A1_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A1_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_A1_M8_1",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_A1_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A1_M8_2",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_A1_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_A2P_RISER",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_A2P_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A2P_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_A2P_M8_1",
+          "back": true,
+          "tapped": "SF_A2P_RISER",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A2P_M8_2",
+          "back": true,
+          "tapped": "SF_A2P_RISER",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_A2_COLUMN",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_A2_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A2_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_A2_M8_1",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_A2_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A2_M8_2",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_A2_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_A3P_BRIDGE",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_A3P_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A3P_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_A3P_M8_1",
+          "back": true,
+          "tapped": "SF_A3P_BRIDGE",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A3P_M8_2",
+          "back": true,
+          "tapped": "SF_A3P_BRIDGE",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_A3_BRIDGE",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_A3_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A3_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_A3_M8_1",
+          "back": true,
+          "tapped": "SF_A3_BRIDGE",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_A3_M8_2",
+          "back": true,
+          "tapped": "SF_A3_BRIDGE",
+          "through": "SF_TABLE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0,
+              14.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_B1_COLUMN",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_B1_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_B1_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_B1_M8_1",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_B1_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_B1_M8_2",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_B1_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_B2_COLUMN",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_B2_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_B2_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_B2_M8_1",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_B2_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_B2_M8_2",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_B2_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_C1_COLUMN",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_C1_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_C1_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_C1_M8_1",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_C1_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_C1_M8_2",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_C1_COLUMN",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "SF_GB_SHOULDER",
+      "gap": false,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        0.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "SF_GB_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_GB_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "SF_GB_M8_1",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_GB_SHOULDER",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_GB_M8_2",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_GB_SHOULDER",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_GB_M8_3",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_GB_SHOULDER",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "SF_GB_M8_4",
+          "back": false,
+          "tapped": "SF_TABLE",
+          "through": "SF_GB_SHOULDER",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "release": false,
+  "limits": "Nominal coaxial cylinder diameters and a 0.5mm centre probe only. No thread, fit, locking, torque or adjustability certification."
+}

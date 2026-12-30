@@ -1,0 +1,1061 @@
+{
+  "summary": {
+    "feet": 11,
+    "gaps": 11,
+    "pins": 22,
+    "pin_matches": 22,
+    "bolts": 22,
+    "bolt_matches": 22,
+    "back": 0,
+    "two_pins": 11
+  },
+  "rows": [
+    {
+      "foot": "A1_BRIDGE",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "A1_ARM_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A1_ARM_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "A1_ARM_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A1_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A1_ARM_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A1_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "A1_POST",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "A1_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A1_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "A1_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A1_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A1_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A1_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "A2_BRIDGE",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "A2_ARM_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A2_ARM_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "A2_ARM_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A2_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A2_ARM_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A2_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "A2_POST",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "A2_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A2_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "A2_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A2_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A2_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A2_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "A3_BRIDGE",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "A3_ARM_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A3_ARM_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "A3_ARM_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A3_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A3_ARM_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A3_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "A3_POST",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "A3_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A3_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "A3_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A3_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "A3_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "A3_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "B1_REST",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "B1_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "B1_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "B1_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "B1_REST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "B1_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "B1_REST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "B2_REST",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "B2_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "B2_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "B2_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "B2_REST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "B2_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "B2_REST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "C1_REST",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "C1_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "C1_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "C1_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "C1_REST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "C1_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "C1_REST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "S4_BRIDGE",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "S4_ARM_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "S4_ARM_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "S4_ARM_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "S4_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "S4_ARM_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "S4_BRIDGE",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "foot": "S4_POST",
+      "gap": true,
+      "obstruction_mm3": 0.0,
+      "end_support": [
+        1.0,
+        1.0
+      ],
+      "pins": [
+        {
+          "name": "S4_D8_MATCH_1",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "S4_D8_MATCH_2",
+          "sizes": [
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ],
+            [
+              8.0
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "bolts": [
+        {
+          "name": "S4_M8_1",
+          "back": false,
+          "tapped": "BASE",
+          "through": "S4_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "S4_M8_2",
+          "back": false,
+          "tapped": "BASE",
+          "through": "S4_POST",
+          "sizes": [
+            [
+              7.188,
+              8.0,
+              13.0
+            ],
+            [
+              7.188
+            ],
+            [
+              9.0
+            ],
+            [
+              9.0
+            ]
+          ],
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "release": false,
+  "limits": "Nominal coaxial cylinder diameters and a 0.5mm centre probe only. No thread, fit, locking, torque or adjustability certification."
+}

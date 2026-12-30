@@ -1,0 +1,44 @@
+{
+  "archive": "5791d1428dcbac6f07431b14ac4657ed60b206f2",
+  "release": false,
+  "part": {
+    "feet": 11,
+    "gaps": 11,
+    "pins": 22,
+    "pin_matches": 22,
+    "bolts": 22,
+    "bolt_matches": 22,
+    "back": 0,
+    "two_pins": 11
+  },
+  "seat": {
+    "feet": 10,
+    "gaps": 9,
+    "pins": 20,
+    "pin_matches": 20,
+    "bolts": 22,
+    "bolt_matches": 22,
+    "back": 8,
+    "two_pins": 10
+  },
+  "staged": {
+    "feet": 10,
+    "gaps": 10,
+    "pins": 20,
+    "pin_matches": 20,
+    "bolts": 20,
+    "bolt_matches": 20,
+    "back": 0,
+    "two_pins": 10
+  },
+  "tube": {
+    "feet": 13,
+    "gaps": 13,
+    "pins": 26,
+    "pin_matches": 26,
+    "bolts": 26,
+    "bolt_matches": 26,
+    "back": 20,
+    "two_pins": 13
+  }
+}
