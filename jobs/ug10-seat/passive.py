@@ -22,7 +22,7 @@ def build(cq,add,cx,cz,box,rod,cutters):
         x=cx+41
         # The final table and stand bores are cut as a matched set with
         # joint24 and access29 after the adjustment stack is generated.
-        base=box(x,y,24,42,38,16)
+        base=box(x,y,24,42,40,16)
         stem=box(x,y,40,22,24,cz+74-40)
         tower=base.fuse(stem,ring(72,120,21)).cut(ring(5,162,p))
         add(key+'stand',tower.clean())

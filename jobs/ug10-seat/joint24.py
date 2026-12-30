@@ -89,7 +89,7 @@ def upgrade(cq,tag,solids,out):
                 old=src+[k[:-4]+'nut' for k in src]
             if cartridge:
                 cx,cy=axis(s[frame])
-                pattern=[(cx+i,cy+j) for i in (-13.,13.) for j in (-11.,11.)]
+                pattern=[(cx+i,cy+j) for i in (-13.,13.) for j in (-12.,12.)]
             else:
                 if len(src)!=4 or not all(n in s for n in old):raise ValueError('legacy bolt pattern not identified')
                 pattern=sorted(axis(s[k]) for k in src)

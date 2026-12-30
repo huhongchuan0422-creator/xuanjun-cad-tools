@@ -94,7 +94,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   f"REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION({xf})\n"
                   "SHAPE_REPRESENTATION_RELATIONSHIP())")
         add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rel},{link})")
-    target = out/(tag+'-R33-ASSEMBLY.stp')
+    target = out/(tag+'-R35-ASSEMBLY.stp')
     body = (head+''.join(lines)+'ENDSEC;'+tail).encode('latin1')
     assert len(body)<95000000
     target.write_bytes(body)
@@ -104,4 +104,4 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   representative_zone=z['id'],tip=z['tip'],matrix=z['matrix'],
                   source='JT mesh including markings, all nonzero facets, no decimation',
                   native_product_solids=False,production=False)
-    (out/(tag+'-R33-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
+    (out/(tag+'-R35-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
