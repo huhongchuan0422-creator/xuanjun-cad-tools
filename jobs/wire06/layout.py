@@ -54,7 +54,7 @@ for ix in range(0,len(views),24):
                 if len(ps)>1:draw.line(ps,fill=['#1265aa','#b63322','#15764f','#801170'][h%4])
     im.save(out/('page'+str(ix)+'.png'))
 report=dims.annotate(doc,views,out)
-candidate=work/'HB-Vinfast-HJGZ-06-R03-review.dxf'
+candidate=work/'HB-Vinfast-HJGZ-06-R04-review.dxf'
 doc.saveas(candidate)
 dwg=convert(candidate,work/'final','DWG')
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
@@ -80,7 +80,7 @@ for e in opened.modelspace():
         if b.has_data:bounds.append((b.center.x,b.center.y,e))
 for view in views:
     key=view['id']
-    if key.split('_')[0] not in ('P01-01','P04-03','P04-11','P02-22','BJ-01','P00-02'):continue
+    if key.split('_')[0] not in ('P01-01','P04-03','P04-11','P02-22','BJ-01','BJ-05','P00-02'):continue
     l,b,r,t=view['rect']
     fig=plt.figure(figsize=(16,11.5))
     ax=fig.add_axes([0,0,1,1])

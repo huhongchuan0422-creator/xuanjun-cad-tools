@@ -173,7 +173,10 @@ def _check_group(group, dim_index, cache):
         if not nearby:continue
         bucket=round(u,6)
         peers=[(h,c,r) for h,c,r,t in circles if t==k and round(r,6)==bucket]
-        anchors=[h for h,c,r in peers if (c-p).magnitude<=1e-5]
+        anchors=[h for h,c,r in peers if math.hypot(c.x-p.x,c.y-p.y)<=1e-5 and abs(c.z-p.z)<=0.0001]
+        for h,c,r in peers:
+            if h in anchors and abs(c.z-p.z)>1e-5:
+                grouped.append(dict(projected_anchor=h,z_offset_mm=c.z-p.z,dimension=dim))
         if not anchors:
             uncertain.append(dict(dimension=dim,quantity=qty,radius=u,reason='no_exact_radius_and_center_anchor'))
             continue
