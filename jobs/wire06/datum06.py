@@ -40,8 +40,8 @@ def _linear(doc):
 
 
 def _origin(dims,r,axis):
-    # Direction independent. A single overall dimension cannot prove which
-    # end is the intended datum. Require two distinct witness coordinates.
+    # Multiple levels establish a common witness independent of ordering.
+    # A lone overall can only establish the stored origin by DXF point order.
     def inside(p):
         return all(r[i]-EPS<=p[i]<=r[i+2]+EPS for i in (0,1))
     pairs=[(h,a[axis],b[axis]) for h,d,a,b in dims
@@ -51,7 +51,19 @@ def _origin(dims,r,axis):
         if pairs and all(min(abs(a-value),abs(b-value))<=EPS for _,a,b in pairs):
             options.append(name)
     state=options[0] if len(options)==1 else ('ambiguous' if options else 'mixed_or_internal' if pairs else 'missing')
-    return dict(state=state,count=len(pairs),handles=[h for h,_,_ in pairs])
+    evidence='common_witness' if len(options)==1 else 'unresolved'
+    ordered=None
+    if len(pairs)==1 and len(options)==2:
+        h,a,b=pairs[0]
+        ordered=dict(handle=h,defpoint2=a,defpoint3=b)
+        if abs(a-r[axis])<=EPS and abs(b-r[axis+2])<=EPS:
+            state='min'
+        elif abs(a-r[axis+2])<=EPS and abs(b-r[axis])<=EPS:
+            state='max'
+        if state in ('min','max'):
+            evidence='single_overall_defpoint2_to_defpoint3'
+    return dict(state=state,count=len(pairs),handles=[h for h,_,_ in pairs],
+                evidence=evidence,ordered_witness=ordered)
 
 
 def _triples(rects):
@@ -93,7 +105,7 @@ def _one(view,cache,dims):
     groups=view['groups']
     rects=[_bounds(group,cache) for group in groups]
     issues=[]
-    rec=dict(id=str(view['id']),bounds=rects,issues=issues,stock_verified=False)
+    rec=dict(id=str(view['id']),bounds=rects,issues=issues,notes=[],stock_verified=False)
     if len(rects) not in (3,9):
         issues.append('expected_three_projections')
         return rec
@@ -110,6 +122,7 @@ def _one(view,cache,dims):
             item['right_views']=[triple[1]]
             rec['triples'].append(item)
             issues.extend('group_%d_%s'%(triple[0],x) for x in item['issues'])
+            rec['notes'].extend('group_%d_%s'%(triple[0],x) for x in item['notes'])
         depths=[row.get('projected_depth_mm') for row in rec['triples']]
         if None not in depths and max(depths)-min(depths)<=EPS:
             rec['projected_depth_mm']=depths[0]
@@ -126,13 +139,14 @@ def _one(view,cache,dims):
         rec['dimensions'][key]=dict(first_mm=a,second_mm=b,delta_mm=a-b)
         if abs(a-b)>EPS:
             issues.append(key+'_extent_disagreement')
-    rec['projection_shift_mm']=dict(width_origin=p[0]-f[0],height_origin=s[1]-f[1])
+    rec['projection_shift_mm']=dict(width_origin=p[0]-f[0],height_origin=s[1]-f[1],
+                                    width_end=p[2]-f[2],height_end=s[3]-f[3])
     for key,v in rec['projection_shift_mm'].items():
         if abs(v)>EPS:
             issues.append(key+'_misaligned')
     rec['projected_depth_mm']=pairs['depth'][0] if abs(pairs['depth'][0]-pairs['depth'][1])<=EPS else None
     if rec['projected_depth_mm'] is not None and rec['projected_depth_mm']>min(pairs['width'][0],pairs['height'][0])+EPS:
-        issues.append('depth_not_smallest_confirm_stock_axis')
+        rec['notes'].append('depth_not_smallest_confirm_stock_axis')
     rec['origins']={}
     for key,left,ax,right,bx in [('width',f,0,p,0),('height',f,1,s,1),('depth',s,0,p,1)]:
         a,b=_origin(dims,left,ax),_origin(dims,right,bx)
@@ -149,25 +163,48 @@ def _one(view,cache,dims):
     return rec
 
 
-def audit(views):
+def audit(views,source_views=None):
     cache=bbox.Cache()
     refs={}
     rows=[]
+    source={str(v['id']):v for v in (source_views or [])}
+    source_cache=bbox.Cache()
+    differences=[]
     for view in views:
         try:
             doc=next((e.doc for g in view['groups'] for e in g if e.doc is not None),None)
             if id(doc) not in refs:
                 refs[id(doc)]=_linear(doc)
-            rows.append(_one(view,cache,refs[id(doc)]))
+            result=_one(view,cache,refs[id(doc)])
+            key=result['id']
+            if 'roles' in result and (key.split('_')[0]=='BJ-01' or
+                    any(x.endswith(('_misaligned','_extent_disagreement')) for x in result['issues'])):
+                detail=dict(id=key,import_shift_mm=result['projection_shift_mm'],
+                            import_dimensions=result['dimensions'],source_confirmed=False)
+                if key in source:
+                    raw=_one(source[key],source_cache,[])
+                    if raw.get('roles')==result['roles'] and len(raw['bounds'])==len(result['bounds']):
+                        delta=max(abs(a-b) for box1,box2 in zip(raw['bounds'],result['bounds'])
+                                  for a,b in zip(box1,box2))
+                        detail.update(source_shift_mm=raw['projection_shift_mm'],
+                                      source_dimensions=raw['dimensions'],max_import_change_mm=delta,
+                                      source_confirmed=delta<=1.e-5)
+                        if delta>1.e-5:result['issues'].append('reimport_extents_changed')
+                    else:result['issues'].append('source_view_mapping_changed')
+                differences.append(detail)
+            rows.append(result)
         except Exception as exc:
             rows.append(dict(id=str(view['id']),issues=['unreadable_projection'],
                              detail=type(exc).__name__,stock_verified=False))
     errors=[dict(id=r['id'],issues=r['issues']) for r in rows if r['issues']]
     return dict(release=False,comparison_mm=EPS,rows=rows,exceptions=errors,
+                source_comparison=differences,
                 summary=dict(sheets=len(rows),exceptions=len(errors),
+                             stock_axis_notes=sum(bool(r.get('notes')) for r in rows),
                              depth_pairs_agree=sum(r.get('projected_depth_mm') is not None for r in rows),
                              issue_counts=dict(Counter(i for r in rows for i in r['issues']))),
-                scope=['First-angle hypothesis: plan below front; left view to right. Confirm drawing projection symbol.',
+                scope=['First-angle projection: plan below front; left view to right.',
+                       'A single full-span dimension proves stored point order only; physical datum still requires confirmation.',
                        'Pairs: front/plan width, front/left height, left/plan depth. Left-view X increases toward the front, opposite plan Y.',
                        'W06_BASELINE in-view linear witnesses only. Partial or external geometry must be reviewed separately.',
                        'Projection extents do not prove stock thickness, allowance, tolerances, hand or functional datum.'])

@@ -26,7 +26,8 @@ for i,(x,y) in enumerate(anchors):
         if l>x-117*scale and b<y+48*scale or l>x-5*scale and b>y+182*scale:continue
         e=doc.entitydb[handle];line=e.dxf.linetype.upper()
         lines[line]+=1
-        if any(z in line for z in ('HIDDEN','DASH','CENTER','PHANTOM','DOT')):continue
+        if any(z in line for z in ('CENTER','PHANTOM','DOT')):continue
+        if ('HIDDEN' in line or 'DASH' in line) and typ not in ('CIRCLE','ARC','ELLIPSE'):continue
         if t-b+r-l<.003:continue
         box=(l,b,r,t);members=[e]
         while True:
@@ -54,7 +55,7 @@ for ix in range(0,len(views),24):
                 if len(ps)>1:draw.line(ps,fill=['#1265aa','#b63322','#15764f','#801170'][h%4])
     im.save(out/('page'+str(ix)+'.png'))
 report=dims.annotate(doc,views,out)
-candidate=work/'HB-Vinfast-HJGZ-06-R05-review.dxf'
+candidate=work/'HB-Vinfast-HJGZ-06-R06-review.dxf'
 doc.saveas(candidate)
 dwg=convert(candidate,work/'final','DWG')
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
@@ -67,7 +68,7 @@ for source in views:
     grouped=[[opened.entitydb.get(e.dxf.handle) for e in group] for group in source['groups']]
     assert all(e is not None for g in grouped for e in g)
     reloaded.append(dict(source,groups=grouped))
-cross=datum06.audit(reloaded)
+cross=datum06.audit(reloaded,views)
 (out/'datum06.json').write_text(json.dumps(cross,ensure_ascii=False,indent=2,default=str))
 qa['summary']['cross_view']=cross['summary']
 (out/'summary06.json').write_text(json.dumps(dict(release=False,qty=report['count'],views=len(views),issues=len(report['issues']),qa=qa['summary'],bytes=dwg.stat().st_size,sha=hashlib.sha256(dwg.read_bytes()).hexdigest())))
@@ -89,7 +90,7 @@ for e in opened.modelspace():
         if b.has_data:bounds.append((b.center.x,b.center.y,e))
 for view in views:
     key=view['id']
-    if key.split('_')[0] not in ('P01-01','P04-03','P04-11','P02-22','BJ-01','BJ-05','P00-02'):continue
+    if key.split('_')[0] not in ('P01-01','P04-03','P04-10','P04-11','P02-22','BJ-01','BJ-05','P00-02'):continue
     l,b,r,t=view['rect']
     fig=plt.figure(figsize=(16,11.5))
     ax=fig.add_axes([0,0,1,1])

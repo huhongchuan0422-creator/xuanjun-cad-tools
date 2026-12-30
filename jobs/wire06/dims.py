@@ -1,6 +1,7 @@
 """Direct projected dimensions. Source entities and styles are left intact."""
 import math
 import json
+import re
 import datum06
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -88,8 +89,17 @@ def _features(group):
 def annotate(doc,views,out):
     m=doc.modelspace()
     if LAYER not in doc.layers:doc.layers.add(LAYER,color=2)
-    style='Standard'
-    if style not in doc.dimstyles:style=doc.dimstyles.new('W06_MM').dxf.name
+    # In ezdxf 1.4.3 format_text calls xround(value, dimrnd) even when
+    # dimrnd is 0.0. xround treats 0.0 as integer rounding, before DIMDEC.
+    # Use a positive 1-micron step on both the table and entity overrides.
+    numeric=dict(dimlfac=1.,dimscale=1.,dimlunit=2,dimdec=3,dimrnd=.001,
+                 dimzin=8,dimdsep=46,dimalt=0,dimtol=0,dimlim=0,dimpost='')
+    style='W06_BASE_MM3'
+    suffix=0
+    while style in doc.dimstyles:
+        suffix+=1
+        style=f'W06_BASE_MM3_{suffix}'
+    doc.dimstyles.new(style,dxfattribs=dict(numeric))
     records=[];issues=[];projected=[];labels=[]
     existing=[]
     for e in m.query("TEXT MTEXT DIMENSION"):
@@ -109,9 +119,8 @@ def annotate(doc,views,out):
         pitch=2.15*h
         occupied=[b for b in existing if _hit(b,r)]+[b for b in boxes if b]
         occupied.extend(b for b in labels if _hit(b,r))
-        ov=dict(dimlfac=1.,dimscale=1.,dimdec=3,dimtxt=h,dimexo=.32*h,
-                dimexe=.5*h,dimgap=.26*h,dimasz=.72*h,dimtad=1,dimzin=8,
-                dimpost='',dimtih=0,dimtoh=0,dimdsep=46,dimrnd=0.)
+        ov=dict(numeric,dimtxt=h,dimexo=.32*h,dimexe=.5*h,dimgap=.26*h,
+                dimasz=.72*h,dimtad=1,dimtih=0,dimtoh=0)
         attr=dict(layer=LAYER)
         count=0
         for idx,(group,b) in enumerate(zip(groups,boxes)):
@@ -137,12 +146,19 @@ def annotate(doc,views,out):
                         txt=list(block.query('MTEXT TEXT'))
                         if len(txt)!=1:raise ValueError('label count')
                         rect,text=_text_box(txt[0])
+                        # Verify the visible block itself. A correct geometric
+                        # measurement cannot rule out a rounded display label.
+                        digits=re.findall(r'\d+(?:[.,]\d+)?',text)
+                        shown=float(digits[-1].replace(',','.')) if digits else None
+                        measured=abs(float(d.get_measurement()))
+                        if shown is None or shown<=0 or abs(shown-measured)>.00050001:
+                            raise ValueError(f'bad display {text!r} for {measured:.8f}')
                         if not _inside(r,rect):errors.append('outside')
                         elif any(_hit(rect,e,h*.12) for e in occupied):errors.append('overlap')
                         elif abs(abs(float(d.get_measurement()))-value)>.001:errors.append('measurement')
                         else:
                             rec=dict(**context,kind=kind,value=value,handle=d.dxf.handle,
-                                     label=text,box=rect,**details)
+                                     label=text,display_mm=shown,measured_mm=measured,box=rect,**details)
                             if kind=='linear':
                                 rec.update(witness1=list(d.dxf.defpoint2)[:2],
                                            witness2=list(d.dxf.defpoint3)[:2],
@@ -176,14 +192,20 @@ def annotate(doc,views,out):
                     coords[round(p[axis],5)].append(p)
                 # Arc centres and ellipse poles may be outside the material.
                 # Keep the material datum; start every measurement there.
-                # Keep a source point (never an averaged ordinate) for each
-                # signed displayed offset. Never conflate opposite sides.
+                # Cluster only coincident projected coordinates (strictly
+                # under .005 mm). Keep a real witness as representative,
+                # preserving both datum and far limit. No chained merges.
                 buckets=defaultdict(list)
-                for u in coords:
-                    if abs(u-lo)>.001 and abs(u-hi)>.001:
-                        buckets[round(u-lo,3)].append(u)
-                levels=sorted([min(values,key=lambda u:abs(u-lo-delta))
-                               for delta,values in buckets.items()]+[hi],key=lambda u:abs(u-lo))
+                for u in sorted(coords,key=lambda u:abs(u-hi)):
+                    if abs(u-lo)<.00499:continue
+                    if abs(u-hi)<.00499:
+                        buckets[hi].append(u)
+                    elif buckets and abs(u-next(reversed(buckets)))<.00499:
+                        buckets[next(reversed(buckets))].append(u)
+                    else:
+                        buckets[u].append(u)
+                if abs(hi-lo)>=.00499 and hi not in buckets:buckets[hi].append(hi)
+                levels=sorted(buckets,key=lambda u:abs(u-lo))
                 # Reserve two distinct lanes for the two limits of each
                 # projection. For dense profiles stagger text across columns.
                 step=min(pitch,(r[cross+2]-r[cross]-b[cross+2]+b[cross]-6*h)/(len(levels)+4))
@@ -227,7 +249,7 @@ def annotate(doc,views,out):
                                     if _inside(r,test) and not any(_hit(test,z,h*.23) for z in occupied):
                                         yield lambda:make(p,q,base,(tx,ty))
                     if draw('linear',abs(u-lo),choices(),dict(axis=axis,datum=lo,target=u,
-                            represented=buckets.get(round(u-lo,3),[u]))):
+                            represented=buckets[u])):
                         base=doc.entitydb[records[-1]['handle']].dxf.defpoint[cross]
                         lanes[:]=[a for a in lanes if abs(a[2]-base)>.01]
             for (typ,radius),entries in radial.items():
@@ -267,7 +289,7 @@ def annotate(doc,views,out):
         if not count:issues.append(dict(id=key,reason='no_dimensions_added'))
     overlaps=[[a['handle'],b['handle']] for i,a in enumerate(records) for b in records[:i]
               if _hit(a['box'],b['box'])]
-    report=dict(layer=LAYER,release=False,records=records,issues=issues,projections=projected,
+    report=dict(layer=LAYER,style=style,precision_mm=.001,release=False,records=records,issues=issues,projections=projected,
                 overlaps=overlaps,count=len(records),types=dict(Counter(x['kind'] for x in records)),
                 method='First-angle baseline from left/bottom except depth X from right on linked side views. One count per projected centre and radius. Check visibility, machining tolerances and unplaced features before manufacture.')
     (Path(out)/'dims.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,default=str),encoding='utf-8')

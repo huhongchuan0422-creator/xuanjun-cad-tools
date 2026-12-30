@@ -247,6 +247,19 @@ def check(doc,opened,out,views,original=None):
         counters.append(dims)
     dims_delta=_changes(*counters)
     overlaps,unreadable=_texts(opened)
+    display_errors=[]
+    displayed=0
+    for e in opened.modelspace().query('DIMENSION[layer=="W06_BASELINE"]'):
+        label='';value=None
+        try:
+            value=abs(float(e.get_measurement()))
+            words=[a.plain_text() for a in e.virtual_entities() if a.dxftype() in ('TEXT','MTEXT')]
+            label=''.join(words).strip().replace('%%c','Ø').replace('%%C','Ø')
+            number=float(re.findall(r'\d*\.?\d+',label.replace(',','.'))[-1])
+            displayed+=1
+            if len(words)==1 and number>0 and abs(number-value)<=.000501:continue
+        except Exception:pass
+        display_errors.append([e.dxf.handle,label,value])
     cache=bbox.Cache()
     rows=[]
     import datum06
@@ -263,7 +276,8 @@ def check(doc,opened,out,views,original=None):
                  dimension_signature_equal=bool(counters[0]) and counters[0]==counters[1] and not invalid,
                  suspect_text_pairs=len(overlaps),unreadable_text=len(unreadable),
                  projections=len(rows),unresolved_projections=sum(bool(r.get('unresolved') or r.get('error')) for r in rows))
-    result=dict(release=False,summary=summary,geometry_changes=changes,unsupported=[unknown0,unknown1],
+    summary.update(displayed_labels=displayed,display_errors=len(display_errors))
+    result=dict(release=False,summary=summary,display_errors=display_errors,geometry_changes=changes,unsupported=[unknown0,unknown1],
                 geometry_errors=err0+err1,dimension_changes=dims_delta,invalid_dimensions=invalid,
                 text_overlaps=overlaps,unreadable=unreadable,projections=rows,
                 scope='Modelspace only. First-angle front/bottom left origin, right-side projection right origin. Text extents approximate. Verify manufacturing tolerances separately.')
