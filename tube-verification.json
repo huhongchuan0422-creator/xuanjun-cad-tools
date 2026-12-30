@@ -1,0 +1,1699 @@
+{
+ "summary": {
+  "feet": 17,
+  "gaps": 17,
+  "pins": 34,
+  "pin_matches": 34,
+  "bolts": 34,
+  "bolt_matches": 34,
+  "back": 28,
+  "two_pins": 17
+ },
+ "rows": [
+  {
+   "foot": "Tube_EQ_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_EQ_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_EQ_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_EQ_M8_1",
+     "back": false,
+     "tapped": "Tube_base_table",
+     "through": "Tube_EQ_foot",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       13.6
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_EQ_M8_2",
+     "back": false,
+     "tapped": "Tube_base_table",
+     "through": "Tube_EQ_foot",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       13.6
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_Far_V_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_Far_V_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Far_V_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_Far_V_M8_1",
+     "back": true,
+     "tapped": "Tube_Far_V_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Far_V_M8_2",
+     "back": true,
+     "tapped": "Tube_Far_V_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_Far_clamp_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_Far_clamp_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Far_clamp_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_Far_clamp_M8_1",
+     "back": true,
+     "tapped": "Tube_Far_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Far_clamp_M8_2",
+     "back": true,
+     "tapped": "Tube_Far_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_Far_diag_base_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_Far_diag_base_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Far_diag_base_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_Far_diag_base_M8_1",
+     "back": false,
+     "tapped": "Tube_base_table",
+     "through": "Tube_Far_diag_base_foot",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       13.6
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Far_diag_base_M8_2",
+     "back": false,
+     "tapped": "Tube_base_table",
+     "through": "Tube_Far_diag_base_foot",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       13.6
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_Near_V_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_Near_V_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Near_V_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_Near_V_M8_1",
+     "back": true,
+     "tapped": "Tube_Near_V_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Near_V_M8_2",
+     "back": true,
+     "tapped": "Tube_Near_V_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_Near_clamp_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_Near_clamp_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Near_clamp_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_Near_clamp_M8_1",
+     "back": true,
+     "tapped": "Tube_Near_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Near_clamp_M8_2",
+     "back": true,
+     "tapped": "Tube_Near_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_Near_diag_base_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_Near_diag_base_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Near_diag_base_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_Near_diag_base_M8_1",
+     "back": false,
+     "tapped": "Tube_base_table",
+     "through": "Tube_Near_diag_base_foot",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       13.6
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_Near_diag_base_M8_2",
+     "back": false,
+     "tapped": "Tube_base_table",
+     "through": "Tube_Near_diag_base_foot",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       13.6
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_R1_stand",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_R1_base_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R1_base_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_R1_base_M8_1",
+     "back": true,
+     "tapped": "Tube_R1_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R1_base_M8_2",
+     "back": true,
+     "tapped": "Tube_R1_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_R2_stand",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_R2_base_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R2_base_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_R2_base_M8_1",
+     "back": true,
+     "tapped": "Tube_R2_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R2_base_M8_2",
+     "back": true,
+     "tapped": "Tube_R2_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_R3_stand",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_R3_base_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R3_base_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_R3_base_M8_1",
+     "back": true,
+     "tapped": "Tube_R3_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R3_base_M8_2",
+     "back": true,
+     "tapped": "Tube_R3_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_R4_stand",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_R4_base_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R4_base_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_R4_base_M8_1",
+     "back": true,
+     "tapped": "Tube_R4_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_R4_base_M8_2",
+     "back": true,
+     "tapped": "Tube_R4_stand",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188,
+       13.6
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_axial_clamp_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_axial_clamp_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_axial_clamp_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_axial_clamp_M8_1",
+     "back": true,
+     "tapped": "Tube_axial_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_axial_clamp_M8_2",
+     "back": true,
+     "tapped": "Tube_axial_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_axial_stop_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_axial_stop_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_axial_stop_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_axial_stop_M8_1",
+     "back": true,
+     "tapped": "Tube_axial_stop_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_axial_stop_M8_2",
+     "back": true,
+     "tapped": "Tube_axial_stop_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_follow_clock_clamp_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_follow_clock_clamp_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_follow_clock_clamp_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_follow_clock_clamp_M8_1",
+     "back": true,
+     "tapped": "Tube_follow_clock_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_follow_clock_clamp_M8_2",
+     "back": true,
+     "tapped": "Tube_follow_clock_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_follow_rest_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_follow_rest_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_follow_rest_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_follow_rest_M8_1",
+     "back": true,
+     "tapped": "Tube_follow_rest_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_follow_rest_M8_2",
+     "back": true,
+     "tapped": "Tube_follow_rest_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_master_clock_clamp_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_master_clock_clamp_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_master_clock_clamp_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_master_clock_clamp_M8_1",
+     "back": true,
+     "tapped": "Tube_master_clock_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_master_clock_clamp_M8_2",
+     "back": true,
+     "tapped": "Tube_master_clock_clamp_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "foot": "Tube_master_rest_foot",
+   "gap": true,
+   "obstruction_mm3": 0.0,
+   "end_support": [
+    1.0,
+    1.0
+   ],
+   "pins": [
+    {
+     "name": "Tube_master_rest_D8_MATCH_1",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_master_rest_D8_MATCH_2",
+     "sizes": [
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0
+      ],
+      [
+       8.0,
+       11.6
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "bolts": [
+    {
+     "name": "Tube_master_rest_M8_1",
+     "back": true,
+     "tapped": "Tube_master_rest_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "name": "Tube_master_rest_M8_2",
+     "back": true,
+     "tapped": "Tube_master_rest_foot",
+     "through": "Tube_base_table",
+     "sizes": [
+      [
+       7.188,
+       8.0,
+       13.0
+      ],
+      [
+       7.188
+      ],
+      [
+       9.0,
+       14.0
+      ],
+      [
+       9.0
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "release": false,
+ "limits": "Nominal coaxial cylinder diameters and a 0.5mm centre probe only. No thread, fit, locking, torque or adjustability certification."
+}

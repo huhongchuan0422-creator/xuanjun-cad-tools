@@ -1,0 +1,1542 @@
+{
+  "release": false,
+  "unit": "mm",
+  "fixture": "tube",
+  "joints": [
+    {
+      "foot": "Tube_EQ_foot",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Tube_EQ_M8_1",
+          "uv": [
+            1477.5,
+            372.55555381
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": []
+        },
+        {
+          "name": "Tube_EQ_M8_2",
+          "uv": [
+            1554.5,
+            425.55555381
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_EQ_D8_MATCH_1",
+          "uv": [
+            1477.5,
+            425.55555381
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_EQ_D8_MATCH_2",
+          "uv": [
+            1554.5,
+            372.55555381
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1477.5,
+          372.55555381
+        ],
+        [
+          1477.5,
+          425.55555381
+        ],
+        [
+          1554.5,
+          372.55555381
+        ],
+        [
+          1554.5,
+          425.55555381
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1477.5,
+          372.55555381
+        ],
+        [
+          1554.5,
+          425.55555381
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1477.5,
+          425.55555381
+        ],
+        [
+          1554.5,
+          372.55555381
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Far_V_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_Far_V_M8_1 blocked tool path",
+        "Tube_Far_V_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_Far_V_M8_1",
+          "uv": [
+            1588.366,
+            502.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Far_V_head",
+            "Tube_Far_V_shim",
+            "Tube_Far_V_saddle"
+          ]
+        },
+        {
+          "name": "Tube_Far_V_M8_2",
+          "uv": [
+            1639.366,
+            527.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Far_V_head",
+            "Tube_Far_V_shim",
+            "Tube_Far_V_saddle"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_Far_V_D8_MATCH_1",
+          "uv": [
+            1588.366,
+            527.5
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_Far_V_D8_MATCH_2",
+          "uv": [
+            1639.366,
+            502.5
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1588.366,
+          502.5
+        ],
+        [
+          1588.366,
+          527.5
+        ],
+        [
+          1639.366,
+          502.5
+        ],
+        [
+          1639.366,
+          527.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1588.366,
+          502.5
+        ],
+        [
+          1639.366,
+          527.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1588.366,
+          527.5
+        ],
+        [
+          1639.366,
+          502.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Far_clamp_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_Far_clamp_M8_1 blocked tool path",
+        "Tube_Far_clamp_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_Far_clamp_M8_1",
+          "uv": [
+            1513.366,
+            498.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Far_clamp_flange",
+            "Tube_EQ_beam"
+          ]
+        },
+        {
+          "name": "Tube_Far_clamp_M8_2",
+          "uv": [
+            1558.366,
+            531.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Far_clamp_flange"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_Far_clamp_D8_MATCH_1",
+          "uv": [
+            1513.366,
+            531.5
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_Far_clamp_D8_MATCH_2",
+          "uv": [
+            1558.366,
+            498.5
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1513.366,
+          498.5
+        ],
+        [
+          1513.366,
+          531.5
+        ],
+        [
+          1558.366,
+          498.5
+        ],
+        [
+          1558.366,
+          531.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1513.366,
+          498.5
+        ],
+        [
+          1558.366,
+          531.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1513.366,
+          531.5
+        ],
+        [
+          1558.366,
+          498.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Far_diag_base_foot",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Tube_Far_diag_base_M8_1",
+          "uv": [
+            1668.30133668,
+            489.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": []
+        },
+        {
+          "name": "Tube_Far_diag_base_M8_2",
+          "uv": [
+            1695.30133668,
+            540.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_Far_diag_base_D8_MATCH_1",
+          "uv": [
+            1668.30133668,
+            540.5
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_Far_diag_base_D8_MATCH_2",
+          "uv": [
+            1695.30133668,
+            489.5
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1668.30133668,
+          489.5
+        ],
+        [
+          1668.30133668,
+          540.5
+        ],
+        [
+          1695.30133668,
+          489.5
+        ],
+        [
+          1695.30133668,
+          540.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1668.30133668,
+          489.5
+        ],
+        [
+          1695.30133668,
+          540.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1668.30133668,
+          540.5
+        ],
+        [
+          1695.30133668,
+          489.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Near_V_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_Near_V_M8_1 blocked tool path",
+        "Tube_Near_V_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_Near_V_M8_1",
+          "uv": [
+            1588.366,
+            239.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Near_V_head",
+            "Tube_Near_V_shim",
+            "Tube_Near_V_saddle"
+          ]
+        },
+        {
+          "name": "Tube_Near_V_M8_2",
+          "uv": [
+            1639.366,
+            264.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Near_V_head",
+            "Tube_Near_V_shim",
+            "Tube_Near_V_saddle"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_Near_V_D8_MATCH_1",
+          "uv": [
+            1588.366,
+            264.5
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_Near_V_D8_MATCH_2",
+          "uv": [
+            1639.366,
+            239.5
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1588.366,
+          239.5
+        ],
+        [
+          1588.366,
+          264.5
+        ],
+        [
+          1639.366,
+          239.5
+        ],
+        [
+          1639.366,
+          264.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1588.366,
+          239.5
+        ],
+        [
+          1639.366,
+          264.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1588.366,
+          264.5
+        ],
+        [
+          1639.366,
+          239.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Near_clamp_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_Near_clamp_M8_1 blocked tool path",
+        "Tube_Near_clamp_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_Near_clamp_M8_1",
+          "uv": [
+            1513.366,
+            235.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Near_clamp_flange",
+            "Tube_EQ_beam"
+          ]
+        },
+        {
+          "name": "Tube_Near_clamp_M8_2",
+          "uv": [
+            1558.366,
+            268.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_Near_clamp_flange"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_Near_clamp_D8_MATCH_1",
+          "uv": [
+            1513.366,
+            268.5
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_Near_clamp_D8_MATCH_2",
+          "uv": [
+            1558.366,
+            235.5
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1513.366,
+          235.5
+        ],
+        [
+          1513.366,
+          268.5
+        ],
+        [
+          1558.366,
+          235.5
+        ],
+        [
+          1558.366,
+          268.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1513.366,
+          235.5
+        ],
+        [
+          1558.366,
+          268.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1513.366,
+          268.5
+        ],
+        [
+          1558.366,
+          235.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_Near_diag_base_foot",
+      "status": "modelled",
+      "issues": [],
+      "M8": [
+        {
+          "name": "Tube_Near_diag_base_M8_1",
+          "uv": [
+            1668.30133668,
+            226.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": []
+        },
+        {
+          "name": "Tube_Near_diag_base_M8_2",
+          "uv": [
+            1695.30133668,
+            277.5
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": []
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_Near_diag_base_D8_MATCH_1",
+          "uv": [
+            1668.30133668,
+            277.5
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_Near_diag_base_D8_MATCH_2",
+          "uv": [
+            1695.30133668,
+            226.5
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1668.30133668,
+          226.5
+        ],
+        [
+          1668.30133668,
+          277.5
+        ],
+        [
+          1695.30133668,
+          226.5
+        ],
+        [
+          1695.30133668,
+          277.5
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1668.30133668,
+          226.5
+        ],
+        [
+          1695.30133668,
+          277.5
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1668.30133668,
+          277.5
+        ],
+        [
+          1695.30133668,
+          226.5
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_R1_stand",
+      "status": "modelled",
+      "issues": [
+        "Tube_R1_base_M8_1 blocked tool path",
+        "Tube_R1_base_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_R1_base_M8_1",
+          "uv": [
+            1641.866,
+            295.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R1_stand"
+          ]
+        },
+        {
+          "name": "Tube_R1_base_M8_2",
+          "uv": [
+            1667.866,
+            319.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R1_stand"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_R1_base_D8_MATCH_1",
+          "uv": [
+            1641.866,
+            319.0
+          ],
+          "length": 20.5
+        },
+        {
+          "name": "Tube_R1_base_D8_MATCH_2",
+          "uv": [
+            1667.866,
+            295.0
+          ],
+          "length": 20.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1641.866,
+          295.0
+        ],
+        [
+          1641.866,
+          319.0
+        ],
+        [
+          1667.866,
+          295.0
+        ],
+        [
+          1667.866,
+          319.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1641.866,
+          295.0
+        ],
+        [
+          1667.866,
+          319.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1641.866,
+          319.0
+        ],
+        [
+          1667.866,
+          295.0
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_R2_stand",
+      "status": "modelled",
+      "issues": [
+        "Tube_R2_base_M8_1 blocked tool path",
+        "Tube_R2_base_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_R2_base_M8_1",
+          "uv": [
+            1641.866,
+            345.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R2_stand"
+          ]
+        },
+        {
+          "name": "Tube_R2_base_M8_2",
+          "uv": [
+            1667.866,
+            369.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R2_stand"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_R2_base_D8_MATCH_1",
+          "uv": [
+            1641.866,
+            369.0
+          ],
+          "length": 20.5
+        },
+        {
+          "name": "Tube_R2_base_D8_MATCH_2",
+          "uv": [
+            1667.866,
+            345.0
+          ],
+          "length": 20.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1641.866,
+          345.0
+        ],
+        [
+          1641.866,
+          369.0
+        ],
+        [
+          1667.866,
+          345.0
+        ],
+        [
+          1667.866,
+          369.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1641.866,
+          345.0
+        ],
+        [
+          1667.866,
+          369.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1641.866,
+          369.0
+        ],
+        [
+          1667.866,
+          345.0
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_R3_stand",
+      "status": "modelled",
+      "issues": [
+        "Tube_R3_base_M8_1 blocked tool path",
+        "Tube_R3_base_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_R3_base_M8_1",
+          "uv": [
+            1641.866,
+            398.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R3_stand"
+          ]
+        },
+        {
+          "name": "Tube_R3_base_M8_2",
+          "uv": [
+            1667.866,
+            422.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R3_stand"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_R3_base_D8_MATCH_1",
+          "uv": [
+            1641.866,
+            422.0
+          ],
+          "length": 20.5
+        },
+        {
+          "name": "Tube_R3_base_D8_MATCH_2",
+          "uv": [
+            1667.866,
+            398.0
+          ],
+          "length": 20.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1641.866,
+          398.0
+        ],
+        [
+          1641.866,
+          422.0
+        ],
+        [
+          1667.866,
+          398.0
+        ],
+        [
+          1667.866,
+          422.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1641.866,
+          398.0
+        ],
+        [
+          1667.866,
+          422.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1641.866,
+          422.0
+        ],
+        [
+          1667.866,
+          398.0
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_R4_stand",
+      "status": "modelled",
+      "issues": [
+        "Tube_R4_base_M8_1 blocked tool path",
+        "Tube_R4_base_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_R4_base_M8_1",
+          "uv": [
+            1641.866,
+            448.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R4_stand"
+          ]
+        },
+        {
+          "name": "Tube_R4_base_M8_2",
+          "uv": [
+            1667.866,
+            472.0
+          ],
+          "under_head": 19.8,
+          "head_height": 15.8,
+          "driver_hits": [
+            "Tube_R4_stand"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_R4_base_D8_MATCH_1",
+          "uv": [
+            1641.866,
+            472.0
+          ],
+          "length": 20.5
+        },
+        {
+          "name": "Tube_R4_base_D8_MATCH_2",
+          "uv": [
+            1667.866,
+            448.0
+          ],
+          "length": 20.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1641.866,
+          448.0
+        ],
+        [
+          1641.866,
+          472.0
+        ],
+        [
+          1667.866,
+          448.0
+        ],
+        [
+          1667.866,
+          472.0
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1641.866,
+          448.0
+        ],
+        [
+          1667.866,
+          472.0
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1641.866,
+          472.0
+        ],
+        [
+          1667.866,
+          448.0
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_axial_clamp_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_axial_clamp_M8_1 blocked tool path",
+        "Tube_axial_clamp_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_axial_clamp_M8_1",
+          "uv": [
+            1612.86817928,
+            633.40001535
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_axial_clamp_post"
+          ]
+        },
+        {
+          "name": "Tube_axial_clamp_M8_2",
+          "uv": [
+            1641.86817928,
+            660.40001535
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_axial_clamp_post",
+            "Tube_axial_clamp_nut"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_axial_clamp_D8_MATCH_1",
+          "uv": [
+            1612.86817928,
+            660.40001535
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_axial_clamp_D8_MATCH_2",
+          "uv": [
+            1641.86817928,
+            633.40001535
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1612.86817928,
+          633.40001535
+        ],
+        [
+          1612.86817928,
+          660.40001535
+        ],
+        [
+          1641.86817928,
+          633.40001535
+        ],
+        [
+          1641.86817928,
+          660.40001535
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1612.86817928,
+          633.40001535
+        ],
+        [
+          1641.86817928,
+          660.40001535
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1612.86817928,
+          660.40001535
+        ],
+        [
+          1641.86817928,
+          633.40001535
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_axial_stop_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_axial_stop_M8_1 blocked tool path",
+        "Tube_axial_stop_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_axial_stop_M8_1",
+          "uv": [
+            1612.86817928,
+            99.60000491
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_axial_stop_post"
+          ]
+        },
+        {
+          "name": "Tube_axial_stop_M8_2",
+          "uv": [
+            1641.86817928,
+            126.60000491
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_axial_stop_post"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_axial_stop_D8_MATCH_1",
+          "uv": [
+            1612.86817928,
+            126.60000491
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_axial_stop_D8_MATCH_2",
+          "uv": [
+            1641.86817928,
+            99.60000491
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1612.86817928,
+          99.60000491
+        ],
+        [
+          1612.86817928,
+          126.60000491
+        ],
+        [
+          1641.86817928,
+          99.60000491
+        ],
+        [
+          1641.86817928,
+          126.60000491
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1612.86817928,
+          99.60000491
+        ],
+        [
+          1641.86817928,
+          126.60000491
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1612.86817928,
+          126.60000491
+        ],
+        [
+          1641.86817928,
+          99.60000491
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_follow_clock_clamp_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_follow_clock_clamp_M8_1 blocked tool path",
+        "Tube_follow_clock_clamp_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_follow_clock_clamp_M8_1",
+          "uv": [
+            1424.14438248,
+            543.00001764
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_follow_clock_clamp_post",
+            "Tube_follow_clock_clamp_lock"
+          ]
+        },
+        {
+          "name": "Tube_follow_clock_clamp_M8_2",
+          "uv": [
+            1451.14438248,
+            570.00001764
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_follow_clock_clamp_post"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_follow_clock_clamp_D8_MATCH_1",
+          "uv": [
+            1424.14438248,
+            570.00001764
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_follow_clock_clamp_D8_MATCH_2",
+          "uv": [
+            1451.14438248,
+            543.00001764
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1424.14438248,
+          543.00001764
+        ],
+        [
+          1424.14438248,
+          570.00001764
+        ],
+        [
+          1451.14438248,
+          543.00001764
+        ],
+        [
+          1451.14438248,
+          570.00001764
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1424.14438248,
+          543.00001764
+        ],
+        [
+          1451.14438248,
+          570.00001764
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1424.14438248,
+          570.00001764
+        ],
+        [
+          1451.14438248,
+          543.00001764
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_follow_rest_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_follow_rest_M8_1 blocked tool path",
+        "Tube_follow_rest_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_follow_rest_M8_1",
+          "uv": [
+            1491.28108025,
+            546.99997902
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_follow_clock_clamp_shoe",
+            "Tube_EQ_beam"
+          ]
+        },
+        {
+          "name": "Tube_follow_rest_M8_2",
+          "uv": [
+            1516.28108025,
+            571.99997902
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_EQ_beam"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_follow_rest_D8_MATCH_1",
+          "uv": [
+            1491.28108025,
+            571.99997902
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_follow_rest_D8_MATCH_2",
+          "uv": [
+            1516.28108025,
+            546.99997902
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1491.28108025,
+          546.99997902
+        ],
+        [
+          1491.28108025,
+          571.99997902
+        ],
+        [
+          1516.28108025,
+          546.99997902
+        ],
+        [
+          1516.28108025,
+          571.99997902
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1491.28108025,
+          546.99997902
+        ],
+        [
+          1516.28108025,
+          571.99997902
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1491.28108025,
+          571.99997902
+        ],
+        [
+          1516.28108025,
+          546.99997902
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_master_clock_clamp_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_master_clock_clamp_M8_1 blocked tool path",
+        "Tube_master_clock_clamp_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_master_clock_clamp_M8_1",
+          "uv": [
+            1444.041605,
+            182.00001621
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_master_clock_clamp_post",
+            "Tube_master_clock_clamp_lock"
+          ]
+        },
+        {
+          "name": "Tube_master_clock_clamp_M8_2",
+          "uv": [
+            1471.041605,
+            209.00001621
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_master_clock_clamp_post"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_master_clock_clamp_D8_MATCH_1",
+          "uv": [
+            1444.041605,
+            209.00001621
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_master_clock_clamp_D8_MATCH_2",
+          "uv": [
+            1471.041605,
+            182.00001621
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1444.041605,
+          182.00001621
+        ],
+        [
+          1444.041605,
+          209.00001621
+        ],
+        [
+          1471.041605,
+          182.00001621
+        ],
+        [
+          1471.041605,
+          209.00001621
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1444.041605,
+          182.00001621
+        ],
+        [
+          1471.041605,
+          209.00001621
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1444.041605,
+          209.00001621
+        ],
+        [
+          1471.041605,
+          182.00001621
+        ]
+      ]
+    },
+    {
+      "foot": "Tube_master_rest_foot",
+      "status": "modelled",
+      "issues": [
+        "Tube_master_rest_M8_1 blocked tool path",
+        "Tube_master_rest_M8_2 blocked tool path"
+      ],
+      "M8": [
+        {
+          "name": "Tube_master_rest_M8_1",
+          "uv": [
+            1520.24250031,
+            186.00002229
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_EQ_beam"
+          ]
+        },
+        {
+          "name": "Tube_master_rest_M8_2",
+          "uv": [
+            1545.24250031,
+            211.00002229
+          ],
+          "under_head": 18.8,
+          "head_height": 14.8,
+          "driver_hits": [
+            "Tube_EQ_beam"
+          ]
+        }
+      ],
+      "D8": [
+        {
+          "name": "Tube_master_rest_D8_MATCH_1",
+          "uv": [
+            1520.24250031,
+            211.00002229
+          ],
+          "length": 19.5
+        },
+        {
+          "name": "Tube_master_rest_D8_MATCH_2",
+          "uv": [
+            1545.24250031,
+            186.00002229
+          ],
+          "length": 19.5
+        }
+      ],
+      "former_pattern": [
+        [
+          1520.24250031,
+          186.00002229
+        ],
+        [
+          1520.24250031,
+          211.00002229
+        ],
+        [
+          1545.24250031,
+          186.00002229
+        ],
+        [
+          1545.24250031,
+          211.00002229
+        ]
+      ],
+      "proposed_M8": [
+        [
+          1520.24250031,
+          186.00002229
+        ],
+        [
+          1545.24250031,
+          211.00002229
+        ]
+      ],
+      "proposed_D8": [
+        [
+          1520.24250031,
+          211.00002229
+        ],
+        [
+          1545.24250031,
+          186.00002229
+        ]
+      ]
+    }
+  ],
+  "spec": {
+    "thread": "M8x1.25 tapped base; mating pitch cylinders D7.188, engagement 12; through tap drill D6.8",
+    "moving_side": "D9 through, including the adjustable frame",
+    "pins": "2 x D8 per converted foot. Clamp adjusted foot, match drill and ream assembled, then insert pins. Remove pins and requalify for any adjustment.",
+    "screw": "D13 x 8 head AF6. Grip and under-head length vary; select length before release.",
+    "tool": "D10 straight shaft, 120 mm above installed head; assembled tooling only, no product or operator",
+    "scope": "New stock only. Former D9 table clearance holes cannot be retapped M8. Existing oversized holes and locator slots require replacement parts.",
+    "limits": "Nominal dimensions only; minimum wall checks are geometric screening. No strength, fit, torque, spacing, fatigue or assembly approval."
+  },
+  "unchanged": [],
+  "outside_scope": [],
+  "modelled": 17
+}

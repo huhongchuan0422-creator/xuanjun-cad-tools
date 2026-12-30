@@ -1,0 +1,303 @@
+{
+  "tag": "seat",
+  "feet": [
+    {
+      "foot": "SF_GB_SHOULDER",
+      "original": "SF_GB_SHOULDER",
+      "frame": "SF_GB_SHOULDER_ADJ_BASE",
+      "shim": [
+        "SF_GB_SHOULDER_ADJ_X",
+        "SF_GB_SHOULDER_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1493.0,
+        310.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_A1P_RISER",
+      "original": "SF_A1P_FOOT",
+      "frame": "SF_A1P_RISER_ADJ_BASE",
+      "shim": [
+        "SF_A1P_RISER_ADJ_X",
+        "SF_A1P_RISER_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1713.868,
+        246.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_A2P_RISER",
+      "original": "SF_A2P_FOOT",
+      "frame": "SF_A2P_RISER_ADJ_BASE",
+      "shim": [
+        "SF_A2P_RISER_ADJ_X",
+        "SF_A2P_RISER_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1713.868,
+        470.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_A3P_BRIDGE",
+      "original": "SF_A3P_FOOT",
+      "frame": "SF_A3P_BRIDGE_ADJ_BASE",
+      "shim": [
+        "SF_A3P_BRIDGE_ADJ_X",
+        "SF_A3P_BRIDGE_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1094.17,
+        548.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_A3_BRIDGE",
+      "original": "SF_A3_FOOT",
+      "frame": "SF_A3_BRIDGE_ADJ_BASE",
+      "shim": [
+        "SF_A3_BRIDGE_ADJ_X",
+        "SF_A3_BRIDGE_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1254.17,
+        548.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_A1_COLUMN",
+      "original": "SF_A1_FOOT",
+      "frame": "SF_A1_COLUMN_ADJ_BASE",
+      "shim": [
+        "SF_A1_COLUMN_ADJ_X",
+        "SF_A1_COLUMN_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1613.868,
+        246.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_A2_COLUMN",
+      "original": "SF_A2_FOOT",
+      "frame": "SF_A2_COLUMN_ADJ_BASE",
+      "shim": [
+        "SF_A2_COLUMN_ADJ_X",
+        "SF_A2_COLUMN_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1613.868,
+        470.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_B1_COLUMN",
+      "original": "SF_B1_FOOT",
+      "frame": "SF_B1_COLUMN_ADJ_BASE",
+      "shim": [
+        "SF_B1_COLUMN_ADJ_X",
+        "SF_B1_COLUMN_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1540.868,
+        246.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_B2_COLUMN",
+      "original": "SF_B2_FOOT",
+      "frame": "SF_B2_COLUMN_ADJ_BASE",
+      "shim": [
+        "SF_B2_COLUMN_ADJ_X",
+        "SF_B2_COLUMN_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1540.868,
+        470.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SF_C1_COLUMN",
+      "original": "SF_C1_FOOT",
+      "frame": "SF_C1_COLUMN_ADJ_BASE",
+      "shim": [
+        "SF_C1_COLUMN_ADJ_X",
+        "SF_C1_COLUMN_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1509.3860626220703,
+        85.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    }
+  ],
+  "cylinders": [
+    {
+      "barrel": "SF_A1P_BARREL",
+      "ram": "SF_A1P_AIR_PISTON",
+      "bore_mm": 38.0,
+      "rod_mm": 22,
+      "retract_axis": [
+        0,
+        0,
+        -1
+      ],
+      "design_stroke_mm": 10,
+      "port_axes": [
+        [
+          [
+            1713.868,
+            246.0,
+            160.5
+          ],
+          [
+            1713.868,
+            246.0,
+            138.5
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "lift_by_extension": true,
+      "linked_output": "SF_A1P_ROD"
+    },
+    {
+      "barrel": "SF_A2P_BARREL",
+      "ram": "SF_A2P_AIR_PISTON",
+      "bore_mm": 38.0,
+      "rod_mm": 22,
+      "retract_axis": [
+        0,
+        0,
+        -1
+      ],
+      "design_stroke_mm": 10,
+      "port_axes": [
+        [
+          [
+            1713.868,
+            470.0,
+            160.5
+          ],
+          [
+            1713.868,
+            470.0,
+            138.5
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "lift_by_extension": true,
+      "linked_output": "SF_A2P_ROD"
+    },
+    {
+      "barrel": "SF_A3P_BARREL",
+      "ram": "SF_A3P_AIR_PISTON",
+      "bore_mm": 38.0,
+      "rod_mm": 22,
+      "retract_axis": [
+        0,
+        0,
+        -1
+      ],
+      "design_stroke_mm": 10,
+      "port_axes": [
+        [
+          [
+            1094.17,
+            487.0,
+            160.5
+          ],
+          [
+            1094.17,
+            487.0,
+            138.5
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "lift_by_extension": true,
+      "linked_output": "SF_A3P_ROD"
+    }
+  ],
+  "release": false,
+  "limits": [
+    "Nominal shim stack, 3 mm central opening, not +/-3 mm travel.",
+    "XY (XZ for part) setting by selective packing and bolt clearance; secure before use.",
+    "Independent adjustment of shared heads, packing retention, dowelling, bolt preload and allowable range require qualification.",
+    "Air ports are pilot holes only. Seals, fittings, fastener threads, swing drive, forces and fail-safe operation not qualified."
+  ]
+}
