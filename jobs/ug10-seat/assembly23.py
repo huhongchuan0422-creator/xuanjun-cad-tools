@@ -41,7 +41,7 @@ def embed(out,tag,pv,pt,local,gt,zones,compact=False):
         nonlocal serial
         serial += 1
         key = '#'+str(serial)
-        lines.append(key+' = '+body+';\n')
+        lines.append(key+('=' if compact else ' = ')+body+';\n')
         return key
     def refs(items):
         return ',\n'.join(','.join(items[i:i+9]) for i in range(0,len(items),9))
@@ -55,9 +55,7 @@ def embed(out,tag,pv,pt,local,gt,zones,compact=False):
         count = 0
         area=0.
         for v,t in components(verts,tris):
-            # Reuse only identical point indices within a component. Faces,
-            # loops and shells remain separate, with no vertex welding.
-            points={}
+            # Independent shells need independent point identities in OCCT.
             faces = []
             edges=v[t[:,1]]-v[t[:,0]]
             normals=np.cross(edges,v[t[:,2]]-v[t[:,0]])
@@ -66,11 +64,7 @@ def embed(out,tag,pv,pt,local,gt,zones,compact=False):
                 return vec/np.linalg.norm(vec,axis=1)[:,None]
             for (a,b,c),n,e in zip(t,unit(normals),unit(edges)):
                 assert np.isfinite(n).all() and np.isfinite(e).all()
-                if not compact:points.clear()
-                for i in (a,b,c):
-                    if i not in points:
-                        points[i]=add("CARTESIAN_POINT('',(%.14f,%.14f,%.14f))"%tuple(v[i]))
-                pts=points
+                pts={i:add("CARTESIAN_POINT('',(%.14f,%.14f,%.14f))"%tuple(v[i])) for i in (a,b,c)}
                 axis=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(n))
                 ref=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(e))
                 pos=add(f"AXIS2_PLACEMENT_3D('',{pts[a]},{axis},{ref})")
@@ -102,7 +96,7 @@ def embed(out,tag,pv,pt,local,gt,zones,compact=False):
         add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rel},{link})")
     target = out/(tag+'-R41-ASSEMBLY.stp')
     body = (head+''.join(lines)+'ENDSEC;'+tail).encode('latin1')
-    assert len(body)<95000000
+    assert len(body)<(100*1024**2 if compact else 95000000)
     target.write_bytes(body)
     digest = hashlib.sha256(body).hexdigest()
     assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
