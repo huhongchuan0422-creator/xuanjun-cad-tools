@@ -57,6 +57,14 @@ def threshold(c,axis):
 rows=[]
 for tag in ('part','tube','seat','staged'):
     info=read(tag+'-inspect43.json')
+    built=read(tag+'-build43.json')
+    if any(not row['installed'] for row in built['rows']):
+        raise ValueError((tag,'unbuilt station components',
+                          [row['prefix'] for row in built['rows'] if not row['installed']]))
+    if built['mounts']!=sum(len(row['contacts']) for row in info['stations']):
+        raise ValueError((tag,'planned to installed mismatch'))
+    if not all(c['installed'] for row in info['stations'] for c in row['contacts']):
+        raise ValueError((tag,'missing contact geometry'))
     stations=read(tag+'-locator43.json')['stations']
     if info['errors']:raise ValueError((tag,info['errors']))
     target={t['owner']:t for t in stations}

@@ -69,8 +69,9 @@ def build(cq, tag, study, report, out):
             offset=o+h*z-p
             reach=float(np.linalg.norm(offset))
             if depth<36 or h-depth<32 or reach<29.99:raise ValueError('elbow clearance')
-            post=solid(cyl(o,z,15,h-depth+4,8).fuse(cyl(mid,offset/reach,-6,reach+6,8),
-                                                    cyl(p,d,14,depth+4,8)))
+            # Avoid coincident cylindrical tangencies and partial end-face seams.
+            cross=cyl(mid,offset/reach,-6,reach+6,7.5)
+            post=solid(cyl(o,z,15,h-depth,8).fuse(cross).fuse(cyl(p,d,14,depth,8)))
         else:
             if np.linalg.norm(p-o-h*z)>.005 or d@z>-.99999:
                 raise ValueError('support axis offset')

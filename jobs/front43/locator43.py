@@ -600,7 +600,16 @@ def run(out,tag,study,local,gt,mesh):
         lateral_axis=np.cross(n,np.array(st['rests'][0]['point'])-origin)
         lateral_axis/=np.linalg.norm(lateral_axis)
         def lever(q):return abs((q-origin)@lateral_axis)
-        samples=sorted(_points(pv[idx],tri,axis),key=lever,reverse=True)
+        samples=list(_points(pv[idx],tri,axis))
+        if tag=='seat':
+            edges=tri[:,1:]-tri[:,0,None]
+            normal=np.cross(edges[:,0],edges[:,1])
+            area=np.abs(normal[:,axis])
+            land=np.flatnonzero((area>.01)&(area>.9*np.linalg.norm(normal,axis=1)))
+            faceset=tri[land[np.argsort(-area[land])[:120]]]
+            for weights in ((.1,.45,.45),(.45,.1,.45),(.45,.45,.1),(.6,.2,.2),(.2,.6,.2),(.2,.2,.6)):
+                samples.extend(np.einsum('ijk,j->ik',faceset,weights))
+        samples.sort(key=lever,reverse=True)
         for p in samples:
             if lever(p)<4:break
             lim=cast(p)
@@ -608,9 +617,9 @@ def run(out,tag,study,local,gt,mesh):
             p[axis]=lim[int(n[axis]<0)]
             h=float(p@n-plane)
             if h<68:continue
-            for r in (2.,1.5):
+            for r,flat in ((2.,False),(1.5,False),(1.5,True)):
                 q=p.copy()
-                pad=tip(q,-n,13.,r,body,cast,limit_deg=20.)
+                pad=tip(q,-n,13.,r,body,cast,end_ring=flat,limit_deg=25.)
                 if pad is not None:break
             if pad is None or conflict(pad):continue
             found=False
