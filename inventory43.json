@@ -1,0 +1,166 @@
+{
+ "seat-R57-ASSEMBLY.stp": [
+  92852469,
+  "56d011a28e3bac41b43209720cb2ee15228b6c049ee464840513c4070d351f1e"
+ ],
+ "tube-R57-ASSEMBLY.stp": [
+  16274900,
+  "b92ebf34867ab2f23e87f33293f8ae9834823b73750295437b72db2c5aabd286"
+ ],
+ "part-inspection.json": [
+  14,
+  "c6f563829ff4cbe0972721c3f72b9303b6dc4994e5c8458ed73c626308845786"
+ ],
+ "staged-build43.json": [
+  21862,
+  "2ae6519b0a9797dccb7632fca0bf192d5a233bd5021c9240454e9547fcc07f70"
+ ],
+ "regions.json": [
+  30750,
+  "0aea5dc855d31bc45c8db1bc612c977289335ecc4ad211831315799c3202a6b1"
+ ],
+ "part-JT-mesh.json": [
+  7773,
+  "5a7ed6bec11799f65f9eb3176370c1de4ebf313b8a678d8fe1ba7e46621d2172"
+ ],
+ "seat-JT-mesh.json": [
+  22824,
+  "316993fe30a049a706e4c679938050694f438123b570b241018988afac9c30e0"
+ ],
+ "tube-build43.json": [
+  11049,
+  "b6906f6b4da0521cacf649765e3ef111ccbb4974779d27bf702a431a02d0010e"
+ ],
+ "tube-face42.json": [
+  36696,
+  "bb0b5e794b5a5eff1fe6935c68050aa595ce87e1c8c4e9df4d9d246d8abea8fd"
+ ],
+ "part-R57-ASSEMBLY.triangles.json": [
+  26489,
+  "1e4bcfe7e506e93f610699a1bb2533a61e76d1a1c5429aeace6aa1fa32397b38"
+ ],
+ "staged-inspect43.json": [
+  38009,
+  "e1081f5c2b0900b548b480291c6f7a1abd8026e138d8d947f75857f6c4e601f9"
+ ],
+ "staged-R57-ASSEMBLY.json": [
+  903,
+  "fdccbf3231d42cea3ac2aa5e17440aba50d9e38e9f9ceb3c017b4fd304dc87de"
+ ],
+ "tube-R57-ASSEMBLY.json": [
+  895,
+  "e8c1e8fd2e08629a2063c0204335f528a783e2408f705ee9cbd2c143c776183a"
+ ],
+ "tube-R57-ASSEMBLY.triangles.json": [
+  26571,
+  "6213b9d50c549f9ccb73ce718d2863b1994c01052a47df21280e951c40ffe0aa"
+ ],
+ "seat-R57-ASSEMBLY.reopen.json": [
+  542,
+  "d336c68f51f737d0f873a8581536f50ae77cbcef1c7a229b43dfb4d2e1be2368"
+ ],
+ "staged-R57-ASSEMBLY.triangles.json": [
+  26893,
+  "0cdac48e5d8d71f8e15b34f94b2624d8281ea60c14f9b85e3644eeca8b21c638"
+ ],
+ "part-locator43.json": [
+  38087,
+  "510ce7da70bc90ff5e00e8fa991e0c7b4b6e60e574a34bca59973f3182cdd19c"
+ ],
+ "tube-inspect43.json": [
+  21118,
+  "6ad37a4a9f769419d9c34fa5afbffd3f467b76db561f23e8314e5c0f63878f17"
+ ],
+ "seat-R57-ASSEMBLY.json": [
+  887,
+  "68187e7c8293f0fb75bd881beb46edf0166730fbdd9ab23de84abc990fc5b63a"
+ ],
+ "seat-R57-ASSEMBLY.triangles.json": [
+  26468,
+  "d627dd334a69c4db692803e63744883a5fecd565c820565bea15c6963636b0c4"
+ ],
+ "seat-inspect43.json": [
+  120539,
+  "9772085b953c46b04ca11f583dcca17d2d41504de53522519fc417b496635cde"
+ ],
+ "tube-locator43.json": [
+  6129,
+  "988d03e5d01850d5373b97315df3a8fe00171c6e14028d5526dfbb4ed91730dd"
+ ],
+ "seat-build43.json": [
+  64284,
+  "de04b90ea2c164d98d19d1522b07661011b570a13790b580499964ac0e029660"
+ ],
+ "tube-JT-mesh.json": [
+  3002,
+  "86592e59e78ee301ff35f589b52283b41535a64c68fbb70e013ee0ddeece9605"
+ ],
+ "staged-R57-ASSEMBLY.reopen.json": [
+  541,
+  "92a37fb45dfabd95839c53c3b5f0e109f76285519b12cb71ff46ad47d73e95dd"
+ ],
+ "staged-inspection.json": [
+  14,
+  "8d8099efc28ab249ea07bae999ffa722ecb616dd619b93152847790474d1c577"
+ ],
+ "part-R57-ASSEMBLY.stp": [
+  30643522,
+  "f82b26b51bf19a0b06f1744f1a6e6ec7309520183fd87a85ac49734e940fbebd"
+ ],
+ "part-inspect43.json": [
+  56728,
+  "5391e1d368aa8f5538890b4035f24e4348df74dfb0f0505265f1c243c5501761"
+ ],
+ "staged-locator43.json": [
+  10496,
+  "0e960906800407f9210eab5afd5f3c3afb2c845e4f82e5d766b68666960b9fd6"
+ ],
+ "part-build43.json": [
+  32486,
+  "b517707a9c9766b32a6639d024e685e02c5d89d4068df4ef6473b0aab8f026e1"
+ ],
+ "seat-inspection.json": [
+  14,
+  "668509ac07894aaf7d0909d7afe71f07523d95b4dd42da025825e2002a212764"
+ ],
+ "tube-inspection.json": [
+  13,
+  "7847d4a3e1a78d229ccb47db2bd50563d8523b901d15722f37a10ec305d958e5"
+ ],
+ "part-face42.json": [
+  58339,
+  "09132dbbf77a5d33a2df43b57f2995a229803c9cc64b19842134598d415490ef"
+ ],
+ "tube-R57-ASSEMBLY.reopen.json": [
+  539,
+  "9a094ee28af33d8982c8447a2e7abd236012209856aeb0124513017aabe61550"
+ ],
+ "friction.json": [
+  184261,
+  "673882c4eb144822c6a9993f90acbdb989497a36e9d5d9caaa981cf90ef08df6"
+ ],
+ "seat-locator43.json": [
+  60447,
+  "b6cc95d7136a2bc62290ed5a17c4f50e21fcd7cb1996e4005d0aca2ac61d8f8b"
+ ],
+ "staged-R57-ASSEMBLY.stp": [
+  15230642,
+  "60d39439bf2a9f64686b4a0d971f9c458de2d2ddf5057dee548e96e6a70f71e1"
+ ],
+ "seat-face42.json": [
+  194632,
+  "83313dde16e276a8b2044d33d7c083478dd9d0f7763582a745a061c7a05edadd"
+ ],
+ "staged-face42.json": [
+  32473,
+  "d7e18a0c0fe055bccd05efa2cf94084a2982541c34dd7243b620739829a7c9e2"
+ ],
+ "part-R57-ASSEMBLY.reopen.json": [
+  544,
+  "1921ff73a14fe56b4ef6322f186e64da9eb95b4ad54a486da5b020a1d04cb92d"
+ ],
+ "part-R57-ASSEMBLY.json": [
+  883,
+  "238d31ce706d2c90e39d9bb82c6ded23dbef403dc4c9cd5a2c2cb57455e767d2"
+ ]
+}

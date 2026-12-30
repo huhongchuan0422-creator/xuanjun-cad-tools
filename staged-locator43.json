@@ -1,0 +1,467 @@
+{
+  "tag": "staged",
+  "release": false,
+  "owner_count": 6,
+  "station_count": 2,
+  "new_blank_bounds_mm": [
+    [
+      1088.0,
+      91.0,
+      -20.0
+    ],
+    [
+      1442.0,
+      669.0,
+      0.0
+    ]
+  ],
+  "new_blank_required": true,
+  "stations": [
+    {
+      "owner": 158,
+      "support": [
+        1287.2265221818564,
+        483.2382636326047,
+        155.9420260338201
+      ],
+      "clamp": [
+        1288.5974365405707,
+        483.2382648539728,
+        181.46260414429386
+      ],
+      "head_shift_mm": 1.3709143587148884,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "base": [
+        1287.2265221818564,
+        483.2382636326047,
+        0.0
+      ],
+      "pad_radius_mm": 3.0,
+      "arm_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "arm_base": [
+        1340.5974365405707,
+        483.2382648539728,
+        0.0
+      ],
+      "locators": [
+        {
+          "point": [
+            1296.7072132091853,
+            380.00038266181946,
+            176.9870427938608
+          ],
+          "outward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 2.0,
+          "base": [
+            1336.7072132091853,
+            380.00038266181946,
+            0.0
+          ],
+          "offset_mm": 40.0,
+          "screen_angle_deg": 12.0,
+          "flat_patch": false,
+          "collar_radius_mm": 12.5,
+          "neck_mm": 18.0
+        },
+        {
+          "point": [
+            1290.4638350009918,
+            167.90038304424286,
+            156.11274912953377
+          ],
+          "outward": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "radius_mm": 1.5,
+          "base": [
+            1290.4638350009918,
+            127.90038304424286,
+            0.0
+          ],
+          "offset_mm": 40.0,
+          "screen_angle_deg": 12.0,
+          "flat_patch": true,
+          "collar_radius_mm": 12.5,
+          "neck_mm": 18.0
+        },
+        {
+          "point": [
+            1296.7060337654655,
+            583.2628818849723,
+            176.9870427938608
+          ],
+          "outward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 1.5,
+          "base": [
+            1326.7060337654655,
+            583.2628818849723,
+            0.0
+          ],
+          "offset_mm": 30.0,
+          "screen_angle_deg": 12.0,
+          "flat_patch": false,
+          "collar_radius_mm": 12.5,
+          "neck_mm": 18.0
+        }
+      ],
+      "pin": null,
+      "support_height_mm": 156.02354444164175,
+      "span_mm": 25.520578110473764,
+      "rests": [
+        {
+          "point": [
+            1287.5011615381025,
+            174.88005935304312,
+            155.87759115437026
+          ],
+          "base": [
+            1287.5011615381025,
+            174.88005935304312,
+            0.0
+          ],
+          "radius_mm": 3.0,
+          "spread_mm": 308.3583265833628
+        },
+        {
+          "point": [
+            1274.226705233256,
+            309.30039286613464,
+            159.0338034015459
+          ],
+          "base": [
+            1274.226705233256,
+            309.30039286613464,
+            0.0
+          ],
+          "radius_mm": 1.5,
+          "spread_mm": 13.154729564245736
+        }
+      ]
+    },
+    {
+      "owner": 127,
+      "support": [
+        1326.788320053163,
+        296.0728499552864,
+        213.33991952600888
+      ],
+      "clamp": [
+        1327.3112609918483,
+        296.07284966982246,
+        214.82281521625399
+      ],
+      "head_shift_mm": 0.5229409386853019,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "base": [
+        1326.788320053163,
+        296.0728499552864,
+        0.0
+      ],
+      "pad_radius_mm": 3.0,
+      "arm_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "arm_base": [
+        1379.3112609918483,
+        296.07284966982246,
+        0.0
+      ],
+      "locators": [
+        {
+          "point": [
+            1348.8092159587682,
+            244.21719554078547,
+            209.70083145012998
+          ],
+          "outward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 2.0,
+          "base": [
+            1388.8092159587682,
+            244.21719554078547,
+            0.0
+          ],
+          "offset_mm": 40.0,
+          "screen_angle_deg": 12.0,
+          "flat_patch": false,
+          "collar_radius_mm": 12.5,
+          "neck_mm": 18.0
+        },
+        {
+          "point": [
+            1242.8213755289714,
+            416.4999909818521,
+            216.5140924246415
+          ],
+          "outward": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "radius_mm": 2.0,
+          "base": [
+            1242.8213755289714,
+            456.4999909818521,
+            0.0
+          ],
+          "offset_mm": 40.0,
+          "screen_angle_deg": null,
+          "flat_patch": false,
+          "collar_radius_mm": 12.5,
+          "neck_mm": 18.0
+        },
+        {
+          "point": [
+            1305.965428551038,
+            209.00000674629212,
+            208.97292572519052
+          ],
+          "outward": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "radius_mm": 1.5,
+          "base": [
+            1305.965428551038,
+            239.00000674629212,
+            0.0
+          ],
+          "offset_mm": 30.0,
+          "screen_angle_deg": null,
+          "flat_patch": false,
+          "collar_radius_mm": 12.5,
+          "neck_mm": 56.0
+        }
+      ],
+      "pin": null,
+      "support_height_mm": 213.35137984266692,
+      "span_mm": 1.4828956902451012,
+      "rests": [
+        {
+          "point": [
+            1199.617549777031,
+            413.29165175557137,
+            226.9794565037487
+          ],
+          "base": [
+            1199.617549777031,
+            413.29165175557137,
+            0.0
+          ],
+          "radius_mm": 2.0,
+          "spread_mm": 172.95274588198723
+        },
+        {
+          "point": [
+            1232.8512618939083,
+            210.70833131670952,
+            221.5641935713212
+          ],
+          "base": [
+            1232.8512618939083,
+            210.70833131670952,
+            0.0
+          ],
+          "radius_mm": 1.5,
+          "spread_mm": 126.43373124883128
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "owner": 125,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 272,
+        "contact_occlusion_or_gun": 463,
+        "base_height_edge_or_spacing": 24
+      }
+    },
+    {
+      "owner": 57,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 597
+      }
+    },
+    {
+      "owner": 145,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 594,
+        "no_opposed_surface": 3
+      }
+    },
+    {
+      "owner": 10,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "base_height_edge_or_spacing": 430,
+        "contact_occlusion_or_gun": 103,
+        "no_opposed_surface": 12
+      }
+    },
+    {
+      "owner": 158,
+      "needs": [
+        "datum and hole fit",
+        "restraint rank",
+        "individual XYZ adjustment"
+      ],
+      "side_contact_count": 3,
+      "reason": "nominal contact witnesses only"
+    },
+    {
+      "owner": 127,
+      "needs": [
+        "datum and hole fit",
+        "restraint rank",
+        "individual XYZ adjustment"
+      ],
+      "side_contact_count": 3,
+      "reason": "nominal contact witnesses only"
+    }
+  ],
+  "records": [
+    {
+      "owner": 158,
+      "extent_mm": [
+        24.20651912689209,
+        424.19999837875366,
+        27.940019965171814
+      ],
+      "candidates": 116,
+      "rejections": {
+        "contact_occlusion_or_gun": 114,
+        "no_clear_arm": 1
+      }
+    },
+    {
+      "owner": 127,
+      "extent_mm": [
+        159.52181816101074,
+        220.99998593330383,
+        57.815611362457275
+      ],
+      "candidates": 2,
+      "rejections": {
+        "support_stem_or_base": 1
+      }
+    },
+    {
+      "owner": 125,
+      "extent_mm": [
+        35.4691743850708,
+        34.50000286102295,
+        65.85131585597992
+      ],
+      "candidates": 759,
+      "rejections": {
+        "no_opposed_surface": 272,
+        "contact_occlusion_or_gun": 463,
+        "base_height_edge_or_spacing": 24
+      }
+    },
+    {
+      "owner": 57,
+      "extent_mm": [
+        29.38520908355713,
+        1.000046730041504,
+        30.953064560890198
+      ],
+      "candidates": 597,
+      "rejections": {
+        "contact_occlusion_or_gun": 597
+      }
+    },
+    {
+      "owner": 145,
+      "extent_mm": [
+        29.38520908355713,
+        1.000046730041504,
+        30.953064560890198
+      ],
+      "candidates": 597,
+      "rejections": {
+        "contact_occlusion_or_gun": 594,
+        "no_opposed_surface": 3
+      }
+    },
+    {
+      "owner": 10,
+      "extent_mm": [
+        18.998265266418457,
+        6.700038909912109,
+        18.999814987182617
+      ],
+      "candidates": 545,
+      "rejections": {
+        "base_height_edge_or_spacing": 430,
+        "contact_occlusion_or_gun": 103,
+        "no_opposed_surface": 12
+      }
+    }
+  ],
+  "assumptions": [
+    "JT owner numbers only; not confirmed part numbers or manufacturing datums.",
+    "Ball-end axial approach; tip coordinates are axial poles. Verify point loading separately.",
+    "One eight-point ring at 80% radius screens holes and slopes. Ball and shank clearances screened separately.",
+    "One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.",
+    "42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.",
+    "Full JT facet prism boundaries on straight approach, weld and retreat. No robot or hoses.",
+    "No pressure, tolerances, continuous motion, compliance, clamp force or safety approval."
+  ]
+}
