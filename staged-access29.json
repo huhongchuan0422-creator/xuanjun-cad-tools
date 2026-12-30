@@ -1,0 +1,18 @@
+{
+  "tag": "staged",
+  "release": false,
+  "checks": [],
+  "original_reports": [
+    "joint24",
+    "access28"
+  ],
+  "specification": "M8x1.25x25 AF6 from underside, D14 x 11.5 counterbore, D9 through base and packing. D6.8 drill and tap foot before installation. D7.188 pitch-cylinder representation.",
+  "sequence": "Support clear of underside tool axes, adjust feet, drive from below, match drill and install dowels, then mount table.",
+  "limits": [
+    "New machined parts only. Old counterbores cannot be reused.",
+    "Nominal geometry only. Thread runout, chamfers, effective engagement, preload, stripping and counterbore seat strength unverified.",
+    "Verify underside space on real supports, driver, attachment to machine and service access. No in-machine access claim."
+  ],
+  "converted": 0,
+  "remaining": 0
+}
