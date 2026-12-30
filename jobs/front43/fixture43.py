@@ -51,7 +51,7 @@ def build(cq, tag, study, report, out):
         cap=cq.Solid.makeSphere(r,xyz(p+r*d),xyz(d),-90,0)
         return cap.fuse(cyl(p,d,r,end,r)).clean()
 
-    def contact_post(o,p,d,r,depth):
+    def contact_post(o,p,d,r,depth,details):
         # A removable threaded tip seats against a shoulder on the fixed post.
         h=float((p-o)@z)
         if h < 30.-1e-5 or not 1.5<=r<=7.:
@@ -59,11 +59,18 @@ def build(cq, tag, study, report, out):
         radial=abs(d@z)<1e-5
         if radial:
             offset=float((o-p)@d)
-            if offset<25 or np.linalg.norm(p+offset*d-o-h*z)>.005:
+            shift=details.get('dogleg_mm',0.)
+            tangent=np.cross(z,d)
+            if offset<25 or np.linalg.norm(p+offset*d+shift*tangent-o-h*z)>.005:
                 raise ValueError('side axis not aligned with stand')
             upright=cyl(o,z,15,h,8.)
-            nose=cyl(p,d,14,offset+6,6.)
-            post=solid(upright.fuse(nose))
+            if 'collar_radius_mm' in details:
+                upright=solid(upright.fuse(cyl(o,z,16,h-18,details['collar_radius_mm'])))
+            if shift:
+                elbow=cyl(p+offset*d,np.sign(shift)*tangent,-5,abs(shift)+5,7)
+                post=solid(upright.fuse(elbow).fuse(cyl(p,d,14,offset+4,6.)))
+            else:
+                post=solid(upright.fuse(cyl(p,d,14,offset+6,6.)))
         elif depth is not None:
             mid=p-depth*z
             offset=o+h*z-p
@@ -151,7 +158,7 @@ def build(cq, tag, study, report, out):
             stand=solid(foot.fuse(tower))
             tip=solid(rounded(p,z,r,16).fuse(cyl(p,z,16,55,8),cyl(p,z,55,62,15.95)))
         else:
-            tower,tip,bore=contact_post(o,p,d,r,row.get('elbow_depth_mm'))
+            tower,tip,bore=contact_post(o,p,d,r,row.get('elbow_depth_mm'),row)
             stand=solid(foot.fuse(tower).cut(bore))
         extra[prefix+'_STAND']=stand
         extra[prefix+'_PAD']=tip
@@ -163,8 +170,9 @@ def build(cq, tag, study, report, out):
 
     for st in report['stations']:
         k='F'+str(st['owner'])
-        def add(prefix,role,origin,point,r,d,depth=None):
+        def add(prefix,role,origin,point,r,d,depth=None,details=None):
             row=dict(owner=int(st['owner']),prefix=prefix,role=role,installed=False,elbow_depth_mm=depth)
+            if details:row.update({f:details[f] for f in ('dogleg_mm','collar_radius_mm') if f in details})
             rows.append(row)
             try:mount(prefix,role,origin,point,float(r),d,row)
             except Exception as e:row['reason']=str(e)[:180]
@@ -182,7 +190,7 @@ def build(cq, tag, study, report, out):
             point=np.array(l['point'],float);d=unit(l['outward'])
             base=point+d*l.get('offset_mm',40.)
             base-=z*(base@z-face)
-            add(k+'_SIDE'+str(i),'side',l.get('base',base),point,l['radius_mm'],d)
+            add(k+'_SIDE'+str(i),'side',l.get('base',base),point,l['radius_mm'],d,details=l)
     if cuts:
         study['table']=solid(table.cut(*cuts))
     result=dict(release=False,tag=tag,rows=rows,pad_gap_mm=0.,mounts=len(bases),

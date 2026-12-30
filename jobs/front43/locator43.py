@@ -169,6 +169,7 @@ def run(out,tag,study,local,gt,mesh):
             if not clear(obj) or blocked(obj,p,q,r):return None
             result.append(obj)
         return result
+    upright_probes={}
     def passive_post(base,p,d,r,side=False):
         h=float((p-base)@n)
         if h<30:return None
@@ -178,7 +179,9 @@ def run(out,tag,study,local,gt,mesh):
             probes.extend([cyl_probe(base,n,15,h,8),cyl_probe(p,d,14,offset+6,6)])
         else:
             probes.append(cyl_probe(p,d,14,h-14,8))
-        return admit(probes)
+        result=admit(probes)
+        if side and result:upright_probes.setdefault(tuple(np.round(base,5)),[]).append(result[3])
+        return result
     def clamp_post(base,p,d):
         h=float((p-base)@n)
         if h<30:return None
@@ -762,6 +765,94 @@ def run(out,tag,study,local,gt,mesh):
         st['locators']=lateral(groups[i],pv[idx],body,existing=st['locators'],late=True)
         for row in missing:
             if row['owner']==i:row['side_contact_count']=len(st['locators'])
+    for st in stations:
+        i=st['owner']
+        if (tag,i) not in [('part',57),('seat',0)]:continue
+        idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+        body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+        tri=groups[i]
+        center=np.array(st['support'])
+        def constraint(q,d):
+            return np.r_[d,np.cross(q-center,d)/100]
+        prior=[constraint(center,-n)]+[constraint(np.array(r['point']),-n) for r in st['rests']]
+        prior.extend(constraint(np.array(r['point']),np.array(r['outward'])) for r in st['locators'])
+        if len(prior)!=5:continue
+        _,_,vh=np.linalg.svd(prior,full_matrices=True)
+        free=vh[-1]
+        stats=st['dogleg_search']=Counter()
+        edges=tri[:,1:]-tri[:,0,None]
+        normals=np.cross(edges[:,0],edges[:,1])
+        sizes=np.linalg.norm(normals,axis=1)
+        found=False
+        for j in (3-axis,0):
+            cast=_raycast(tri,j)
+            k=3-axis-j
+            candidates=list(_points(pv[idx],tri,j))
+            flat=np.flatnonzero((sizes>.001)&(abs(normals[:,j])>.93*sizes))
+            used=tri[flat[np.argsort(-sizes[flat])[:250]]]
+            for a in (.1,.25,.4,.5,.6,.75,.9):
+                for shift in range(3):
+                    candidates.extend(np.einsum('ijk,j->ik',used,np.roll([a,(1-a)/2,(1-a)/2],shift)))
+            def leverage(p):return abs(constraint(p,np.eye(3)[j])@free)
+            candidates.sort(key=leverage,reverse=True)
+            seen=set()
+            for p in candidates:
+                if leverage(p)<.07:break
+                key=tuple(np.round(p[[k,axis]],2))
+                if key in seen:continue
+                seen.add(key)
+                limits=cast(p)
+                if limits is None:continue
+                for sign in (1,-1):
+                    d=np.eye(3)[j]*sign
+                    pole=p.copy();pole[j]=limits[int(sign>0)]
+                    stats['samples']+=1
+                    for flat_patch in (False,True):
+                        q=pole.copy()
+                        pad=tip(q,d,13.,1.5,body,cast,end_ring=flat_patch,limit_deg=20.)
+                        if pad is not None:break
+                    if pad is None or conflict(pad):continue
+                    stats['tip']+=1
+                    h=float(q@n-plane)
+                    side=np.cross(n,d)
+                    for reach in (26.,34.,44.,54.,66.,78.):
+                        nose=admit([cyl_probe(q,d,13,14,4.5),cyl_probe(q,d,14,reach+4,6)])
+                        if nose is None:break
+                        stats['nose']+=1
+                        joint=q+reach*d
+                        for delta in (0.,24.,-24.,36.,-36.,48.,-48.,60.,-60.,72.,-72.):
+                            base=plate_point(joint+delta*side)
+                            if not separated(base) or not landing(base):continue
+                            probes=[mount_probe(base),cyl_probe(base,n,15,h+3,8)]
+                            if delta:
+                                probes.append(cyl_probe(joint,np.sign(delta)*side,-5,abs(delta)+5,7))
+                            post=admit(probes)
+                            if post is None or conflict(nose+post):continue
+                            st['locators'].append(dict(point=q.tolist(),outward=d.tolist(),base=base.tolist(),
+                                radius_mm=1.5,offset_mm=reach,dogleg_mm=delta,lever_ratio=float(leverage(q))))
+                            hardware.extend(nose+post+pad);feet.append(base)
+                            stats['accepted']+=1
+                            found=True
+                            break
+                        if found:break
+                    if found:break
+                if found:break
+            if found:break
+        for row in missing:
+            if row['owner']==i:row['side_contact_count']=len(st['locators'])
+    for st in stations:
+        for loc in st['locators']:
+            base=np.array(loc['base'])
+            h=float(np.array(loc['point'])@n-plane)
+            if h<60:continue
+            own=upright_probes.get(tuple(np.round(base,5)),[])
+            for rad in (14.,12.,10.):
+                sleeve,a,b,r=cyl_probe(base,n,16.01,h-18,rad)
+                if touches(sleeve,stock) or blocked(sleeve,a,b,r) or conflict([sleeve]):continue
+                if any(touches(sleeve,obj) for obj in hardware if obj not in own):continue
+                loc['collar_radius_mm']=rad
+                hardware.append(sleeve)
+                break
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,

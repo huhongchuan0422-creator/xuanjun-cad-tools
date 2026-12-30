@@ -58,6 +58,8 @@ def flexibility(st):
     # Small deflection, ideal fixed foot and rigid corner, one newton along
     # each probe. E is a comparison assumption. No shoulder or joint compliance.
     E=210000.
+    G=E/(2*(1+.30))
+    shear_factor=.85
     def area(d):return math.pi*d*d/4
     def inertia(d):return math.pi*d**4/64
     result=[]
@@ -67,18 +69,48 @@ def flexibility(st):
             h=float((np.array(r['point'])-np.array(r['base']))@n)-16.
             depth=r.get('elbow_depth_mm',0.)
             L=r.get('reach_mm',0.)
+            details={}
             if kind=='SIDE':
-                L=r['offset_mm']
-                # Horizontal reaction at the post head, axial nose.
-                travel=h**3/(3*E*inertia(16))+(L-14)/(E*area(12))
-                moment=h
+                L=float(r['offset_mm'])
+                e=abs(float(r.get('dogleg_mm',0.)))
+                D=2*float(r.get('collar_radius_mm',8.))
+                if D<16 or h<=0 or L<14:raise ValueError('invalid side probe dimensions')
+                # Castigliano, horizontal load collinear with nose. z is measured
+                # down from the head: M/F=z, T/F=e all the way to the foot.
+                # The upper 18 mm stays D16 even with an enlarged lower post.
+                neck=min(18.,h)
+                def post(d):
+                    bending=torsion=shear=0.
+                    for a,b,diam in ((0.,neck,16.),(neck,h,d)):
+                        I=inertia(diam)
+                        bending+=(b**3-a**3)/(3*E*I)
+                        torsion+=e**2*(b-a)/(G*2*I)
+                        shear+=(b-a)/(shear_factor*G*area(diam))
+                    return bending,torsion,shear
+                bend,twist,shear=post(D)
+                # Full D14 transverse span including node regions. Nose in
+                # axial compression; give no credit for a solid threaded bore.
+                arm=e**3/(3*E*inertia(14))+e/(shear_factor*G*area(14))
+                nose=(L-14)/(E*(area(12)-area(5.35)))+1/(E*area(5.35))
+                travel=bend+twist+shear+arm+nose
+                moment=math.hypot(h,e)
+                details=dict(dogleg_abs_mm=e,collar_radius_mm=D/2,
+                             post_bending_mm_per_100N=100*bend,
+                             post_torsion_mm_per_100N=100*twist,
+                             post_shear_mm_per_100N=100*shear,
+                             transverse_arm_mm_per_100N=100*arm,
+                             foot_bending_Nmm_per_100N=100*h,
+                             foot_torque_Nmm_per_100N=100*e)
             else:
                 # Eccentric axial force applies constant moment to the upright.
                 travel=(h-14)/(E*area(16))+L**2*(h-depth)/(E*inertia(16))+L**3/(3*E*inertia(15))
                 moment=L
             travel+=max(0.,13-r['radius_mm'])/(E*area(2*r['radius_mm']))
+            if kind=='SIDE':
+                travel+=r['radius_mm']/(E*area(2*r['radius_mm']))
+                details['plain_D16_mm_per_100N']=100*(travel+sum(post(16.))-bend-twist-shear)
             result.append(dict(key=kind+str(j),height_mm=h,reach_mm=L,
-                               deflection_mm_per_100N=100*travel,foot_moment_Nmm_per_100N=100*moment))
+                               deflection_mm_per_100N=100*travel,foot_moment_Nmm_per_100N=100*moment,**details))
     return result
 
 rows=[]
@@ -114,4 +146,4 @@ for tag in ('part','tube','seat','staged'):
     assert not target
 assert len(rows)==12
 Path('out/friction.json').write_text(json.dumps(dict(source=rev,inputs=inputs,release=False,rows=rows,
-    limits='Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical. Probe comparison only: E=210000 MPa, fixed foot, rigid elbow, no joint or shear compliance, 100 N per probe separately, not actual loads.'),indent=2,allow_nan=False))
+    limits='Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical. Separate axial 100 N probe comparisons only, E=210000 MPa, nu=.30. Fixed feet, rigid joints. SIDE includes post bending, eccentric torsion and shear (k=.85), D14 transverse arm bending and shear, axial D12 nose with D5.35 bore, nominal tip shank. Collar assumes full composite action below top 18 mm; plain_D16 gives no collar credit. REST neglects shear. No contact indentation, joint slip, local weakening or off-axis force. Not a deflection upper bound.'),indent=2,allow_nan=False))
