@@ -866,14 +866,15 @@ def run(out,tag,study,local,gt,mesh):
                 options.append((benefit,rad,neck))
             for _,rad,neck in sorted(options,reverse=True):
                 sleeve,a,b,r=cyl_probe(base,n,16.01,h-neck,rad)
-                if touches(sleeve,stock) or blocked(sleeve,a,b,r) or conflict([sleeve]):continue
+                envelope=cylinder(a-.35*n,b+.35*n,rad+.35)
+                if touches(envelope,stock) or blocked(envelope,a-.35*n,b+.35*n,r+.35) or conflict([envelope]):continue
                 if any(touches(sleeve,obj) for obj in hardware if obj not in own):continue
                 loc['collar_radius_mm']=rad
                 loc['neck_mm']=neck
                 hardware.append(sleeve)
                 break
     for st in stations:
-        slopes={0:(.095,-.08),118:(-.19,-.07),121:(-.18,.01)}
+        slopes={0:(.095,-.08),118:(-.19,-.07),121:(-.158,.01)}
         if tag!='seat' or st['owner'] not in slopes:continue
         ram=np.array([*slopes[st['owner']],1.])
         ram/=np.linalg.norm(ram)
@@ -916,7 +917,8 @@ def run(out,tag,study,local,gt,mesh):
                 if span is None or span[1]-span[0]<.2:continue
                 sites.append((seed,span))
             stats['opposed_rays']=len(sites)
-            for extension,sign in product((0.,16.,32.,48.),(preferred,-preferred)):
+            extensions=(2.,4.,8.,16.,32.,48.) if tag=='tube' and i==13 else (0.,16.,32.,48.)
+            for extension,sign in product(extensions,(preferred,-preferred)):
                 d=np.eye(3)[j]*sign
                 width=np.eye(3)[1-j]
                 for seed,span in sites:
@@ -943,7 +945,7 @@ def run(out,tag,study,local,gt,mesh):
                     probes=[mount_probe(arm_base),
                             box_probe(arm_base+n*((15+h-22.5)/2),18*width+20*abs(d)+(h-37.5)*n),
                             box_probe(arm_base+n*(h-20.25),18*width+12*abs(d)+4.5*n),
-                            box_probe(p+(63.5+extension)*d,45*(width+n)+67*abs(d)),
+                            box_probe(p+(63.5+extension)*d,45.4*(width+n)+67.4*abs(d)),
                             cyl_probe(p,d,16.,75.+extension,8.),cyl_probe(p,d,55.+extension,82.+extension,15.95)]
                     for sx in (-15.5,15.5):
                         probes.append(cyl_probe(p+sx*(width+np.cross(d,width)),d,22.+extension,30.+extension,6.5))
@@ -1025,6 +1027,10 @@ def run(out,tag,study,local,gt,mesh):
                             base=plate_point(a+offset*d)
                             if not separated(base) or not landing(base):continue
                             post=passive_post(base,a,d,1.5,True)
+                            if post and tag=='tube' and i==13:
+                                axis_end=a+offset*d
+                                if touches(cylinder(a+13.65*d,axis_end+6.35*d,6.35),stock):continue
+                                if touches(cylinder(base+14.65*n,axis_end+.35*n,8.35),stock):continue
                             if post is None or conflict(post):continue
                             st['locators'].append(dict(point=a.tolist(),base=base.tolist(),radius_mm=1.5,
                                 outward=d.tolist(),offset_mm=offset))
@@ -1125,6 +1131,75 @@ def run(out,tag,study,local,gt,mesh):
                     if found:
                         hardware.extend(pad+post);feet.append(base)
                         rows.append(row(a,d))
+                        break
+                if found:break
+        # Preserve the original placements. Try raised/dropped transverse bridges
+        # only for remaining modes, sampling distinct strips across the face.
+        stats['before_bridge']=int(np.linalg.matrix_rank(rows,tol=1.e-6))
+        def bridge(a,d,pad):
+            h=float(a@n-plane)
+            tangent=np.cross(n,d)
+            for reach in (25.,32.,42.,54.,68.,86.,104.):
+                joint=a+reach*d
+                nose=admit([cyl_probe(a,d,13,14,4.5),cyl_probe(a,d,14,reach+4,6)])
+                if nose is None or conflict(nose):break
+                stats['nose_clear']+=1
+                sites=[]
+                for shift in (26.,-26.,42.,-42.,56.,-56.,72.,-72.,92.,-92.,112.,-112.):
+                    base=plate_point(joint+shift*tangent)
+                    if not separated(base) or not landing(base):continue
+                    mount=admit([mount_probe(base)])
+                    if mount is not None and not conflict(mount):sites.append((shift,base,mount))
+                if not sites:continue
+                stats['sites']+=len(sites)
+                for rise in (-22.,22.,-36.,36.,-52.,52.,-72.,72.,-94.,94.):
+                    if h+rise<32:continue
+                    bend=admit([cyl_probe(joint,np.sign(rise)*n,-4,abs(rise)+4,7)])
+                    if bend is None or conflict(bend):continue
+                    stats['bend_clear']+=1
+                    for shift,base,mount in sites:
+                        parts=admit([cyl_probe(joint+rise*n,np.sign(shift)*tangent,-5,abs(shift)+5,7),
+                                     cyl_probe(base,n,15,h+rise,8)])
+                        if parts is None or conflict(parts):continue
+                        st['locators'].append(dict(point=a.tolist(),base=base.tolist(),outward=d.tolist(),
+                            radius_mm=1.5,offset_mm=reach,dogleg_mm=shift,rise_mm=rise))
+                        hardware.extend(pad+nose+bend+mount+parts)
+                        feet.append(base)
+                        rows.append(row(a,d))
+                        stats['bridges']+=1
+                        return True
+            return False
+        for j in (0,1,0,1):
+            rank=int(np.linalg.matrix_rank(rows,tol=1.e-6))
+            if rank==6:break
+            basis=np.eye(3)[j]
+            free=np.linalg.svd(rows,full_matrices=True)[2][rank:]
+            cast=_raycast(tri,j)
+            P=np.asarray(list(_points(pv[idx],tri,j)))
+            if not len(P):continue
+            gain=np.linalg.norm(np.cross(P-origin,basis)@free[:,3:].T/100.+free[:,j],axis=1)
+            seen=set()
+            count=Counter()
+            found=False
+            for k in np.argsort(-gain):
+                if gain[k]<.018 or len(seen)>=320 or min(count[-1],count[1])>=24:break
+                p=P[k]
+                key=tuple(np.round(np.cross(p,basis)/1.5))
+                if key in seen:continue
+                seen.add(key)
+                limits=cast(p)
+                if limits is None:continue
+                for sign in (-1,1):
+                    if count[sign]>=24:continue
+                    d=sign*basis
+                    a=p.copy();a[j]=limits[int(sign>0)]
+                    if a@n-plane<30:continue
+                    pad=tip(a,d,13.,1.5,body,cast,narrow=True,limit_deg=18.)
+                    if pad is None or conflict(pad):continue
+                    count[sign]+=1
+                    stats['bridge_tips']+=1
+                    if bridge(a,d,pad):
+                        found=True
                         break
                 if found:break
         stats['after']=int(np.linalg.matrix_rank(rows,tol=1.e-6))

@@ -79,10 +79,11 @@ def flexibility(st):
                 if D<16 or h<=0 or L<14:raise ValueError('invalid side probe dimensions')
                 # Castigliano, horizontal load collinear with nose. z is measured
                 # down from the head: M/F=z, T/F=e all the way to the foot.
-                neck=min(float(r.get('neck_mm',18.)),h)
+                rise=float(r.get('rise_mm',0.))
+                neck=min(float(r.get('neck_mm',18.)),h) if not rise else h
                 def post(d):
                     bending=torsion=shear=0.
-                    for a,b,diam in ((0.,neck,16.),(neck,h,d)):
+                    for a,b,diam in ((-rise,neck,16.),(neck,h,d)):
                         I=inertia(diam)
                         bending+=(b**3-a**3)/(3*E*I)
                         torsion+=e**2*(b-a)/(G*2*I)
@@ -91,11 +92,14 @@ def flexibility(st):
                 bend,twist,shear=post(D)
                 # Full D14 transverse span including node regions. Nose in
                 # axial compression; give no credit for a solid threaded bore.
-                arm=e**3/(3*E*inertia(14))+e/(shear_factor*G*area(14))
+                span_d=13.6 if rise else 14.
+                arm=e**3/(3*E*inertia(span_d))+e/(shear_factor*G*area(span_d))
+                arm+=e*rise**2/(2*G*inertia(span_d))
+                arm+=abs(rise)**3/(3*E*inertia(14))+abs(rise)/(shear_factor*G*area(14))
                 nose=(L-14)/(E*(area(12)-area(5.35)))+1/(E*area(5.35))
                 travel=bend+twist+shear+arm+nose
                 moment=math.hypot(h,e)
-                details=dict(neck_mm=neck,dogleg_abs_mm=e,collar_radius_mm=D/2,
+                details=dict(neck_mm=neck,dogleg_abs_mm=e,rise_mm=rise,collar_radius_mm=D/2,
                              post_bending_mm_per_100N=100*bend,
                              post_torsion_mm_per_100N=100*twist,
                              post_shear_mm_per_100N=100*shear,

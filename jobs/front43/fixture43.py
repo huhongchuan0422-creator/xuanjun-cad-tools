@@ -63,12 +63,17 @@ def build(cq, tag, study, report, out):
             tangent=np.cross(z,d)
             if offset<25 or np.linalg.norm(p+offset*d+shift*tangent-o-h*z)>.005:
                 raise ValueError('side axis not aligned with stand')
-            upright=cyl(o,z,15,h,8.)
+            rise=details.get('rise_mm',0.)
+            upright=cyl(o,z,15,h+rise,8.)
             if 'collar_radius_mm' in details:
                 upright=solid(upright.fuse(cyl(o,z,16,h-details['neck_mm'],details['collar_radius_mm'])))
             if shift:
-                elbow=cyl(p+offset*d,np.sign(shift)*tangent,-5,abs(shift)+5,7)
-                post=solid(upright.fuse(elbow).fuse(cyl(p,d,14,offset+4,6.)))
+                joint=p+offset*d
+                elbow=cyl(joint+rise*z,np.sign(shift)*tangent,-5,abs(shift)+5,6.8 if rise else 7.)
+                post=solid(upright.fuse(elbow))
+                if rise:
+                    post=solid(post.fuse(cyl(joint,np.sign(rise)*z,-4,abs(rise)+4,7.)))
+                post=solid(post.fuse(cyl(p,d,14,offset+4,6.)))
             else:
                 post=solid(upright.fuse(cyl(p,d,14,offset+6,6.)))
         elif depth is not None:
@@ -243,7 +248,7 @@ def build(cq, tag, study, report, out):
         k='F'+str(st['owner'])
         def add(prefix,role,origin,point,r,d,depth=None,details=None):
             row=dict(owner=int(st['owner']),prefix=prefix,role=role,installed=False,elbow_depth_mm=depth)
-            if details:row.update({f:details[f] for f in ('dogleg_mm','collar_radius_mm','neck_mm','extension') if f in details})
+            if details:row.update({f:details[f] for f in ('dogleg_mm','collar_radius_mm','neck_mm','extension','rise_mm') if f in details})
             rows.append(row)
             try:mount(prefix,role,origin,point,float(r),d,row)
             except Exception as e:row['reason']=str(e)[:180]
