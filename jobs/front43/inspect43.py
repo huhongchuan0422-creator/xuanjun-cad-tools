@@ -192,7 +192,8 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
         data['stations'].append(row)
         try:
             axis=np.asarray(station['axis'],float)
-            expected=[('SUPPORT',station['support'],-axis),('CLAMP',station['clamp'],axis)]
+            ram=np.asarray(station.get('clamp_axis',axis),float)
+            expected=[('SUPPORT',station['support'],-axis),('CLAMP',station['clamp'],ram)]
             expected += [('REST'+str(j),r['point'],-axis) for j,r in enumerate(station.get('rests',[]))]
             expected += [('SIDE'+str(j),p['point'],p['outward'])
                          for j,p in enumerate(station.get('locators',[]))]
@@ -234,7 +235,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                     measured.append(np.r_[direction,np.cross(np.array(w['point'])-center,direction)])
                     measured_names.append(kind)
                 if kind=='CLAMP' and -.000001<=w['gap_mm']<=.001 and contact['approach_hit']:
-                    clamp_line=np.r_[axis,np.cross(np.array(w['point'])-center,axis)]
+                    clamp_line=np.r_[ram,np.cross(np.array(w['point'])-center,ram)]
                 if kind=='CLAMP':
                     motion=dict(stroke_mm=20.,product_hits=[],fixture_hits=[],exact_overlaps=[])
                     row['withdrawal']=motion

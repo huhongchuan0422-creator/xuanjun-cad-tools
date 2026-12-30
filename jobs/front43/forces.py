@@ -130,7 +130,7 @@ for tag in ('part','tube','seat','staged'):
     assert len(stations)==len(target)==len(info['stations'])
     for s in info['stations']:
         a=target.pop(s['owner'])
-        axis=np.asarray(a['axis'],dtype=float)
+        axis=np.asarray(a.get('clamp_axis',a['axis']),dtype=float)
         assert abs(np.linalg.norm(axis)-1)<1.e-6
         c=s['contacts']
         clamp=next(x for x in c if '_CLAMP_' in x['key'])

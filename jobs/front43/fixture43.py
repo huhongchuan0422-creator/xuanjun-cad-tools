@@ -87,17 +87,19 @@ def build(cq, tag, study, report, out):
         tip=rounded(p,d,r,13).fuse(cyl(p,d,13,14,4.5),cyl(p,d,14,23,2.675))
         return post,solid(tip),cyl(p,d,13.99,24,2.675)
 
-    def clamp(p,d,h,extra,prefix):
+    def clamp(p,d,h,extra,prefix,axis,r):
         # Study of a direct acting compact actuator on a cantilever.
         # Replace the provisional flange pattern with manufacturer geometry.
         length=float(np.linalg.norm(d))
         if length<43. or h<30.:raise ValueError('insufficient clamp clearance')
         u=unit(d/length);v=np.cross(z,u)
         def b(*bounds):return box(p,u,v,z,*bounds)
-        column=b(length-9,length+9,-10,10,15-h,40)
-        beam=b(0,length+9,-10,10,30,44)
+        inclined=np.linalg.norm(axis-z)>1.e-8
+        height=r+(37-r-axis@d)/(axis@z)
+        column=b(length-9,length+9,-10,10,15-h,height)
+        beam=b(0,length+(19 if inclined else 9),-10,10,30,44)
         boss=b(-22.5,22.5,-22.5,22.5,30,44)
-        carrier=solid(column.fuse(beam,boss).cut(cyl(p,z,29,45,8.2)))
+        carrier=solid(beam.fuse(boss).cut(cyl(p,z,29,45,8.2)))
         main=b(-22.5,22.5,-22.5,22.5,44,97)
         body=main.cut(cyl(p,z,43,56,8.15),cyl(p,z,50,91,16))
         for t in (52.5,88.5):
@@ -114,7 +116,16 @@ def build(cq, tag, study, report, out):
             body=body.cut(cyl(a,z,43,56,3.594))
             extra[prefix+'_FLANGE_M8_'+str(j+1)]=bolt(a,30,44,55)
         extra[prefix+'_BARREL']=solid(body)
-        return carrier
+        if inclined:
+            center=p+r*z
+            rot=np.cross(z,axis)
+            angle=math.degrees(math.acos(float(axis@z)))
+            def turn(s):return s.rotate(xyz(center),xyz(center+rot),angle)
+            carrier=turn(carrier)
+            for key in extra:
+                if key.startswith(prefix+'_FLANGE_') or key==prefix+'_BARREL':
+                    extra[key]=turn(extra[key])
+        return solid(column.fuse(carrier))
 
     def mount(prefix,role,o,p,r,d,row):
         o=np.array(o,float);p=np.array(p,float);d=unit(d)
@@ -154,9 +165,10 @@ def build(cq, tag, study, report, out):
         extra[prefix+'_SHIM_'+('Y' if side else 'Z')]=solid(frame)
         if role=='clamp':
             h=float((p-o)@z)
-            tower=clamp(p,o+h*z-p,h,extra,prefix)
+            pole=p+r*(d-z)
+            tower=clamp(pole,o+((pole-o)@z)*z-pole,float((pole-o)@z),extra,prefix,d,r)
             stand=solid(foot.fuse(tower))
-            tip=solid(rounded(p,z,r,16).fuse(cyl(p,z,16,55,8),cyl(p,z,55,62,15.95)))
+            tip=solid(rounded(p,d,r,16).fuse(cyl(p,d,16,55,8),cyl(p,d,55,62,15.95)))
         else:
             tower,tip,bore=contact_post(o,p,d,r,row.get('elbow_depth_mm'),row)
             stand=solid(foot.fuse(tower).cut(bore))
@@ -182,7 +194,7 @@ def build(cq, tag, study, report, out):
             add(k+'_REST'+str(j),'support',rest['base'],rest['point'],rest['radius_mm'],-z,rest.get('elbow_depth_mm'))
         if st.get('arm_direction') is not None:
             a=unit(st['arm_direction'])
-            add(k+'_CLAMP','clamp',st['arm_base'],st['clamp'],st['pad_radius_mm'],z)
+            add(k+'_CLAMP','clamp',st['arm_base'],st['clamp'],st['pad_radius_mm'],st.get('clamp_axis',z))
         else:
             rows.append(dict(owner=int(st['owner']),prefix=k+'_CLAMP',role='clamp',
                              installed=False,reason='no arm direction'))
@@ -194,7 +206,7 @@ def build(cq, tag, study, report, out):
     if cuts:
         study['table']=solid(table.cut(*cuts))
     result=dict(release=False,tag=tag,rows=rows,pad_gap_mm=0.,mounts=len(bases),
-                parts=len(all_parts),stroke_mm=20.,clamp_direction=xyz(z),
+                parts=len(all_parts),stroke_mm=20.,base_normal=xyz(z),
                 limits=['Nominal tangent contacts require contact and motion checks.',
                         'Flange, piston and ports are layout geometry, not certified AirTAC parts.',
                         'D9 plate clearance with D14 counterbore. M8 pitch cylinders in stands.',

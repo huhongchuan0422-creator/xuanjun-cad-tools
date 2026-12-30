@@ -872,6 +872,14 @@ def run(out,tag,study,local,gt,mesh):
                 loc['neck_mm']=neck
                 hardware.append(sleeve)
                 break
+    for st in stations:
+        slopes={0:(.095,-.08),118:(-.19,-.07),121:(-.18,.01)}
+        if tag!='seat' or st['owner'] not in slopes:continue
+        ram=np.array([*slopes[st['owner']],1.])
+        ram/=np.linalg.norm(ram)
+        st['clamp_axis']=ram.tolist()
+        st['original_pole']=st['clamp']
+        st['clamp']=(np.asarray(st['clamp'])+st['pad_radius_mm']*(n-ram)).tolist()
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
