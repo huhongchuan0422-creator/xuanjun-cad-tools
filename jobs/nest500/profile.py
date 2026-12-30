@@ -30,6 +30,7 @@ for k,x,y,f,rect,near in pages:
     B=[bounds(group) for group in g]
     sizes=[(round(X-a,3),round(Y-b,3)) for a,b,X,Y in B]
     rec['sizes']=sizes
+    rec['projection_bounds']=B
     idx=2 if k in bottoms else 0
     th=round(sizes[0][1] if idx==2 else sizes[1][0],3)
     mat={'45#':'C45','镀锌板':'GI','铬锆铜':'CuCrZr','40Cr':'40Cr'}.get(next(iter(rec['material']),''),'CHECK')
@@ -82,6 +83,8 @@ title_report=dict(parts=len(audit),quantity=sum(row['qty'] for row in audit),
 (out/'title-audit.json').write_text(json.dumps(title_report,ensure_ascii=False,indent=2),encoding='utf-8')
 (out/'cut.json').write_text(json.dumps(audit))
 (out/'areas.json').write_text(json.dumps({str(t):[len(q),sum(s.area for _,s in q)] for t,q in parts.items()}))
+import dimension_evidence
+dimension_evidence.check(docs,audit,out)
 import reference_gap,samplematch
 ref=reference_gap.run(docs['sample'])
 (out/'ref.json').write_text(json.dumps(ref,ensure_ascii=False,default=float))
