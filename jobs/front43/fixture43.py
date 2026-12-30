@@ -141,6 +141,71 @@ def build(cq, tag, study, report, out):
                     extra[key]=turn(extra[key])
         return solid(column.fuse(carrier))
 
+    def seat_interface(o,prefix,dx=0.,dy=0.,dz=0.):
+        # Base dowels stay put. The keyed replaceable liners move with the
+        # foot; their bores are offset back to the original pin axes.
+        def block(*bounds):return box(o,ex,ey,z,*bounds)
+        shift=dx*ex+dy*ey
+        h=3.+dz
+        frame=block(-21,21,-20,20,0,h).cut(block(-6,6,-6,6,-1,h+1))
+        foot=block(dx-21,dx+21,dy-20,dy+20,h,h+13)
+        pieces={};drills=[];holes=[]
+        for name,key,shim,slot in [
+            ('X',(-21,-17,-4,4),(-17,-14+dx,-4,4),(dx-22,dx-14,dy-4.4,dy+4.4)),
+            ('Z' if side else 'Y',(-4,4,-20,-16),(-4,4,-16,-13+dy),(dx-4.4,dx+4.4,dy-21,dy-13))]:
+            frame=frame.fuse(block(*key,h,h+4))
+            foot=foot.cut(block(*slot,h-1,h+4.3))
+            pieces[prefix+'_SHIM_'+name]=block(*shim,h,h+4)
+        for i,(x,y) in enumerate(((-13,12),(13,-12),(-13,-12),(13,12))):
+            a=o+x*ex+y*ey
+            pin=i<2
+            if pin:
+                drills.append(cyl(a,z,-thickness-1,1,4))
+                pieces[prefix+'_PIN'+str(i+1)]=cyl(a,z,-12,13,4)
+                liner=cyl(a+shift,z,h,h+11,6).cut(block(x+dx+5.3,x+dx+7,y+dy-7,y+dy+7,h-1,h+12))
+                foot=foot.cut(liner)
+                pieces[prefix+'_BUSH'+str(i+1)]=solid(liner.cut(cyl(a,z,h-1,h+12,4)))
+            else:
+                drills.extend([cyl(a,z,-thickness-1,1,4.5),cyl(a,z,-thickness-1,-11,7)])
+                pieces[prefix+'_M8_'+str(i-1)]=bolt(a+shift,-11,2.5,14)
+                foot=foot.cut(cyl(a+shift,z,h-1,h+14,3.594))
+            holes.append(dict(kind='D8' if pin else 'M8x1.25',axis_origin=xyz(a if pin else a+shift)))
+            frame=frame.cut(cyl(a,z,-1,h+1,4. if pin else 4.5))
+        pieces[prefix+'_SHIM_'+('Y' if side else 'Z')]=solid(frame)
+        return foot,pieces,drills,holes
+
+    def audit_interface():
+        from itertools import product,combinations
+        origin=np.zeros(3)
+        results=[]
+        for dx,dy,dz in product((-.2,0.,.2),repeat=3):
+            foot,parts,drills,holes=seat_interface(origin,'TEST',dx,dy,dz)
+            parts['FOOT']=solid(foot)
+            parts['PLATE']=solid(box(origin,ex,ey,z,-24,24,-24,24,-thickness,0).cut(*drills))
+            conflicts=[]
+            connected={key:set() for key in parts}
+            for (k,a),(l,b) in combinations(parts.items(),2):
+                gap=a.distance(b)
+                if gap>1.e-6:continue
+                connected[k].add(l);connected[l].add(k)
+                cut=a.intersect(b)
+                if not cut.isValid():raise ValueError('invalid intersection')
+                volume=sum(abs(s.Volume()) for s in cut.Solids())
+                if volume>1.e-7:conflicts.append([k,l,volume])
+            for i in ('1','2'):
+                assert {'FOOT','TEST_PIN'+i}<=connected['TEST_BUSH'+i]
+                assert {'PLATE','FOOT'}<=connected['TEST_M8_'+i]
+            normal='TEST_SHIM_'+('Y' if side else 'Z')
+            for k in parts:
+                if '_SHIM_' in k and k!=normal:assert {normal,'FOOT'}<=connected[k]
+            results.append(dict(local_mm=[dx,dy,dz],shim_mm=[3+dx,3+dy,3+dz],
+                                screw_clearance_mm=.5-math.hypot(dx,dy),
+                                pin_end_gap_mm=1+dz,clashes=conflicts))
+        (out/(tag+'-adjustment.json')).write_text(json.dumps(dict(release=False,
+            scope='Shared mounting interface only, matched replaceable spacers and two keyed bushings. Not full travel of attached hardware.',
+            axes=[xyz(ex),xyz(ey),xyz(z)],tests=results),indent=2))
+        assert len(results)==27 and not any(row['clashes'] for row in results)
+
     def mount(prefix,role,o,p,r,d,row):
         o=np.array(o,float);p=np.array(p,float);d=unit(d)
         if not np.isfinite([*o,*p,*d,r]).all():raise ValueError('nonfinite geometry')
@@ -153,30 +218,9 @@ def build(cq, tag, study, report, out):
             if missing>.001:raise ValueError('plate void or edge at mount: %.4f mm3'%missing)
         # Check the old plate before any drilling, retaining the torch bay.
         land(block(-21,21,-20,20,-.25,0))
-        frame=block(-21,21,-20,20,0,3).cut(block(-6,6,-6,6,-1,4))
-        foot=block(-21,21,-20,20,3,16)
-        extra={};drills=[]
-        for name,key,shim,slot in [
-            ('X',(-21,-17,-4,4),(-17,-14,-4,4),(-22,-14,-4,4)),
-            ('Z' if side else 'Y',(-4,4,-20,-16),(-4,4,-16,-13),(-4,4,-21,-13))]:
-            frame=frame.fuse(block(*key,3,7))
-            foot=foot.cut(block(*slot,2,7))
-            extra[prefix+'_SHIM_'+name]=block(*shim,3,7)
-        holes=[]
-        for i,(x,y) in enumerate(((-13,12),(13,-12),(-13,-12),(13,12))):
-            a=o+x*ex+y*ey
-            pin=i<2
-            land(cyl(a,z,-thickness,0,5.5 if pin else 8.))
-            if pin:
-                drills.append(cyl(a,z,-thickness-1,1,4))
-                extra[prefix+'_PIN'+str(i+1)]=cyl(a,z,-12,13,4)
-            else:
-                drills.extend([cyl(a,z,-thickness-1,1,4.5),cyl(a,z,-thickness-1,-11,7)])
-                extra[prefix+'_M8_'+str(i-1)]=bolt(a,-11,3,14)
-            holes.append(dict(kind='D8' if pin else 'M8x1.25',axis_origin=xyz(a)))
-            frame=frame.cut(cyl(a,z,-1,4,4. if pin else 4.5))
-            foot=foot.cut(cyl(a,z,2,17,4. if pin else 3.594))
-        extra[prefix+'_SHIM_'+('Y' if side else 'Z')]=solid(frame)
+        foot,extra,drills,holes=seat_interface(o,prefix)
+        for hole in holes:
+            land(cyl(np.array(hole['axis_origin']),z,-thickness,0,5.5 if hole['kind']=='D8' else 8.))
         if role=='clamp':
             h=float((p-o)@z)
             ext=row.get('extension',0.)
@@ -234,6 +278,7 @@ def build(cq, tag, study, report, out):
                 limits=['Nominal tangent contacts require contact and motion checks.',
                         'Flange, piston and ports are layout geometry, not certified AirTAC parts.',
                         'D9 plate clearance with D14 counterbore. M8 pitch cylinders in stands.',
-                        'Shim setting precedes match drilling. Adjustment travel, loads, pressure loss, loading, seals and thread strength unverified.'])
+                        'Keyed eccentric bushes and replacement spacers. Full assembly adjustment travel, loads, pressure loss, loading, seals and thread strength unverified.'])
     (out/(tag+'-build43.json')).write_text(json.dumps(result,indent=2,allow_nan=False))
+    audit_interface()
     return all_parts
