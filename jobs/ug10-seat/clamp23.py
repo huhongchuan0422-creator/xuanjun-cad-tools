@@ -94,12 +94,24 @@ def upgrade(cq,tag,solids,out):
             actuator(key+'lock',k,(x,y,287),(0,0,1),14,5,22,0)
         if tag=='tube' and k.endswith('_clamp_knob'):
             pre=k[:-4];ax='axial' in k
-            offset=b.ymin-9 if ax else b.xmax+11
+            # Locate from the two actual mating planes. Mesh bounds include
+            # deflection and move both faces into their neighbours.
+            from OCP.BRepBndLib import BRepBndLib
+            from OCP.Bnd import Bnd_Box
+            def exact(key):
+                box=Bnd_Box()
+                BRepBndLib.AddOptimal_s(S[pre+key].wrapped,box,False,False)
+                return box.Get()
+            post=exact('post')
+            stem=exact('stem' if ax else 'screw')
+            offset=post[4] if ax else post[0]
+            face=stem[4] if ax else stem[0]
+            x,y,z=[(a+b)/2 for a,b in zip(stem[:3],stem[3:])]
             # Use the old knob ID for the piston in the retract group.
-            S[k]=cq.Solid.makeCylinder(6 if ax else 5,1,(x,b.ymin,z) if ax else (b.xmax-1,y,z),(0,1,0) if ax else (1,0,0))
+            S[k]=cq.Solid.makeCylinder(6 if ax else 5,1,(x,face,z) if ax else (face-1,y,z),(0,1,0) if ax else (1,0,0))
             actuator(pre+('nut' if ax else 'lock'),k,
                 (x,offset,z) if ax else (offset,y,z),(0,1,0) if ax else (-1,0,0),
-                14,6 if ax else 5,14,9 if ax else 11,piston=18)
+                14,6 if ax else 5,14,abs(face-offset),piston=18)
         if (tag=='seat' and k.endswith('_BARREL')) or (tag=='tube' and k.endswith('_actuator')):
             seat=tag=='seat'
             pre=k.rsplit('_',1)[0]+'_'

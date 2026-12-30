@@ -1,4 +1,4 @@
-﻿"""R23 review overlay. Keep the fixture B-reps untouched. JT facets are
+"""R23 review overlay. Keep the fixture B-reps untouched. JT facets are
 reference surfaces, never production solids or inputs to collision checks."""
 import hashlib
 import json
@@ -68,10 +68,19 @@ def embed(out,tag,pv,pt,local,gt,zones):
         for v,t in components(verts,tris,int(budget*share)):
             pts = [add("CARTESIAN_POINT('',(%.9f,%.9f,%.9f))"%tuple(row)) for row in v]
             faces = []
-            for a,b,c in t:
+            edges=v[t[:,1]]-v[t[:,0]]
+            normals=np.cross(edges,v[t[:,2]]-v[t[:,0]])
+            def unit(vec):
+                return vec/np.linalg.norm(vec,axis=1)[:,None]
+            for (a,b,c),n,e in zip(t,unit(normals),unit(edges)):
+                if not np.isfinite(n).all():continue
+                axis=add("DIRECTION('',(%.12f,%.12f,%.12f))"%tuple(n))
+                ref=add("DIRECTION('',(%.12f,%.12f,%.12f))"%tuple(e))
+                pos=add(f"AXIS2_PLACEMENT_3D('',{pts[a]},{axis},{ref})")
+                plane=add(f"PLANE('',{pos})")
                 loop = add(f"POLY_LOOP('',({pts[a]},{pts[b]},{pts[c]}))")
                 bound = add(f"FACE_OUTER_BOUND('',{loop},.T.)")
-                faces.append(add(f"FACE('',({bound}))"))
+                faces.append(add(f"FACE_SURFACE('',({bound}),{plane},.T.)"))
             shells.append(add(f"OPEN_SHELL('',({refs(faces)}))"))
             count += len(faces)
         assert count
@@ -90,7 +99,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   f"REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION({xf})\n"
                   "SHAPE_REPRESENTATION_RELATIONSHIP())")
         add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rel},{link})")
-    target = out/(tag+'-R24-ASSEMBLY.stp')
+    target = out/(tag+'-R25-ASSEMBLY.stp')
     body = (head+''.join(lines)+'ENDSEC;'+tail).encode('latin1')
     assert len(body)<95000000
     target.write_bytes(body)
@@ -100,4 +109,4 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   representative_zone=z['id'],tip=z['tip'],matrix=z['matrix'],
                   source='JT mesh including markings, display may be simplified',
                   native_product_solids=False,production=False)
-    (out/(tag+'-R24-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
+    (out/(tag+'-R25-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
