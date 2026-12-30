@@ -441,7 +441,12 @@ def run(out,tag,study,local,gt,mesh):
             # Staged 158 has three downward contacts tilted toward -X.
             # Prefer a +X stop to oppose the lateral component of their reactions.
             reverse=tag=='staged' and owner_id==158 and j==0
-            for pt0,requested,ring,limit,radius in trials():
+            def ranked_trials():
+                if reverse:
+                    for pt0,requested,ring,limit,radius in trials():
+                        yield pt0,1,ring,limit,radius
+                yield from trials()
+            for pt0,requested,ring,limit,radius in ranked_trials():
                 p=pt0.copy()
                 if p@n-plane<30:continue
                 limits=cast(p)
@@ -453,7 +458,7 @@ def run(out,tag,study,local,gt,mesh):
                     direction=np.eye(3)[j]*sign
                     if old and old[0]['outward'][j]*sign<0:continue
                     offsets=(30.,40.,52.,64.) if extra else (40.,52.)
-                    if ring or extra:offsets+=(26.,34.,46.,58.,70.,76.)
+                    if ring or extra or reverse:offsets+=(26.,34.,46.,58.,70.,76.)
                     if not any(separated(q) and landing(q) for q in
                                (plate_point(p+o*direction) for o in offsets)):continue
                     point=p.copy()
