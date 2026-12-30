@@ -1,4 +1,4 @@
-"""Read the two designated CFB files on a GitHub hosted runner. Never execute file content."""
+﻿"""Read the two designated CFB files on a GitHub hosted runner. Never execute file content."""
 import hashlib,os,json,sys,subprocess as sp,shutil,tarfile,re,resource
 from pathlib import Path as P
 if os.getenv("RUNNER_ENVIRONMENT")!="github-hosted":raise RuntimeError("hosted jobs only")
@@ -110,12 +110,22 @@ fetch(base+'1f9fc3cd72cc8b3954ac9ca27fd05d3c2a3a9dec/joint.json',tmp/'r07-joint.
 sp.run([sys.executable,root/'datum.py',tmp,out.resolve()],check=True)
 fetch(base+'6c89988a5a55698a185edfa8d0b6d85bae7cbf64/final.json',tmp/'s13-path.json','a5f1b8c055e3907fb876aa4d9596e954e8c7b0af05626ce47db83dd9a2e45a18')
 sp.run([sys.executable,'-m','pip','install','-q','fast-simplification==0.1.12'],check=True)
-sp.run([sys.executable,root/'assembly.py',tmp,out.resolve()],check=True)
-sp.run([sys.executable,root/'stage.py',tmp,out.resolve()],check=True)
+from concurrent.futures import ThreadPoolExecutor
+def station(tag):
+    script='stage.py' if tag=='staged' else 'assembly.py'
+    job=sp.run([sys.executable,root/script,tmp,out.resolve()],env=dict(os.environ,FIXTURE_STATION=tag,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'),stderr=sp.PIPE)
+    if job.returncode:
+        stack=re.findall(r'File "[^"]*/([a-zA-Z0-9_]+\.py)", line (\d+)',job.stderr.decode(errors='replace'))
+        save(tag+'-failure.json',dict(code=job.returncode,stack=stack[-12:]))
+    return job.returncode
+with ThreadPoolExecutor(max_workers=2) as pool:
+    results=list(pool.map(station,['seat','part','tube','staged']))
+assert not any(results),results
+save('evaluation.json',{k:v for tag in ('part','seat','tube') for k,v in json.loads((out/(tag+'-evaluation.json')).read_text()).items()})
 summary={}
 for tag in ('part','seat','staged','tube'):
     def load23(key):return json.loads((out/(tag+'-'+key+'.json')).read_text())
-    stp=out/(tag+'-R23-ASSEMBLY.stp')
+    stp=out/(tag+'-R24-ASSEMBLY.stp')
     ins=load23('inspection')
     poses=load23('r23-gun')['reference_poses']
     summary[tag]=dict(bytes=stp.stat().st_size,sha256=sha(stp),fixture_solids=ins['count'],
@@ -123,9 +133,9 @@ for tag in ('part','seat','staged','tube'):
         gun_hits=[p['zone'] for p in poses if p['surface_hits']],
         minimum_mm=min(p['gap_mm'] for p in poses),release=False,
         pending=['physical adjustment and mounting','dynamic actuation and hoses','loss of pressure','NX import','trial weld'])
-    (out/'R23.json').write_text(json.dumps(summary,indent=2))
+    (out/'R24.json').write_text(json.dumps(summary,indent=2))
 for tag in summary:
-    sp.run([sys.executable,root/'reopen23.py',out/(tag+'-R23-ASSEMBLY.stp')],check=False)
+    sp.run([sys.executable,root/'reopen23.py',out/(tag+'-R24-ASSEMBLY.stp')],check=False)
 sp.run([sys.executable,root/'report.py',out.resolve()],check=True)
 sp.run([sys.executable,root/'thermal.py',tmp,out.resolve()],check=True)
 sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)

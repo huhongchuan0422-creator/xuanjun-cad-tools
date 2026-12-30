@@ -1,4 +1,4 @@
-"""R23 review overlay. Keep the fixture B-reps untouched. JT facets are
+﻿"""R23 review overlay. Keep the fixture B-reps untouched. JT facets are
 reference surfaces, never production solids or inputs to collision checks."""
 import hashlib
 import json
@@ -90,7 +90,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   f"REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION({xf})\n"
                   "SHAPE_REPRESENTATION_RELATIONSHIP())")
         add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rel},{link})")
-    target = out/(tag+'-R23-ASSEMBLY.stp')
+    target = out/(tag+'-R24-ASSEMBLY.stp')
     body = (head+''.join(lines)+'ENDSEC;'+tail).encode('latin1')
     assert len(body)<95000000
     target.write_bytes(body)
@@ -100,4 +100,4 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   representative_zone=z['id'],tip=z['tip'],matrix=z['matrix'],
                   source='JT mesh including markings, display may be simplified',
                   native_product_solids=False,production=False)
-    (out/(tag+'-R23-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
+    (out/(tag+'-R24-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))

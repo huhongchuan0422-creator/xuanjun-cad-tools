@@ -15,7 +15,9 @@ def obj(buf):return fcl.CollisionObject(buf)
 def arr(v):return np.round(v,6).tolist()
 def pack(a,typ):return base64.b64encode(np.ascontiguousarray(a,dtype=typ).tobytes()).decode()
 result={};diagnostics={};rows=[]
-for tag in ('part','seat','tube'):
+tag=__import__('os').environ['FIXTURE_STATION']
+assert tag in ('part','seat','tube')
+for tag in [tag]:
     data=np.load(tmp/(tag+'-JT.npz'));v=data['xyz'];tri=data['tri'];owner=data['owner']
     q=r['parts'][tag];zones=q['groups'];gun=q['gun_candidate']
     prior={a['seat'] for m in r['links'].values() for a in m} if tag=='seat' else set()
@@ -198,6 +200,5 @@ for tag in ('part','seat','tube'):
     collision23.gun(tag,fixtures,product['zones'],gv-start,gt,out,mesh)
     assembly23.embed(out,tag,pv,pt,gv-start,gt,product['zones'])
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
-    (out/'evaluation.json').write_text(json.dumps(diagnostics))
-(out/'evaluation.json').write_text(json.dumps(diagnostics))
-assert len(diagnostics)==3 and all(v.get('fixture_solids',0)>0 for v in diagnostics.values()),'incomplete fixture set'
+(out/(tag+'-evaluation.json')).write_text(json.dumps(diagnostics))
+assert diagnostics[tag].get('fixture_solids',0)>0,'incomplete fixture set'
