@@ -283,34 +283,46 @@ def run(out,tag,study,local,gt,mesh):
                 if first_y is not None:break
                 first_y=p[1]
         return chosen
-    def lateral(tri,vertices,body):
+    def lateral(tri,vertices,body,existing=None):
         if tag=='tube' and np.ptp(vertices[:,1])>400:
             return tube_stops(tri,vertices,body)
-        result=[]
-        for j in (0,3-axis):
+        result=[] if existing is None else list(existing)
+        extra=existing is not None
+        for j in ((0,3-axis) if not extra else (0,3-axis,0,3-axis)):
+            if extra and len(result)>=3:break
+            across=3-axis-j
+            old=[row for row in result if abs(row['outward'][j])>.99]
+            if len(old)>=2:continue
             cast=_raycast(tri,j)
             choices=[]
-            for p in _points(vertices,tri,j):
+            pts=_points(vertices,tri,j)
+            if old:
+                anchor=old[0]['point'][across]
+                pts=sorted(pts,key=lambda p:abs(p[across]-anchor),reverse=True)
+            for p in pts:
+                if old and abs(p[across]-anchor)<25:break
                 if p@n-plane<30:continue
                 limits=cast(p)
                 if limits is None:continue
                 for sign,value in zip((-1,1),limits):
                     p[j]=value
                     direction=np.eye(3)[j]*sign
-                    for offset in (40.,52.):
+                    if old and old[0]['outward'][j]*sign<0:continue
+                    for offset in ((30.,40.,52.,64.) if extra else (40.,52.)):
                         center=p+offset*direction
                         base=plate_point(center)
                         if not separated(base) or not landing(base):continue
                         point=p.copy()
-                        pad=tip(point,direction,13.,2.,body,cast)
+                        radius=1.5 if extra else 2.
+                        pad=tip(point,direction,13.,radius,body,cast)
                         if pad is None:continue
                         base=plate_point(point+offset*direction)
                         if not separated(base) or not landing(base):continue
-                        support=passive_post(base,point,direction,2.,True)
+                        support=passive_post(base,point,direction,radius,True)
                         if support is None:continue
                         if conflict(pad+support):continue
                         choices.append((dict(point=point.tolist(),outward=direction.tolist(),
-                            radius_mm=2.,base=base.tolist(),offset_mm=offset),pad,support))
+                            radius_mm=radius,base=base.tolist(),offset_mm=offset),pad,support))
                         break
                 if choices:break
             if choices:
@@ -421,6 +433,14 @@ def run(out,tag,study,local,gt,mesh):
                     break
                 if len(rests)>j:break
             if len(rests)==j:break
+    for st in stations:
+        if tag=='tube' or len(st['locators'])>=3:continue
+        i=st['owner']
+        idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+        body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+        st['locators']=lateral(groups[i],pv[idx],body,st['locators'])
+        for row in missing:
+            if row['owner']==i:row['side_contact_count']=len(st['locators'])
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
