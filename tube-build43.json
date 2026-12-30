@@ -1,0 +1,530 @@
+{
+  "release": false,
+  "tag": "tube",
+  "rows": [
+    {
+      "owner": 3,
+      "prefix": "F3_SUPPORT",
+      "role": "support",
+      "installed": true,
+      "tip": [
+        1534.4906039536,
+        380.0000101327896,
+        202.2073671636996
+      ],
+      "radius_mm": 3.0,
+      "direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "base": [
+        1534.4906039536,
+        380.0000101327896,
+        24.0
+      ],
+      "fasteners": [
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1521.4906039536,
+            392.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1547.4906039536,
+            368.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1521.4906039536,
+            368.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1547.4906039536,
+            392.0000101327896,
+            24.0
+          ]
+        }
+      ],
+      "central_opening_mm": [
+        12,
+        12,
+        3
+      ],
+      "parts": [
+        "F3_SUPPORT_M8_1",
+        "F3_SUPPORT_M8_2",
+        "F3_SUPPORT_PAD",
+        "F3_SUPPORT_PIN1",
+        "F3_SUPPORT_PIN2",
+        "F3_SUPPORT_SHIM_X",
+        "F3_SUPPORT_SHIM_Y",
+        "F3_SUPPORT_SHIM_Z",
+        "F3_SUPPORT_STAND"
+      ]
+    },
+    {
+      "owner": 3,
+      "prefix": "F3_REST0",
+      "role": "support",
+      "installed": true,
+      "tip": [
+        1541.5119174867868,
+        221.40417310098806,
+        203.74708378067953
+      ],
+      "radius_mm": 3.0,
+      "direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "base": [
+        1541.5119174867868,
+        221.40417310098806,
+        24.0
+      ],
+      "fasteners": [
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1528.5119174867868,
+            233.40417310098806,
+            24.0
+          ]
+        },
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1554.5119174867868,
+            209.40417310098806,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1528.5119174867868,
+            209.40417310098806,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1554.5119174867868,
+            233.40417310098806,
+            24.0
+          ]
+        }
+      ],
+      "central_opening_mm": [
+        12,
+        12,
+        3
+      ],
+      "parts": [
+        "F3_REST0_M8_1",
+        "F3_REST0_M8_2",
+        "F3_REST0_PAD",
+        "F3_REST0_PIN1",
+        "F3_REST0_PIN2",
+        "F3_REST0_SHIM_X",
+        "F3_REST0_SHIM_Y",
+        "F3_REST0_SHIM_Z",
+        "F3_REST0_STAND"
+      ]
+    },
+    {
+      "owner": 3,
+      "prefix": "F3_REST1",
+      "role": "support",
+      "installed": true,
+      "tip": [
+        1524.0657118459542,
+        283.9999993642171,
+        214.09056103375562
+      ],
+      "radius_mm": 3.0,
+      "direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "base": [
+        1524.0657118459542,
+        283.9999993642171,
+        24.0
+      ],
+      "fasteners": [
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1511.0657118459542,
+            295.9999993642171,
+            24.0
+          ]
+        },
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1537.0657118459542,
+            271.9999993642171,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1511.0657118459542,
+            271.9999993642171,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1537.0657118459542,
+            295.9999993642171,
+            24.0
+          ]
+        }
+      ],
+      "central_opening_mm": [
+        12,
+        12,
+        3
+      ],
+      "parts": [
+        "F3_REST1_M8_1",
+        "F3_REST1_M8_2",
+        "F3_REST1_PAD",
+        "F3_REST1_PIN1",
+        "F3_REST1_PIN2",
+        "F3_REST1_SHIM_X",
+        "F3_REST1_SHIM_Y",
+        "F3_REST1_SHIM_Z",
+        "F3_REST1_STAND"
+      ]
+    },
+    {
+      "owner": 3,
+      "prefix": "F3_CLAMP",
+      "role": "clamp",
+      "installed": true,
+      "tip": [
+        1534.4906039536,
+        380.0000101327896,
+        232.14286232614666
+      ],
+      "radius_mm": 3.0,
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "base": [
+        1586.4906039536,
+        380.0000101327896,
+        24.0
+      ],
+      "fasteners": [
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1573.4906039536,
+            392.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1599.4906039536,
+            368.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1573.4906039536,
+            368.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1599.4906039536,
+            392.0000101327896,
+            24.0
+          ]
+        }
+      ],
+      "central_opening_mm": [
+        12,
+        12,
+        3
+      ],
+      "parts": [
+        "F3_CLAMP_BARREL",
+        "F3_CLAMP_FLANGE_M8_1",
+        "F3_CLAMP_FLANGE_M8_2",
+        "F3_CLAMP_FLANGE_PIN1",
+        "F3_CLAMP_FLANGE_PIN2",
+        "F3_CLAMP_M8_1",
+        "F3_CLAMP_M8_2",
+        "F3_CLAMP_PAD",
+        "F3_CLAMP_PIN1",
+        "F3_CLAMP_PIN2",
+        "F3_CLAMP_SHIM_X",
+        "F3_CLAMP_SHIM_Y",
+        "F3_CLAMP_SHIM_Z",
+        "F3_CLAMP_STAND"
+      ]
+    },
+    {
+      "owner": 3,
+      "prefix": "F3_SIDE0",
+      "role": "side",
+      "installed": true,
+      "tip": [
+        1542.894832789898,
+        156.10000448322296,
+        205.759696662426
+      ],
+      "radius_mm": 1.5,
+      "direction": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "base": [
+        1542.894832789898,
+        98.10000448322296,
+        24.0
+      ],
+      "fasteners": [
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1529.894832789898,
+            110.10000448322296,
+            24.0
+          ]
+        },
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1555.894832789898,
+            86.10000448322296,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1529.894832789898,
+            86.10000448322296,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1555.894832789898,
+            110.10000448322296,
+            24.0
+          ]
+        }
+      ],
+      "central_opening_mm": [
+        12,
+        12,
+        3
+      ],
+      "parts": [
+        "F3_SIDE0_M8_1",
+        "F3_SIDE0_M8_2",
+        "F3_SIDE0_PAD",
+        "F3_SIDE0_PIN1",
+        "F3_SIDE0_PIN2",
+        "F3_SIDE0_SHIM_X",
+        "F3_SIDE0_SHIM_Y",
+        "F3_SIDE0_SHIM_Z",
+        "F3_SIDE0_STAND"
+      ]
+    },
+    {
+      "owner": 3,
+      "prefix": "F3_SIDE1",
+      "role": "side",
+      "installed": true,
+      "tip": [
+        1520.076864143232,
+        288.0000101327896,
+        217.18993037939072
+      ],
+      "radius_mm": 1.5,
+      "direction": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "base": [
+        1480.076864143232,
+        288.0000101327896,
+        24.0
+      ],
+      "fasteners": [
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1467.076864143232,
+            300.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1493.076864143232,
+            276.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1467.076864143232,
+            276.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1493.076864143232,
+            300.0000101327896,
+            24.0
+          ]
+        }
+      ],
+      "central_opening_mm": [
+        12,
+        12,
+        3
+      ],
+      "parts": [
+        "F3_SIDE1_M8_1",
+        "F3_SIDE1_M8_2",
+        "F3_SIDE1_PAD",
+        "F3_SIDE1_PIN1",
+        "F3_SIDE1_PIN2",
+        "F3_SIDE1_SHIM_X",
+        "F3_SIDE1_SHIM_Y",
+        "F3_SIDE1_SHIM_Z",
+        "F3_SIDE1_STAND"
+      ]
+    },
+    {
+      "owner": 3,
+      "prefix": "F3_SIDE2",
+      "role": "side",
+      "installed": true,
+      "tip": [
+        1520.0768564847922,
+        468.0000101327896,
+        217.18993037939072
+      ],
+      "radius_mm": 1.5,
+      "direction": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "base": [
+        1480.0768564847922,
+        468.0000101327896,
+        24.0
+      ],
+      "fasteners": [
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1467.0768564847922,
+            480.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "D8",
+          "axis_origin": [
+            1493.0768564847922,
+            456.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1467.0768564847922,
+            456.0000101327896,
+            24.0
+          ]
+        },
+        {
+          "kind": "M8x1.25",
+          "axis_origin": [
+            1493.0768564847922,
+            480.0000101327896,
+            24.0
+          ]
+        }
+      ],
+      "central_opening_mm": [
+        12,
+        12,
+        3
+      ],
+      "parts": [
+        "F3_SIDE2_M8_1",
+        "F3_SIDE2_M8_2",
+        "F3_SIDE2_PAD",
+        "F3_SIDE2_PIN1",
+        "F3_SIDE2_PIN2",
+        "F3_SIDE2_SHIM_X",
+        "F3_SIDE2_SHIM_Y",
+        "F3_SIDE2_SHIM_Z",
+        "F3_SIDE2_STAND"
+      ]
+    }
+  ],
+  "pad_gap_mm": 0.0,
+  "mounts": 7,
+  "parts": 68,
+  "stroke_mm": 20.0,
+  "clamp_direction": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "limits": [
+    "Nominal tangent contacts require contact and motion checks.",
+    "Flange, piston and ports are layout geometry, not certified AirTAC parts.",
+    "D9 plate clearance with D14 counterbore. M8 pitch cylinders in stands.",
+    "Shim setting precedes match drilling. Adjustment travel, loads, pressure loss, loading, seals and thread strength unverified."
+  ]
+}
