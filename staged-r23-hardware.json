@@ -1,0 +1,109 @@
+{
+  "candidate_pairs": 669,
+  "changed": [
+    "Rail0_bar",
+    "Rail0_lock",
+    "Rail0_screw",
+    "Rail1_bar",
+    "Rail1_lock",
+    "Rail1_screw"
+  ],
+  "common_mm3": [],
+  "exact_pairs": 12,
+  "limitations": "Static nominal geometry only. Mesh distances cannot certify containment or tolerances. Contact paths do not establish fastening.",
+  "nearby_mm": [
+    [
+      "Rail0P_tower",
+      "Rail0_bar",
+      0.0
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_index",
+      0.0
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_pivot",
+      0.09999999999981421
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_screw",
+      0.14999999999978655
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_lock",
+      0.0
+    ],
+    [
+      "Rail0_screw",
+      "Rail0_lock",
+      0.04999999999991987
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1_bar",
+      0.0
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_index",
+      0.0
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_pivot",
+      0.09999999999981421
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_screw",
+      0.14999999999978655
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_lock",
+      0.0
+    ],
+    [
+      "Rail1_screw",
+      "Rail1_lock",
+      0.04999999999991987
+    ]
+  ],
+  "no_contact_path_to_unchanged": [
+    "Rail0_screw",
+    "Rail1_screw"
+  ],
+  "product_mesh": {
+    "Rail0_bar": {
+      "gap_mm": 39.75860868615141,
+      "surface_hit": false
+    },
+    "Rail0_lock": {
+      "gap_mm": 55.75860890524036,
+      "surface_hit": false
+    },
+    "Rail0_screw": {
+      "gap_mm": 18.758611889168087,
+      "surface_hit": false
+    },
+    "Rail1_bar": {
+      "gap_mm": 39.758562949913916,
+      "surface_hit": false
+    },
+    "Rail1_lock": {
+      "gap_mm": 55.7585631690169,
+      "surface_hit": false
+    },
+    "Rail1_screw": {
+      "gap_mm": 18.758566153149268,
+      "surface_hit": false
+    }
+  },
+  "release": false,
+  "tag": "staged",
+  "unresolved": []
+}

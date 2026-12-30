@@ -1,0 +1,185 @@
+{
+  "part": {
+    "bytes": 10937785,
+    "sha256": "ca947d9acb5ed93efdc2db08020a9099d294e968d05b84cfbe33bb1335b13c2c",
+    "fixture_solids": 193,
+    "clashes": [],
+    "detached": [
+      [
+        "S4_CLAMP_BODY",
+        "S4_JAW"
+      ],
+      [
+        "A3_CLAMP_BODY",
+        "A3_JAW"
+      ],
+      [
+        "A2_CLAMP_BODY",
+        "A2_JAW"
+      ],
+      [
+        "A1_CLAMP_BODY",
+        "A1_JAW"
+      ]
+    ],
+    "poses": 6,
+    "gun_hits": [],
+    "minimum_mm": 25.161834531417924,
+    "release": false,
+    "pending": [
+      "physical adjustment and mounting",
+      "dynamic actuation and hoses",
+      "loss of pressure",
+      "NX import",
+      "trial weld"
+    ]
+  },
+  "seat": {
+    "bytes": 23958155,
+    "sha256": "4b3165c02b94b6a984b48a0ee2bbf624ccbe584ae45801dbba464799ee2f8e6b",
+    "fixture_solids": 208,
+    "clashes": [],
+    "detached": [
+      [
+        "SF_A3P_ADJUSTER",
+        "SF_A3P_AIR_PISTON",
+        "SF_A3P_ARM",
+        "SF_A3P_INDEX",
+        "SF_A3P_INDEX_NUT",
+        "SF_A3P_INDEX_WASHER",
+        "SF_A3P_JAM",
+        "SF_A3P_LOCK",
+        "SF_A3P_RETAINER",
+        "SF_A3P_ROD",
+        "SF_A3_JAW"
+      ],
+      [
+        "SF_A1P_ADJUSTER",
+        "SF_A1P_AIR_PISTON",
+        "SF_A1P_ARM",
+        "SF_A1P_INDEX",
+        "SF_A1P_INDEX_NUT",
+        "SF_A1P_INDEX_WASHER",
+        "SF_A1P_JAM",
+        "SF_A1P_LOCK",
+        "SF_A1P_RETAINER",
+        "SF_A1P_ROD",
+        "SF_A1_JAW"
+      ],
+      [
+        "SF_A2P_ADJUSTER",
+        "SF_A2P_AIR_PISTON",
+        "SF_A2P_ARM",
+        "SF_A2P_INDEX",
+        "SF_A2P_INDEX_NUT",
+        "SF_A2P_INDEX_WASHER",
+        "SF_A2P_JAM",
+        "SF_A2P_LOCK",
+        "SF_A2P_RETAINER",
+        "SF_A2P_ROD",
+        "SF_A2_JAW"
+      ]
+    ],
+    "poses": 28,
+    "gun_hits": [],
+    "minimum_mm": 3.3051535183385923,
+    "release": false,
+    "pending": [
+      "physical adjustment and mounting",
+      "dynamic actuation and hoses",
+      "loss of pressure",
+      "NX import",
+      "trial weld"
+    ]
+  },
+  "staged": {
+    "bytes": 6131730,
+    "sha256": "cee0e9a26c127ec7c826e98704f1d3091344d2dd9bd75746bb445bce20c5c750",
+    "fixture_solids": 115,
+    "clashes": [],
+    "detached": [
+      [
+        "Rail1_screw"
+      ],
+      [
+        "Rail0_screw"
+      ]
+    ],
+    "poses": 3,
+    "gun_hits": [],
+    "minimum_mm": 26.73676446632058,
+    "release": false,
+    "pending": [
+      "physical adjustment and mounting",
+      "dynamic actuation and hoses",
+      "loss of pressure",
+      "NX import",
+      "trial weld"
+    ]
+  },
+  "tube": {
+    "bytes": 14414704,
+    "sha256": "f2765bf5867edc03b39971a736682f93353b646afb8e3575264a1bb0ef6c9fb2",
+    "fixture_solids": 287,
+    "clashes": [
+      [
+        "Tube_axial_clamp_post",
+        "Tube_axial_clamp_nut",
+        0.7899
+      ],
+      [
+        "Tube_axial_clamp_stem",
+        "Tube_axial_clamp_knob",
+        0.1895
+      ],
+      [
+        "Tube_master_clock_clamp_post",
+        "Tube_master_clock_clamp_lock",
+        0.7515
+      ],
+      [
+        "Tube_master_clock_clamp_screw",
+        "Tube_master_clock_clamp_knob",
+        0.1196
+      ],
+      [
+        "Tube_follow_clock_clamp_post",
+        "Tube_follow_clock_clamp_lock",
+        0.7515
+      ],
+      [
+        "Tube_follow_clock_clamp_screw",
+        "Tube_follow_clock_clamp_knob",
+        0.1196
+      ]
+    ],
+    "detached": [
+      [
+        "Tube_follow_clock_clamp_knob",
+        "Tube_follow_clock_clamp_screw",
+        "Tube_follow_clock_clamp_shoe"
+      ],
+      [
+        "Tube_master_clock_clamp_knob",
+        "Tube_master_clock_clamp_screw",
+        "Tube_master_clock_clamp_shoe"
+      ],
+      [
+        "Tube_axial_clamp_button",
+        "Tube_axial_clamp_knob",
+        "Tube_axial_clamp_stem"
+      ]
+    ],
+    "poses": 6,
+    "gun_hits": [],
+    "minimum_mm": 16.002902890602545,
+    "release": false,
+    "pending": [
+      "physical adjustment and mounting",
+      "dynamic actuation and hoses",
+      "loss of pressure",
+      "NX import",
+      "trial weld"
+    ]
+  }
+}

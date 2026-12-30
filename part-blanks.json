@@ -1,0 +1,119 @@
+{
+  "release": false,
+  "before": 216,
+  "after": 193,
+  "blanks": [
+    {
+      "item": "A1_BRIDGE",
+      "segments": [
+        "A1_BRIDGE",
+        "A1_ARM_FOOT",
+        "A1_LEFT",
+        "A1_RIGHT"
+      ],
+      "volume_error_mm3": 1.1641532182693481e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "A1_POST",
+      "segments": [
+        "A1_POST",
+        "A1_FOOT",
+        "A1_BUSH"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "A2_BRIDGE",
+      "segments": [
+        "A2_BRIDGE",
+        "A2_ARM_FOOT",
+        "A2_LEFT",
+        "A2_RIGHT"
+      ],
+      "volume_error_mm3": 1.1641532182693481e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "A2_POST",
+      "segments": [
+        "A2_POST",
+        "A2_FOOT",
+        "A2_BUSH"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "A3_BRIDGE",
+      "segments": [
+        "A3_BRIDGE",
+        "A3_ARM_FOOT",
+        "A3_LEFT",
+        "A3_RIGHT"
+      ],
+      "volume_error_mm3": 1.1641532182693481e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "A3_POST",
+      "segments": [
+        "A3_POST",
+        "A3_FOOT",
+        "A3_BUSH"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "S4_BRIDGE",
+      "segments": [
+        "S4_BRIDGE",
+        "S4_ARM_FOOT",
+        "S4_LEFT",
+        "S4_RIGHT"
+      ],
+      "volume_error_mm3": 1.1641532182693481e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "S4_POST",
+      "segments": [
+        "S4_POST",
+        "S4_FOOT",
+        "S4_BUSH"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "B1_REST",
+      "segments": [
+        "B1_REST",
+        "B1_FOOT"
+      ],
+      "volume_error_mm3": 1.4551915228366852e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "B2_REST",
+      "segments": [
+        "B2_REST",
+        "B2_FOOT"
+      ],
+      "volume_error_mm3": 1.4551915228366852e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "C1_REST",
+      "segments": [
+        "C1_REST",
+        "C1_FOOT"
+      ],
+      "volume_error_mm3": 0.0,
+      "extent_error_mm": 0.0
+    }
+  ],
+  "limits": "Integral blank candidates. Original sections used in the local beam and motion models. No movable pair is merged. Does not establish manufacturing method, tolerances or tool reach."
+}
