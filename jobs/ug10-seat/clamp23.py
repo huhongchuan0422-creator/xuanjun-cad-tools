@@ -47,7 +47,9 @@ def upgrade(cq,tag,solids,out):
             if side:return box([a,datum-h1,c],[b,datum-h0,d])
             return box([a,c,datum+h0],[b,d,datum+h1])
         x,y=[(start[i]+end[i])/2 for i in uv]
-        if gb:x=1450.
+        # The S13 bay ends at X=1464. Centre the relief between the two
+        # gauge dowels on supported stock, clear of the slot and M8 bores.
+        if gb:x=1493.
         # Lower datum frame. The open window leaves the 3 mm separation
         # directly visible under the load block; bolt lands remain intact.
         frame=cutbox(start[0]-1,end[0]+1,start[uv[1]]-1,end[uv[1]]+1,-1,3)

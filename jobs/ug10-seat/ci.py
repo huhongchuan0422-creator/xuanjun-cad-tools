@@ -125,7 +125,7 @@ save('evaluation.json',{k:v for tag in ('part','seat','tube') for k,v in json.lo
 summary={}
 for tag in ('part','seat','staged','tube'):
     def load23(key):return json.loads((out/(tag+'-'+key+'.json')).read_text())
-    stp=out/(tag+'-R29-ASSEMBLY.stp')
+    stp=out/(tag+'-R31-ASSEMBLY.stp')
     ins=load23('inspection')
     poses=load23('r23-gun')['reference_poses']
     summary[tag]=dict(bytes=stp.stat().st_size,sha256=sha(stp),fixture_solids=ins['count'],
@@ -133,9 +133,9 @@ for tag in ('part','seat','staged','tube'):
         gun_hits=[p['zone'] for p in poses if p['surface_hits']],
         minimum_mm=min(p['gap_mm'] for p in poses),release=False,
         pending=['physical adjustment and mounting','dynamic actuation and hoses','loss of pressure','NX import','trial weld'])
-    (out/'R29.json').write_text(json.dumps(summary,indent=2))
+    (out/'R31.json').write_text(json.dumps(summary,indent=2))
 for tag in summary:
-    sp.run([sys.executable,root/'reopen23.py',out/(tag+'-R29-ASSEMBLY.stp')],check=False)
+    sp.run([sys.executable,root/'reopen23.py',out/(tag+'-R31-ASSEMBLY.stp')],check=False)
 sp.run([sys.executable,root/'report.py',out.resolve()],check=True)
 sp.run([sys.executable,root/'thermal.py',tmp,out.resolve()],check=True)
 sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)
@@ -147,3 +147,12 @@ fetch(base+'7949ba31412d0a21a6d20f09713296de50f8c749/R15-audit.json',tmp/'old-R1
 fetch(base+'7949ba31412d0a21a6d20f09713296de50f8c749/tube-loads.json',tmp/'old-tube-loads.json','7370ea3a29b2420b6be05547923b379124868ca285427c458d826e7efe99addb')
 fetch(base+'7949ba31412d0a21a6d20f09713296de50f8c749/unbalance.json',tmp/'old-unbalance.json','1ad03d0fc13e01dbd0c87a8f9f999f13e2a3ac50b234a775de3d2c2893d1592a')
 sp.run([sys.executable,root/'station16.py',tmp],check=True)
+
+# Recheck the exported mounting interfaces rather than the incoming blanks.
+sys.path.insert(0,str(root.parent/'verify30'))
+import geometry,air,retention,bolts
+def read31(key):return json.loads((out/(key+'.json')).read_text())
+for tag in ('part','seat','staged','tube'):
+    save(tag+'-verification.json',geometry.check(tag,out/(tag+'-REVIEW-ONLY.stp'),read31))
+for module in (air,bolts,retention):
+    save(module.__name__+'-R31.json',module.run(read31))
