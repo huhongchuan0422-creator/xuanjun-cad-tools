@@ -1,0 +1,263 @@
+{
+  "tag": "tube",
+  "release": false,
+  "owner_count": 3,
+  "station_count": 1,
+  "new_blank_bounds_mm": [
+    [
+      1390.0,
+      60.0,
+      0.0
+    ],
+    [
+      1710.0,
+      700.0,
+      24.0
+    ]
+  ],
+  "new_blank_required": true,
+  "stations": [
+    {
+      "owner": 3,
+      "support": [
+        1534.4906039536,
+        380.0000101327896,
+        202.2073671636996
+      ],
+      "clamp": [
+        1534.3227841575715,
+        380.0000101327896,
+        232.135992859026
+      ],
+      "head_shift_mm": 0.16781979602842512,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "base": [
+        1534.4906039536,
+        380.0000101327896,
+        24.0
+      ],
+      "pad_radius_mm": 3.0,
+      "arm_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "arm_base": [
+        1586.3227841575715,
+        380.0000101327896,
+        24.0
+      ],
+      "locators": [
+        {
+          "point": [
+            1542.894832789898,
+            156.10000448322296,
+            205.759696662426
+          ],
+          "outward": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "base": [
+            1542.894832789898,
+            98.10000448322296,
+            24.0
+          ],
+          "offset_mm": 58.0,
+          "radius_mm": 1.5,
+          "witness": "end_ring",
+          "screen_angle_deg": 12.0,
+          "planar_row": [
+            -0.0,
+            -1.0,
+            -0.08404228836297989
+          ],
+          "planar_rank_after": 1
+        },
+        {
+          "point": [
+            1540.6120679862715,
+            467.2535757223765,
+            223.3563487728437
+          ],
+          "outward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "base": [
+            1580.6120679862715,
+            467.2535757223765,
+            24.0
+          ],
+          "offset_mm": 40.0,
+          "radius_mm": 1.5,
+          "witness": "side",
+          "screen_angle_deg": 12.0,
+          "planar_row": [
+            1.0,
+            0.0,
+            -0.8725356558958691
+          ],
+          "planar_rank_after": 2,
+          "collar_radius_mm": 14.0
+        },
+        {
+          "point": [
+            1549.2241260623805,
+            286.7083412905534,
+            214.84949439764023
+          ],
+          "outward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "base": [
+            1589.2241260623805,
+            286.7083412905534,
+            24.0
+          ],
+          "offset_mm": 40.0,
+          "radius_mm": 2.0,
+          "witness": "side",
+          "screen_angle_deg": 12.0,
+          "planar_row": [
+            1.0,
+            0.0,
+            0.9329166884223622
+          ],
+          "planar_rank_after": 3,
+          "collar_radius_mm": 14.0
+        }
+      ],
+      "pin": null,
+      "support_height_mm": 178.20770693020197,
+      "span_mm": 29.928625695326417,
+      "side_translation_rank": 2,
+      "axial_stop_present": true,
+      "rests": [
+        {
+          "point": [
+            1541.5119174867868,
+            221.40417310098806,
+            203.74708378067953
+          ],
+          "base": [
+            1541.5119174867868,
+            221.40417310098806,
+            24.0
+          ],
+          "radius_mm": 3.0,
+          "spread_mm": 158.7511838303862
+        },
+        {
+          "point": [
+            1522.7884147316217,
+            286.7083412905534,
+            214.46154980124155
+          ],
+          "base": [
+            1522.7884147316217,
+            286.7083412905534,
+            24.0
+          ],
+          "radius_mm": 1.5,
+          "spread_mm": 15.816880801484311
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "owner": 13,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 881,
+        "no_opposed_surface": 308
+      }
+    },
+    {
+      "owner": 14,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 932,
+        "no_opposed_surface": 163
+      }
+    },
+    {
+      "owner": 3,
+      "needs": [
+        "datum and hole fit",
+        "restraint rank",
+        "individual XYZ adjustment"
+      ],
+      "side_contact_count": 3,
+      "reason": "nominal contact witnesses only"
+    }
+  ],
+  "records": [
+    {
+      "owner": 3,
+      "extent_mm": [
+        37.4470055103302,
+        447.80001044273376,
+        37.44697570800781
+      ],
+      "candidates": 1,
+      "rejections": {}
+    },
+    {
+      "owner": 13,
+      "extent_mm": [
+        90.93142300844193,
+        48.99996519088745,
+        129.7825574874878
+      ],
+      "candidates": 1189,
+      "rejections": {
+        "contact_occlusion_or_gun": 881,
+        "no_opposed_surface": 308
+      }
+    },
+    {
+      "owner": 14,
+      "extent_mm": [
+        77.22743600606918,
+        49.300000071525574,
+        109.87067222595215
+      ],
+      "candidates": 1095,
+      "rejections": {
+        "contact_occlusion_or_gun": 932,
+        "no_opposed_surface": 163
+      }
+    }
+  ],
+  "assumptions": [
+    "JT owner numbers only; not confirmed part numbers or manufacturing datums.",
+    "Ball-end axial approach; tip coordinates are axial poles. Verify point loading separately.",
+    "One eight-point ring at 80% radius screens holes and slopes. Ball and shank clearances screened separately.",
+    "One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.",
+    "42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.",
+    "Full JT facet prism boundaries on straight approach, weld and retreat. No robot or hoses.",
+    "No pressure, tolerances, continuous motion, compliance, clamp force or safety approval."
+  ]
+}

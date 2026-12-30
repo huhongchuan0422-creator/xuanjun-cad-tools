@@ -1,0 +1,1062 @@
+{
+  "source": "98d7d06e454c6624a214512071a8449130115563",
+  "inputs": {
+    "part-inspect43.json": {
+      "bytes": 56728,
+      "sha256": "5391e1d368aa8f5538890b4035f24e4348df74dfb0f0505265f1c243c5501761"
+    },
+    "part-build43.json": {
+      "bytes": 32247,
+      "sha256": "d3fb0b4d397f73ca2aee115c350872c5147faaa0c3501c2a605b13b30abe6bd8"
+    },
+    "part-locator43.json": {
+      "bytes": 37808,
+      "sha256": "c1033f0217275ddf1030e318d96c6c98ecae6f5090dab60243502c3f6ecce960"
+    },
+    "tube-inspect43.json": {
+      "bytes": 21118,
+      "sha256": "6ad37a4a9f769419d9c34fa5afbffd3f467b76db561f23e8314e5c0f63878f17"
+    },
+    "tube-build43.json": {
+      "bytes": 10948,
+      "sha256": "2c4e201a8a6481d08b32c7f72faefa9a5feb3e728666a3df1d1f55570e2925c1"
+    },
+    "tube-locator43.json": {
+      "bytes": 6012,
+      "sha256": "c5086e52efa877fdb2639ac182112486d7d78e4358ba6758a17e5762b2f637ff"
+    },
+    "seat-inspect43.json": {
+      "bytes": 120539,
+      "sha256": "9772085b953c46b04ca11f583dcca17d2d41504de53522519fc417b496635cde"
+    },
+    "seat-build43.json": {
+      "bytes": 63815,
+      "sha256": "86aca1d7b6e85e580e1c5f9eb754fd84dff693856ef1cd74e2a73ddec4282a4e"
+    },
+    "seat-locator43.json": {
+      "bytes": 59898,
+      "sha256": "c038790affe4e76369f5189b7cf9ec5fff0cc68d9355b4dcbd0f3aedf5b56d06"
+    },
+    "staged-inspect43.json": {
+      "bytes": 38058,
+      "sha256": "059be46218ba8293e4bdf2999e727a4d2a8fbfae3e42211667e45aa16b63efdb"
+    },
+    "staged-build43.json": {
+      "bytes": 21733,
+      "sha256": "7b671e4b87714963ba7b96509546fc27b1eac41e01853e59cd3d50d4423785f7"
+    },
+    "staged-locator43.json": {
+      "bytes": 10343,
+      "sha256": "78e16b9928a52a1e62908f1b251df06a3cfbde31632a564a711f0448fec08eff"
+    }
+  },
+  "release": false,
+  "rows": [
+    {
+      "tag": "part",
+      "owner": 35,
+      "axial": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "normal_input_only": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 209.8529122670492,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.18861344717763995,
+          "foot_moment_Nmm_per_100N": 20985.291226704918,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 10.0,
+          "post_bending_mm_per_100N": 0.18694309706415482,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.001019915826125199,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 20985.291226704918,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.45815997237762
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 196.7995765209198,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.04155953143985917,
+          "foot_moment_Nmm_per_100N": 19679.95765209198,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.040355740627452896,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005533565250463331,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 19679.95765209198,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.37815775071236213
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 209.8529122670492,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.0504409441928661,
+          "foot_moment_Nmm_per_100N": 20985.291226704918,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.04887567411727408,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005842346337776544,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 20985.291226704918,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.4584905735320744
+        },
+        {
+          "key": "REST0",
+          "height_mm": 212.8995953788757,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0006394871819288141,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 193.35970841276173,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0011995139056402914,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": true,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "part",
+      "owner": 13,
+      "axial": {
+        "lower": 0.154290681618792,
+        "upper": 0.154290681618792,
+        "tip": 0.154290681618792,
+        "passive_upper": 0.11572265625
+      },
+      "normal_input_only": {
+        "lower": 0.29915068230350156,
+        "upper": 0.3006591796875,
+        "tip": 1.4901161193847656e-08,
+        "passive_upper": 0.3006591796875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 169.89034262825464,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.027193873934323386,
+          "foot_moment_Nmm_per_100N": 16989.034262825466,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.026053737827976497,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004897018189869526,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16989.034262825466,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.24382566473152859
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 160.1842714804469,
+          "reach_mm": 52.0,
+          "deflection_mm_per_100N": 0.023060366301522025,
+          "foot_moment_Nmm_per_100N": 16018.427148044691,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.021880130674530002,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00046674177826748996,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16018.427148044691,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.20467453895168575
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 162.48792959662046,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.024279740858949,
+          "foot_moment_Nmm_per_100N": 16248.792959662045,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.0228265142574083,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00047219115972633205,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16248.792959662045,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.21383481217584796
+        },
+        {
+          "key": "REST0",
+          "height_mm": 157.5569641401679,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0007568314053920724,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 194.4865809926987,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0008442946653410312,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "part",
+      "owner": 57,
+      "axial": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "normal_input_only": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 181.96961307525635,
+          "reach_mm": 70.0,
+          "deflection_mm_per_100N": 0.12402901865182164,
+          "foot_moment_Nmm_per_100N": 18196.961307525635,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 10.0,
+          "post_bending_mm_per_100N": 0.12194714827154426,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0008906364005810129,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 18196.961307525635,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.2998172573605842
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 188.54999566078186,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.03708894459964615,
+          "foot_moment_Nmm_per_100N": 18854.999566078186,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.03552151766182635,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005338418615349238,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 18854.999566078186,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.3331414138580751
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 181.55294680595398,
+          "reach_mm": 26.0,
+          "deflection_mm_per_100N": 0.44206555442129514,
+          "foot_moment_Nmm_per_100N": 19121.054493391715,
+          "dogleg_abs_mm": 60.0,
+          "collar_radius_mm": 8.0,
+          "post_bending_mm_per_100N": 0.29527013891696247,
+          "post_torsion_mm_per_100N": 0.1257708602417001,
+          "post_shear_mm_per_100N": 0.0013152508260569943,
+          "transverse_arm_mm_per_100N": 0.01874928884854953,
+          "foot_bending_Nmm_per_100N": 18155.294680595398,
+          "foot_torque_Nmm_per_100N": 6000.0,
+          "plain_D16_mm_per_100N": 0.44206555442129514
+        },
+        {
+          "key": "REST0",
+          "height_mm": 187.299996424675,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0011851622223572969,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 180.3029475698471,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.015189900854105019,
+          "foot_moment_Nmm_per_100N": 3000.0
+        }
+      ],
+      "frictionless": true,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "tube",
+      "owner": 3,
+      "axial": {
+        "lower": 0.04093359236052131,
+        "upper": 0.04093359236052131,
+        "tip": 0.04093359236052131,
+        "passive_upper": 0.01507568359375
+      },
+      "normal_input_only": {
+        "lower": 0.045009270169927854,
+        "upper": 0.0452880859375,
+        "tip": 0.0,
+        "passive_upper": 0.0452880859375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 165.759696662426,
+          "reach_mm": 58.0,
+          "deflection_mm_per_100N": 0.227051456752365,
+          "foot_moment_Nmm_per_100N": 16575.9696662426,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 8.0,
+          "post_bending_mm_per_100N": 0.22472244488249224,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0012008374515409565,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16575.9696662426,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.22705145675236504
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 183.3563487728437,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.0342420932395132,
+          "foot_moment_Nmm_per_100N": 18335.63487728437,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.03268695204967667,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005215561135516624,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 18335.63487728437,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.30651866361905056
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 174.84949439764023,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.029531226237242456,
+          "foot_moment_Nmm_per_100N": 17484.949439764023,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.02837935908907389,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005014328608086278,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 17484.949439764023,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.26567337482794673
+        },
+        {
+          "key": "REST0",
+          "height_mm": 163.74708378067953,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0005230754976098462,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 174.46154980124155,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0011547559389980576,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 194,
+      "axial": {
+        "lower": 0.20712768053907418,
+        "upper": 0.20819091796875,
+        "tip": 0.1535495584099113,
+        "passive_upper": 0.20819091796875
+      },
+      "normal_input_only": {
+        "lower": 0.3006084724304628,
+        "upper": 0.3021240234375,
+        "tip": 0.0,
+        "passive_upper": 0.3021240234375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 168.26819694669624,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.02645813526617165,
+          "foot_moment_Nmm_per_100N": 16826.819694669623,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.025321836400489323,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004858645783223925,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16826.819694669623,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.23694947830934995
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 173.76041674613953,
+          "reach_mm": 52.0,
+          "deflection_mm_per_100N": 0.029069483645874816,
+          "foot_moment_Nmm_per_100N": 17376.041674613953,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.027857133186489046,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004988566106612384,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 17376.041674613953,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.26083063684157
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 176.5065266458612,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.03067288492788252,
+          "foot_moment_Nmm_per_100N": 17650.65266458612,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.029186496859237483,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005053526268306613,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 17650.65266458612,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.273586049743042
+        },
+        {
+          "key": "REST0",
+          "height_mm": 162.5209118944255,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.000520171460157798,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 143.80747873985328,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0010821555381749898,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 27,
+      "axial": {
+        "lower": 0.11644507671951457,
+        "upper": 0.11644507671951457,
+        "tip": 0.11644507671951457,
+        "passive_upper": 0.05767822265625
+      },
+      "normal_input_only": {
+        "lower": 0.2676867120632551,
+        "upper": 0.26904296875,
+        "tip": 0.0,
+        "passive_upper": 0.26904296875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 152.94447803497314,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.02017882585813421,
+          "foot_moment_Nmm_per_100N": 15294.447803497314,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.019078775769617116,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004496158011571615,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 15294.447803497314,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.17828538605926514
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 143.43961590528488,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.01724397862403209,
+          "foot_moment_Nmm_per_100N": 14343.961590528488,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.01578326182054823,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004271317271989964,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 14343.961590528488,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.14769136299780883
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 156.18745251496634,
+          "reach_mm": 64.0,
+          "deflection_mm_per_100N": 0.02191859657204062,
+          "foot_moment_Nmm_per_100N": 15618.745251496634,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.020301605205672004,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004572871673545584,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 15618.745251496634,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.19028695217039795
+        },
+        {
+          "key": "REST0",
+          "height_mm": 134.22101955509186,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0010594511874904141,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 146.46932388420157,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.00048215524622473646,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 0,
+      "axial": {
+        "lower": 0.10034455373916439,
+        "upper": 0.10089111328125,
+        "tip": 0.06450887105564596,
+        "passive_upper": 0.10089111328125
+      },
+      "normal_input_only": {
+        "lower": 0.19169940169540123,
+        "upper": 0.19268798828125,
+        "tip": 2.1073424255447017e-08,
+        "passive_upper": 0.19268798828125
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 117.06348544100058,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.009711847166341311,
+          "foot_moment_Nmm_per_100N": 11706.348544100058,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.008696674783588655,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00036473809539272137,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 11706.348544100058,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.08065269625936805
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 98.38715010567277,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.006238471282786405,
+          "foot_moment_Nmm_per_100N": 9838.715010567277,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.005267478405135186,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0003205585902912862,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 9838.715010567277,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.048355285178640295
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 91.05042468464893,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.005512346895897625,
+          "foot_moment_Nmm_per_100N": 9105.042468464893,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.0042281081367802845,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00030320331730296997,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 9105.042468464893,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.03888457950363006
+        },
+        {
+          "key": "SIDE3",
+          "height_mm": 140.36273622512817,
+          "reach_mm": 34.0,
+          "deflection_mm_per_100N": 0.21046064579329396,
+          "foot_moment_Nmm_per_100N": 14834.317551072212,
+          "dogleg_abs_mm": 48.0,
+          "collar_radius_mm": 8.0,
+          "post_bending_mm_per_100N": 0.13644734779050458,
+          "post_torsion_mm_per_100N": 0.0622312506106562,
+          "post_shear_mm_per_100N": 0.0010168505001741208,
+          "transverse_arm_mm_per_100N": 0.009763141596356465,
+          "foot_bending_Nmm_per_100N": 14036.273622512817,
+          "foot_torque_Nmm_per_100N": 4800.0,
+          "plain_D16_mm_per_100N": 0.21046064579329396
+        },
+        {
+          "key": "REST0",
+          "height_mm": 95.677209422787,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0006102768095500306,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 127,
+      "axial": {
+        "lower": 0.08748974442459817,
+        "upper": 0.0875244140625,
+        "tip": 0.08748974442459817,
+        "passive_upper": 0.0875244140625
+      },
+      "normal_input_only": {
+        "lower": 0.018283117842305376,
+        "upper": 0.0184326171875,
+        "tip": 0.0,
+        "passive_upper": 0.0184326171875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 161.0353529084668,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.02334581339656266,
+          "foot_moment_Nmm_per_100N": 16103.53529084668,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.02222662406893197,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004687550402707599,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16103.53529084668,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.20786737406754652
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 161.0506920235826,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.023352128281733758,
+          "foot_moment_Nmm_per_100N": 16105.06920235826,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.022232902668905655,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004687913254681684,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16105.06920235826,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.20792637159149802
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 169.30442533285722,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.02725710617398559,
+          "foot_moment_Nmm_per_100N": 16930.44253328572,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.025787754920432275,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004883158117389427,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 16930.44253328572,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.24165739248482632
+        },
+        {
+          "key": "REST0",
+          "height_mm": 141.6563115026057,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.00047075621777691674,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 147.65478552296247,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.001091267411569674,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 118,
+      "axial": {
+        "lower": 0.397272065348049,
+        "upper": 0.397272065348049,
+        "tip": 0.397272065348049,
+        "passive_upper": 0.09442138671875
+      },
+      "normal_input_only": {
+        "lower": 0.03267879534604748,
+        "upper": 0.03289794921875,
+        "tip": 0.0,
+        "passive_upper": 0.03289794921875
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 98.94231405444758,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.006325079815233118,
+          "foot_moment_Nmm_per_100N": 9894.231405444758,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.005352773678419078,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0003218718494541068,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 9894.231405444758,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.04915928340652419
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 93.57882776856422,
+          "reach_mm": 44.0,
+          "deflection_mm_per_100N": 0.005931986867016235,
+          "foot_moment_Nmm_per_100N": 9357.882776856422,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.004568197596332429,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0003091843406107397,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 9357.882776856422,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.04216613303352151
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 91.16813243925571,
+          "reach_mm": 66.0,
+          "deflection_mm_per_100N": 0.005717224897227568,
+          "foot_moment_Nmm_per_100N": 9116.813243925571,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.004243529012327971,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00030348175899143603,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 9116.813243925571,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.03921924186144944
+        },
+        {
+          "key": "REST0",
+          "height_mm": 79.10148508446261,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0009289073426701052,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 135.03464309692382,
+          "reach_mm": 66.0,
+          "deflection_mm_per_100N": 0.08328152886099541,
+          "foot_moment_Nmm_per_100N": 6600.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "seat",
+      "owner": 121,
+      "axial": {
+        "lower": 0.3456221986519312,
+        "upper": 0.3456221986519312,
+        "tip": 0.3456221986519312,
+        "passive_upper": 0.33917236328125
+      },
+      "normal_input_only": {
+        "lower": 0.028487648731033956,
+        "upper": 0.0286865234375,
+        "tip": 0.0,
+        "passive_upper": 0.0286865234375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 105.57189875350525,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.007435232916327796,
+          "foot_moment_Nmm_per_100N": 10557.189875350525,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.006447244271903261,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00033755435706460076,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 10557.189875350525,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.059472248175751335
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 135.21691108777605,
+          "reach_mm": 52.0,
+          "deflection_mm_per_100N": 0.014767602624918521,
+          "foot_moment_Nmm_per_100N": 13521.691108777606,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.013263277347390473,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00040768063987858604,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 13521.691108777606,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.12406015547905243
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 115.92444816231728,
+          "reach_mm": 82.0,
+          "deflection_mm_per_100N": 0.010069047313694726,
+          "foot_moment_Nmm_per_100N": 11592.444816231728,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.008452710108582142,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.000362043664051626,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 11592.444816231728,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.07896018200188917
+        },
+        {
+          "key": "REST0",
+          "height_mm": 134.5402222235691,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0004539026346780787,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 125.85022110228354,
+          "reach_mm": 78.0,
+          "deflection_mm_per_100N": 0.1119101994795223,
+          "foot_moment_Nmm_per_100N": 7800.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "staged",
+      "owner": 158,
+      "axial": {
+        "lower": 0.2346889114459613,
+        "upper": 0.2347412109375,
+        "tip": 0.2346889114459613,
+        "passive_upper": 0.2347412109375
+      },
+      "normal_input_only": {
+        "lower": 0.3696712796952509,
+        "upper": 0.37152099609375,
+        "tip": 0.0,
+        "passive_upper": 0.37152099609375
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 145.94241665876828,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.01769373574880701,
+          "foot_moment_Nmm_per_100N": 14594.241665876829,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.016610249274121882,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00043305218732519893,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 14594.241665876829,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.15508258141501388
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 140.11274912953377,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.01618065173277176,
+          "foot_moment_Nmm_per_100N": 14011.274912953377,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.014727804745558173,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0004192619109287205,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 14011.274912953377,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.13776822872825017
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 145.94241665876828,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.018024336903261447,
+          "foot_moment_Nmm_per_100N": 14594.241665876829,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.016610249274121882,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.00043305218732519893,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 14594.241665876829,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.15541318256946834
+        },
+        {
+          "key": "REST0",
+          "height_mm": 139.87759115437026,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0004665435371846578,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 143.0338034015459,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0010803231831982053,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    },
+    {
+      "tag": "staged",
+      "owner": 127,
+      "axial": {
+        "lower": 0.08748973763671207,
+        "upper": 0.0875244140625,
+        "tip": 0.08748973763671207,
+        "passive_upper": 0.0875244140625
+      },
+      "normal_input_only": {
+        "lower": 6.074125529005108e-05,
+        "upper": 0.0001220703125,
+        "tip": 1.4901161193847656e-08,
+        "passive_upper": 0.0001220703125
+      },
+      "ideal_probe_compliance": [
+        {
+          "key": "SIDE0",
+          "height_mm": 193.70083145012998,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.03968772593613586,
+          "foot_moment_Nmm_per_100N": 19370.083145013,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.038491265310364446,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005460263384114826,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 19370.083145013,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.36064856281138125
+        },
+        {
+          "key": "SIDE1",
+          "height_mm": 200.5140924246415,
+          "reach_mm": 40.0,
+          "deflection_mm_per_100N": 0.04388198379250601,
+          "foot_moment_Nmm_per_100N": 20051.40924246415,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.04266940616666063,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005621433384854458,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 20051.40924246415,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.3998843125146045
+        },
+        {
+          "key": "SIDE2",
+          "height_mm": 182.91803679258928,
+          "reach_mm": 30.0,
+          "deflection_mm_per_100N": 0.03395649215208241,
+          "foot_moment_Nmm_per_100N": 18291.803679258926,
+          "dogleg_abs_mm": 0.0,
+          "collar_radius_mm": 14.0,
+          "post_bending_mm_per_100N": 0.032454937438581764,
+          "post_torsion_mm_per_100N": 0.0,
+          "post_shear_mm_per_100N": 0.0005205192716862756,
+          "transverse_arm_mm_per_100N": 0.0,
+          "foot_bending_Nmm_per_100N": 18291.803679258926,
+          "foot_torque_Nmm_per_100N": 0.0,
+          "plain_D16_mm_per_100N": 0.304286895370278
+        },
+        {
+          "key": "REST0",
+          "height_mm": 205.5641935713212,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.001228418729165238,
+          "foot_moment_Nmm_per_100N": 0.0
+        },
+        {
+          "key": "REST1",
+          "height_mm": 208.02838933344555,
+          "reach_mm": 0.0,
+          "deflection_mm_per_100N": 0.0008763667745052115,
+          "foot_moment_Nmm_per_100N": 0.0
+        }
+      ],
+      "frictionless": false,
+      "rank": 6,
+      "capture": true
+    }
+  ],
+  "limits": "Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical. Separate axial 100 N probe comparisons only, E=210000 MPa, nu=.30. Fixed feet, rigid joints. SIDE includes post bending, eccentric torsion and shear (k=.85), D14 transverse arm bending and shear, axial D12 nose with D5.35 bore, nominal tip shank. Collar assumes full composite action below top 18 mm; plain_D16 gives no collar credit. REST neglects shear. No contact indentation, joint slip, local weakening or off-axis force. Not a deflection upper bound."
+}
