@@ -1,0 +1,198 @@
+"""Direct projected dimensions. Source entities and styles are left intact."""
+import math
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+from ezdxf import bbox
+from ezdxf.math import Vec2
+
+
+LAYER = "W06_BASELINE"
+
+
+def _hit(a,b,g=0.):
+    return all(a[i]<b[i+2]+g and b[i]<a[i+2]+g for i in (0,1))
+
+
+def _inside(r,b):
+    return all(r[i]<=b[i] and b[i+2]<=r[i+2] for i in (0,1))
+
+
+def _bounds(entities):
+    b=bbox.extents(entities)
+    if not b.has_data:return None
+    return b.extmin.x,b.extmin.y,b.extmax.x,b.extmax.y
+
+
+def _text_box(e):
+    # Rendered middle-centre label estimate from the linear-plate adapter.
+    a=e.dxf
+    p=Vec2(a.insert)
+    if e.dxftype()=='TEXT' and a.hasattr('align_point'):p=Vec2(a.align_point)
+    h=a.char_height if e.dxftype()=='MTEXT' else a.height
+    text=e.plain_text().replace('%%c','Ø').replace('%%C','Ø')
+    w=max(h,h*sum(.35 if c in ('.',',') else .94 if c in ('Ø','⌀','Φ','∅') else .74 for c in text))
+    deg=e.get_rotation() if e.dxftype()=='MTEXT' else a.rotation
+    c=abs(math.cos(math.radians(deg)));s=abs(math.sin(math.radians(deg)))
+    u,v=(w*c+h*s)/2,(h*c+w*s)/2
+    return [p.x-u,p.y-v,p.x+u,p.y+v],text
+
+
+def _features(group):
+    points=[]
+    radial=defaultdict(list)
+    unresolved=[]
+    def xy(v):return float(v[0]),float(v[1])
+    def collect(e):
+        typ=e.dxftype()
+        d=e.dxf
+        if typ=='LINE':points.extend((xy(d.start),xy(d.end)))
+        elif typ in ('ARC','CIRCLE'):
+            center=xy(e.ocs().to_wcs(d.center))
+            points.append(center)
+            if typ=='ARC':points.extend([xy(e.start_point),xy(e.end_point)])
+            if d.radius>0:
+                radial[typ,round(d.radius,6)].append((center,e))
+        elif typ in ('LWPOLYLINE','POLYLINE','INSERT'):
+            for part in e.virtual_entities():collect(part)
+        elif typ in ('ELLIPSE','SPLINE'):
+            p=e.construction_tool()
+            if typ=='ELLIPSE':
+                points.extend([xy(p.center),xy(p.start_point),xy(p.end_point)])
+            else:points.extend([xy(p.point(0)),xy(p.point(p.max_t))])
+            unresolved.append([typ,d.get('handle'),'profile requires engineering definition'])
+    for e in group:
+        try:collect(e)
+        except Exception as exc:unresolved.append([e.dxftype(),e.dxf.handle,type(exc).__name__])
+    return points,radial,unresolved
+
+
+def annotate(doc,views,out):
+    m=doc.modelspace()
+    if LAYER not in doc.layers:doc.layers.add(LAYER,color=2)
+    style='Standard'
+    if style not in doc.dimstyles:style=doc.dimstyles.new('W06_MM').dxf.name
+    records=[];issues=[];projected=[];labels=[]
+    existing=[]
+    for e in m.query("TEXT MTEXT DIMENSION"):
+        try:
+            b=_bounds([e])
+            if b:existing.append(b)
+        except Exception:issues.append(dict(source=e.dxf.handle,reason='original_extent_unavailable'))
+    for sheet in views:
+        key=sheet['id'];r=tuple(sheet['rect'])
+        groups=[list(g) for g in sheet['groups']]
+        boxes=[_bounds(g) for g in groups]
+        h=min(2.5,max(1.6,min(r[2]-r[0],r[3]-r[1])/130.))
+        pitch=2.15*h
+        occupied=[b for b in existing if _hit(b,r)]+[b for b in boxes if b]
+        occupied.extend(b for b in labels if _hit(b,r))
+        ov=dict(dimlfac=1.,dimscale=1.,dimdec=3,dimtxt=h,dimexo=.32*h,
+                dimexe=.5*h,dimgap=.26*h,dimasz=.72*h,dimtad=1,dimzin=8,
+                dimpost='',dimtih=0,dimtoh=0,dimdsep=46,dimrnd=0.)
+        attr=dict(layer=LAYER)
+        count=0
+        for idx,(group,b) in enumerate(zip(groups,boxes)):
+            context=dict(id=key,view=idx)
+            if not b:
+                issues.append(dict(**context,reason='empty_projection'))
+                continue
+            pts,radial,missing=_features(group)
+            projected.append(dict(**context,datum=b[:2],extent=b,entities=len(group)))
+            if missing:issues.append(dict(**context,reason='profile_definition',details=missing))
+            def draw(kind,value,options,details):
+                nonlocal count
+                errors=[]
+                for factory in options:
+                    o=None
+                    try:
+                        o=factory()
+                        o.render()
+                        d=o.dimension
+                        block=d.get_geometry_block()
+                        txt=list(block.query('MTEXT TEXT'))
+                        if len(txt)!=1:raise ValueError('label count')
+                        rect,text=_text_box(txt[0])
+                        if not _inside(r,rect):errors.append('outside')
+                        elif any(_hit(rect,e,h*.22) for e in occupied):errors.append('overlap')
+                        elif abs(float(d.get_measurement())-value)>.001:errors.append('measurement')
+                        else:
+                            records.append(dict(**context,kind=kind,value=value,handle=d.dxf.handle,
+                                                label=text,box=rect,**details))
+                            labels.append(rect);occupied.append(rect);count+=1
+                            return True
+                    except Exception as exc:
+                        errors.append(type(exc).__name__+':'+str(exc)[:100])
+                    if o is not None:
+                        d=o.dimension
+                        name=d.dxf.get('geometry')
+                        m.delete_entity(d)
+                        if name and name.startswith('*D') and name in doc.blocks:
+                            doc.blocks.delete_block(name,safe=False)
+                issues.append(dict(**context,kind=kind,value=value,reason='unplaced',
+                                   attempts=dict(Counter(errors)),**details))
+                return False
+
+            for axis in (0,1):
+                cross=1-axis
+                def pair(u,v):return (u,v) if not axis else (v,u)
+                lo,hi=b[axis],b[axis+2]
+                # Datum coordinates are fixed. Only the witness position on
+                # the datum edge changes when a label is moved across the view.
+                coords=defaultdict(list)
+                for p in pts:
+                    if lo-.001<=p[axis]<=hi+.001:
+                        coords[round(p[axis],5)].append(p)
+                levels=sorted(u for u in coords if u>lo+.001 and u<hi-.001)+[hi]
+                lanes=[]
+                for sign in (-1,1):
+                    edge=b[cross if sign==-1 else cross+2]
+                    end=r[cross if sign==-1 else cross+2]
+                    for j in range(int(abs(end-edge)/pitch)):
+                        base=edge+sign*(j+1)*pitch
+                        if base<r[cross]+h or base>r[cross+2]-h:continue
+                        lanes.append((sign,edge,base))
+                for u in levels:
+                    def choices():
+                        for lane in sorted(lanes,key=lambda a:abs(a[2]-a[1])):
+                            sign,edge,base=lane
+                            p=min(coords.get(round(lo,5),[pair(lo,edge)]),key=lambda p:abs(p[cross]-edge))
+                            q=min(coords.get(round(u,5),[pair(u,edge)]),key=lambda p:abs(p[cross]-edge))
+                            yield lambda:m.add_linear_dim(base=pair(lo,base),p1=p,p2=q,angle=90*axis,
+                                                          dimstyle=style,override=dict(ov),dxfattribs=attr.copy())
+                    if draw('linear',u-lo,choices(),dict(axis=axis,datum=lo,target=u)):
+                        base=doc.entitydb[records[-1]['handle']].dxf.defpoint[cross]
+                        lanes[:]=[a for a in lanes if abs(a[2]-base)>.01]
+            for (typ,radius),entries in radial.items():
+                def choices():
+                    for center,e in entries:
+                        if typ=='ARC':
+                            start=e.dxf.start_angle
+                            span=(e.dxf.end_angle-start)%360.
+                            angles=[start+span*v for v in (.5,.25,.75,.1,.9)]
+                            if e.dxf.extrusion.z<0:angles=[180-a for a in angles]
+                        else:angles=[45,135,225,315,30,150,210,330,60,120,240,300]
+                        for a in angles:
+                            dx,dy=math.cos(math.radians(a)),math.sin(math.radians(a))
+                            edge=min(((b[i+2] if d>0 else b[i])-center[i])/d
+                                     for i,d in enumerate((dx,dy)) if abs(d)>1.e-8)
+                            for lane in range(1,8):
+                                length=max(radius,edge)+pitch*lane
+                                loc=center[0]+dx*length,center[1]+dy*length
+                                if not _inside(r,(*loc,*loc)):break
+                                if any(_hit((*loc,*loc),z,h*.3) for z in occupied):continue
+                                factory=m.add_diameter_dim if typ=='CIRCLE' else m.add_radius_dim
+                                yield lambda:factory(center=center,radius=radius,location=loc,
+                                    text=('%dx<>'%len(entries) if len(entries)>1 else '<>'),
+                                    dimstyle=style,override=dict(ov,dimtoh=1,dimtad=0,dimtmove=1,dimtofl=0,dimcen=0.),
+                                    dxfattribs=attr.copy())
+                draw('diameter' if typ=='CIRCLE' else 'radius',radius*(2 if typ=='CIRCLE' else 1),
+                     choices(),dict(centers=[c for c,e in entries],radius=radius))
+        if not count:issues.append(dict(id=key,reason='no_dimensions_added'))
+    overlaps=[[a['handle'],b['handle']] for i,a in enumerate(records) for b in records[:i]
+              if _hit(a['box'],b['box'])]
+    report=dict(layer=LAYER,release=False,records=records,issues=issues,projections=projected,
+                overlaps=overlaps,count=len(records),types=dict(Counter(x['kind'] for x in records)),
+                method='Projected left/bottom datum per view. Estimated text boxes. Check datum alignment, visibility, machining tolerances and unplaced features before manufacture.')
+    (Path(out)/'dims.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,default=str),encoding='utf-8')
+    return report

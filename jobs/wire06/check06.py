@@ -1,0 +1,223 @@
+"""Independent read-back checks for single-datum production drawing review."""
+import json
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from ezdxf import bbox
+from shapely.geometry import box
+from shapely.strtree import STRtree
+
+LAYER = 'W06_BASELINE'
+EPS = 0.005
+
+
+def _pt(p):
+    return tuple(round(float(x), 5) for x in p)
+
+
+def _dim(e):
+    d = e.dxf
+    fields = ('defpoint', 'defpoint2', 'defpoint3', 'defpoint4', 'defpoint5')
+    refs = tuple((k, _pt(d.get(k))) for k in fields if d.hasattr(k))
+    return (e.dimtype, refs, round(float(d.get('angle', 0)) % 360, 5),
+            str(d.get('text', '')).strip() or '<>')
+
+
+def _geom(e):
+    t, d = e.dxftype(), e.dxf
+    if t == 'DIMENSION':
+        return _dim(e)
+    if t == 'LINE':
+        return _pt(d.start), _pt(d.end)
+    if t in ('CIRCLE', 'ARC'):
+        return (_pt(d.center), round(d.radius, 5), _pt(d.extrusion),
+                tuple(round(d.get(k, 0) % 360, 5) for k in ('start_angle','end_angle')))
+    if t == 'ELLIPSE':
+        return _pt(d.center), _pt(d.major_axis), _pt((d.ratio,d.start_param,d.end_param))
+    if t == 'LWPOLYLINE':
+        return e.closed, tuple(map(_pt, e.get_points('xyseb'))), round(d.elevation, 5)
+    if t == 'POLYLINE':
+        return e.is_closed, tuple((_pt(v.dxf.location), round(v.dxf.bulge,5)) for v in e.vertices)
+    if t == 'SPLINE':
+        return (d.degree, tuple(map(_pt,e.control_points)),tuple(map(_pt,e.fit_points)),
+                _pt(e.knots), _pt(e.weights))
+    if t == 'INSERT':
+        return (d.name,_pt(d.insert),_pt((d.rotation,d.xscale,d.yscale,d.zscale)),
+                tuple((a.dxf.tag, a.dxf.text) for a in e.attribs))
+    if t == 'POINT':
+        return _pt(d.location)
+    if t in ('TEXT','MTEXT','ATTDEF'):
+        return _pt(d.insert), e.plain_text()
+    if t == 'LEADER':
+        return tuple(map(_pt,e.vertices))
+    return None
+
+
+def _snapshot(doc):
+    counts, unsupported, errors = Counter(), Counter(), []
+    for e in doc.modelspace():
+        if e.dxf.layer == LAYER:
+            continue
+        try:
+            sig = _geom(e)
+            if sig is None:
+                unsupported[e.dxftype()] += 1
+            else:
+                counts[(e.dxftype(),e.dxf.layer,sig)] += 1
+        except Exception as err:
+            errors.append([e.dxf.handle,e.dxftype(),type(err).__name__])
+    return counts, unsupported, errors
+
+
+def _changes(a,b):
+    def delta(counter):
+        return dict(count=sum(counter.values()),types=Counter(k[0] for k in counter.elements()),
+                    examples=[str(k)[:190] for k in list(counter)[:10]])
+    return dict(missing=delta(a-b),extra=delta(b-a))
+
+
+def _facts(e):
+    d, t = e.dxf, e.dimtype
+    if t in (0,1):
+        a,b = d.defpoint2,d.defpoint3
+        axis = int(abs(a.y-b.y)>abs(a.x-b.x))
+        if t == 0:
+            angle = math.radians(d.get('angle',0))
+            axis = int(abs(math.sin(angle)) > abs(math.cos(angle)))
+            if min(abs(math.cos(angle)),abs(math.sin(angle))) > 1e-6:
+                return None
+        elif min(abs(a.y-b.y),abs(a.x-b.x))>EPS:
+            return None
+        return axis, min(a[axis],b[axis]), max(a[axis],b[axis]), a,b
+    if t in (3,4):
+        a,b = d.defpoint,d.defpoint4
+        center = (a+b)*.5 if t==3 else a
+        return t,center,(a-b).magnitude/(2 if t==3 else 1)
+    return None
+
+
+def _check_group(group, dim_index, cache):
+    extent = bbox.extents(group, cache=cache)
+    if not extent.has_data:
+        return {'error':'empty projection'}
+    lo,hi = extent.extmin,extent.extmax
+    def inside(p):
+        return all(lo[j]-EPS<=p[j]<=hi[j]+EPS for j in (0,1))
+    coords = [set([lo[i],hi[i]]) for i in (0,1)]
+    centers, circles, unresolved = [], [], []
+    for e in group:
+        t,d = e.dxftype(),e.dxf
+        pts = []
+        if t=='LINE':
+            pts=[d.start,d.end]
+        elif t in ('ARC','CIRCLE'):
+            c=e.ocs().to_wcs(d.center)
+            centers.append((d.handle,c))
+            circles.append((d.handle,c,d.radius,3 if t=='CIRCLE' else 4))
+            pts=[c]
+            if t=='ARC':
+                pts.extend((e.start_point,e.end_point))
+        elif t in ('POLYLINE','LWPOLYLINE'):
+            pts=list(e.points_in_wcs() if t=='POLYLINE' else e.vertices_in_wcs())
+            if e.has_arc:
+                unresolved.append([d.handle,'bulge_radius'])
+        else:
+            unresolved.append([d.handle,t])
+        for p in pts:
+            for i in (0,1):
+                coords[i].add(p[i])
+    refs=[[],[]]
+    radius=[]
+    for h,f in dim_index:
+        i=f[0]
+        if i in (0,1):
+            if inside(f[3]) and inside(f[4]):
+                refs[i].append((h,*f[1:3]))
+        elif inside(f[1]):
+            radius.append((h,*f))
+    def covered(i,value):
+        return abs(value-lo[i])<=EPS or any(abs(v-lo[i])<=EPS and abs(w-value)<=EPS for _,v,w in refs[i])
+    missing={name:sorted(set(round(v,4) for v in coords[i] if not covered(i,v))) for i,name in enumerate('XY')}
+    wrong=[h for i in (0,1) for h,v,w in refs[i] if abs(v-lo[i])>EPS]
+    holes=[dict(handle=h,axes=[name for i,name in enumerate('XY') if not covered(i,c[i])])
+           for h,c in centers if not all(covered(i,c[i]) for i in (0,1))]
+    absent=[dict(handle=h,center=_pt(c),radius=r,kind=t)
+            for h,c,r,t in circles if not any(t==k and abs(r-u)<=EPS and (c-p).magnitude<=EPS
+                                              for _,k,p,u in radius)]
+    return dict(datum_xy=_pt(lo)[:2],missing=missing,missing_center=holes,missing_radius_or_diameter=absent,
+                other_datum=wrong,manual_review=unresolved,
+                unresolved=bool(any(missing.values()) or holes or absent or wrong or unresolved))
+
+
+def _texts(doc):
+    extents, ids, unreadable = [], [], []
+    for e in doc.modelspace():
+        t=e.dxftype()
+        if t not in ('TEXT','MTEXT','DIMENSION'):continue
+        new=e.dxf.layer==LAYER
+        try:
+            text = [p for p in e.virtual_entities() if p.dxftype() in ('TEXT','MTEXT')] if t=='DIMENSION' else [e]
+            bb=bbox.extents(text)
+            if not bb.has_data:
+                if new:unreadable.append(e.dxf.handle)
+                continue
+            extents.append(box(bb.extmin.x,bb.extmin.y,bb.extmax.x,bb.extmax.y))
+            ids.append((e.dxf.handle,new))
+        except Exception:
+            if new:unreadable.append(e.dxf.handle)
+    overlaps=[]
+    if extents:
+        tree=STRtree(extents)
+        for i,(h,new) in enumerate(ids):
+            if not new:continue
+            for j in tree.query(extents[i]):
+                if j==i or (ids[j][1] and j<i):continue
+                area=extents[i].intersection(extents[j]).area
+                if area>1e-5:overlaps.append([h,ids[j][0],round(area,5)])
+    return overlaps,unreadable
+
+
+def check(doc,opened,out,views,original=None):
+    src,unknown0,err0=_snapshot(doc if original is None else original)
+    dst,unknown1,err1=_snapshot(opened)
+    changes=_changes(src,dst)
+    refs=[]
+    invalid=[]
+    counters=[]
+    for stage,model in [('before',doc),('after',opened)]:
+        dims=Counter()
+        for e in model.modelspace().query('DIMENSION'):
+            if e.dxf.layer!=LAYER:continue
+            try:
+                f=_facts(e)
+                dims[('DIMENSION',LAYER,_dim(e))]+=1
+                if f is None or abs(float(e.get_measurement()))<1e-8:
+                    invalid.append([stage,e.dxf.handle,'unsupported or zero'])
+                elif stage=='after':
+                    refs.append((e.dxf.handle,f))
+            except Exception as exc:
+                invalid.append([stage,e.dxf.handle,type(exc).__name__])
+        counters.append(dims)
+    dims_delta=_changes(*counters)
+    overlaps,unreadable=_texts(opened)
+    cache=bbox.Cache()
+    rows=[]
+    for view in views:
+        for i,g in enumerate(view['groups']):
+            try:
+                r=_check_group(list(g),refs,cache)
+            except Exception as exc:
+                r=dict(error=type(exc).__name__)
+            rows.append(dict(sheet=str(view['id']),projection=i,**r))
+    summary=dict(original_supplied=original is not None,geometry_signature_equal=src==dst and not(err0 or err1 or unknown0 or unknown1),
+                 dimensions_before=sum(counters[0].values()),dimensions_after=sum(counters[1].values()),
+                 dimension_signature_equal=bool(counters[0]) and counters[0]==counters[1] and not invalid,
+                 suspect_text_pairs=len(overlaps),unreadable_text=len(unreadable),
+                 projections=len(rows),unresolved_projections=sum(bool(r.get('unresolved') or r.get('error')) for r in rows))
+    result=dict(release=False,summary=summary,geometry_changes=changes,unsupported=[unknown0,unknown1],
+                geometry_errors=err0+err1,dimension_changes=dims_delta,invalid_dimensions=invalid,
+                text_overlaps=overlaps,unreadable=unreadable,projections=rows,
+                scope='Modelspace only. Baseline evidence is relative to projected minima. Text extents approximate. Review missing endpoints, curve definitions, block internals and tolerances manually.')
+    (Path(out)/'check06.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),encoding='utf8')
+    return result
