@@ -14,13 +14,13 @@ def place(s,ang,x,y):
     return af.translate(s,x-s.bounds[0],y-s.bounds[1])
 def loop(s,layer):
     ms.add_lwpolyline(list(s.exterior.coords)[:-1],close=True,dxfattribs={'layer':layer})
-for t,q in sorted(parts.items()):
+for (t,mat),q in sorted(parts.items()):
     try:groups=pack(q)
     except Exception as ex:failed.append([t,type(ex).__name__,str(ex)[:100]]);continue
     for num,group in enumerate(groups,1):
         bi=len(boards);x0=460*(bi%4);y0=-588*(bi//4)
         loop(box(x0,y0,x0+400,y0+500),'STOCK')
-        label('T=%g mm   500 x 400   %02d/%02d   QTY %d'%(t,num,len(groups),len(group)),x0,y0+516,7)
+        label(mat+'   T=%g mm   500 x 400   %02d/%02d   QTY %d'%(t,num,len(groups),len(group)),x0,y0+516,7)
         label('REVIEW ONLY   /   1:1 mm   /   CHECK THICKNESS & KERF',x0,y0-16,5)
         done=[];area=0
         for uid,(ang,x,y) in group.items():
@@ -41,11 +41,11 @@ for t,q in sorted(parts.items()):
                 center=(z.x+x-src.bounds[0],z.y+y-src.bounds[1])
                 if s.contains(Point(center)):holes.add((*center,e.dxf.radius))
             for u,v,rad in holes:ms.add_circle((u,v),rad,dxfattribs={'layer':'HOLE_REF'})
-            layout.append([uid,t,bi+1,ang,mir,round(x-x0,4),round(y-y0,4),len(holes)])
-        boards.append(dict(thickness=t,index=num,pieces=len(group),area=round(area,2),utilization=round(area/2000,3),x=x0,y=y0))
+            layout.append([uid,mat,t,bi+1,ang,mir,round(x-x0,4),round(y-y0,4),len(holes)])
+        boards.append(dict(grade=mat,thickness=t,index=num,pieces=len(group),area=round(area,2),utilization=round(area/2000,3),x=x0,y=y0))
     (out/'layout-progress.json').write_text(json.dumps(dict(boards=boards,failed=failed)))
 with (out/'Nesting.csv').open('w',encoding='utf-8-sig',newline='') as f:
-    w=csv.writer(f);w.writerow(['ID','T','BOARD','ANGLE','MIRROR','X','Y','REFERENCE_CIRCLES']);w.writerows(layout)
+    w=csv.writer(f);w.writerow(['ID','GRADE','T','BOARD','ANGLE','MIRROR','X','Y','REFERENCE_CIRCLES']);w.writerows(layout)
 source=work/'EDM-500x400-review.dxf';outdoc.saveas(source)
 dwg=convert(source,work/'final','DWG')
 assert dwg.read_bytes()[:6]==b'AC1021'
@@ -59,3 +59,4 @@ report=dict(release=False,boards=boards,qty=len(layout),failed=failed,sha256=has
 (out/'checked.json').write_text(json.dumps(report))
 shutil.copy2(dwg,out/dwg.name)
 preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['y']+500) for i,b in enumerate(boards)],4,360,460,'nest')
+

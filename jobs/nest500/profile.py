@@ -7,14 +7,16 @@ from ezdxf.math import Matrix44
 d=docs['parts'];parts=defaultdict(list);audit=[];items={}
 bottoms={'P03-03','P03-11','P02-02','P07-11','P01-10','P01-09','P05-04','P05-08','P05-20','P06-17','P07-06','P03-07'}
 exceptions={'P04-06':115,'P06-17':89,'P02-02':108}
-for k,x,y,f,rect,near in pages[19:]:
+for k,x,y,f,rect,near in pages:
+    if not re.match(r'^(P\d\d|BJ)-\d\d$',k) or k.endswith('-00') or k in ('BJ-01','BJ-02'):continue
     nums=[(int(a),i,j) for a,i,j in near if a.isdigit() and 10<i<37 and abs(j)<6]
     qty=sum(t[0] for t in nums)
-    rec=dict(key=k,qty=qty,lr=nums,material=[a for a,i,j in near if a in ('45#','40Cr')])
+    rec=dict(key=k,qty=qty,lr=nums,material=[a for a,i,j in near if a in ('45#','40Cr','铬锆铜','镀锌板')])
     audit.append(rec)
-    obs=[o for o in r['objects'] if o[1]=='DRAWING' and o[3]>x-335*f and o[5]<x+30*f and o[4]>y-40*f and o[6]<y+228*f]
+    obs=[o for o in r['objects'] if o[1] in ('DRAWING','11','12','13') and o[3]>x-335*f and o[5]<x+30*f and o[4]>y-40*f and o[6]<y+228*f]
     g=[[],[],[]]
-    for o in obs:g[1 if (o[3]+o[5])/2>x-117*f else 0 if (o[4]+o[6])/2>y+exceptions.get(k,76)*f else 2].append(o)
+    sx,sy={'P00-01':(-140,185),'P00-02':(-150,240),'BJ-04':(-160,116),'BJ-05':(-160,136),'BJ-06':(-140,106)}.get(k,(-117*f,exceptions.get(k,76)*f))
+    for o in obs:g[1 if (o[3]+o[5])/2>x+sx else 0 if (o[4]+o[6])/2>y+sy else 2].append(o)
     def bounds(gr):
         return [min(o[3] for o in gr),min(o[4] for o in gr),max(o[5] for o in gr),max(o[6] for o in gr)]
     if not all(g):rec['error']='views';continue
@@ -23,7 +25,8 @@ for k,x,y,f,rect,near in pages[19:]:
     rec['sizes']=sizes
     idx=2 if k in bottoms else 0
     th=round(sizes[0][1] if idx==2 else sizes[1][0],3)
-    rec.update(th=th,view=idx)
+    mat={'45#':'C45','镀锌板':'GI','铬锆铜':'CuCrZr','40Cr':'40Cr'}.get(next(iter(rec['material']),''),'CHECK')
+    rec.update(th=th,view=idx,grade=mat)
     lines=[];circs=[]
     for o in g[idx]:
         e=d.entitydb[o[2]]
@@ -52,9 +55,11 @@ for k,x,y,f,rect,near in pages[19:]:
         mirror=len(nums)==2 and copy>=nums[0][0]
         s=af.translate(poly,-a,-b)
         if mirror:s=af.scale(s,-1,1,origin=((X-a)/2,0))
-        parts[th].append((name,s))
+        parts[(th,mat)].append((name,s))
         items[name]=(k,th,poly,circs,mirror,g[idx])
 (out/'cut.json').write_text(json.dumps(audit))
 (out/'areas.json').write_text(json.dumps({str(t):[len(q),sum(s.area for _,s in q)] for t,q in parts.items()}))
 if (here/'produce.py').exists():exec((here/'produce.py').read_text(encoding='utf-8-sig'))
+
+
 
