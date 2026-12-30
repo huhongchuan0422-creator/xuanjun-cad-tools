@@ -1,0 +1,2396 @@
+{
+  "candidate_pairs": 26676,
+  "changed": [
+    "Tube_EQ_D8_MATCH_1",
+    "Tube_EQ_D8_MATCH_2",
+    "Tube_EQ_M8_1",
+    "Tube_EQ_M8_2",
+    "Tube_EQ_foot",
+    "Tube_EQ_foot_ADJ_BASE",
+    "Tube_EQ_foot_ADJ_X",
+    "Tube_EQ_foot_ADJ_Y",
+    "Tube_Far_V_D8_MATCH_1",
+    "Tube_Far_V_D8_MATCH_2",
+    "Tube_Far_V_M8_1",
+    "Tube_Far_V_M8_2",
+    "Tube_Far_V_foot",
+    "Tube_Far_V_foot_ADJ_BASE",
+    "Tube_Far_V_foot_ADJ_X",
+    "Tube_Far_V_foot_ADJ_Y",
+    "Tube_Far_clamp_AIR_PISTON",
+    "Tube_Far_clamp_D8_MATCH_1",
+    "Tube_Far_clamp_D8_MATCH_2",
+    "Tube_Far_clamp_M8_1",
+    "Tube_Far_clamp_M8_2",
+    "Tube_Far_clamp_actuator",
+    "Tube_Far_clamp_foot",
+    "Tube_Far_clamp_foot_ADJ_BASE",
+    "Tube_Far_clamp_foot_ADJ_X",
+    "Tube_Far_clamp_foot_ADJ_Y",
+    "Tube_Far_clamp_gland",
+    "Tube_Far_diag_base_D8_MATCH_1",
+    "Tube_Far_diag_base_D8_MATCH_2",
+    "Tube_Far_diag_base_M8_1",
+    "Tube_Far_diag_base_M8_2",
+    "Tube_Far_diag_base_foot",
+    "Tube_Far_diag_base_foot_ADJ_BASE",
+    "Tube_Far_diag_base_foot_ADJ_X",
+    "Tube_Far_diag_base_foot_ADJ_Y",
+    "Tube_Near_V_D8_MATCH_1",
+    "Tube_Near_V_D8_MATCH_2",
+    "Tube_Near_V_M8_1",
+    "Tube_Near_V_M8_2",
+    "Tube_Near_V_foot",
+    "Tube_Near_V_foot_ADJ_BASE",
+    "Tube_Near_V_foot_ADJ_X",
+    "Tube_Near_V_foot_ADJ_Y",
+    "Tube_Near_clamp_AIR_PISTON",
+    "Tube_Near_clamp_D8_MATCH_1",
+    "Tube_Near_clamp_D8_MATCH_2",
+    "Tube_Near_clamp_M8_1",
+    "Tube_Near_clamp_M8_2",
+    "Tube_Near_clamp_actuator",
+    "Tube_Near_clamp_foot",
+    "Tube_Near_clamp_foot_ADJ_BASE",
+    "Tube_Near_clamp_foot_ADJ_X",
+    "Tube_Near_clamp_foot_ADJ_Y",
+    "Tube_Near_clamp_gland",
+    "Tube_Near_diag_base_D8_MATCH_1",
+    "Tube_Near_diag_base_D8_MATCH_2",
+    "Tube_Near_diag_base_M8_1",
+    "Tube_Near_diag_base_M8_2",
+    "Tube_Near_diag_base_foot",
+    "Tube_Near_diag_base_foot_ADJ_BASE",
+    "Tube_Near_diag_base_foot_ADJ_X",
+    "Tube_Near_diag_base_foot_ADJ_Y",
+    "Tube_axial_clamp_D8_MATCH_1",
+    "Tube_axial_clamp_D8_MATCH_2",
+    "Tube_axial_clamp_M8_1",
+    "Tube_axial_clamp_M8_2",
+    "Tube_axial_clamp_foot",
+    "Tube_axial_clamp_foot_ADJ_BASE",
+    "Tube_axial_clamp_foot_ADJ_X",
+    "Tube_axial_clamp_foot_ADJ_Y",
+    "Tube_axial_clamp_knob",
+    "Tube_axial_clamp_nut",
+    "Tube_axial_stop_D8_MATCH_1",
+    "Tube_axial_stop_D8_MATCH_2",
+    "Tube_axial_stop_M8_1",
+    "Tube_axial_stop_M8_2",
+    "Tube_axial_stop_foot",
+    "Tube_axial_stop_foot_ADJ_BASE",
+    "Tube_axial_stop_foot_ADJ_X",
+    "Tube_axial_stop_foot_ADJ_Y",
+    "Tube_base_table",
+    "Tube_follow_clock_clamp_D8_MATCH_1",
+    "Tube_follow_clock_clamp_D8_MATCH_2",
+    "Tube_follow_clock_clamp_M8_1",
+    "Tube_follow_clock_clamp_M8_2",
+    "Tube_follow_clock_clamp_foot",
+    "Tube_follow_clock_clamp_foot_ADJ_BASE",
+    "Tube_follow_clock_clamp_foot_ADJ_X",
+    "Tube_follow_clock_clamp_foot_ADJ_Y",
+    "Tube_follow_clock_clamp_knob",
+    "Tube_follow_clock_clamp_lock",
+    "Tube_follow_rest_D8_MATCH_1",
+    "Tube_follow_rest_D8_MATCH_2",
+    "Tube_follow_rest_M8_1",
+    "Tube_follow_rest_M8_2",
+    "Tube_follow_rest_foot",
+    "Tube_follow_rest_foot_ADJ_BASE",
+    "Tube_follow_rest_foot_ADJ_X",
+    "Tube_follow_rest_foot_ADJ_Y",
+    "Tube_master_clock_clamp_D8_MATCH_1",
+    "Tube_master_clock_clamp_D8_MATCH_2",
+    "Tube_master_clock_clamp_M8_1",
+    "Tube_master_clock_clamp_M8_2",
+    "Tube_master_clock_clamp_foot",
+    "Tube_master_clock_clamp_foot_ADJ_BASE",
+    "Tube_master_clock_clamp_foot_ADJ_X",
+    "Tube_master_clock_clamp_foot_ADJ_Y",
+    "Tube_master_clock_clamp_knob",
+    "Tube_master_clock_clamp_lock",
+    "Tube_master_rest_D8_MATCH_1",
+    "Tube_master_rest_D8_MATCH_2",
+    "Tube_master_rest_M8_1",
+    "Tube_master_rest_M8_2",
+    "Tube_master_rest_foot",
+    "Tube_master_rest_foot_ADJ_BASE",
+    "Tube_master_rest_foot_ADJ_X",
+    "Tube_master_rest_foot_ADJ_Y"
+  ],
+  "common_mm3": [],
+  "exact_pairs": 383,
+  "limitations": "Static nominal geometry only. Mesh distances cannot certify containment or tolerances. Contact paths do not establish fastening.",
+  "nearby_mm": [
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_pedestal",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_M8_1",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot",
+      "Tube_Near_V_M8_2",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_column",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot",
+      "Tube_Near_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_flange",
+      "Tube_Near_clamp_actuator",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_actuator",
+      "Tube_Near_clamp_gland",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_actuator",
+      "Tube_Near_clamp_AIR_PISTON",
+      0.04999999999984944
+    ],
+    [
+      "Tube_Near_clamp_gland",
+      "Tube_Near_clamp_spindle",
+      0.15000000000009095
+    ],
+    [
+      "Tube_Near_clamp_gland",
+      "Tube_Near_clamp_catch_L",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_gland",
+      "Tube_Near_clamp_catch_R",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_gland",
+      "Tube_Near_clamp_AIR_PISTON",
+      0.15000000000009095
+    ],
+    [
+      "Tube_Near_clamp_spindle",
+      "Tube_Near_clamp_AIR_PISTON",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_catch_L",
+      "Tube_Near_clamp_AIR_PISTON",
+      0.5
+    ],
+    [
+      "Tube_Near_clamp_catch_R",
+      "Tube_Near_clamp_AIR_PISTON",
+      0.5
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_pedestal",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_M8_1",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot",
+      "Tube_Far_V_M8_2",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_column",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_follow_rest_foot",
+      0.49997901916503906
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_follow_rest_foot_ADJ_BASE",
+      0.49997901916503906
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot",
+      "Tube_Far_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_flange",
+      "Tube_Far_clamp_actuator",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_actuator",
+      "Tube_Far_clamp_gland",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_actuator",
+      "Tube_Far_clamp_AIR_PISTON",
+      0.04999999999987259
+    ],
+    [
+      "Tube_Far_clamp_gland",
+      "Tube_Far_clamp_spindle",
+      0.15000000000009095
+    ],
+    [
+      "Tube_Far_clamp_gland",
+      "Tube_Far_clamp_catch_L",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_gland",
+      "Tube_Far_clamp_catch_R",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_gland",
+      "Tube_Far_clamp_AIR_PISTON",
+      0.14999999999988095
+    ],
+    [
+      "Tube_Far_clamp_spindle",
+      "Tube_Far_clamp_AIR_PISTON",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_catch_L",
+      "Tube_Far_clamp_AIR_PISTON",
+      0.5
+    ],
+    [
+      "Tube_Far_clamp_catch_R",
+      "Tube_Far_clamp_AIR_PISTON",
+      0.5
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_post",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_M8_1",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot",
+      "Tube_axial_stop_M8_2",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_post",
+      "Tube_axial_stop_M8_1",
+      2.5
+    ],
+    [
+      "Tube_axial_stop_post",
+      "Tube_axial_stop_M8_2",
+      2.5
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_post",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot",
+      "Tube_axial_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_post",
+      "Tube_axial_clamp_nut",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_post",
+      "Tube_axial_clamp_M8_1",
+      2.5
+    ],
+    [
+      "Tube_axial_clamp_post",
+      "Tube_axial_clamp_M8_2",
+      2.5
+    ],
+    [
+      "Tube_axial_clamp_stem",
+      "Tube_axial_clamp_knob",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_stem",
+      "Tube_axial_clamp_nut",
+      0.15000000000000568
+    ],
+    [
+      "Tube_axial_clamp_knob",
+      "Tube_axial_clamp_nut",
+      0.04999999999981452
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_EQ_beam",
+      0.7999999999999972
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_master_rest_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_master_rest_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_master_rest_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_master_rest_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_master_rest_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_master_rest_M8_1",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot",
+      "Tube_master_rest_M8_2",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_post",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot",
+      "Tube_master_clock_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_post",
+      "Tube_master_clock_clamp_lock",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_post",
+      "Tube_master_clock_clamp_M8_1",
+      2.5
+    ],
+    [
+      "Tube_master_clock_clamp_post",
+      "Tube_master_clock_clamp_M8_2",
+      2.5
+    ],
+    [
+      "Tube_master_clock_clamp_screw",
+      "Tube_master_clock_clamp_knob",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_screw",
+      "Tube_master_clock_clamp_lock",
+      0.14999999999998848
+    ],
+    [
+      "Tube_master_clock_clamp_knob",
+      "Tube_master_clock_clamp_lock",
+      0.04999999999998281
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_EQ_beam",
+      0.6400000000000006
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      0.49997901916503906
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_follow_rest_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_follow_rest_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_follow_rest_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_follow_rest_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_follow_rest_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_follow_rest_M8_1",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot",
+      "Tube_follow_rest_M8_2",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_post",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot",
+      "Tube_follow_clock_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_post",
+      "Tube_follow_clock_clamp_lock",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_post",
+      "Tube_follow_clock_clamp_M8_1",
+      2.5
+    ],
+    [
+      "Tube_follow_clock_clamp_post",
+      "Tube_follow_clock_clamp_M8_2",
+      2.5
+    ],
+    [
+      "Tube_follow_clock_clamp_screw",
+      "Tube_follow_clock_clamp_knob",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_screw",
+      "Tube_follow_clock_clamp_lock",
+      0.14999999999995517
+    ],
+    [
+      "Tube_follow_clock_clamp_knob",
+      "Tube_follow_clock_clamp_lock",
+      0.04999999999998822
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_axle",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_washer",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_nut",
+      2.4999999999997726
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_bush_1",
+      0.20000000000004547
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_bush_2",
+      0.20000000000004547
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_beam",
+      1.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_M8_1",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot",
+      "Tube_EQ_M8_2",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_stand",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_R1_stand",
+      3.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_base_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_base_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_base_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_base_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_base_M8_1",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot",
+      "Tube_Near_diag_base_M8_2",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_stand",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_R4_stand",
+      3.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_base_table",
+      3.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_base_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_base_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_base_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_base_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_base_M8_1",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot",
+      "Tube_Far_diag_base_M8_2",
+      0.0
+    ],
+    [
+      "Tube_R1_base_M6_1",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R1_base_M6_2",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R1_base_M6_3",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R1_base_M6_4",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R1_stand",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R1_stand",
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Tube_R2_base_M6_1",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R2_base_M6_2",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R2_base_M6_3",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R2_base_M6_4",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R2_stand",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R3_base_M6_1",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R3_base_M6_2",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R3_base_M6_3",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R3_base_M6_4",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R3_stand",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R4_base_M6_1",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R4_base_M6_2",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R4_base_M6_3",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R4_base_M6_4",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R4_stand",
+      "Tube_base_table",
+      0.0
+    ],
+    [
+      "Tube_R4_stand",
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_V_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_V_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_V_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_clamp_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_clamp_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_V_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_V_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_V_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_clamp_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_clamp_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_stop_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_stop_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_stop_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_clamp_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_clamp_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_rest_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_rest_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_rest_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_clock_clamp_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_clock_clamp_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_rest_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_rest_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_rest_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_clock_clamp_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_clock_clamp_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_EQ_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_EQ_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_EQ_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_diag_base_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_diag_base_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_diag_base_foot_ADJ_X",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_diag_base_foot_ADJ_Y",
+      3.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_EQ_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_EQ_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_EQ_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_EQ_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_V_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_V_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_V_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_V_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_diag_base_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_diag_base_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_diag_base_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Far_diag_base_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_V_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_V_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_V_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_V_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_diag_base_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_diag_base_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_diag_base_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_Near_diag_base_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_stop_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_stop_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_stop_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_axial_stop_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_clock_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_clock_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_clock_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_clock_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_rest_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_rest_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_rest_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_follow_rest_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_clock_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_clock_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_clock_clamp_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_clock_clamp_M8_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_rest_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_rest_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_rest_M8_1",
+      0.0
+    ],
+    [
+      "Tube_base_table",
+      "Tube_master_rest_M8_2",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot_ADJ_BASE",
+      "Tube_Near_V_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot_ADJ_BASE",
+      "Tube_Near_V_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot_ADJ_BASE",
+      "Tube_Near_V_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot_ADJ_BASE",
+      "Tube_Near_V_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Near_V_foot_ADJ_BASE",
+      "Tube_Near_V_M8_1",
+      0.4999999999998881
+    ],
+    [
+      "Tube_Near_V_foot_ADJ_BASE",
+      "Tube_Near_V_M8_2",
+      0.499999999999911
+    ],
+    [
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      "Tube_Near_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      "Tube_Near_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      "Tube_Near_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      "Tube_Near_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      "Tube_Near_clamp_M8_1",
+      0.4999999999998881
+    ],
+    [
+      "Tube_Near_clamp_foot_ADJ_BASE",
+      "Tube_Near_clamp_M8_2",
+      0.499999999999911
+    ],
+    [
+      "Tube_Far_V_foot_ADJ_BASE",
+      "Tube_Far_V_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot_ADJ_BASE",
+      "Tube_Far_V_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot_ADJ_BASE",
+      "Tube_Far_V_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot_ADJ_BASE",
+      "Tube_Far_V_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Far_V_foot_ADJ_BASE",
+      "Tube_Far_V_M8_1",
+      0.499999999999911
+    ],
+    [
+      "Tube_Far_V_foot_ADJ_BASE",
+      "Tube_Far_V_M8_2",
+      0.4999999999998853
+    ],
+    [
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      "Tube_Far_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      "Tube_Far_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      "Tube_follow_rest_foot_ADJ_BASE",
+      0.49997901916503906
+    ],
+    [
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      "Tube_Far_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      "Tube_Far_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      "Tube_Far_clamp_M8_1",
+      0.499999999999911
+    ],
+    [
+      "Tube_Far_clamp_foot_ADJ_BASE",
+      "Tube_Far_clamp_M8_2",
+      0.4999999999998853
+    ],
+    [
+      "Tube_axial_stop_foot_ADJ_BASE",
+      "Tube_axial_stop_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot_ADJ_BASE",
+      "Tube_axial_stop_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot_ADJ_BASE",
+      "Tube_axial_stop_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot_ADJ_BASE",
+      "Tube_axial_stop_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_axial_stop_foot_ADJ_BASE",
+      "Tube_axial_stop_M8_1",
+      0.49999999999985434
+    ],
+    [
+      "Tube_axial_stop_foot_ADJ_BASE",
+      "Tube_axial_stop_M8_2",
+      0.4999999999998881
+    ],
+    [
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      "Tube_axial_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      "Tube_axial_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      "Tube_axial_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      "Tube_axial_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      "Tube_axial_clamp_M8_1",
+      0.4999999999998853
+    ],
+    [
+      "Tube_axial_clamp_foot_ADJ_BASE",
+      "Tube_axial_clamp_M8_2",
+      0.4999999999998853
+    ],
+    [
+      "Tube_master_rest_foot_ADJ_BASE",
+      "Tube_master_rest_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot_ADJ_BASE",
+      "Tube_master_rest_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot_ADJ_BASE",
+      "Tube_master_rest_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot_ADJ_BASE",
+      "Tube_master_rest_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_master_rest_foot_ADJ_BASE",
+      "Tube_master_rest_M8_1",
+      0.4999999999998881
+    ],
+    [
+      "Tube_master_rest_foot_ADJ_BASE",
+      "Tube_master_rest_M8_2",
+      0.4999999999998881
+    ],
+    [
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      "Tube_master_clock_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      "Tube_master_clock_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      "Tube_master_clock_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      "Tube_master_clock_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      "Tube_master_clock_clamp_M8_1",
+      0.4999999999998881
+    ],
+    [
+      "Tube_master_clock_clamp_foot_ADJ_BASE",
+      "Tube_master_clock_clamp_M8_2",
+      0.4999999999998881
+    ],
+    [
+      "Tube_follow_rest_foot_ADJ_BASE",
+      "Tube_follow_rest_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot_ADJ_BASE",
+      "Tube_follow_rest_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot_ADJ_BASE",
+      "Tube_follow_rest_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot_ADJ_BASE",
+      "Tube_follow_rest_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_follow_rest_foot_ADJ_BASE",
+      "Tube_follow_rest_M8_1",
+      0.4999999999998853
+    ],
+    [
+      "Tube_follow_rest_foot_ADJ_BASE",
+      "Tube_follow_rest_M8_2",
+      0.4999999999998853
+    ],
+    [
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      "Tube_follow_clock_clamp_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      "Tube_follow_clock_clamp_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      "Tube_follow_clock_clamp_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      "Tube_follow_clock_clamp_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      "Tube_follow_clock_clamp_M8_1",
+      0.4999999999998853
+    ],
+    [
+      "Tube_follow_clock_clamp_foot_ADJ_BASE",
+      "Tube_follow_clock_clamp_M8_2",
+      0.4999999999998853
+    ],
+    [
+      "Tube_EQ_foot_ADJ_BASE",
+      "Tube_EQ_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot_ADJ_BASE",
+      "Tube_EQ_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot_ADJ_BASE",
+      "Tube_EQ_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot_ADJ_BASE",
+      "Tube_EQ_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_EQ_foot_ADJ_BASE",
+      "Tube_EQ_M8_1",
+      0.49999999999990613
+    ],
+    [
+      "Tube_EQ_foot_ADJ_BASE",
+      "Tube_EQ_M8_2",
+      0.49999999999990613
+    ],
+    [
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      "Tube_Near_diag_base_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      "Tube_Near_diag_base_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      "Tube_Near_diag_base_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      "Tube_Near_diag_base_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      "Tube_Near_diag_base_M8_1",
+      0.49999999999984146
+    ],
+    [
+      "Tube_Near_diag_base_foot_ADJ_BASE",
+      "Tube_Near_diag_base_M8_2",
+      0.49999999999990613
+    ],
+    [
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      "Tube_Far_diag_base_foot_ADJ_X",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      "Tube_Far_diag_base_foot_ADJ_Y",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      "Tube_Far_diag_base_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      "Tube_Far_diag_base_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      "Tube_Far_diag_base_M8_1",
+      0.49999999999990613
+    ],
+    [
+      "Tube_Far_diag_base_foot_ADJ_BASE",
+      "Tube_Far_diag_base_M8_2",
+      0.4999999999999238
+    ]
+  ],
+  "no_contact_path_to_unchanged": [],
+  "product_mesh": {
+    "Tube_EQ_D8_MATCH_1": {
+      "gap_mm": 143.89160523775914,
+      "surface_hit": false
+    },
+    "Tube_EQ_D8_MATCH_2": {
+      "gap_mm": 133.20828850549663,
+      "surface_hit": false
+    },
+    "Tube_EQ_M8_1": {
+      "gap_mm": 168.87888271884665,
+      "surface_hit": false
+    },
+    "Tube_EQ_M8_2": {
+      "gap_mm": 125.53595331001392,
+      "surface_hit": false
+    },
+    "Tube_EQ_foot": {
+      "gap_mm": 99.5050508832706,
+      "surface_hit": false
+    },
+    "Tube_EQ_foot_ADJ_BASE": {
+      "gap_mm": 136.19518681805152,
+      "surface_hit": false
+    },
+    "Tube_EQ_foot_ADJ_X": {
+      "gap_mm": 168.03681254073277,
+      "surface_hit": false
+    },
+    "Tube_EQ_foot_ADJ_Y": {
+      "gap_mm": 151.86100310439076,
+      "surface_hit": false
+    },
+    "Tube_Far_V_D8_MATCH_1": {
+      "gap_mm": 89.32528391135774,
+      "surface_hit": false
+    },
+    "Tube_Far_V_D8_MATCH_2": {
+      "gap_mm": 120.28867921048266,
+      "surface_hit": false
+    },
+    "Tube_Far_V_M8_1": {
+      "gap_mm": 96.04828334135546,
+      "surface_hit": false
+    },
+    "Tube_Far_V_M8_2": {
+      "gap_mm": 107.82809029291515,
+      "surface_hit": false
+    },
+    "Tube_Far_V_foot": {
+      "gap_mm": 79.59679439228492,
+      "surface_hit": false
+    },
+    "Tube_Far_V_foot_ADJ_BASE": {
+      "gap_mm": 89.90856464128937,
+      "surface_hit": false
+    },
+    "Tube_Far_V_foot_ADJ_X": {
+      "gap_mm": 93.43694727426836,
+      "surface_hit": false
+    },
+    "Tube_Far_V_foot_ADJ_Y": {
+      "gap_mm": 111.30893132122135,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_AIR_PISTON": {
+      "gap_mm": 18.556584295128587,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_D8_MATCH_1": {
+      "gap_mm": 66.97375224198197,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_D8_MATCH_2": {
+      "gap_mm": 90.68376015326147,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_M8_1": {
+      "gap_mm": 79.96052709191767,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_M8_2": {
+      "gap_mm": 71.24678669774974,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_actuator": {
+      "gap_mm": 13.503616182286951,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_foot": {
+      "gap_mm": 58.66149631276271,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_foot_ADJ_BASE": {
+      "gap_mm": 70.2052108028697,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_foot_ADJ_X": {
+      "gap_mm": 74.2176881107025,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_foot_ADJ_Y": {
+      "gap_mm": 88.07415437205404,
+      "surface_hit": false
+    },
+    "Tube_Far_clamp_gland": {
+      "gap_mm": 31.806167154924413,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_D8_MATCH_1": {
+      "gap_mm": 125.11371842828855,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_D8_MATCH_2": {
+      "gap_mm": 142.75898559115944,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_M8_1": {
+      "gap_mm": 123.70252722649306,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_M8_2": {
+      "gap_mm": 131.8627730201188,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_foot": {
+      "gap_mm": 116.36322830052342,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_foot_ADJ_BASE": {
+      "gap_mm": 125.91631081284946,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_foot_ADJ_X": {
+      "gap_mm": 130.28923147893192,
+      "surface_hit": false
+    },
+    "Tube_Far_diag_base_foot_ADJ_Y": {
+      "gap_mm": 137.11102516475677,
+      "surface_hit": false
+    },
+    "Tube_Near_V_D8_MATCH_1": {
+      "gap_mm": 104.8427287650415,
+      "surface_hit": false
+    },
+    "Tube_Near_V_D8_MATCH_2": {
+      "gap_mm": 117.39442415532673,
+      "surface_hit": false
+    },
+    "Tube_Near_V_M8_1": {
+      "gap_mm": 91.39113296485796,
+      "surface_hit": false
+    },
+    "Tube_Near_V_M8_2": {
+      "gap_mm": 117.96951114966758,
+      "surface_hit": false
+    },
+    "Tube_Near_V_foot": {
+      "gap_mm": 85.72553257882169,
+      "surface_hit": false
+    },
+    "Tube_Near_V_foot_ADJ_BASE": {
+      "gap_mm": 96.03297139787028,
+      "surface_hit": false
+    },
+    "Tube_Near_V_foot_ADJ_X": {
+      "gap_mm": 99.13782084589067,
+      "surface_hit": false
+    },
+    "Tube_Near_V_foot_ADJ_Y": {
+      "gap_mm": 107.15800030475141,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_AIR_PISTON": {
+      "gap_mm": 24.92249382051908,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_D8_MATCH_1": {
+      "gap_mm": 96.2367667667473,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_D8_MATCH_2": {
+      "gap_mm": 83.1632626269316,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_M8_1": {
+      "gap_mm": 77.70961393884838,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_M8_2": {
+      "gap_mm": 93.04126699221644,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_actuator": {
+      "gap_mm": 20.50010021828566,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_foot": {
+      "gap_mm": 71.9397887153508,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_foot_ADJ_BASE": {
+      "gap_mm": 79.72627781401324,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_foot_ADJ_X": {
+      "gap_mm": 88.77639984393046,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_foot_ADJ_Y": {
+      "gap_mm": 80.69268019822876,
+      "surface_hit": false
+    },
+    "Tube_Near_clamp_gland": {
+      "gap_mm": 37.4030408972096,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_D8_MATCH_1": {
+      "gap_mm": 131.58255459677238,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_D8_MATCH_2": {
+      "gap_mm": 139.3463508404093,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_M8_1": {
+      "gap_mm": 119.87839797259048,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_M8_2": {
+      "gap_mm": 135.3829474784848,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_foot": {
+      "gap_mm": 119.28798167804744,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_foot_ADJ_BASE": {
+      "gap_mm": 127.94167044094156,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_foot_ADJ_X": {
+      "gap_mm": 129.48670351412193,
+      "surface_hit": false
+    },
+    "Tube_Near_diag_base_foot_ADJ_Y": {
+      "gap_mm": 133.54195396328853,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_D8_MATCH_1": {
+      "gap_mm": 133.24288268290226,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_D8_MATCH_2": {
+      "gap_mm": 127.75496002038685,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_M8_1": {
+      "gap_mm": 116.62701588224405,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_M8_2": {
+      "gap_mm": 131.5020010200064,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_foot": {
+      "gap_mm": 110.14638076912874,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_foot_ADJ_BASE": {
+      "gap_mm": 118.8271147367588,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_foot_ADJ_X": {
+      "gap_mm": 127.1464015869253,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_foot_ADJ_Y": {
+      "gap_mm": 124.46071961753246,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_knob": {
+      "gap_mm": 63.0,
+      "surface_hit": false
+    },
+    "Tube_axial_clamp_nut": {
+      "gap_mm": 54.0,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_D8_MATCH_1": {
+      "gap_mm": 121.41774739933953,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_D8_MATCH_2": {
+      "gap_mm": 135.84730556473275,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_M8_1": {
+      "gap_mm": 128.82858486621427,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_M8_2": {
+      "gap_mm": 123.04641865503835,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_foot": {
+      "gap_mm": 111.99999767927567,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_foot_ADJ_BASE": {
+      "gap_mm": 122.55881740001938,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_foot_ADJ_X": {
+      "gap_mm": 127.99143712285408,
+      "surface_hit": false
+    },
+    "Tube_axial_stop_foot_ADJ_Y": {
+      "gap_mm": 135.91924560941226,
+      "surface_hit": false
+    },
+    "Tube_base_table": {
+      "gap_mm": 70.96619552373886,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_D8_MATCH_1": {
+      "gap_mm": 95.28969229693648,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_D8_MATCH_2": {
+      "gap_mm": 78.92820375379274,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_M8_1": {
+      "gap_mm": 92.5401458806614,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_M8_2": {
+      "gap_mm": 74.54861120368662,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_foot": {
+      "gap_mm": 69.6470301963063,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_foot_ADJ_BASE": {
+      "gap_mm": 79.91549540579759,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_foot_ADJ_X": {
+      "gap_mm": 98.33607524030586,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_foot_ADJ_Y": {
+      "gap_mm": 87.1795688621611,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_knob": {
+      "gap_mm": 76.0,
+      "surface_hit": false
+    },
+    "Tube_follow_clock_clamp_lock": {
+      "gap_mm": 65.03549634974667,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_D8_MATCH_1": {
+      "gap_mm": 64.92339799687596,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_D8_MATCH_2": {
+      "gap_mm": 63.871891489657564,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_M8_1": {
+      "gap_mm": 59.70644586151172,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_M8_2": {
+      "gap_mm": 59.311920010676715,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_foot": {
+      "gap_mm": 52.60619552373886,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_foot_ADJ_BASE": {
+      "gap_mm": 65.27384755016159,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_foot_ADJ_X": {
+      "gap_mm": 65.24155139160904,
+      "surface_hit": false
+    },
+    "Tube_follow_rest_foot_ADJ_Y": {
+      "gap_mm": 64.74314590950054,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_D8_MATCH_1": {
+      "gap_mm": 111.6883171340528,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_D8_MATCH_2": {
+      "gap_mm": 96.62178399011897,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_M8_1": {
+      "gap_mm": 107.78461047109268,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_M8_2": {
+      "gap_mm": 92.60843185938984,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_foot": {
+      "gap_mm": 87.84567323573499,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_foot_ADJ_BASE": {
+      "gap_mm": 97.96791392318764,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_foot_ADJ_X": {
+      "gap_mm": 114.14170631621398,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_foot_ADJ_Y": {
+      "gap_mm": 104.09441764499606,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_knob": {
+      "gap_mm": 76.0,
+      "surface_hit": false
+    },
+    "Tube_master_clock_clamp_lock": {
+      "gap_mm": 65.03549536523822,
+      "surface_hit": false
+    },
+    "Tube_master_rest_D8_MATCH_1": {
+      "gap_mm": 77.60326624665059,
+      "surface_hit": false
+    },
+    "Tube_master_rest_D8_MATCH_2": {
+      "gap_mm": 78.31243007799765,
+      "surface_hit": false
+    },
+    "Tube_master_rest_M8_1": {
+      "gap_mm": 73.4712187691819,
+      "surface_hit": false
+    },
+    "Tube_master_rest_M8_2": {
+      "gap_mm": 72.68539788778925,
+      "surface_hit": false
+    },
+    "Tube_master_rest_foot": {
+      "gap_mm": 66.4086705327034,
+      "surface_hit": false
+    },
+    "Tube_master_rest_foot_ADJ_BASE": {
+      "gap_mm": 79.23681333365612,
+      "surface_hit": false
+    },
+    "Tube_master_rest_foot_ADJ_X": {
+      "gap_mm": 78.68993418381861,
+      "surface_hit": false
+    },
+    "Tube_master_rest_foot_ADJ_Y": {
+      "gap_mm": 78.68993418381861,
+      "surface_hit": false
+    }
+  },
+  "release": false,
+  "tag": "tube",
+  "unresolved": []
+}

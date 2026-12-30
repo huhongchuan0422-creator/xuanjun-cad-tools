@@ -1,0 +1,81 @@
+{
+  "release": false,
+  "scope": "Synthetic local strips only. Neither temperature field nor distortion of the welded assembly is known. No WPS, heat input, grade or real boundary conditions inferred.",
+  "assumed_E_MPa": 200000,
+  "assumed_yield_MPa": 250,
+  "assumed_alpha_K": 1.2e-05,
+  "convergence_abs_error": [
+    5.0170844820307016e-08,
+    3.1381739513274866e-07,
+    1.0034168964039719e-08,
+    6.276347902658226e-08,
+    0.00983937504588539,
+    0.01245733535722593
+  ],
+  "stations": [
+    {
+      "station": "part",
+      "count": 216,
+      "longest_mm": 16.15183602060631,
+      "max_abs_local_sag_mm": 0.061703405782397025,
+      "max_abs_delta_length_mm": 0.025237243782197362,
+      "sag_case": [
+        "part",
+        "P05",
+        16.15183602060631,
+        1.0,
+        300.0,
+        0.6,
+        4.0
+      ]
+    },
+    {
+      "station": "tube",
+      "count": 216,
+      "longest_mm": 23.443156783920358,
+      "max_abs_local_sag_mm": 0.12998628339117993,
+      "max_abs_delta_length_mm": 0.03662993247487556,
+      "sag_case": [
+        "tube",
+        "T06",
+        23.443156783920358,
+        1.0,
+        300.0,
+        0.6,
+        4.0
+      ]
+    },
+    {
+      "station": "seat",
+      "count": 900,
+      "longest_mm": 21.16124767854285,
+      "max_abs_local_sag_mm": 0.10591266184237925,
+      "max_abs_delta_length_mm": 0.033064449497723206,
+      "sag_case": [
+        "seat",
+        "S23",
+        21.16124767854285,
+        1.0,
+        300.0,
+        0.6,
+        4.0
+      ]
+    },
+    {
+      "station": "staged",
+      "count": 108,
+      "longest_mm": 16.015822397713464,
+      "max_abs_local_sag_mm": 0.0606685800976551,
+      "max_abs_delta_length_mm": 0.025024722496427287,
+      "sag_case": [
+        "staged",
+        "S05",
+        16.015822397713464,
+        1.0,
+        300.0,
+        0.6,
+        4.0
+      ]
+    }
+  ]
+}

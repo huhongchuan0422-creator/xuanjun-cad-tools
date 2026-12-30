@@ -1,0 +1,526 @@
+{
+  "tag": "tube",
+  "release": false,
+  "original_straight_result_unchanged": true,
+  "model": {
+    "af_mm": 5.95,
+    "socket_nominal_af": 6.0,
+    "socket_nominal_depth": 4.0,
+    "engaged_mm": 3.8,
+    "lift_mm": 9.0,
+    "handle_axis_height_mm": 15.5,
+    "bend_radius_mm": 7.0,
+    "handle_radius_to_end_mm": 90.0,
+    "obstacle_envelope_radius_mm": 4.05,
+    "pitch_mm": 1.25,
+    "index_deg": 60,
+    "axial_advance_mm": 0.20833333333333334
+  },
+  "limits": [
+    "Only the final tightening index and return to the same clock position are covered.",
+    "Assumes a key with one hex vertex parallel to its handle, and the modelled final socket phase.",
+    "Installed fixture solids only. Products, welding gun, hoses, operator hand, torque capacity, tolerance stack, initial bolt insertion and full rundown are not qualified.",
+    "The swept volumes overbound the key. A blocked envelope does not prove actual contact."
+  ],
+  "checks": [
+    {
+      "name": "Tube_Far_V_M8_1",
+      "foot": "Tube_Far_V_foot",
+      "straight_hits": [
+        "Tube_Far_V_head",
+        "Tube_Far_V_shim",
+        "Tube_Far_V_saddle"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.0249999999999581,
+        "too_deep_mm3": 3.065946435747498,
+        "wrong_phase_mm3": 7.480683946808591
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Far_V_pedestal"
+        ],
+        "stem": [],
+        "bend": [
+          "Tube_Far_V_pedestal"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_Far_V_M8_2",
+      "foot": "Tube_Far_V_foot",
+      "straight_hits": [
+        "Tube_Far_V_head",
+        "Tube_Far_V_shim",
+        "Tube_Far_V_saddle"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.0249999999999581,
+        "too_deep_mm3": 3.0659464357474966,
+        "wrong_phase_mm3": 7.480683946807898
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Far_V_pedestal"
+        ],
+        "stem": [],
+        "bend": [
+          "Tube_Far_V_pedestal"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_Far_clamp_M8_1",
+      "foot": "Tube_Far_clamp_foot",
+      "straight_hits": [
+        "Tube_Far_clamp_flange",
+        "Tube_EQ_beam"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999732767,
+        "too_deep_mm3": 3.0659464357474917,
+        "wrong_phase_mm3": 7.480683946811277
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Far_clamp_column"
+        ],
+        "stem": [
+          "Tube_EQ_beam"
+        ],
+        "bend": [
+          "Tube_Far_clamp_column",
+          "Tube_EQ_beam"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_Far_clamp_M8_2",
+      "foot": "Tube_Far_clamp_foot",
+      "straight_hits": [
+        "Tube_Far_clamp_flange"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.0249999999999581,
+        "too_deep_mm3": 3.065946435747489,
+        "wrong_phase_mm3": 7.480683946811552
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Far_clamp_column"
+        ],
+        "stem": [],
+        "bend": [
+          "Tube_Far_clamp_column"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_Near_V_M8_1",
+      "foot": "Tube_Near_V_foot",
+      "straight_hits": [
+        "Tube_Near_V_head",
+        "Tube_Near_V_shim",
+        "Tube_Near_V_saddle"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.0249999999999581,
+        "too_deep_mm3": 3.065946435747559,
+        "wrong_phase_mm3": 7.480683946809874
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Near_V_pedestal"
+        ],
+        "stem": [],
+        "bend": [
+          "Tube_Near_V_pedestal"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_Near_V_M8_2",
+      "foot": "Tube_Near_V_foot",
+      "straight_hits": [
+        "Tube_Near_V_head",
+        "Tube_Near_V_shim",
+        "Tube_Near_V_saddle"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.0249999999999581,
+        "too_deep_mm3": 3.0659464357474957,
+        "wrong_phase_mm3": 7.480683946809898
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Near_V_pedestal"
+        ],
+        "stem": [],
+        "bend": [
+          "Tube_Near_V_pedestal"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_Near_clamp_M8_1",
+      "foot": "Tube_Near_clamp_foot",
+      "straight_hits": [
+        "Tube_Near_clamp_flange",
+        "Tube_EQ_beam"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999746978,
+        "too_deep_mm3": 3.0659464357475574,
+        "wrong_phase_mm3": 7.4806839468097985
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Near_clamp_column"
+        ],
+        "stem": [
+          "Tube_EQ_beam"
+        ],
+        "bend": [
+          "Tube_Near_clamp_column",
+          "Tube_EQ_beam"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_Near_clamp_M8_2",
+      "foot": "Tube_Near_clamp_foot",
+      "straight_hits": [
+        "Tube_Near_clamp_flange"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.0249999999999581,
+        "too_deep_mm3": 3.0659464357474957,
+        "wrong_phase_mm3": 7.480683946810414
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_Near_clamp_column"
+        ],
+        "stem": [],
+        "bend": [
+          "Tube_Near_clamp_column"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_axial_clamp_M8_1",
+      "foot": "Tube_axial_clamp_foot",
+      "straight_hits": [
+        "Tube_axial_clamp_post"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.02499999999976119,
+        "too_deep_mm3": 3.065946435747488,
+        "wrong_phase_mm3": 7.480683946812743
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_axial_clamp_post"
+        ],
+        "stem": [
+          "Tube_axial_clamp_post"
+        ],
+        "bend": [
+          "Tube_axial_clamp_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_axial_clamp_M8_2",
+      "foot": "Tube_axial_clamp_foot",
+      "straight_hits": [
+        "Tube_axial_clamp_post",
+        "Tube_axial_clamp_nut"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999704346,
+        "too_deep_mm3": 3.065946435747464,
+        "wrong_phase_mm3": 7.480683946812777
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_axial_clamp_post"
+        ],
+        "stem": [
+          "Tube_axial_clamp_post"
+        ],
+        "bend": [
+          "Tube_axial_clamp_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_axial_stop_M8_1",
+      "foot": "Tube_axial_stop_foot",
+      "straight_hits": [
+        "Tube_axial_stop_post"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999746978,
+        "too_deep_mm3": 3.065946435747554,
+        "wrong_phase_mm3": 7.480683946812533
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_axial_stop_post"
+        ],
+        "stem": [
+          "Tube_axial_stop_post"
+        ],
+        "bend": [
+          "Tube_axial_stop_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_axial_stop_M8_2",
+      "foot": "Tube_axial_stop_foot",
+      "straight_hits": [
+        "Tube_axial_stop_post"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999718556,
+        "too_deep_mm3": 3.0659464357475565,
+        "wrong_phase_mm3": 7.48068394681315
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_axial_stop_post"
+        ],
+        "stem": [
+          "Tube_axial_stop_post"
+        ],
+        "bend": [
+          "Tube_axial_stop_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_follow_clock_clamp_M8_1",
+      "foot": "Tube_follow_clock_clamp_foot",
+      "straight_hits": [
+        "Tube_follow_clock_clamp_post",
+        "Tube_follow_clock_clamp_lock"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.02499999999976119,
+        "too_deep_mm3": 3.0659464357474753,
+        "wrong_phase_mm3": 7.480683946809122
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_follow_clock_clamp_post"
+        ],
+        "stem": [
+          "Tube_follow_clock_clamp_post"
+        ],
+        "bend": [
+          "Tube_follow_clock_clamp_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_follow_clock_clamp_M8_2",
+      "foot": "Tube_follow_clock_clamp_foot",
+      "straight_hits": [
+        "Tube_follow_clock_clamp_post"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999704346,
+        "too_deep_mm3": 3.0659464357474944,
+        "wrong_phase_mm3": 7.4806839468106086
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_follow_clock_clamp_post"
+        ],
+        "stem": [
+          "Tube_follow_clock_clamp_post"
+        ],
+        "bend": [
+          "Tube_follow_clock_clamp_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_follow_rest_M8_1",
+      "foot": "Tube_follow_rest_foot",
+      "straight_hits": [
+        "Tube_follow_clock_clamp_shoe",
+        "Tube_EQ_beam"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.02499999999976119,
+        "too_deep_mm3": 3.0659464357474966,
+        "wrong_phase_mm3": 7.480683946811899
+      },
+      "axis_hits": {
+        "head_motion": [],
+        "stem": [
+          "Tube_EQ_beam"
+        ],
+        "bend": [
+          "Tube_EQ_beam"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_follow_rest_M8_2",
+      "foot": "Tube_follow_rest_foot",
+      "straight_hits": [
+        "Tube_EQ_beam"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.02499999999976119,
+        "too_deep_mm3": 3.0659464357474775,
+        "wrong_phase_mm3": 7.480683946810751
+      },
+      "axis_hits": {
+        "head_motion": [],
+        "stem": [
+          "Tube_EQ_beam"
+        ],
+        "bend": [
+          "Tube_EQ_beam"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_master_clock_clamp_M8_1",
+      "foot": "Tube_master_clock_clamp_foot",
+      "straight_hits": [
+        "Tube_master_clock_clamp_post",
+        "Tube_master_clock_clamp_lock"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.0249999999999581,
+        "too_deep_mm3": 3.0659464357475583,
+        "wrong_phase_mm3": 7.480683946809558
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_master_clock_clamp_post"
+        ],
+        "stem": [
+          "Tube_master_clock_clamp_post"
+        ],
+        "bend": [
+          "Tube_master_clock_clamp_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_master_clock_clamp_M8_2",
+      "foot": "Tube_master_clock_clamp_foot",
+      "straight_hits": [
+        "Tube_master_clock_clamp_post"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999746978,
+        "too_deep_mm3": 3.0659464357475574,
+        "wrong_phase_mm3": 7.48068394681089
+      },
+      "axis_hits": {
+        "head_motion": [
+          "Tube_master_clock_clamp_post"
+        ],
+        "stem": [
+          "Tube_master_clock_clamp_post"
+        ],
+        "bend": [
+          "Tube_master_clock_clamp_post"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_master_rest_M8_1",
+      "foot": "Tube_master_rest_foot",
+      "straight_hits": [
+        "Tube_EQ_beam"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999718556,
+        "too_deep_mm3": 3.06594643574756,
+        "wrong_phase_mm3": 7.480683946810431
+      },
+      "axis_hits": {
+        "head_motion": [],
+        "stem": [
+          "Tube_EQ_beam"
+        ],
+        "bend": [
+          "Tube_EQ_beam"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    },
+    {
+      "name": "Tube_master_rest_M8_2",
+      "foot": "Tube_master_rest_foot",
+      "straight_hits": [
+        "Tube_EQ_beam"
+      ],
+      "trials": [],
+      "socket": {
+        "seated_gap_mm": 0.024999999999746978,
+        "too_deep_mm3": 3.0659464357475406,
+        "wrong_phase_mm3": 7.48068394681135
+      },
+      "axis_hits": {
+        "head_motion": [],
+        "stem": [
+          "Tube_EQ_beam"
+        ],
+        "bend": [
+          "Tube_EQ_beam"
+        ]
+      },
+      "state": "axis_envelope_blocked"
+    }
+  ],
+  "blocked_straight": 20,
+  "clear_last_index": 0,
+  "remaining": 20
+}
