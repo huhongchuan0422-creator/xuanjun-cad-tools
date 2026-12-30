@@ -1,0 +1,177 @@
+{
+  "tag": "staged",
+  "release": false,
+  "owner_count": 6,
+  "station_count": 0,
+  "stations": [],
+  "missing": [
+    {
+      "owner": 158,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 75,
+        "base_height_edge_or_spacing": 58
+      }
+    },
+    {
+      "owner": 127,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "base_height_edge_or_spacing": 74,
+        "contact_occlusion_or_gun": 175,
+        "no_opposed_surface": 48
+      }
+    },
+    {
+      "owner": 125,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "no_opposed_surface": 20,
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 57,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 145,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 10,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 75
+      }
+    }
+  ],
+  "records": [
+    {
+      "owner": 158,
+      "extent_mm": [
+        24.20651912689209,
+        424.19999837875366,
+        27.940019965171814
+      ],
+      "candidates": 133,
+      "rejections": {
+        "contact_occlusion_or_gun": 75,
+        "base_height_edge_or_spacing": 58
+      }
+    },
+    {
+      "owner": 127,
+      "extent_mm": [
+        159.52181816101074,
+        220.99998593330383,
+        57.815611362457275
+      ],
+      "candidates": 297,
+      "rejections": {
+        "base_height_edge_or_spacing": 74,
+        "contact_occlusion_or_gun": 175,
+        "no_opposed_surface": 48
+      }
+    },
+    {
+      "owner": 125,
+      "extent_mm": [
+        35.4691743850708,
+        34.50000286102295,
+        65.85131585597992
+      ],
+      "candidates": 97,
+      "rejections": {
+        "no_opposed_surface": 20,
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 57,
+      "extent_mm": [
+        29.38520908355713,
+        1.000046730041504,
+        30.953064560890198
+      ],
+      "candidates": 77,
+      "rejections": {
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 145,
+      "extent_mm": [
+        29.38520908355713,
+        1.000046730041504,
+        30.953064560890198
+      ],
+      "candidates": 77,
+      "rejections": {
+        "contact_occlusion_or_gun": 77
+      }
+    },
+    {
+      "owner": 10,
+      "extent_mm": [
+        18.998265266418457,
+        6.700038909912109,
+        18.999814987182617
+      ],
+      "candidates": 75,
+      "rejections": {
+        "contact_occlusion_or_gun": 75
+      }
+    }
+  ],
+  "assumptions": [
+    "JT owner numbers only; not confirmed part numbers or manufacturing datums.",
+    "Exact centre-ray anchors on opposed owner facets; 0.001 mm retreat and +/-0.002 mm local witness.",
+    "One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.",
+    "Nine-point base test for 42x40 feet. Verify solid seats, dowels and bore walls on the final CAD.",
+    "Tool excluded by conservative hulls on straight approach, weld and retreat. No robot or hoses.",
+    "No pressure, tolerances, continuous motion, compliance, clamp force or safety approval."
+  ]
+}

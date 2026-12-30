@@ -1,0 +1,219 @@
+{
+  "tag": "tube",
+  "release": false,
+  "fixture_count": 0,
+  "clashes": [],
+  "contact_pairs": [],
+  "detached": [],
+  "errors": [],
+  "product_contacts": [],
+  "stations": [],
+  "poses": [
+    {
+      "id": "T05",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T03",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T04",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T02",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T01",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 24,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T06",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 24,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    }
+  ],
+  "gun_hits": [],
+  "product_path_hits": [],
+  "limits": [
+    "Closed hardware and individual 20 mm nominal clamp withdrawal. No product loading test.",
+    "FCL triangle boundaries cannot certify containment or manufacturing tolerance.",
+    "The full torch includes the wire. Product contacts need process review.",
+    "Sweep covers straight nominal translations, not robot links, fittings or curved travel.",
+    "Gap checks and frictionless point-normal ranks do not establish stable holding.",
+    "A contact chain to the base is not proof of mechanical retention."
+  ],
+  "fixture_pairs": 0,
+  "stock_candidates": [
+    3,
+    13,
+    14
+  ],
+  "other_JT_owners": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "missing_owners": [
+    3,
+    13,
+    14
+  ],
+  "unresolved_stations": []
+}

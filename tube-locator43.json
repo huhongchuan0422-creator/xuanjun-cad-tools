@@ -1,0 +1,104 @@
+{
+  "tag": "tube",
+  "release": false,
+  "owner_count": 3,
+  "station_count": 0,
+  "stations": [],
+  "missing": [
+    {
+      "owner": 3,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 123,
+        "base_height_edge_or_spacing": 24
+      }
+    },
+    {
+      "owner": 13,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 98,
+        "base_height_edge_or_spacing": 20,
+        "no_opposed_surface": 39
+      }
+    },
+    {
+      "owner": 14,
+      "needs": [
+        "support",
+        "clamp",
+        "location",
+        "XYZ adjustment"
+      ],
+      "reason": "no tested compatible paired station",
+      "counts": {
+        "contact_occlusion_or_gun": 83,
+        "base_height_edge_or_spacing": 40,
+        "no_opposed_surface": 20
+      }
+    }
+  ],
+  "records": [
+    {
+      "owner": 3,
+      "extent_mm": [
+        37.4470055103302,
+        447.80001044273376,
+        37.44697570800781
+      ],
+      "candidates": 147,
+      "rejections": {
+        "contact_occlusion_or_gun": 123,
+        "base_height_edge_or_spacing": 24
+      }
+    },
+    {
+      "owner": 13,
+      "extent_mm": [
+        90.93142300844193,
+        48.99996519088745,
+        129.7825574874878
+      ],
+      "candidates": 157,
+      "rejections": {
+        "contact_occlusion_or_gun": 98,
+        "base_height_edge_or_spacing": 20,
+        "no_opposed_surface": 39
+      }
+    },
+    {
+      "owner": 14,
+      "extent_mm": [
+        77.22743600606918,
+        49.300000071525574,
+        109.87067222595215
+      ],
+      "candidates": 143,
+      "rejections": {
+        "contact_occlusion_or_gun": 83,
+        "base_height_edge_or_spacing": 40,
+        "no_opposed_surface": 20
+      }
+    }
+  ],
+  "assumptions": [
+    "JT owner numbers only; not confirmed part numbers or manufacturing datums.",
+    "Exact centre-ray anchors on opposed owner facets; 0.001 mm retreat and +/-0.002 mm local witness.",
+    "One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.",
+    "Nine-point base test for 42x40 feet. Verify solid seats, dowels and bore walls on the final CAD.",
+    "Tool excluded by conservative hulls on straight approach, weld and retreat. No robot or hoses.",
+    "No pressure, tolerances, continuous motion, compliance, clamp force or safety approval."
+  ]
+}
