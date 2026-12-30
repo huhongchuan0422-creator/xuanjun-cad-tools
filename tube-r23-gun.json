@@ -1,0 +1,50 @@
+{
+  "fixture_count": 299,
+  "limitations": "Reference poses only. Consult separate path sample results.",
+  "reference_poses": [
+    {
+      "gap_mm": 29.375526984199933,
+      "nearby_mm": {},
+      "nearest": "Tube_axial_stop_button",
+      "surface_hits": [],
+      "zone": "T01"
+    },
+    {
+      "gap_mm": 23.692884891591227,
+      "nearby_mm": {},
+      "nearest": "Tube_Near_clamp_arm",
+      "surface_hits": [],
+      "zone": "T02"
+    },
+    {
+      "gap_mm": 23.880572510922605,
+      "nearby_mm": {},
+      "nearest": "Tube_Near_diag_stand",
+      "surface_hits": [],
+      "zone": "T03"
+    },
+    {
+      "gap_mm": 16.830779817386745,
+      "nearby_mm": {},
+      "nearest": "Tube_Far_clamp_arm",
+      "surface_hits": [],
+      "zone": "T04"
+    },
+    {
+      "gap_mm": 16.002902890602545,
+      "nearby_mm": {},
+      "nearest": "Tube_Far_diag_stand",
+      "surface_hits": [],
+      "zone": "T05"
+    },
+    {
+      "gap_mm": 29.41882583211725,
+      "nearby_mm": {},
+      "nearest": "Tube_axial_clamp_button",
+      "surface_hits": [],
+      "zone": "T06"
+    }
+  ],
+  "release": false,
+  "tag": "tube"
+}

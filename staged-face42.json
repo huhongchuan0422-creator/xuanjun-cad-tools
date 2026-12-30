@@ -1,0 +1,2975 @@
+{
+  "tag": "staged",
+  "release": false,
+  "fixed_table": "Plate",
+  "front_normal": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "axis": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "origin": [
+    1269.4083452224731,
+    380.00038266181946,
+    193.3680921792984
+  ],
+  "minimum_height_mm": 155.49471974372864,
+  "plate_product_distance_mm": 155.4947197684072,
+  "choices": [
+    {
+      "angle_deg": 0,
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank": [
+        3,
+        0,
+        3,
+        -0.6443044725369671
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": -0.688262,
+          "seam_side": 0.23679768248677976,
+          "plate_gap_mm": 157.8522312523323
+        },
+        {
+          "id": "S08",
+          "shank_projection": -0.686234,
+          "seam_side": 0.2210545637292848,
+          "plate_gap_mm": 115.76388925516889
+        },
+        {
+          "id": "S14",
+          "shank_projection": -0.15327,
+          "seam_side": 0.42560928124696834,
+          "plate_gap_mm": 202.79483191701627
+        }
+      ]
+    },
+    {
+      "angle_deg": 180,
+      "rotation": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "translation": [
+        2538.8166904449463,
+        0.0,
+        386.7361843585968
+      ],
+      "rank": [
+        3,
+        3,
+        0,
+        0.6443044725369671
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": 0.688262,
+          "seam_side": -0.23679768248677976,
+          "plate_gap_mm": 186.85745700919867
+        },
+        {
+          "id": "S08",
+          "shank_projection": 0.686234,
+          "seam_side": -0.2210545637292848,
+          "plate_gap_mm": 184.45294320562996
+        },
+        {
+          "id": "S14",
+          "shank_projection": 0.15327,
+          "seam_side": -0.42560928124696834,
+          "plate_gap_mm": 178.43975015236776
+        }
+      ]
+    },
+    {
+      "angle_deg": 90,
+      "rotation": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "translation": [
+        1076.0402530431747,
+        0.0,
+        1504.6639740467072
+      ],
+      "rank": [
+        3,
+        2,
+        3,
+        0.13066300419148158
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": 0.162166,
+          "seam_side": 0.23499533090269545,
+          "plate_gap_mm": 253.3532064521935
+        },
+        {
+          "id": "S08",
+          "shank_projection": 0.170646,
+          "seam_side": 0.20493159382091608,
+          "plate_gap_mm": 246.61545956861866
+        },
+        {
+          "id": "S14",
+          "shank_projection": -0.690305,
+          "seam_side": 0.048229079467869994,
+          "plate_gap_mm": 112.32437843536994
+        }
+      ]
+    },
+    {
+      "angle_deg": -90,
+      "rotation": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "translation": [
+        1462.7764374017715,
+        0.0,
+        -1034.1527163982391
+      ],
+      "rank": [
+        3,
+        1,
+        0,
+        -0.13066300419148158
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": -0.162166,
+          "seam_side": -0.23499533090269545,
+          "plate_gap_mm": 208.9253273442841
+        },
+        {
+          "id": "S08",
+          "shank_projection": -0.170646,
+          "seam_side": -0.20493159382091608,
+          "plate_gap_mm": 114.96512311269008
+        },
+        {
+          "id": "S14",
+          "shank_projection": 0.690305,
+          "seam_side": -0.048229079467869994,
+          "plate_gap_mm": 233.3111471828127
+        }
+      ]
+    }
+  ],
+  "selected_deg": 180,
+  "rotation": [
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.0,
+      0.0,
+      -1.0
+    ]
+  ],
+  "translation": [
+    2538.8166904449463,
+    0.0,
+    386.7361843585968
+  ],
+  "changed": true,
+  "omitted_preweld_poses": [],
+  "all_poses": [
+    {
+      "id": "S05",
+      "tip": [
+        1288.1517864449463,
+        199.210045,
+        184.3997653585968
+      ],
+      "axis": [
+        0.162166,
+        -0.707105,
+        0.688262
+      ],
+      "matrix": [
+        [
+          -0.872973,
+          0.426115,
+          0.237369
+        ],
+        [
+          -0.126092,
+          0.272956,
+          -0.953727
+        ],
+        [
+          -0.471189,
+          -0.862509,
+          -0.184553
+        ]
+      ],
+      "tangent": [
+        -0.973866,
+        -0.002283,
+        0.227112
+      ],
+      "path_span": [
+        -8.007848,
+        8.007974
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "S08",
+      "tip": [
+        1285.7538754449463,
+        562.999651,
+        184.9960103585968
+      ],
+      "axis": [
+        0.170646,
+        0.707081,
+        0.686234
+      ],
+      "matrix": [
+        [
+          0.805678,
+          -0.207932,
+          0.554659
+        ],
+        [
+          -0.569683,
+          -0.015423,
+          0.82172
+        ],
+        [
+          -0.162307,
+          -0.978022,
+          -0.130881
+        ]
+      ],
+      "tangent": [
+        0.971194,
+        -0.003141,
+        -0.23827
+      ],
+      "path_span": [
+        -5.531247,
+        5.531128
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "S14",
+      "tip": [
+        1273.2551404449464,
+        198.633552,
+        177.2488333585968
+      ],
+      "axis": [
+        -0.690305,
+        -0.707097,
+        0.15327
+      ],
+      "matrix": [
+        [
+          -0.394954,
+          0.604681,
+          -0.691645
+        ],
+        [
+          0.918699,
+          0.261365,
+          -0.296108
+        ],
+        [
+          0.001721,
+          -0.752363,
+          -0.658747
+        ]
+      ],
+      "tangent": [
+        -0.221753,
+        0.005127,
+        -0.975089
+      ],
+      "path_span": [
+        -5.525342,
+        5.525301
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "base_clearance": {
+    "S05": {
+      "samples": 81,
+      "minimum_mm": 185.06475800542103,
+      "intersections": 0
+    },
+    "S08": {
+      "samples": 76,
+      "minimum_mm": 183.13500144650754,
+      "intersections": 0
+    },
+    "S14": {
+      "samples": 76,
+      "minimum_mm": 173.23828349473706,
+      "intersections": 0
+    }
+  },
+  "stock_candidates": [
+    10,
+    57,
+    125,
+    127,
+    145,
+    158
+  ],
+  "owners": [
+    {
+      "jt_owner": 5,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.2161283493042,
+          420.5469787120819,
+          178.484246134758
+        ],
+        [
+          1279.742956161499,
+          426.54699087142944,
+          182.7758103609085
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 10,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1273.5886573791504,
+          521.630048751831,
+          198.82722198963165
+        ],
+        [
+          1292.5869226455688,
+          528.3300876617432,
+          217.82703697681427
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 11,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1292.8643226623535,
+          535.1300239562988,
+          177.06936597824097
+        ],
+        [
+          1298.8643646240234,
+          550.1300692558289,
+          183.0693632364273
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 15,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.1773643493652,
+          522.1300721168518,
+          165.5360460281372
+        ],
+        [
+          1276.7040729522705,
+          528.130054473877,
+          169.82761025428772
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 24,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.2160091400146,
+          197.9999989271164,
+          178.48429083824158
+        ],
+        [
+          1279.74271774292,
+          203.99999618530273,
+          182.7758550643921
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 29,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.8628177642822,
+          557.6300621032715,
+          168.45667362213135
+        ],
+        [
+          1278.9890766143799,
+          563.6300444602966,
+          179.56306040287018
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 33,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.1420221328735,
+          557.6300621032715,
+          180.34684658050537
+        ],
+        [
+          1283.4335565567017,
+          563.6300444602966,
+          186.87359988689423
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 35,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.4606266021729,
+          522.5496292114258,
+          211.90959215164185
+        ],
+        [
+          1279.7107696533203,
+          528.540313243866,
+          218.24730932712555
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 38,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0625305175781,
+          420.5469787120819,
+          178.06202173233032
+        ],
+        [
+          1293.1690216064453,
+          426.54699087142944,
+          186.18817627429962
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 43,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1286.9304418563843,
+          557.6300621032715,
+          178.51895093917847
+        ],
+        [
+          1291.2219762802124,
+          563.6300444602966,
+          185.04568934440613
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 57,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1264.69886302948,
+          556.8803548812866,
+          197.32916355133057
+        ],
+        [
+          1294.084072113037,
+          557.8804016113281,
+          228.28222811222076
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 60,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.8628177642822,
+          522.1300721168518,
+          168.45667362213135
+        ],
+        [
+          1278.9889574050903,
+          528.130054473877,
+          179.56307530403137
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 72,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1292.8643226623535,
+          550.1300692558289,
+          177.06936597824097
+        ],
+        [
+          1298.8643646240234,
+          553.130030632019,
+          183.0693632364273
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 74,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1287.5819206237793,
+          522.5496292114258,
+          203.79666984081268
+        ],
+        [
+          1295.0856685638428,
+          528.5496115684509,
+          216.27555787563324
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 86,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0626497268677,
+          522.1300721168518,
+          179.20441925525665
+        ],
+        [
+          1288.3012294769287,
+          528.130054473877,
+          186.18814647197723
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 92,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0626497268677,
+          557.6300621032715,
+          179.20441925525665
+        ],
+        [
+          1288.3013486862183,
+          563.6300444602966,
+          186.18813157081604
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 94,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1291.7979955673218,
+          420.5469787120819,
+          177.37655341625214
+        ],
+        [
+          1296.0896492004395,
+          426.54699087142944,
+          183.9032918214798
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 97,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.141902923584,
+          420.5469787120819,
+          180.34689128398895
+        ],
+        [
+          1283.433437347412,
+          426.54699087142944,
+          186.8736296892166
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 98,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1272.3948955535889,
+          522.5496292114258,
+          199.68052208423615
+        ],
+        [
+          1278.9264917373657,
+          528.540313243866,
+          205.60307800769806
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 107,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1291.7981147766113,
+          198.54697585105896,
+          177.37656831741333
+        ],
+        [
+          1296.0896492004395,
+          204.5469880104065,
+          183.903306722641
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 116,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1286.9303226470947,
+          522.1300721168518,
+          178.51896584033966
+        ],
+        [
+          1291.2219762802124,
+          528.130054473877,
+          185.04570424556732
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 119,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1271.388053894043,
+          197.9999989271164,
+          170.69591581821442
+        ],
+        [
+          1277.9148817062378,
+          203.99999618530273,
+          174.98748004436493
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 125,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1266.3582563400269,
+          525.6300568580627,
+          165.39014875888824
+        ],
+        [
+          1301.8274307250977,
+          560.1300597190857,
+          231.24146461486816
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 127,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1189.6474361419678,
+          201.49999856948853,
+          171.2670922279358
+        ],
+        [
+          1349.1692543029785,
+          422.49998450279236,
+          229.08270359039307
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 129,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1292.8643226623535,
+          532.1300625801086,
+          177.06936597824097
+        ],
+        [
+          1298.8643646240234,
+          535.1300239562988,
+          183.0693632364273
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 133,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1272.073745727539,
+          420.5469787120819,
+          173.61651360988617
+        ],
+        [
+          1279.0573835372925,
+          426.54699087142944,
+          179.85518276691437
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 134,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1286.0342264175415,
+          522.5496292114258,
+          212.3013585805893
+        ],
+        [
+          1292.0770645141602,
+          528.540313243866,
+          218.7795788049698
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 145,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1264.69886302948,
+          527.8803706169128,
+          197.32916355133057
+        ],
+        [
+          1294.084072113037,
+          528.8804173469543,
+          228.28222811222076
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 147,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1287.5958681106567,
+          522.5496292114258,
+          200.41029155254364
+        ],
+        [
+          1294.198751449585,
+          528.540313243866,
+          206.06191456317902
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 153,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1271.388292312622,
+          420.5469787120819,
+          170.69587111473083
+        ],
+        [
+          1277.9150009155273,
+          426.54699087142944,
+          174.98743534088135
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 158,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1272.5419998168945,
+          167.90038347244263,
+          155.49471974372864
+        ],
+        [
+          1296.7485189437866,
+          592.1003818511963,
+          183.43473970890045
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "WideR_rest": 0.0,
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 164,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.1420221328735,
+          198.54697585105896,
+          180.34690618515015
+        ],
+        [
+          1283.4335565567017,
+          204.5469731092453,
+          186.8736445903778
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 169,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0626497268677,
+          198.54697585105896,
+          178.06203663349152
+        ],
+        [
+          1293.1690216064453,
+          204.5469880104065,
+          186.18819117546082
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 172,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1272.07350730896,
+          197.9999989271164,
+          173.61655831336975
+        ],
+        [
+          1279.057264328003,
+          203.99999618530273,
+          179.85522747039795
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 173,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1271.0880041122437,
+          522.5772261619568,
+          202.87898182868958
+        ],
+        [
+          1278.2737016677856,
+          528.5220146179199,
+          215.49201011657715
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 181,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.147702217102,
+          557.6300621032715,
+          178.192138671875
+        ],
+        [
+          1279.6745300292969,
+          563.6300444602966,
+          182.4837028980255
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 182,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.1420221328735,
+          522.1300721168518,
+          180.34686148166656
+        ],
+        [
+          1283.4335565567017,
+          528.130054473877,
+          186.87359988689423
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 183,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.147702217102,
+          522.1300721168518,
+          178.1921535730362
+        ],
+        [
+          1279.6744108200073,
+          528.130054473877,
+          182.4837177991867
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 193,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.1773643493652,
+          557.6300621032715,
+          165.536031126976
+        ],
+        [
+          1276.70419216156,
+          563.6300444602966,
+          169.82759535312653
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    }
+  ],
+  "exclusions": [
+    "Plate remains fixed. Positive normal away from the mounting plane is a hypothesis requiring confirmation.",
+    "Original upper tooling is excluded. No support, clamping, location or adjustment qualification.",
+    "JT owners are not confirmed part IDs. Candidate weld marks rotate with the product.",
+    "One representative torch in STEP. hits contains only inherited tool/product flags.",
+    "Straight plate clearance sampled at weld and two end approaches. No robot or complete path certification."
+  ],
+  "step": {
+    "sha256": "80c4ed5ad3f1610e2662d8eb41087e3e266444a4747dc4123875e0fe274abe59",
+    "bytes": 9851910,
+    "reference_facets": {
+      "PRODUCT_JT_REFERENCE": {
+        "source": 10456,
+        "zero_area": 0,
+        "exported": 10456,
+        "shells": 10456,
+        "area": 152296.06885708042
+      },
+      "TORCH_JT_REFERENCE_S05": {
+        "source": 3262,
+        "zero_area": 0,
+        "exported": 3262,
+        "shells": 3262,
+        "area": 88295.29975209213
+      }
+    },
+    "representative_zone": "S05",
+    "tip": [
+      1288.1517864449463,
+      199.210045,
+      184.3997653585968
+    ],
+    "matrix": [
+      [
+        -0.872973,
+        0.426115,
+        0.237369
+      ],
+      [
+        -0.126092,
+        0.272956,
+        -0.953727
+      ],
+      [
+        -0.471189,
+        -0.862509,
+        -0.184553
+      ]
+    ],
+    "source": "JT mesh including markings, all nonzero facets, no decimation",
+    "native_product_solids": false,
+    "production": false,
+    "reopen_exit": 0,
+    "reopen": {
+      "occt": true,
+      "solids": 1,
+      "facets": {
+        "PRODUCT_JT_REFERENCE": 10456,
+        "TORCH_JT_REFERENCE_S05": 3262
+      },
+      "areas": {
+        "PRODUCT_JT_REFERENCE": [
+          152296.0688570803,
+          152296.06885708042
+        ],
+        "TORCH_JT_REFERENCE_S05": [
+          88295.2997520923,
+          88295.29975209213
+        ]
+      },
+      "checks": {
+        "PRODUCT_JT_REFERENCE": {
+          "full_source": true,
+          "all_faces": true,
+          "area_delta_mm2": -1.1641532182693481e-10,
+          "area_ok": true
+        },
+        "TORCH_JT_REFERENCE_S05": {
+          "full_source": true,
+          "all_faces": true,
+          "area_delta_mm2": 1.6007106751203537e-10,
+          "area_ok": true
+        }
+      },
+      "nx": false,
+      "release": false
+    },
+    "triangles": {
+      "release": false,
+      "coordinate_tolerance_mm": 1e-07,
+      "scope": "Unordered world-space triangle vertices, no winding or topology test. One-to-one greedy pairing; unmatched geometry is unverified. Indices start at zero within each named group.",
+      "roles": {
+        "PRODUCT_JT_REFERENCE": {
+          "source_faces": 10456,
+          "zero_area_source": 0,
+          "imported_faces": 10456,
+          "nontriangular": 0,
+          "matched": 10456,
+          "unmatched_source": 0,
+          "unmatched_import_triangles": 0,
+          "max_matched_vertex_error_mm": 0.0,
+          "max_matched_area_error_mm2": 0.0,
+          "source_area_mm2": 152296.0688570804,
+          "imported_area_mm2": 152296.0688570803,
+          "area_delta_mm2": -8.731149137020111e-11,
+          "area_terms_mm2": {
+            "unmatched_source": -0.0,
+            "unmatched_import": 0.0,
+            "matched_vertex_displacement": 0.0,
+            "face_area_minus_vertex_area": -1.734333894624603e-10,
+            "nontriangular_import": 0.0,
+            "aggregate_minus_sum_faces": 8.731149137020111e-11
+          },
+          "residual_mm2": -1.189593277941929e-12,
+          "face_area_error_limit_mm2": 1e-08,
+          "faces_above_area_error_limit": 0,
+          "largest_face_differences": [
+            {
+              "import_id": 9666,
+              "vertices": [
+                [
+                  1274.07968044281,
+                  592.1003818511963,
+                  160.22847592830658
+                ],
+                [
+                  1274.5211124420166,
+                  167.90039837360382,
+                  160.03262996673584
+                ],
+                [
+                  1274.5214700698853,
+                  592.1003818511963,
+                  160.03252565860748
+                ]
+              ],
+              "cross_area_mm2": 102.50698087578333,
+              "face_area_mm2": 102.50698087585761
+            },
+            {
+              "import_id": 9668,
+              "vertices": [
+                [
+                  1294.9978113174438,
+                  592.1003818511963,
+                  179.87893521785736
+                ],
+                [
+                  1294.9974536895752,
+                  167.90038347244263,
+                  179.87903952598572
+                ],
+                [
+                  1295.8723306655884,
+                  592.1003818511963,
+                  179.46472764015198
+                ]
+              ],
+              "cross_area_mm2": 205.23916536831481,
+              "face_area_mm2": 205.23916536824726
+            },
+            {
+              "import_id": 9665,
+              "vertices": [
+                [
+                  1274.0793228149414,
+                  167.90039837360382,
+                  160.22858023643494
+                ],
+                [
+                  1274.5211124420166,
+                  167.90039837360382,
+                  160.03262996673584
+                ],
+                [
+                  1274.07968044281,
+                  592.1003818511963,
+                  160.22847592830658
+                ]
+              ],
+              "cross_area_mm2": 102.50698087578333,
+              "face_area_mm2": 102.50698087584549
+            },
+            {
+              "import_id": 9485,
+              "vertices": [
+                [
+                  1284.790277481079,
+                  380.00038266181946,
+                  181.24744296073914
+                ],
+                [
+                  1279.7763347625732,
+                  167.90039837360382,
+                  182.42420256137848
+                ],
+                [
+                  1279.776692390442,
+                  592.1003818511963,
+                  182.42409825325012
+                ]
+              ],
+              "cross_area_mm2": 1092.3143171530971,
+              "face_area_mm2": 1092.3143171530432
+            },
+            {
+              "import_id": 9416,
+              "vertices": [
+                [
+                  1289.5214557647705,
+                  501.0436773300171,
+                  180.1370531320572
+                ],
+                [
+                  1294.769048690796,
+                  167.90038347244263,
+                  178.90548706054688
+                ],
+                [
+                  1288.9938354492188,
+                  500.23263692855835,
+                  180.26088178157806
+                ]
+              ],
+              "cross_area_mm2": 92.46039377902943,
+              "face_area_mm2": 92.4603937789783
+            },
+            {
+              "import_id": 9798,
+              "vertices": [
+                [
+                  1282.9067707061768,
+                  480.49983382225037,
+                  157.03736245632172
+                ],
+                [
+                  1289.2853021621704,
+                  167.90038347244263,
+                  155.5403769016266
+                ],
+                [
+                  1281.7891836166382,
+                  480.27145862579346,
+                  157.29966759681702
+                ]
+              ],
+              "cross_area_mm2": 180.17347650697366,
+              "face_area_mm2": 180.17347650692818
+            },
+            {
+              "import_id": 9371,
+              "vertices": [
+                [
+                  1285.2528095245361,
+                  501.0436773300171,
+                  182.16606974601746
+                ],
+                [
+                  1285.0674390792847,
+                  502.0003914833069,
+                  182.2095513343811
+                ],
+                [
+                  1280.004858970642,
+                  167.90039837360382,
+                  183.39775502681732
+                ]
+              ],
+              "cross_area_mm2": 34.294150110805546,
+              "face_area_mm2": 34.29415011076526
+            },
+            {
+              "import_id": 9604,
+              "vertices": [
+                [
+                  1279.776692390442,
+                  592.1003818511963,
+                  182.42409825325012
+                ],
+                [
+                  1279.2494297027588,
+                  167.90039837360382,
+                  182.43815004825592
+                ],
+                [
+                  1279.2497873306274,
+                  592.1003818511963,
+                  182.43804574012756
+                ]
+              ],
+              "cross_area_mm2": 111.79570544323101,
+              "face_area_mm2": 111.79570544327062
+            }
+          ],
+          "largest_matched_displacements": [
+            {
+              "source_id": 0,
+              "import_id": 0,
+              "source": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ]
+              ],
+              "observed": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ]
+              ],
+              "error_mm": 0.0
+            },
+            {
+              "source_id": 1,
+              "import_id": 1,
+              "source": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ],
+                [
+                  1277.2544622421265,
+                  426.31861567497253,
+                  178.9073944091797
+                ]
+              ],
+              "observed": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ],
+                [
+                  1277.2544622421265,
+                  426.31861567497253,
+                  178.9073944091797
+                ]
+              ],
+              "error_mm": 0.0
+            },
+            {
+              "source_id": 2,
+              "import_id": 2,
+              "source": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1277.2544622421265,
+                  426.31861567497253,
+                  178.9073944091797
+                ],
+                [
+                  1276.1367559432983,
+                  426.54699087142944,
+                  179.16971445083618
+                ]
+              ],
+              "observed": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1277.2544622421265,
+                  426.31861567497253,
+                  178.9073944091797
+                ],
+                [
+                  1276.1367559432983,
+                  426.54699087142944,
+                  179.16971445083618
+                ]
+              ],
+              "error_mm": 0.0
+            },
+            {
+              "source_id": 3,
+              "import_id": 3,
+              "source": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1276.1367559432983,
+                  426.54699087142944,
+                  179.16971445083618
+                ],
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ]
+              ],
+              "observed": [
+                [
+                  1277.9399156570435,
+                  426.31861567497253,
+                  181.82803690433502
+                ],
+                [
+                  1276.1367559432983,
+                  426.54699087142944,
+                  179.16971445083618
+                ],
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ]
+              ],
+              "error_mm": 0.0
+            },
+            {
+              "source_id": 6,
+              "import_id": 6,
+              "source": [
+                [
+                  1276.1367559432983,
+                  426.54699087142944,
+                  179.16971445083618
+                ],
+                [
+                  1275.0191688537598,
+                  426.31861567497253,
+                  179.43203449249268
+                ],
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ]
+              ],
+              "observed": [
+                [
+                  1276.1367559432983,
+                  426.54699087142944,
+                  179.16971445083618
+                ],
+                [
+                  1275.0191688537598,
+                  426.31861567497253,
+                  179.43203449249268
+                ],
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ]
+              ],
+              "error_mm": 0.0
+            },
+            {
+              "source_id": 7,
+              "import_id": 7,
+              "source": [
+                [
+                  1277.2544622421265,
+                  426.31861567497253,
+                  178.9073944091797
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ],
+                [
+                  1278.2020568847656,
+                  425.66829919815063,
+                  178.6850243806839
+                ]
+              ],
+              "observed": [
+                [
+                  1277.2544622421265,
+                  426.31861567497253,
+                  178.9073944091797
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ],
+                [
+                  1278.2020568847656,
+                  425.66829919815063,
+                  178.6850243806839
+                ]
+              ],
+              "error_mm": 0.0
+            },
+            {
+              "source_id": 9,
+              "import_id": 9,
+              "source": [
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ],
+                [
+                  1275.0191688537598,
+                  426.31861567497253,
+                  179.43203449249268
+                ],
+                [
+                  1275.7046222686768,
+                  426.31861567497253,
+                  182.35266208648682
+                ]
+              ],
+              "observed": [
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ],
+                [
+                  1275.0191688537598,
+                  426.31861567497253,
+                  179.43203449249268
+                ],
+                [
+                  1275.7046222686768,
+                  426.31861567497253,
+                  182.35266208648682
+                ]
+              ],
+              "error_mm": 0.0
+            },
+            {
+              "source_id": 10,
+              "import_id": 10,
+              "source": [
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ],
+                [
+                  1275.7046222686768,
+                  426.31861567497253,
+                  182.35266208648682
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ]
+              ],
+              "observed": [
+                [
+                  1276.8222093582153,
+                  426.54699087142944,
+                  182.09035694599152
+                ],
+                [
+                  1275.7046222686768,
+                  426.31861567497253,
+                  182.35266208648682
+                ],
+                [
+                  1278.8875102996826,
+                  425.66829919815063,
+                  181.60565197467804
+                ]
+              ],
+              "error_mm": 0.0
+            }
+          ],
+          "missing_examples": [],
+          "extra_examples": [],
+          "nontriangular_examples": []
+        },
+        "TORCH_JT_REFERENCE_S05": {
+          "source_faces": 3262,
+          "zero_area_source": 0,
+          "imported_faces": 3262,
+          "nontriangular": 0,
+          "matched": 3262,
+          "unmatched_source": 0,
+          "unmatched_import_triangles": 0,
+          "max_matched_vertex_error_mm": 7.105427357601002e-15,
+          "max_matched_area_error_mm2": 1.4210854715202004e-13,
+          "source_area_mm2": 88295.29975209212,
+          "imported_area_mm2": 88295.2997520923,
+          "area_delta_mm2": 1.7462298274040222e-10,
+          "area_terms_mm2": {
+            "unmatched_source": -0.0,
+            "unmatched_import": 0.0,
+            "matched_vertex_displacement": -2.0250467969162855e-13,
+            "face_area_minus_vertex_area": 3.7939814484522216e-11,
+            "nontriangular_import": 0.0,
+            "aggregate_minus_sum_faces": 1.3096723705530167e-10
+          },
+          "residual_mm2": 5.918435880269968e-12,
+          "face_area_error_limit_mm2": 1e-08,
+          "faces_above_area_error_limit": 0,
+          "largest_face_differences": [
+            {
+              "import_id": 2228,
+              "vertices": [
+                [
+                  1234.2005641637058,
+                  -210.53314882032313,
+                  396.3995380791581
+                ],
+                [
+                  1231.0052240151228,
+                  -205.4893200785343,
+                  409.3892909239537
+                ],
+                [
+                  1214.6900889998662,
+                  -212.10878588582315,
+                  354.4226359654597
+                ]
+              ],
+              "cross_area_mm2": 222.19786382565107,
+              "face_area_mm2": 222.197863825642
+            },
+            {
+              "import_id": 1022,
+              "vertices": [
+                [
+                  1299.0966718495104,
+                  146.07176848693453,
+                  249.56510032261968
+                ],
+                [
+                  1292.6105288617375,
+                  174.35617760302387,
+                  222.03466756495897
+                ],
+                [
+                  1289.1918199449988,
+                  172.7017912376698,
+                  221.14037615920665
+                ]
+              ],
+              "cross_area_mm2": 78.0367773513873,
+              "face_area_mm2": 78.03677735139561
+            },
+            {
+              "import_id": 2614,
+              "vertices": [
+                [
+                  1290.5470135409446,
+                  188.1676609785136,
+                  194.28476616318588
+                ],
+                [
+                  1296.627652376956,
+                  161.65102498777472,
+                  220.09448562890356
+                ],
+                [
+                  1290.796342087454,
+                  188.21209827511274,
+                  194.27165004420343
+                ]
+              ],
+              "cross_area_mm2": 4.754939656706245,
+              "face_area_mm2": 4.7549396567132405
+            },
+            {
+              "import_id": 2299,
+              "vertices": [
+                [
+                  1173.8779639106158,
+                  -161.04375887088221,
+                  316.5517718587226
+                ],
+                [
+                  1153.6302565104502,
+                  -145.5226748482112,
+                  337.26824957878205
+                ],
+                [
+                  1189.443518611836,
+                  -72.94971913253997,
+                  317.8983876465379
+                ]
+              ],
+              "cross_area_mm2": 1367.3792455414577,
+              "face_area_mm2": 1367.3792455414637
+            },
+            {
+              "import_id": 1710,
+              "vertices": [
+                [
+                  1243.9806258093256,
+                  -135.70898262585442,
+                  396.678347174891
+                ],
+                [
+                  1266.1685786114174,
+                  -87.01235443393622,
+                  384.9430232660553
+                ],
+                [
+                  1265.488298480569,
+                  -86.60128411765137,
+                  385.3786602644256
+                ]
+              ],
+              "cross_area_mm2": 24.828010147733732,
+              "face_area_mm2": 24.828010147728033
+            },
+            {
+              "import_id": 2610,
+              "vertices": [
+                [
+                  1290.3084260900828,
+                  188.19309985728822,
+                  194.3670597419298
+                ],
+                [
+                  1296.3891661800506,
+                  161.67646061888598,
+                  220.17684548008503
+                ],
+                [
+                  1290.5470135409446,
+                  188.1676609785136,
+                  194.28476616318588
+                ]
+              ],
+              "cross_area_mm2": 4.7561273374118835,
+              "face_area_mm2": 4.7561273374065065
+            },
+            {
+              "import_id": 1268,
+              "vertices": [
+                [
+                  1304.7412005046071,
+                  116.68720876927935,
+                  252.62588218075098
+                ],
+                [
+                  1308.0978106822881,
+                  117.28529946612082,
+                  252.4494992294765
+                ],
+                [
+                  1312.6217996191444,
+                  82.32165686829649,
+                  286.0753321017629
+                ]
+              ],
+              "cross_area_mm2": 82.96113514186739,
+              "face_area_mm2": 82.96113514187256
+            },
+            {
+              "import_id": 869,
+              "vertices": [
+                [
+                  1264.8837337432492,
+                  -18.66205933449902,
+                  356.61857674097337
+                ],
+                [
+                  1277.2129123279692,
+                  14.91275125996657,
+                  341.0989229515527
+                ],
+                [
+                  1260.7726442953597,
+                  -18.40228490888811,
+                  349.9907787883474
+                ]
+              ],
+              "cross_area_mm2": 149.04880453634388,
+              "face_area_mm2": 149.04880453634894
+            }
+          ],
+          "largest_matched_displacements": [
+            {
+              "source_id": 1344,
+              "import_id": 1344,
+              "source": [
+                [
+                  1231.9397059895643,
+                  -48.88328813647962,
+                  350.6693965798213
+                ],
+                [
+                  1222.3139431154343,
+                  -69.03882747496405,
+                  363.6830519449866
+                ],
+                [
+                  1234.4743734733747,
+                  -46.965269374353056,
+                  362.5419851452342
+                ]
+              ],
+              "observed": [
+                [
+                  1231.9397059895643,
+                  -48.88328813647962,
+                  350.6693965798213
+                ],
+                [
+                  1222.3139431154343,
+                  -69.03882747496405,
+                  363.6830519449866
+                ],
+                [
+                  1234.4743734733747,
+                  -46.96526937435306,
+                  362.5419851452342
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            },
+            {
+              "source_id": 1348,
+              "import_id": 1348,
+              "source": [
+                [
+                  1222.3139431154343,
+                  -69.03882747496405,
+                  363.6830519449866
+                ],
+                [
+                  1223.8226215973111,
+                  -68.55027785946166,
+                  368.30306609089735
+                ],
+                [
+                  1234.4743734733747,
+                  -46.965269374353056,
+                  362.5419851452342
+                ]
+              ],
+              "observed": [
+                [
+                  1222.3139431154343,
+                  -69.03882747496405,
+                  363.6830519449866
+                ],
+                [
+                  1223.8226215973111,
+                  -68.55027785946166,
+                  368.30306609089735
+                ],
+                [
+                  1234.4743734733747,
+                  -46.96526937435306,
+                  362.5419851452342
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            },
+            {
+              "source_id": 1349,
+              "import_id": 1349,
+              "source": [
+                [
+                  1234.4743734733747,
+                  -46.965269374353056,
+                  362.5419851452342
+                ],
+                [
+                  1223.8226215973111,
+                  -68.55027785946166,
+                  368.30306609089735
+                ],
+                [
+                  1227.318261696315,
+                  -68.51548927654065,
+                  374.8965533026761
+                ]
+              ],
+              "observed": [
+                [
+                  1234.4743734733747,
+                  -46.96526937435306,
+                  362.5419851452342
+                ],
+                [
+                  1223.8226215973111,
+                  -68.55027785946166,
+                  368.30306609089735
+                ],
+                [
+                  1227.318261696315,
+                  -68.51548927654065,
+                  374.8965533026761
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            },
+            {
+              "source_id": 1350,
+              "import_id": 1350,
+              "source": [
+                [
+                  1234.4743734733747,
+                  -46.965269374353056,
+                  362.5419851452342
+                ],
+                [
+                  1227.318261696315,
+                  -68.51548927654065,
+                  374.8965533026761
+                ],
+                [
+                  1240.9493280775384,
+                  -47.37441450713314,
+                  372.9807626228711
+                ]
+              ],
+              "observed": [
+                [
+                  1234.4743734733747,
+                  -46.96526937435306,
+                  362.5419851452342
+                ],
+                [
+                  1227.318261696315,
+                  -68.51548927654065,
+                  374.8965533026761
+                ],
+                [
+                  1240.9493280775384,
+                  -47.37441450713314,
+                  372.9807626228711
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            },
+            {
+              "source_id": 1368,
+              "import_id": 1368,
+              "source": [
+                [
+                  1261.3275379348756,
+                  -54.58018178097643,
+                  383.6604204414791
+                ],
+                [
+                  1257.3335587917554,
+                  -79.52528497560061,
+                  389.1419495899609
+                ],
+                [
+                  1272.1283024957913,
+                  -60.279800724012006,
+                  382.27536196554513
+                ]
+              ],
+              "observed": [
+                [
+                  1261.3275379348756,
+                  -54.58018178097643,
+                  383.6604204414791
+                ],
+                [
+                  1257.3335587917554,
+                  -79.52528497560061,
+                  389.1419495899609
+                ],
+                [
+                  1272.1283024957913,
+                  -60.27980072401201,
+                  382.27536196554513
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            },
+            {
+              "source_id": 1372,
+              "import_id": 1372,
+              "source": [
+                [
+                  1257.3335587917554,
+                  -79.52528497560061,
+                  389.1419495899609
+                ],
+                [
+                  1261.4765506197275,
+                  -81.86480920912064,
+                  388.03644291120827
+                ],
+                [
+                  1272.1283024957913,
+                  -60.279800724012006,
+                  382.27536196554513
+                ]
+              ],
+              "observed": [
+                [
+                  1257.3335587917554,
+                  -79.52528497560061,
+                  389.1419495899609
+                ],
+                [
+                  1261.4765506197275,
+                  -81.86480920912064,
+                  388.03644291120827
+                ],
+                [
+                  1272.1283024957913,
+                  -60.27980072401201,
+                  382.27536196554513
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            },
+            {
+              "source_id": 1373,
+              "import_id": 1373,
+              "source": [
+                [
+                  1272.1283024957913,
+                  -60.279800724012006,
+                  382.27536196554513
+                ],
+                [
+                  1261.4765506197275,
+                  -81.86480920912064,
+                  388.03644291120827
+                ],
+                [
+                  1267.2349756321,
+                  -85.51616903592387,
+                  385.00277440848265
+                ]
+              ],
+              "observed": [
+                [
+                  1272.1283024957913,
+                  -60.27980072401201,
+                  382.27536196554513
+                ],
+                [
+                  1261.4765506197275,
+                  -81.86480920912064,
+                  388.03644291120827
+                ],
+                [
+                  1267.2349756321,
+                  -85.51616903592387,
+                  385.00277440848265
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            },
+            {
+              "source_id": 1374,
+              "import_id": 1374,
+              "source": [
+                [
+                  1272.1283024957913,
+                  -60.279800724012006,
+                  382.27536196554513
+                ],
+                [
+                  1267.2349756321,
+                  -85.51616903592387,
+                  385.00277440848265
+                ],
+                [
+                  1281.1369402450757,
+                  -66.27956497217454,
+                  376.45229985956166
+                ]
+              ],
+              "observed": [
+                [
+                  1272.1283024957913,
+                  -60.27980072401201,
+                  382.27536196554513
+                ],
+                [
+                  1267.2349756321,
+                  -85.51616903592387,
+                  385.00277440848265
+                ],
+                [
+                  1281.1369402450757,
+                  -66.27956497217454,
+                  376.45229985956166
+                ]
+              ],
+              "error_mm": 7.105427357601002e-15
+            }
+          ],
+          "missing_examples": [],
+          "extra_examples": [],
+          "nontriangular_examples": []
+        }
+      }
+    },
+    "readback_match": true,
+    "file": "staged-R42-FACE-STUDY.stp"
+  }
+}

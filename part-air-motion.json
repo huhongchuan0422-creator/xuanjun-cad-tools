@@ -1,0 +1,560 @@
+{
+  "units": "mm",
+  "release": false,
+  "verified_for_production": false,
+  "scope": "Final pneumatic solids, withdrawal to hard stops, sequential pin removal, 96 degree swing and rigid egress",
+  "source": "Part 2 JT triangle mesh; fixture CadQuery solids tessellated at 0.04 mm, 0.1 rad",
+  "opening": {
+    "A1": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "available_mm": 33.6815,
+      "travel_mm": 32.49999989999998,
+      "shoulder_margin_mm": 1.1815,
+      "samples": 66,
+      "first_hits": [],
+      "sweep_hits": [],
+      "nominal_nut_pair_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_jaw_gap_mm": 0.01558,
+      "open_jaw_gap_mm": 32.51558,
+      "open_shift_mm": [
+        0.0,
+        -32.5,
+        0.0
+      ],
+      "clear": true
+    },
+    "A2": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "available_mm": 19.8815,
+      "travel_mm": 18.499999899999978,
+      "shoulder_margin_mm": 1.3815,
+      "samples": 38,
+      "first_hits": [],
+      "sweep_hits": [],
+      "nominal_nut_pair_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_jaw_gap_mm": 0.01888,
+      "open_jaw_gap_mm": 17.98972,
+      "open_shift_mm": [
+        0.0,
+        -18.5,
+        0.0
+      ],
+      "clear": true
+    },
+    "A3": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "available_mm": 20.9809,
+      "travel_mm": 19.499999899999978,
+      "shoulder_margin_mm": 1.4809,
+      "samples": 40,
+      "first_hits": [],
+      "sweep_hits": [],
+      "nominal_nut_pair_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_jaw_gap_mm": 0.01952,
+      "open_jaw_gap_mm": 19.51952,
+      "open_shift_mm": [
+        0.0,
+        -19.5,
+        0.0
+      ],
+      "clear": true
+    },
+    "S4": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "available_mm": 31.9842,
+      "travel_mm": 30.499999899999978,
+      "shoulder_margin_mm": 1.4842,
+      "samples": 62,
+      "first_hits": [],
+      "sweep_hits": [],
+      "nominal_nut_pair_overlap_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_jaw_gap_mm": 0.0162,
+      "open_jaw_gap_mm": 25.64468,
+      "open_shift_mm": [
+        0.0,
+        -30.5,
+        0.0
+      ],
+      "clear": true
+    }
+  },
+  "turns": {
+    "A1": {
+      "pin_hits": [],
+      "turn_contacts": {},
+      "pin_common_mm3": 0.0,
+      "hinge_common_mm3": 0.0
+    },
+    "A2": {
+      "pin_hits": [],
+      "turn_contacts": {},
+      "pin_common_mm3": 0.0,
+      "hinge_common_mm3": 0.0
+    },
+    "A3": {
+      "pin_hits": [],
+      "turn_contacts": {},
+      "pin_common_mm3": 0.0,
+      "hinge_common_mm3": 0.0
+    },
+    "S4": {
+      "pin_hits": [],
+      "turn_contacts": {},
+      "pin_common_mm3": 0.0,
+      "hinge_common_mm3": 0.0
+    }
+  },
+  "opening_clear": true,
+  "rigid_egress": {
+    "-X": {
+      "waypoints_mm": [
+        [
+          -630.7381,
+          0.0,
+          0.0
+        ]
+      ],
+      "clear": false,
+      "leg": 1,
+      "first_sample_mm": [
+        -0.9996,
+        0.0,
+        0.0
+      ],
+      "first_hits": [
+        "B1_STOP",
+        "B2_STOP"
+      ],
+      "samples": 2
+    },
+    "+X": {
+      "waypoints_mm": [
+        [
+          627.2839,
+          0.0,
+          0.0
+        ]
+      ],
+      "clear": false,
+      "leg": 1,
+      "first_sample_mm": [
+        0.9989,
+        0.0,
+        0.0
+      ],
+      "first_hits": [
+        "C1_STOP"
+      ],
+      "samples": 2
+    },
+    "-Y": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -215.1316,
+          0.0
+        ]
+      ],
+      "clear": true,
+      "samples": 217,
+      "first_hits": [],
+      "end_separated": true
+    },
+    "+Y": {
+      "waypoints_mm": [
+        [
+          0.0,
+          283.4,
+          0.0
+        ]
+      ],
+      "clear": false,
+      "leg": 1,
+      "first_sample_mm": [
+        0.0,
+        0.9979,
+        0.0
+      ],
+      "first_hits": [
+        "A1_PAD",
+        "A2_PAD",
+        "A3_PAD",
+        "S4_PAD"
+      ],
+      "samples": 2
+    },
+    "-Z": {
+      "waypoints_mm": [
+        [
+          0.0,
+          0.0,
+          -222.3226
+        ]
+      ],
+      "clear": false,
+      "leg": 1,
+      "first_sample_mm": [
+        0.0,
+        0.0,
+        -0.997
+      ],
+      "first_hits": [
+        "B1_STOP",
+        "B2_STOP"
+      ],
+      "samples": 2
+    },
+    "+Z": {
+      "waypoints_mm": [
+        [
+          0.0,
+          0.0,
+          279.5301
+        ]
+      ],
+      "clear": false,
+      "leg": 1,
+      "first_sample_mm": [
+        0.0,
+        0.0,
+        0.9983
+      ],
+      "first_hits": [
+        "A2_PAD"
+      ],
+      "samples": 2
+    },
+    "step_5_-1_0": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -5.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -215.1316,
+          0.0
+        ]
+      ],
+      "clear": false,
+      "leg": 2,
+      "first_sample_mm": [
+        -1.0,
+        -5.0,
+        0.0
+      ],
+      "first_hits": [
+        "B1_STOP"
+      ],
+      "samples": 8
+    },
+    "step_5_1_0": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        [
+          1.0,
+          -5.0,
+          0.0
+        ],
+        [
+          1.0,
+          -215.1316,
+          0.0
+        ]
+      ],
+      "clear": false,
+      "leg": 2,
+      "first_sample_mm": [
+        1.0,
+        -5.0,
+        0.0
+      ],
+      "first_hits": [
+        "C1_STOP"
+      ],
+      "samples": 8
+    },
+    "step_5_0_1": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -5.0,
+          1.0
+        ],
+        [
+          0.0,
+          -215.1316,
+          1.0
+        ]
+      ],
+      "clear": true,
+      "samples": 220,
+      "first_hits": [],
+      "end_separated": true
+    },
+    "step_5_0_-1": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -5.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -215.1316,
+          -1.0
+        ]
+      ],
+      "clear": false,
+      "leg": 2,
+      "first_sample_mm": [
+        0.0,
+        -5.0,
+        -1.0
+      ],
+      "first_hits": [
+        "B1_STOP",
+        "B2_STOP"
+      ],
+      "samples": 8
+    },
+    "step_15_-1_0": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -15.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -15.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -215.1316,
+          0.0
+        ]
+      ],
+      "clear": true,
+      "samples": 220,
+      "first_hits": [],
+      "end_separated": true
+    },
+    "step_15_1_0": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -15.0,
+          0.0
+        ],
+        [
+          1.0,
+          -15.0,
+          0.0
+        ],
+        [
+          1.0,
+          -215.1316,
+          0.0
+        ]
+      ],
+      "clear": true,
+      "samples": 220,
+      "first_hits": [],
+      "end_separated": true
+    },
+    "step_15_0_1": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -15.0,
+          0.0
+        ],
+        [
+          0.0,
+          -15.0,
+          1.0
+        ],
+        [
+          0.0,
+          -215.1316,
+          1.0
+        ]
+      ],
+      "clear": true,
+      "samples": 220,
+      "first_hits": [],
+      "end_separated": true
+    },
+    "step_15_0_-1": {
+      "waypoints_mm": [
+        [
+          0.0,
+          -15.0,
+          0.0
+        ],
+        [
+          0.0,
+          -15.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -215.1316,
+          -1.0
+        ]
+      ],
+      "clear": true,
+      "samples": 220,
+      "first_hits": [],
+      "end_separated": true
+    }
+  },
+  "clearance_candidate_paths": [
+    "-Y",
+    "step_5_0_1",
+    "step_15_-1_0",
+    "step_15_1_0",
+    "step_15_0_1",
+    "step_15_0_-1"
+  ],
+  "max_path_step_mm": 1,
+  "travel_is_estimated": false,
+  "limitations": [
+    "Stroke from modeled stop faces. Pneumatic fittings, tubing, seals, pressure and tolerances not validated.",
+    "Pin withdrawal at 1 mm and rigid swing at 1 degree increments. No continuous rotational sweep or parked pin storage assumed.",
+    "Unloading paths screened by translation of the rigid JT mesh. No robot, operator, hot part or deformation envelope."
+  ],
+  "pneumatic": {
+    "A1": {
+      "stroke_mm": 32.49999989999998,
+      "radial_clearance_mm": 0.05000000000000071,
+      "piston_diameter_mm": 25.9,
+      "bore_diameter_mm": 26.0,
+      "rear_room_mm": 22.500000200000045,
+      "front_room_mm": 5.000000099999966,
+      "rod_diameter_mm": 10.0,
+      "swept_overlap_mm3": {
+        "guide": 0,
+        "nut": 0,
+        "stop": 0
+      },
+      "stop_gap_mm": 1.0000002248489182e-07,
+      "stop_common_mm3": 0,
+      "extra_001_mm_common_mm3": 2.261924091110401,
+      "shoulder_clearance_mm": 1.1814722679687861,
+      "clear": true
+    },
+    "A2": {
+      "stroke_mm": 18.499999899999978,
+      "radial_clearance_mm": 0.05000000000000071,
+      "piston_diameter_mm": 25.9,
+      "bore_diameter_mm": 26.0,
+      "rear_room_mm": 36.500000200000045,
+      "front_room_mm": 5.000000099999966,
+      "rod_diameter_mm": 10.0,
+      "swept_overlap_mm3": {
+        "guide": 0,
+        "nut": 0,
+        "stop": 0
+      },
+      "stop_gap_mm": 1.0000002248489182e-07,
+      "stop_common_mm3": 0,
+      "extra_001_mm_common_mm3": 2.261924091110401,
+      "shoulder_clearance_mm": 1.3815455101562861,
+      "clear": true
+    },
+    "A3": {
+      "stroke_mm": 19.499999899999978,
+      "radial_clearance_mm": 0.05000000000000071,
+      "piston_diameter_mm": 25.9,
+      "bore_diameter_mm": 26.0,
+      "rear_room_mm": 35.500000200000045,
+      "front_room_mm": 5.000000099999966,
+      "rod_diameter_mm": 10.0,
+      "swept_overlap_mm3": {
+        "guide": 0,
+        "nut": 0,
+        "stop": 0
+      },
+      "stop_gap_mm": 1.0000002248489182e-07,
+      "stop_common_mm3": 0,
+      "extra_001_mm_common_mm3": 2.261924091110401,
+      "shoulder_clearance_mm": 1.4809107445312861,
+      "clear": true
+    },
+    "S4": {
+      "stroke_mm": 30.499999899999978,
+      "radial_clearance_mm": 0.05000000000000071,
+      "piston_diameter_mm": 25.9,
+      "bore_diameter_mm": 26.0,
+      "rear_room_mm": 24.500000200000045,
+      "front_room_mm": 5.000000099999966,
+      "rod_diameter_mm": 10.0,
+      "swept_overlap_mm3": {
+        "guide": 0,
+        "nut": 0,
+        "stop": 0
+      },
+      "stop_gap_mm": 1.0000002248489182e-07,
+      "stop_common_mm3": 0,
+      "extra_001_mm_common_mm3": 2.261924091110401,
+      "shoulder_clearance_mm": 1.4842066429687861,
+      "clear": true
+    }
+  },
+  "fixture_members": 142
+}
