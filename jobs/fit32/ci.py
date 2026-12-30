@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,os,subprocess
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
-source='5ac33f900d129548ea84062922a202d35b193641'
+source='15a241485307280c6b2a2488c360f77d50463510'
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'+source+'/'
 tmp=Path(os.environ['RUNNER_TEMP'])/'r31'
 tmp.mkdir(exist_ok=True)
@@ -15,7 +15,7 @@ def fetch(file):
         assert hashlib.sha256(path.read_bytes()).hexdigest()==sums[file],file
     return path
 sums={line.split('  ./')[1]:line[:64] for line in fetch('SHA256SUMS').read_text().splitlines()}
-assert fetch('SOURCE').read_text().split()[0]=='d3d77cdf045464678ebc409204481368fae172f5'
+assert fetch('SOURCE').read_text().split()[0]=='c58ca16b6339bb2816d78ee7937af9c54278228f'
 def read(name):
     return json.loads(fetch(name if name.endswith('.json') else name+'.json').read_text())
 def save(name,d):

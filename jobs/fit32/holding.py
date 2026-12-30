@@ -109,9 +109,40 @@ def run(read):
                       lower_N=lo.tolist(),upper_N=hi.tolist(),
                       worst_N=float(np.min(rows@lo-demand)),peak_N=float(max(peak+A@hi)))
         return result
+    # Invert contact equilibrium. For every possible loss combination,
+    # retain the actual four case-dependent side and top demands. Find
+    # the minimum *independent* locked force at each end, with no credit
+    # for compressed air. No applied preload is changed in this analysis.
+    recovery=[]
+    for lost_count in range(5):
+        worst=[]
+        for lost in combinations(range(4),lost_count):
+            keep=np.ones(4);keep[list(lost)]=0.
+            worst.append(bare+A@(low*keep))
+        W=np.stack(worst)
+        required_top=np.maximum(0,-W.min(axis=(0,1)).reshape(2,2).min(axis=1)*2*nz)
+        diagonal_coeff=coefficients(47)
+        required_diag=np.maximum(0,(-W.min(axis=(0,1)).reshape(2,2)/diagonal_coeff).max(axis=1))
+        def section(fraction):
+            support=normal(np.maximum(0,H*fraction/c-dl),np.maximum(0,P*fraction-tl))-bare
+            return float((W+support).min())
+        left,right=0.,1.
+        if section(0.)>0:right=0.
+        elif section(1.)<=0:right=None
+        else:
+            for _ in range(48):
+                mid=(left+right)/2
+                if section(mid)>0:right=mid
+                else:left=mid
+        recovery.append(dict(lost_count=lost_count,combinations=len(worst),
+            nonpositive_cases=sum(int((w.min(axis=1)<=0).sum()) for w in worst),
+            worst_N=float(W.min()),top_only_zero_contact_boundary_N=required_top.tolist(),
+            diagonal_only_zero_contact_boundary_N=required_diag.tolist(),
+            common_lock_fraction_boundary=right,margin_at_079_N=section(.79),
+            margin_at_full_N=section(1.)))
     margin=float(min(rows@low-demand))
     return dict(release=False,stations_y_mm=[y0,y1],heads=names,missing=missing,
-        cases=len(labels),coil=passive['coils'],assumed_G_MPa=G,assumed_k_N_mm=k,
+        lock_sensitivity=recovery,cases=len(labels),coil=passive['coils'],assumed_G_MPa=G,assumed_k_N_mm=k,
         contact_bounds_mm=gaps.tolist(),remaining_travel_after_012_mm=room.tolist(),
         response_matrix=A.tolist(),face_order=case_face,
         nominal_N=(k*(6.4-gaps.mean(axis=1))).tolist(),
