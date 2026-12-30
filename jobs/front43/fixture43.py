@@ -47,6 +47,10 @@ def build(cq, tag, study, report, out):
         key = cq.Workplane(pl).polygon(6,6/math.cos(math.pi/6)).extrude(4.5).val()
         return solid(shank.cut(key))
 
+    def rounded(p,d,r,end):
+        cap=cq.Solid.makeSphere(r,xyz(p+r*d),xyz(d),-90,0)
+        return cap.fuse(cyl(p,d,r,end,r)).clean()
+
     def contact_post(o,p,d,r):
         # A removable threaded tip seats against a shoulder on the fixed post.
         h=float((p-o)@z)
@@ -65,7 +69,7 @@ def build(cq, tag, study, report, out):
                 raise ValueError('support axis offset')
             # For short stations the register runs into the base block.
             post=cyl(p,d,14,h-14,8.)
-        tip=cyl(p,d,0,13,r).fuse(cyl(p,d,13,14,4.5),cyl(p,d,14,23,2.675))
+        tip=rounded(p,d,r,13).fuse(cyl(p,d,13,14,4.5),cyl(p,d,14,23,2.675))
         return post,solid(tip),cyl(p,d,13.99,24,2.675)
 
     def clamp(p,d,h,extra,prefix):
@@ -137,7 +141,7 @@ def build(cq, tag, study, report, out):
             h=float((p-o)@z)
             tower=clamp(p,o+h*z-p,h,extra,prefix)
             stand=solid(foot.fuse(tower))
-            tip=solid(cyl(p,z,0,16,r).fuse(cyl(p,z,16,55,8),cyl(p,z,55,62,15.95)))
+            tip=solid(rounded(p,z,r,16).fuse(cyl(p,z,16,55,8),cyl(p,z,55,62,15.95)))
         else:
             tower,tip,bore=contact_post(o,p,d,r)
             stand=solid(foot.fuse(tower).cut(bore))

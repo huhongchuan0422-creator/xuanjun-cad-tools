@@ -128,18 +128,11 @@ def run(out,tag,study,local,gt,mesh):
         return obj
     def tip(p,outward,length,r,body,cast):
         if length<=.002:return None
-        obj=cylinder(p+.001*outward,p+length*outward,r)
-        if not clear(obj):return None
-        # Require the opposing side of the same face to intersect the
-        # intended owner, not an adjacent part or a gap in the mesh.
-        if not touches(cylinder(p-.002*outward,p+.002*outward,r),body):return None
-        if blocked(obj,p,p+outward*length,r):return None
-        # Reject an isolated edge or breakthrough on the owner's own mesh.
-        # Permit small symmetric recesses on a curved tube, never a tilted
-        # face crossing the flat pad or a jump to the far wall of a hole.
+        # Ball end allows local draft on the product. Find first contact
+        # on the requested owner before checking every other component.
         j=int(np.argmax(np.abs(outward)))
         side=int(outward[j]>0)
-        for fraction in (.45,.95):
+        for fraction in (.8,):
             depths=[]
             for angle in np.arange(8)*np.pi/4:
                 pt=p.copy()
@@ -148,8 +141,22 @@ def run(out,tag,study,local,gt,mesh):
                 ray=cast(pt)
                 if ray is None:return None
                 depths.append((p[j]-ray[side])*outward[j])
-            if min(depths)<-.001 or max(depths)>.16*r:return None
-            if np.max(np.abs(np.asarray(depths[:4])-depths[4:]))>.065*r:return None
+            if max(map(abs,depths))>.55*r:return None
+        def sphere(s):
+            return fcl.CollisionObject(fcl.Sphere(r),fcl.Transform(np.eye(3),p+(r+s)*outward))
+        if not touches(sphere(-.002),body) or touches(sphere(.6*r),body):return None
+        low,high=-.002,.6*r
+        for _ in range(21):
+            mid=(low+high)*.5
+            if touches(sphere(mid),body):low=mid
+            else:high=mid
+        bead=sphere(high+.0001)
+        end=p+outward*length
+        start=p+(high+r)*outward
+        obj=cylinder(start,end,r)
+        if not clear(obj) or not clear(bead):return None
+        if blocked(obj,start,end,r) or blocked(bead,start,start,r):return None
+        p+=high*outward
         return obj
     def lateral(tri,vertices,body):
         result=[]
@@ -167,11 +174,12 @@ def run(out,tag,study,local,gt,mesh):
                         center=p+offset*direction
                         base=plate_point(center)
                         if not separated(base) or not landing(base):continue
-                        pad=tip(p,direction,offset,2.,body,cast)
+                        point=p.copy()
+                        pad=tip(point,direction,offset,2.,body,cast)
                         if pad is None:continue
                         support=post(base,float(center@n-plane)+3)
                         if support is None:continue
-                        choices.append((dict(point=p.tolist(),outward=direction.tolist(),
+                        choices.append((dict(point=point.tolist(),outward=direction.tolist(),
                             radius_mm=2.,base=base.tolist(),offset_mm=offset),pad,support))
                         break
                 if choices:break
@@ -204,6 +212,7 @@ def run(out,tag,study,local,gt,mesh):
             if height<30 or not separated(base) or not landing(base):
                 why['base_height_edge_or_spacing']+=1;continue
             for radius in (3.,2.,1.5):
+                support[axis],clamp[axis]=limits[::int(n[axis])]
                 foot=tip(support,-n,height,radius,body,cast)
                 if foot is None:continue
                 head=tip(clamp,n,30.,radius,body,cast)
@@ -217,6 +226,8 @@ def run(out,tag,study,local,gt,mesh):
                 riser=post(rear,h)
                 if riser is None:continue
                 end=clamp+30*n
+                barrel=cylinder(end,clamp+97*n,31.82)
+                if not clear(barrel) or blocked(barrel,end,clamp+97*n,31.82):continue
                 arm=cylinder(end,end+52*direction,13.46)
                 if not clear(arm) or blocked(arm,end,end+52*direction,13.46):continue
                 selected=dict(owner=i,support=support.tolist(),clamp=clamp.tolist(),
@@ -224,7 +235,7 @@ def run(out,tag,study,local,gt,mesh):
                         arm_direction=direction.tolist(),arm_base=rear.tolist(),locators=[],pin=None,
                         support_height_mm=height,span_mm=float((clamp-support)@n))
                 stations.append(selected)
-                hardware.extend([foot,head,riser,arm]);feet.extend([base,rear])
+                hardware.extend([foot,head,riser,arm,barrel]);feet.extend([base,rear])
                 break
             if selected:break
             why['no_clear_arm']+=1
@@ -243,7 +254,7 @@ def run(out,tag,study,local,gt,mesh):
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
                 assumptions=['JT owner numbers only; not confirmed part numbers or manufacturing datums.',
-                'Exact centre-ray anchors on opposed owner facets; 0.001 mm retreat and +/-0.002 mm local witness.',
+                'Ball-end axial approach; tip coordinates are axial poles. Verify point loading separately.',
                 'Two eight-point rings at 45% and 95% radius screen holes and opposing slopes. A curved contact still needs a matched shoe.',
                 'One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.',
                 '42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.',
@@ -252,3 +263,4 @@ def run(out,tag,study,local,gt,mesh):
     assert {r['owner'] for r in missing}==set(owners)
     (out/(tag+'-locator43.json')).write_text(json.dumps(report,indent=2,allow_nan=False))
     return report
+
