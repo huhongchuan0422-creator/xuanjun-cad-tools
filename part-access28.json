@@ -1,0 +1,29 @@
+{
+  "tag": "part",
+  "release": false,
+  "original_straight_result_unchanged": true,
+  "model": {
+    "af_mm": 5.95,
+    "socket_nominal_af": 6.0,
+    "socket_nominal_depth": 4.0,
+    "engaged_mm": 3.8,
+    "lift_mm": 9.0,
+    "handle_axis_height_mm": 15.5,
+    "bend_radius_mm": 7.0,
+    "handle_radius_to_end_mm": 90.0,
+    "obstacle_envelope_radius_mm": 4.05,
+    "pitch_mm": 1.25,
+    "index_deg": 60,
+    "axial_advance_mm": 0.20833333333333334
+  },
+  "limits": [
+    "Only the final tightening index and return to the same clock position are covered.",
+    "Assumes a key with one hex vertex parallel to its handle, and the modelled final socket phase.",
+    "Installed fixture solids only. Products, welding gun, hoses, operator hand, torque capacity, tolerance stack, initial bolt insertion and full rundown are not qualified.",
+    "The swept volumes overbound the key. A blocked envelope does not prove actual contact."
+  ],
+  "checks": [],
+  "blocked_straight": 0,
+  "clear_last_index": 0,
+  "remaining": 0
+}

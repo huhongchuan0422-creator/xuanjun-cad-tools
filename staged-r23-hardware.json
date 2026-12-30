@@ -1,0 +1,1689 @@
+{
+  "candidate_pairs": 5307,
+  "changed": [
+    "Gauge_D8_MATCH_1",
+    "Gauge_D8_MATCH_2",
+    "Gauge_M8_1",
+    "Gauge_M8_2",
+    "Gauge_tower",
+    "Gauge_tower_ADJ_BASE",
+    "Gauge_tower_ADJ_X",
+    "Gauge_tower_ADJ_Y",
+    "Plate",
+    "Rail0P_D8_MATCH_1",
+    "Rail0P_D8_MATCH_2",
+    "Rail0P_M8_1",
+    "Rail0P_M8_2",
+    "Rail0P_tower",
+    "Rail0P_tower_ADJ_BASE",
+    "Rail0P_tower_ADJ_X",
+    "Rail0P_tower_ADJ_Y",
+    "Rail0_D8_MATCH_1",
+    "Rail0_D8_MATCH_2",
+    "Rail0_M8_1",
+    "Rail0_M8_2",
+    "Rail0_bar",
+    "Rail0_lock",
+    "Rail0_screw",
+    "Rail0_tower",
+    "Rail0_tower_ADJ_BASE",
+    "Rail0_tower_ADJ_X",
+    "Rail0_tower_ADJ_Y",
+    "Rail1P_D8_MATCH_1",
+    "Rail1P_D8_MATCH_2",
+    "Rail1P_M8_1",
+    "Rail1P_M8_2",
+    "Rail1P_tower",
+    "Rail1P_tower_ADJ_BASE",
+    "Rail1P_tower_ADJ_X",
+    "Rail1P_tower_ADJ_Y",
+    "Rail1_D8_MATCH_1",
+    "Rail1_D8_MATCH_2",
+    "Rail1_M8_1",
+    "Rail1_M8_2",
+    "Rail1_bar",
+    "Rail1_lock",
+    "Rail1_screw",
+    "Rail1_tower",
+    "Rail1_tower_ADJ_BASE",
+    "Rail1_tower_ADJ_X",
+    "Rail1_tower_ADJ_Y",
+    "ShortL_D8_MATCH_1",
+    "ShortL_D8_MATCH_2",
+    "ShortL_M8_1",
+    "ShortL_M8_2",
+    "ShortL_tower",
+    "ShortL_tower_ADJ_BASE",
+    "ShortL_tower_ADJ_X",
+    "ShortL_tower_ADJ_Y",
+    "ShortR_D8_MATCH_1",
+    "ShortR_D8_MATCH_2",
+    "ShortR_M8_1",
+    "ShortR_M8_2",
+    "ShortR_tower",
+    "ShortR_tower_ADJ_BASE",
+    "ShortR_tower_ADJ_X",
+    "ShortR_tower_ADJ_Y",
+    "SideR_D8_MATCH_1",
+    "SideR_D8_MATCH_2",
+    "SideR_M8_1",
+    "SideR_M8_2",
+    "SideR_tower",
+    "SideR_tower_ADJ_BASE",
+    "SideR_tower_ADJ_X",
+    "SideR_tower_ADJ_Y",
+    "WideL_D8_MATCH_1",
+    "WideL_D8_MATCH_2",
+    "WideL_M8_1",
+    "WideL_M8_2",
+    "WideL_tower",
+    "WideL_tower_ADJ_BASE",
+    "WideL_tower_ADJ_X",
+    "WideL_tower_ADJ_Y",
+    "WideR_D8_MATCH_1",
+    "WideR_D8_MATCH_2",
+    "WideR_M8_1",
+    "WideR_M8_2",
+    "WideR_tower",
+    "WideR_tower_ADJ_BASE",
+    "WideR_tower_ADJ_X",
+    "WideR_tower_ADJ_Y"
+  ],
+  "common_mm3": [],
+  "exact_pairs": 260,
+  "limitations": "Static nominal geometry only. Mesh distances cannot certify containment or tolerances. Contact paths do not establish fastening.",
+  "nearby_mm": [
+    [
+      "Rail0_tower",
+      "Rail0_rest",
+      0.0
+    ],
+    [
+      "Rail0_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "Rail0_tower",
+      "Rail0_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Rail0_tower",
+      "Rail0_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail0_tower",
+      "Rail0_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail0_tower",
+      "Rail0_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail0_tower",
+      "Rail0_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail0_tower",
+      "Rail0_M8_1",
+      0.0
+    ],
+    [
+      "Rail0_tower",
+      "Rail0_M8_2",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0_bar",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0_index",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0_pivot",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0P_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0P_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0P_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0P_M8_1",
+      0.0
+    ],
+    [
+      "Rail0P_tower",
+      "Rail0P_M8_2",
+      0.0
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_index",
+      0.0
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_pivot",
+      0.09999999999981421
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_screw",
+      0.14999999999978655
+    ],
+    [
+      "Rail0_bar",
+      "Rail0_lock",
+      0.0
+    ],
+    [
+      "Rail0_screw",
+      "Rail0_lock",
+      0.04999999999991987
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_rest",
+      0.0
+    ],
+    [
+      "Rail1_tower",
+      "Gauge_tower",
+      3.0
+    ],
+    [
+      "Rail1_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail1_tower",
+      "Gauge_tower_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_M8_1",
+      0.0
+    ],
+    [
+      "Rail1_tower",
+      "Rail1_M8_2",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1_bar",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1_index",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1_pivot",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "SideL_stop",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Gauge_tower",
+      3.0
+    ],
+    [
+      "Rail1P_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1P_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1P_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1P_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Gauge_tower_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1P_M8_1",
+      0.0
+    ],
+    [
+      "Rail1P_tower",
+      "Rail1P_M8_2",
+      0.0
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_index",
+      0.0
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_pivot",
+      0.09999999999981421
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_screw",
+      0.14999999999978655
+    ],
+    [
+      "Rail1_bar",
+      "Rail1_lock",
+      0.0
+    ],
+    [
+      "Rail1_screw",
+      "Rail1_lock",
+      0.04999999999991987
+    ],
+    [
+      "WideL_tower",
+      "WideL_stop",
+      0.0
+    ],
+    [
+      "WideL_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "WideL_tower",
+      "WideL_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "WideL_tower",
+      "WideL_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "WideL_tower",
+      "WideL_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "WideL_tower",
+      "WideL_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "WideL_tower",
+      "WideL_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "WideL_tower",
+      "WideL_M8_1",
+      0.0
+    ],
+    [
+      "WideL_tower",
+      "WideL_M8_2",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_rest",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_M8_1",
+      0.0
+    ],
+    [
+      "WideR_tower",
+      "WideR_M8_2",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_stop",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_M8_1",
+      0.0
+    ],
+    [
+      "ShortL_tower",
+      "ShortL_M8_2",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_stop",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_M8_1",
+      0.0
+    ],
+    [
+      "ShortR_tower",
+      "ShortR_M8_2",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_stop",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_M8_1",
+      0.0
+    ],
+    [
+      "SideR_tower",
+      "SideR_M8_2",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_head",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Plate",
+      3.0
+    ],
+    [
+      "Gauge_tower",
+      "Rail1_tower_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Gauge_tower",
+      "Rail1P_tower_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_M8_1",
+      0.0
+    ],
+    [
+      "Gauge_tower",
+      "Gauge_M8_2",
+      0.0
+    ],
+    [
+      "Foot1110259",
+      "Plate",
+      0.0
+    ],
+    [
+      "Foot1110566",
+      "Plate",
+      0.0
+    ],
+    [
+      "Foot1420259",
+      "Plate",
+      0.0
+    ],
+    [
+      "Foot1420566",
+      "Plate",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "Rail0_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "Rail0P_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0P_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "Rail0P_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "Rail1_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "Rail1_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "Rail1P_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1P_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "Rail1P_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "WideL_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideL_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "WideL_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "WideR_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideR_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "WideR_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "ShortL_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortL_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "ShortL_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "ShortR_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortR_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "ShortR_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "SideR_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "SideR_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "SideR_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "Gauge_tower_ADJ_BASE",
+      0.0
+    ],
+    [
+      "Plate",
+      "Gauge_tower_ADJ_X",
+      3.0
+    ],
+    [
+      "Plate",
+      "Gauge_tower_ADJ_Y",
+      3.0
+    ],
+    [
+      "Plate",
+      "Gauge_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Gauge_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Gauge_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Gauge_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0P_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0P_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail0_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1P_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1P_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "Rail1_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortL_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortL_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortL_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortL_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortR_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "ShortR_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "SideR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "SideR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "SideR_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "SideR_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideL_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideL_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideL_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideL_M8_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideR_M8_1",
+      0.0
+    ],
+    [
+      "Plate",
+      "WideR_M8_2",
+      0.0
+    ],
+    [
+      "Rail0_tower_ADJ_BASE",
+      "Rail0_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail0_tower_ADJ_BASE",
+      "Rail0_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail0_tower_ADJ_BASE",
+      "Rail0_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail0_tower_ADJ_BASE",
+      "Rail0_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail0_tower_ADJ_BASE",
+      "Rail0_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "Rail0_tower_ADJ_BASE",
+      "Rail0_M8_2",
+      0.4999999999998353
+    ],
+    [
+      "Rail0P_tower_ADJ_BASE",
+      "Rail0P_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail0P_tower_ADJ_BASE",
+      "Rail0P_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail0P_tower_ADJ_BASE",
+      "Rail0P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail0P_tower_ADJ_BASE",
+      "Rail0P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail0P_tower_ADJ_BASE",
+      "Rail0P_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "Rail0P_tower_ADJ_BASE",
+      "Rail0P_M8_2",
+      0.4999999999998353
+    ],
+    [
+      "Rail1_tower_ADJ_BASE",
+      "Rail1_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail1_tower_ADJ_BASE",
+      "Rail1_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail1_tower_ADJ_BASE",
+      "Gauge_tower_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Rail1_tower_ADJ_BASE",
+      "Rail1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail1_tower_ADJ_BASE",
+      "Rail1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail1_tower_ADJ_BASE",
+      "Rail1_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "Rail1_tower_ADJ_BASE",
+      "Rail1_M8_2",
+      0.4999999999998353
+    ],
+    [
+      "Rail1P_tower_ADJ_BASE",
+      "Rail1P_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Rail1P_tower_ADJ_BASE",
+      "Rail1P_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Rail1P_tower_ADJ_BASE",
+      "Gauge_tower_ADJ_BASE",
+      3.0
+    ],
+    [
+      "Rail1P_tower_ADJ_BASE",
+      "Rail1P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Rail1P_tower_ADJ_BASE",
+      "Rail1P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Rail1P_tower_ADJ_BASE",
+      "Rail1P_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "Rail1P_tower_ADJ_BASE",
+      "Rail1P_M8_2",
+      0.4999999999998353
+    ],
+    [
+      "WideL_tower_ADJ_BASE",
+      "WideL_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "WideL_tower_ADJ_BASE",
+      "WideL_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "WideL_tower_ADJ_BASE",
+      "WideL_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "WideL_tower_ADJ_BASE",
+      "WideL_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "WideL_tower_ADJ_BASE",
+      "WideL_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "WideL_tower_ADJ_BASE",
+      "WideL_M8_2",
+      0.4999999999998353
+    ],
+    [
+      "WideR_tower_ADJ_BASE",
+      "WideR_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "WideR_tower_ADJ_BASE",
+      "WideR_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "WideR_tower_ADJ_BASE",
+      "WideR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "WideR_tower_ADJ_BASE",
+      "WideR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "WideR_tower_ADJ_BASE",
+      "WideR_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "WideR_tower_ADJ_BASE",
+      "WideR_M8_2",
+      0.4999999999998353
+    ],
+    [
+      "ShortL_tower_ADJ_BASE",
+      "ShortL_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "ShortL_tower_ADJ_BASE",
+      "ShortL_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "ShortL_tower_ADJ_BASE",
+      "ShortL_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "ShortL_tower_ADJ_BASE",
+      "ShortL_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "ShortL_tower_ADJ_BASE",
+      "ShortL_M8_1",
+      0.49999999999987194
+    ],
+    [
+      "ShortL_tower_ADJ_BASE",
+      "ShortL_M8_2",
+      0.49999999999987194
+    ],
+    [
+      "ShortR_tower_ADJ_BASE",
+      "ShortR_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "ShortR_tower_ADJ_BASE",
+      "ShortR_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "ShortR_tower_ADJ_BASE",
+      "ShortR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "ShortR_tower_ADJ_BASE",
+      "ShortR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "ShortR_tower_ADJ_BASE",
+      "ShortR_M8_1",
+      0.49999999999987194
+    ],
+    [
+      "ShortR_tower_ADJ_BASE",
+      "ShortR_M8_2",
+      0.49999999999987194
+    ],
+    [
+      "SideR_tower_ADJ_BASE",
+      "SideR_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "SideR_tower_ADJ_BASE",
+      "SideR_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "SideR_tower_ADJ_BASE",
+      "SideR_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SideR_tower_ADJ_BASE",
+      "SideR_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SideR_tower_ADJ_BASE",
+      "SideR_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "SideR_tower_ADJ_BASE",
+      "SideR_M8_2",
+      0.4999999999998353
+    ],
+    [
+      "Gauge_tower_ADJ_BASE",
+      "Gauge_tower_ADJ_X",
+      0.0
+    ],
+    [
+      "Gauge_tower_ADJ_BASE",
+      "Gauge_tower_ADJ_Y",
+      0.0
+    ],
+    [
+      "Gauge_tower_ADJ_BASE",
+      "Gauge_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "Gauge_tower_ADJ_BASE",
+      "Gauge_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "Gauge_tower_ADJ_BASE",
+      "Gauge_M8_1",
+      0.4999999999998353
+    ],
+    [
+      "Gauge_tower_ADJ_BASE",
+      "Gauge_M8_2",
+      0.4999999999998353
+    ]
+  ],
+  "no_contact_path_to_unchanged": [
+    "Rail0_screw",
+    "Rail1_screw"
+  ],
+  "product_mesh": {
+    "Gauge_D8_MATCH_1": {
+      "gap_mm": 161.03428374540246,
+      "surface_hit": false
+    },
+    "Gauge_D8_MATCH_2": {
+      "gap_mm": 160.99803488610033,
+      "surface_hit": false
+    },
+    "Gauge_M8_1": {
+      "gap_mm": 156.42057216097473,
+      "surface_hit": false
+    },
+    "Gauge_M8_2": {
+      "gap_mm": 146.3625324163434,
+      "surface_hit": false
+    },
+    "Gauge_tower": {
+      "gap_mm": 38.06175383672087,
+      "surface_hit": false
+    },
+    "Gauge_tower_ADJ_BASE": {
+      "gap_mm": 160.9434978459772,
+      "surface_hit": false
+    },
+    "Gauge_tower_ADJ_X": {
+      "gap_mm": 171.89033816725077,
+      "surface_hit": false
+    },
+    "Gauge_tower_ADJ_Y": {
+      "gap_mm": 166.5329430364237,
+      "surface_hit": false
+    },
+    "Plate": {
+      "gap_mm": 155.4947197437286,
+      "surface_hit": false
+    },
+    "Rail0P_D8_MATCH_1": {
+      "gap_mm": 165.5497006973946,
+      "surface_hit": false
+    },
+    "Rail0P_D8_MATCH_2": {
+      "gap_mm": 161.15543102962783,
+      "surface_hit": false
+    },
+    "Rail0P_M8_1": {
+      "gap_mm": 158.04796004827003,
+      "surface_hit": false
+    },
+    "Rail0P_M8_2": {
+      "gap_mm": 150.0803041825815,
+      "surface_hit": false
+    },
+    "Rail0P_tower": {
+      "gap_mm": 21.284054603774145,
+      "surface_hit": false
+    },
+    "Rail0P_tower_ADJ_BASE": {
+      "gap_mm": 166.78752508461446,
+      "surface_hit": false
+    },
+    "Rail0P_tower_ADJ_X": {
+      "gap_mm": 171.4436256869228,
+      "surface_hit": false
+    },
+    "Rail0P_tower_ADJ_Y": {
+      "gap_mm": 167.35601357988418,
+      "surface_hit": false
+    },
+    "Rail0_D8_MATCH_1": {
+      "gap_mm": 156.70003325807576,
+      "surface_hit": false
+    },
+    "Rail0_D8_MATCH_2": {
+      "gap_mm": 153.49467837810516,
+      "surface_hit": false
+    },
+    "Rail0_M8_1": {
+      "gap_mm": 146.54332102848178,
+      "surface_hit": false
+    },
+    "Rail0_M8_2": {
+      "gap_mm": 145.3899523482276,
+      "surface_hit": false
+    },
+    "Rail0_bar": {
+      "gap_mm": 39.75860868615141,
+      "surface_hit": false
+    },
+    "Rail0_lock": {
+      "gap_mm": 55.75860890524036,
+      "surface_hit": false
+    },
+    "Rail0_screw": {
+      "gap_mm": 18.758611889168087,
+      "surface_hit": false
+    },
+    "Rail0_tower": {
+      "gap_mm": 53.06312156234962,
+      "surface_hit": false
+    },
+    "Rail0_tower_ADJ_BASE": {
+      "gap_mm": 158.23007069843501,
+      "surface_hit": false
+    },
+    "Rail0_tower_ADJ_X": {
+      "gap_mm": 160.3099807454165,
+      "surface_hit": false
+    },
+    "Rail0_tower_ADJ_Y": {
+      "gap_mm": 158.23006917292344,
+      "surface_hit": false
+    },
+    "Rail1P_D8_MATCH_1": {
+      "gap_mm": 181.84380299955902,
+      "surface_hit": false
+    },
+    "Rail1P_D8_MATCH_2": {
+      "gap_mm": 174.45577143659088,
+      "surface_hit": false
+    },
+    "Rail1P_M8_1": {
+      "gap_mm": 180.3460926364574,
+      "surface_hit": false
+    },
+    "Rail1P_M8_2": {
+      "gap_mm": 156.68026247541331,
+      "surface_hit": false
+    },
+    "Rail1P_tower": {
+      "gap_mm": 63.453528390935894,
+      "surface_hit": false
+    },
+    "Rail1P_tower_ADJ_BASE": {
+      "gap_mm": 169.5348353921693,
+      "surface_hit": false
+    },
+    "Rail1P_tower_ADJ_X": {
+      "gap_mm": 190.58294730150527,
+      "surface_hit": false
+    },
+    "Rail1P_tower_ADJ_Y": {
+      "gap_mm": 184.10714774076393,
+      "surface_hit": false
+    },
+    "Rail1_D8_MATCH_1": {
+      "gap_mm": 151.86740984149228,
+      "surface_hit": false
+    },
+    "Rail1_D8_MATCH_2": {
+      "gap_mm": 158.58712994007075,
+      "surface_hit": false
+    },
+    "Rail1_M8_1": {
+      "gap_mm": 152.1921928097203,
+      "surface_hit": false
+    },
+    "Rail1_M8_2": {
+      "gap_mm": 144.46426011596205,
+      "surface_hit": false
+    },
+    "Rail1_bar": {
+      "gap_mm": 39.758562949913916,
+      "surface_hit": false
+    },
+    "Rail1_lock": {
+      "gap_mm": 55.7585631690169,
+      "surface_hit": false
+    },
+    "Rail1_screw": {
+      "gap_mm": 18.758566153149268,
+      "surface_hit": false
+    },
+    "Rail1_tower": {
+      "gap_mm": 31.301515245695562,
+      "surface_hit": false
+    },
+    "Rail1_tower_ADJ_BASE": {
+      "gap_mm": 158.27066717616174,
+      "surface_hit": false
+    },
+    "Rail1_tower_ADJ_X": {
+      "gap_mm": 159.94962920688738,
+      "surface_hit": false
+    },
+    "Rail1_tower_ADJ_Y": {
+      "gap_mm": 164.08151422276137,
+      "surface_hit": false
+    },
+    "ShortL_D8_MATCH_1": {
+      "gap_mm": 165.97076875373725,
+      "surface_hit": false
+    },
+    "ShortL_D8_MATCH_2": {
+      "gap_mm": 152.18125628626547,
+      "surface_hit": false
+    },
+    "ShortL_M8_1": {
+      "gap_mm": 156.9453352290665,
+      "surface_hit": false
+    },
+    "ShortL_M8_2": {
+      "gap_mm": 142.82675189868783,
+      "surface_hit": false
+    },
+    "ShortL_tower": {
+      "gap_mm": 51.48925971984863,
+      "surface_hit": false
+    },
+    "ShortL_tower_ADJ_BASE": {
+      "gap_mm": 158.61212087226986,
+      "surface_hit": false
+    },
+    "ShortL_tower_ADJ_X": {
+      "gap_mm": 171.9836801308765,
+      "surface_hit": false
+    },
+    "ShortL_tower_ADJ_Y": {
+      "gap_mm": 162.0140315162128,
+      "surface_hit": false
+    },
+    "ShortR_D8_MATCH_1": {
+      "gap_mm": 162.49541662247626,
+      "surface_hit": false
+    },
+    "ShortR_D8_MATCH_2": {
+      "gap_mm": 179.31369160005457,
+      "surface_hit": false
+    },
+    "ShortR_M8_1": {
+      "gap_mm": 153.2401691942579,
+      "surface_hit": false
+    },
+    "ShortR_M8_2": {
+      "gap_mm": 170.53989662523605,
+      "surface_hit": false
+    },
+    "ShortR_tower": {
+      "gap_mm": 65.38228194155246,
+      "surface_hit": false
+    },
+    "ShortR_tower_ADJ_BASE": {
+      "gap_mm": 164.6537738722441,
+      "surface_hit": false
+    },
+    "ShortR_tower_ADJ_X": {
+      "gap_mm": 166.24660074523106,
+      "surface_hit": false
+    },
+    "ShortR_tower_ADJ_Y": {
+      "gap_mm": 173.74640826209725,
+      "surface_hit": false
+    },
+    "SideR_D8_MATCH_1": {
+      "gap_mm": 158.27632309273406,
+      "surface_hit": false
+    },
+    "SideR_D8_MATCH_2": {
+      "gap_mm": 151.31704194441593,
+      "surface_hit": false
+    },
+    "SideR_M8_1": {
+      "gap_mm": 141.7770097241654,
+      "surface_hit": false
+    },
+    "SideR_M8_2": {
+      "gap_mm": 149.21200067083643,
+      "surface_hit": false
+    },
+    "SideR_tower": {
+      "gap_mm": 33.50000262260437,
+      "surface_hit": false
+    },
+    "SideR_tower_ADJ_BASE": {
+      "gap_mm": 153.5638503347343,
+      "surface_hit": false
+    },
+    "SideR_tower_ADJ_X": {
+      "gap_mm": 158.15914653050405,
+      "surface_hit": false
+    },
+    "SideR_tower_ADJ_Y": {
+      "gap_mm": 154.283012640863,
+      "surface_hit": false
+    },
+    "WideL_D8_MATCH_1": {
+      "gap_mm": 177.27156882970814,
+      "surface_hit": false
+    },
+    "WideL_D8_MATCH_2": {
+      "gap_mm": 163.67498333320762,
+      "surface_hit": false
+    },
+    "WideL_M8_1": {
+      "gap_mm": 165.73242157052334,
+      "surface_hit": false
+    },
+    "WideL_M8_2": {
+      "gap_mm": 156.35490841679274,
+      "surface_hit": false
+    },
+    "WideL_tower": {
+      "gap_mm": 48.90791310910347,
+      "surface_hit": false
+    },
+    "WideL_tower_ADJ_BASE": {
+      "gap_mm": 170.3416449322552,
+      "surface_hit": false
+    },
+    "WideL_tower_ADJ_X": {
+      "gap_mm": 181.29187849239483,
+      "surface_hit": false
+    },
+    "WideL_tower_ADJ_Y": {
+      "gap_mm": 172.20454847765114,
+      "surface_hit": false
+    },
+    "WideR_D8_MATCH_1": {
+      "gap_mm": 153.64836841720094,
+      "surface_hit": false
+    },
+    "WideR_D8_MATCH_2": {
+      "gap_mm": 149.74582870833126,
+      "surface_hit": false
+    },
+    "WideR_M8_1": {
+      "gap_mm": 145.2461689325365,
+      "surface_hit": false
+    },
+    "WideR_M8_2": {
+      "gap_mm": 139.7828268344226,
+      "surface_hit": false
+    },
+    "WideR_tower": {
+      "gap_mm": 51.30084998031021,
+      "surface_hit": false
+    },
+    "WideR_tower_ADJ_BASE": {
+      "gap_mm": 156.58739542824296,
+      "surface_hit": false
+    },
+    "WideR_tower_ADJ_X": {
+      "gap_mm": 158.85038180078539,
+      "surface_hit": false
+    },
+    "WideR_tower_ADJ_Y": {
+      "gap_mm": 156.7775658166296,
+      "surface_hit": false
+    }
+  },
+  "release": false,
+  "tag": "staged",
+  "unresolved": []
+}

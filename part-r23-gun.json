@@ -1,0 +1,50 @@
+{
+  "fixture_count": 142,
+  "limitations": "Reference poses only. Consult separate path sample results.",
+  "reference_poses": [
+    {
+      "gap_mm": 40.47211782770959,
+      "nearby_mm": {},
+      "nearest": "A1_POST",
+      "surface_hits": [],
+      "zone": "P01"
+    },
+    {
+      "gap_mm": 31.921306821729583,
+      "nearby_mm": {},
+      "nearest": "BASE",
+      "surface_hits": [],
+      "zone": "P02"
+    },
+    {
+      "gap_mm": 25.161834531417924,
+      "nearby_mm": {},
+      "nearest": "A1_SLIDE",
+      "surface_hits": [],
+      "zone": "P03"
+    },
+    {
+      "gap_mm": 52.27248235433477,
+      "nearby_mm": {},
+      "nearest": "A3_LOCKPIN",
+      "surface_hits": [],
+      "zone": "P04"
+    },
+    {
+      "gap_mm": 25.78580879550015,
+      "nearby_mm": {},
+      "nearest": "S4_GUIDE",
+      "surface_hits": [],
+      "zone": "P05"
+    },
+    {
+      "gap_mm": 45.775691043099506,
+      "nearby_mm": {},
+      "nearest": "S4_LOCKPIN",
+      "surface_hits": [],
+      "zone": "P06"
+    }
+  ],
+  "release": false,
+  "tag": "part"
+}

@@ -1,0 +1,3949 @@
+{
+  "tag": "staged",
+  "release": false,
+  "parts": 105,
+  "pairs": 5460,
+  "contacts": [
+    {
+      "pair": [
+        "Foot1110259",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Foot1110566",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Foot1420259",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Foot1420566",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_D8_MATCH_1",
+        "Gauge_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_D8_MATCH_1",
+        "Gauge_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_D8_MATCH_1",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_D8_MATCH_2",
+        "Gauge_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_D8_MATCH_2",
+        "Gauge_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_D8_MATCH_2",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_M8_1",
+        "Gauge_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_M8_1",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_M8_2",
+        "Gauge_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_M8_2",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_head",
+        "Gauge_stop"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_head",
+        "Gauge_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_tower",
+        "Gauge_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_tower",
+        "Gauge_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_tower",
+        "Gauge_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_tower_ADJ_BASE",
+        "Gauge_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_tower_ADJ_BASE",
+        "Gauge_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Gauge_tower_ADJ_BASE",
+        "Plate"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Gauge_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0P_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0P_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0P_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0P_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail0_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1P_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1P_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1P_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1P_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "Rail1_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortL_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortL_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortL_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortL_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortR_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortR_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortR_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortR_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "ShortR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "SideR_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "SideR_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "SideR_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "SideR_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "SideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideL_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideL_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideL_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideL_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideR_D8_MATCH_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideR_D8_MATCH_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideR_M8_1"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideR_M8_2"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Plate",
+        "WideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_D8_MATCH_1",
+        "Rail0P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_D8_MATCH_1",
+        "Rail0P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_D8_MATCH_2",
+        "Rail0P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_D8_MATCH_2",
+        "Rail0P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_M8_1",
+        "Rail0P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_M8_2",
+        "Rail0P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower",
+        "Rail0P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower",
+        "Rail0P_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower",
+        "Rail0P_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower",
+        "Rail0_bar"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower",
+        "Rail0_index"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower",
+        "Rail0_pivot"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower_ADJ_BASE",
+        "Rail0P_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0P_tower_ADJ_BASE",
+        "Rail0P_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_D8_MATCH_1",
+        "Rail0_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_D8_MATCH_1",
+        "Rail0_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_D8_MATCH_2",
+        "Rail0_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_D8_MATCH_2",
+        "Rail0_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_M8_1",
+        "Rail0_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_M8_2",
+        "Rail0_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_bar",
+        "Rail0_index"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_bar",
+        "Rail0_lock"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_rest",
+        "Rail0_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_tower",
+        "Rail0_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_tower",
+        "Rail0_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_tower",
+        "Rail0_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_tower_ADJ_BASE",
+        "Rail0_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail0_tower_ADJ_BASE",
+        "Rail0_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail0_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_D8_MATCH_1",
+        "Rail1P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_D8_MATCH_1",
+        "Rail1P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_D8_MATCH_2",
+        "Rail1P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_D8_MATCH_2",
+        "Rail1P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_M8_1",
+        "Rail1P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_M8_2",
+        "Rail1P_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower",
+        "Rail1P_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower",
+        "Rail1P_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower",
+        "Rail1P_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower",
+        "Rail1_bar"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower",
+        "Rail1_index"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower",
+        "Rail1_pivot"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower",
+        "SideL_stop"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower_ADJ_BASE",
+        "Rail1P_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1P_tower_ADJ_BASE",
+        "Rail1P_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1P_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_D8_MATCH_1",
+        "Rail1_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_D8_MATCH_1",
+        "Rail1_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_D8_MATCH_2",
+        "Rail1_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_D8_MATCH_2",
+        "Rail1_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_M8_1",
+        "Rail1_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_M8_2",
+        "Rail1_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_bar",
+        "Rail1_index"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_bar",
+        "Rail1_lock"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate",
+        "local_three_axis_3mm_evidence"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_rest",
+        "Rail1_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_tower",
+        "Rail1_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_tower",
+        "Rail1_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_tower",
+        "Rail1_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_tower_ADJ_BASE",
+        "Rail1_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "Rail1_tower_ADJ_BASE",
+        "Rail1_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "Rail1_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_D8_MATCH_1",
+        "ShortL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_D8_MATCH_1",
+        "ShortL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_D8_MATCH_2",
+        "ShortL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_D8_MATCH_2",
+        "ShortL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_M8_1",
+        "ShortL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_M8_2",
+        "ShortL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_stop",
+        "ShortL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_tower",
+        "ShortL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_tower",
+        "ShortL_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_tower",
+        "ShortL_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_tower_ADJ_BASE",
+        "ShortL_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortL_tower_ADJ_BASE",
+        "ShortL_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_D8_MATCH_1",
+        "ShortR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_D8_MATCH_1",
+        "ShortR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_D8_MATCH_2",
+        "ShortR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_D8_MATCH_2",
+        "ShortR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_M8_1",
+        "ShortR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_M8_2",
+        "ShortR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_stop",
+        "ShortR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_tower",
+        "ShortR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_tower",
+        "ShortR_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_tower",
+        "ShortR_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_tower_ADJ_BASE",
+        "ShortR_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "ShortR_tower_ADJ_BASE",
+        "ShortR_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "ShortR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_D8_MATCH_1",
+        "SideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_D8_MATCH_1",
+        "SideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_D8_MATCH_2",
+        "SideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_D8_MATCH_2",
+        "SideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_M8_1",
+        "SideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_M8_2",
+        "SideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_stop",
+        "SideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_tower",
+        "SideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_tower",
+        "SideR_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_tower",
+        "SideR_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_tower_ADJ_BASE",
+        "SideR_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "SideR_tower_ADJ_BASE",
+        "SideR_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "SideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_D8_MATCH_1",
+        "WideL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_D8_MATCH_1",
+        "WideL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_D8_MATCH_2",
+        "WideL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_D8_MATCH_2",
+        "WideL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_M8_1",
+        "WideL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_M8_2",
+        "WideL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_stop",
+        "WideL_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_tower",
+        "WideL_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_tower",
+        "WideL_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_tower",
+        "WideL_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_tower_ADJ_BASE",
+        "WideL_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideL_tower_ADJ_BASE",
+        "WideL_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideL_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_D8_MATCH_1",
+        "WideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_D8_MATCH_1",
+        "WideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_D8_MATCH_2",
+        "WideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_D8_MATCH_2",
+        "WideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_M8_1",
+        "WideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_M8_2",
+        "WideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_rest",
+        "WideR_tower"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_tower",
+        "WideR_tower_ADJ_BASE"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_tower",
+        "WideR_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_tower",
+        "WideR_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_tower_ADJ_BASE",
+        "WideR_tower_ADJ_X"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    },
+    {
+      "pair": [
+        "WideR_tower_ADJ_BASE",
+        "WideR_tower_ADJ_Y"
+      ],
+      "distance_mm": 0.0,
+      "D8_candidates": [],
+      "M8_candidate_bolt_through_pilot": [],
+      "adjustment_refs": [
+        "WideR_tower"
+      ],
+      "unverified": [
+        "joint_kind_and_scope",
+        "pin_fit_and_depth",
+        "M8_thread_engagement",
+        "nut_free_confirmation",
+        "independent_XYZ_setting_and_locking",
+        "two_distinct_D8_pin_candidates",
+        "M8_through_to_tap_pilot_candidate"
+      ]
+    }
+  ],
+  "contact_count": 184,
+  "unverified_contacts": 184,
+  "no_detected_contact": [
+    "Rail0_screw",
+    "Rail1_screw"
+  ],
+  "errors": [],
+  "nut_name_candidates": [],
+  "adjustment": {
+    "Rail0_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "Rail0P_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "Rail1_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "Rail1P_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "WideL_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "WideR_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "ShortL_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "ShortR_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "SideR_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    },
+    "Gauge_tower": {
+      "normal": "Z",
+      "gap_mm": 3.0,
+      "shims_mm": {
+        "X": 3.0,
+        "Y": 3.0
+      },
+      "probe_blocked_by": [],
+      "nominal_dimensions_only": true,
+      "adjustment_travel_verified": false
+    }
+  },
+  "scope": [
+    "All nominal solid contacts within 0.001 mm, including moving pairs and hardware.",
+    "Classify each joint before applying fastener requirements. No exemptions inferred.",
+    "Cylinder sizes and names only screen candidates. Partial cylinders, pilot bores and smooth shanks cannot prove fits or threads.",
+    "Central 0.5 mm diameter probe plus two lateral shim thicknesses do not validate travel, load or retention."
+  ]
+}

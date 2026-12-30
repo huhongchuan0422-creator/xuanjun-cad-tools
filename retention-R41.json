@@ -1,0 +1,393 @@
+{
+ "release": false,
+ "actuators": {
+  "part": [
+   {
+    "barrel": "A1_GUIDE",
+    "in_export": true,
+    "ram": "A1_CLAMP_BODY",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "A2_GUIDE",
+    "in_export": true,
+    "ram": "A2_CLAMP_BODY",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "A3_GUIDE",
+    "in_export": true,
+    "ram": "A3_CLAMP_BODY",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "S4_GUIDE",
+    "in_export": true,
+    "ram": "S4_CLAMP_BODY",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   }
+  ],
+  "seat": [
+   {
+    "barrel": "SF_A1P_BARREL",
+    "in_export": true,
+    "ram": "SF_A1P_AIR_PISTON",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "SF_A2P_BARREL",
+    "in_export": true,
+    "ram": "SF_A2P_AIR_PISTON",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "SF_A3P_BARREL",
+    "in_export": true,
+    "ram": "SF_A3P_AIR_PISTON",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   }
+  ],
+  "staged": [
+   {
+    "barrel": "Rail0_lock",
+    "in_export": true,
+    "ram": "Rail0_screw",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "Rail1_lock",
+    "in_export": true,
+    "ram": "Rail1_screw",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   }
+  ],
+  "tube": [
+   {
+    "barrel": "Tube_Near_clamp_actuator",
+    "in_export": true,
+    "ram": "Tube_Near_clamp_AIR_PISTON",
+    "ram_in_export": true,
+    "retained_parts": [
+     "Tube_Near_clamp_catch_pin",
+     "Tube_Near_clamp_keeper",
+     "Tube_Near_clamp_pack_1"
+    ],
+    "missing_parts": [],
+    "path": "R16 tube contact model only",
+    "verified": false
+   },
+   {
+    "barrel": "Tube_Far_clamp_actuator",
+    "in_export": true,
+    "ram": "Tube_Far_clamp_AIR_PISTON",
+    "ram_in_export": true,
+    "retained_parts": [
+     "Tube_Far_clamp_catch_pin",
+     "Tube_Far_clamp_keeper",
+     "Tube_Far_clamp_pack_1"
+    ],
+    "missing_parts": [],
+    "path": "R16 tube contact model only",
+    "verified": false
+   },
+   {
+    "barrel": "Tube_axial_clamp_nut",
+    "in_export": true,
+    "ram": "Tube_axial_clamp_knob",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "Tube_master_clock_clamp_lock",
+    "in_export": true,
+    "ram": "Tube_master_clock_clamp_knob",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "Tube_follow_clock_clamp_lock",
+    "in_export": true,
+    "ram": "Tube_follow_clock_clamp_knob",
+    "ram_in_export": true,
+    "retained_parts": [],
+    "missing_parts": [],
+    "path": "no independent retention credit",
+    "verified": false
+   },
+   {
+    "barrel": "Tube_Near_diag_housing",
+    "in_export": true,
+    "ram": "Tube_Near_diag_rod",
+    "ram_in_export": true,
+    "retained_parts": [
+     "Tube_Near_diag_lock_yoke",
+     "Tube_Near_diag_lock_screw",
+     "Tube_Near_diag_lock_pin",
+     "Tube_Near_diag_keeper",
+     "Tube_Near_diag_pack_1"
+    ],
+    "missing_parts": [],
+    "path": "R16 tube contact model only",
+    "verified": false
+   },
+   {
+    "barrel": "Tube_Far_diag_housing",
+    "in_export": true,
+    "ram": "Tube_Far_diag_rod",
+    "ram_in_export": true,
+    "retained_parts": [
+     "Tube_Far_diag_lock_yoke",
+     "Tube_Far_diag_lock_screw",
+     "Tube_Far_diag_lock_pin",
+     "Tube_Far_diag_keeper",
+     "Tube_Far_diag_pack_1"
+    ],
+    "missing_parts": [],
+    "path": "R16 tube contact model only",
+    "verified": false
+   }
+  ]
+ },
+ "case_count": 144,
+ "factor_order": [
+  "near_diagonal",
+  "far_diagonal",
+  "near_top",
+  "far_top"
+ ],
+ "assumptions": {
+  "support_y_mm": [
+   252.0,
+   515.0
+  ],
+  "included_deg": [
+   84.0,
+   84.0
+  ],
+  "diagonal_deg": 47,
+  "retreat_mm": 0.02,
+  "gap_mm": 0.1,
+  "stiffness_multiplier": 1.4,
+  "stiffness_N_per_mm": 5000,
+  "diagonal_loss_N": 4.63091470348052,
+  "top_loss_N": 2.2802584110618547
+ },
+ "replay": [
+  {
+   "factors": [
+    0,
+    0.79,
+    1,
+    1
+   ],
+   "minimum_N": -212.3040138441053,
+   "worst_case": 35,
+   "at_risk": 44,
+   "station_nonpositive": {
+    "Near": 44,
+    "Far": 0
+   }
+  },
+  {
+   "factors": [
+    0.79,
+    0,
+    1,
+    1
+   ],
+   "minimum_N": -213.98902342925314,
+   "worst_case": 34,
+   "at_risk": 44,
+   "station_nonpositive": {
+    "Near": 0,
+    "Far": 44
+   }
+  },
+  {
+   "factors": [
+    0.79,
+    0.79,
+    0,
+    0
+   ],
+   "minimum_N": -43.80715599867029,
+   "worst_case": 34,
+   "at_risk": 108,
+   "station_nonpositive": {
+    "Near": 72,
+    "Far": 72
+   }
+  },
+  {
+   "factors": [
+    0.79,
+    0.79,
+    0.9,
+    0.9
+   ],
+   "minimum_N": 8.290103434973886,
+   "worst_case": 34,
+   "at_risk": 0,
+   "station_nonpositive": {
+    "Near": 0,
+    "Far": 0
+   }
+  },
+  {
+   "factors": [
+    0.79,
+    0.79,
+    1,
+    1
+   ],
+   "minimum_N": 14.268009634432318,
+   "worst_case": 34,
+   "at_risk": 0,
+   "station_nonpositive": {
+    "Near": 0,
+    "Far": 0
+   }
+  }
+ ],
+ "single_channel_loss": {
+  "near_diagonal": {
+   "factors": [
+    0.0,
+    0.79,
+    1.0,
+    1.0
+   ],
+   "minimum_N": -212.3040138441053,
+   "worst_case": 35,
+   "at_risk": 44,
+   "station_nonpositive": {
+    "Near": 44,
+    "Far": 0
+   },
+   "conditional_zero_contact_bracket": [
+    0.7358901008777321,
+    0.7358901016134769
+   ]
+  },
+  "far_diagonal": {
+   "factors": [
+    0.79,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "minimum_N": -213.98902342925314,
+   "worst_case": 34,
+   "at_risk": 44,
+   "station_nonpositive": {
+    "Near": 0,
+    "Far": 44
+   },
+   "conditional_zero_contact_bracket": [
+    0.7416053638048472,
+    0.741605364540592
+   ]
+  },
+  "near_top": {
+   "factors": [
+    0.79,
+    0.79,
+    0.0,
+    1.0
+   ],
+   "minimum_N": -42.122146413522465,
+   "worst_case": 35,
+   "at_risk": 72,
+   "station_nonpositive": {
+    "Near": 72,
+    "Far": 0
+   },
+   "conditional_zero_contact_bracket": [
+    0.733133664354682,
+    0.7331336652860045
+   ]
+  },
+  "far_top": {
+   "factors": [
+    0.79,
+    0.79,
+    1.0,
+    0.0
+   ],
+   "minimum_N": -43.80715599867029,
+   "worst_case": 34,
+   "at_risk": 72,
+   "station_nonpositive": {
+    "Near": 0,
+    "Far": 72
+   },
+   "conditional_zero_contact_bracket": [
+    0.7613209513947368,
+    0.7613209523260593
+   ]
+  }
+ },
+ "all_retention_lost": {
+  "factors": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "minimum_N": -272.06418906235575,
+  "worst_case": 34,
+  "at_risk": 144,
+  "station_nonpositive": {
+   "Near": 144,
+   "Far": 144
+  }
+ },
+ "limits": [
+  "checks.py generates tube-loads before clamp23, joint24 and access29. The R16 load path is conditional and does not validate the final mounting.",
+  "Part names confirm inventory only. No retention credit for friction, residual pressure or operating logic.",
+  "External side and jack demands remain applied during loss. Static contact margins are not allowable loads.",
+  "Actual spring travel, pressure decay, preload, pin strength and controlled release remain unverified."
+ ]
+}
