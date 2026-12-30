@@ -14,14 +14,28 @@ def place(s,ang,x,y):
     return af.translate(s,x-s.bounds[0],y-s.bounds[1])
 def loop(s,layer):
     ms.add_lwpolyline(list(s.exterior.coords)[:-1],close=True,dxfattribs={'layer':layer})
+from compact import compact
+import urllib.request,io
+url='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/0b8ada9b63b41225f0a9c7dcc0e1579172c2b225/Nesting.csv'
+seed=urllib.request.urlopen(url,timeout=45).read()
+assert hashlib.sha256(seed).hexdigest()=='ee435cf6e52a88e5c0bc971a1ed884f863a9a19c26c78d1ab06b0d89babe2d78'
+prior={row['ID']:row for row in csv.DictReader(io.StringIO(seed.decode('utf-8-sig')))}
+assert set(prior)==set(items) and len(audit)==107 and len(items)==170
+targets=[]
 for (t,mat),q in sorted(parts.items()):
-    margin=10;gap=1
-    try:
-        if len(q)>40:
-            exec((here/'dense.py').read_text(encoding='utf-8-sig'))
-            groups,margin,gap=dense(q)
-        else:groups=pack(q)
-    except Exception as ex:failed.append([t,type(ex).__name__,str(ex)[:100]]);continue
+    margin,gap=(6,.805) if len(q)==59 else (10,1)
+    start={k:(int(float(prior[k]['ANGLE'])),float(prior[k]['X']),float(prior[k]['Y'])) for k,p in q}
+    assert all(prior[k]['GRADE']==mat and float(prior[k]['T'])==t for k,p in q)
+    def height(placements):
+        return max(place(dict(q)[k],*pos).bounds[3] for k,pos in placements.items())
+    before=height(start)
+    candidate=compact(q,dict(start),margin,gap)
+    assert set(candidate)==set(start)
+    choices=[start,candidate]
+    if len(q)<40:
+        fresh=pack(q,margin=margin,gap=gap)
+        if len(fresh)==1:choices+=fresh
+    groups=[min(choices,key=height)]
     for num,group in enumerate(groups,1):
         bi=len(boards);x0=460*(bi%4);y0=-588*(bi//4)
         loop(box(x0,y0,x0+400,y0+500),'STOCK')
@@ -34,7 +48,7 @@ for (t,mat),q in sorted(parts.items()):
             s=place(dict(q)[uid],ang,x,y)
             assert box(x0+margin-.001,y0+margin-.001,x0+400-margin+.001,y0+500-margin+.001).covers(s)
             assert all(s.distance(o)>=gap-.0001 for o in done)
-            done.append(s);area+=s.area
+            done.append(s);targets.append((uid,s,bi));area+=s.area
             loop(s,'CUT')
             p=s.representative_point()
             label(uid,p.x-6,p.y-.75,1.45,'ID_REF')
@@ -47,11 +61,11 @@ for (t,mat),q in sorted(parts.items()):
                 if s.contains(Point(center)):holes.add((*center,e.dxf.radius))
             for u,v,rad in holes:ms.add_circle((u,v),rad,dxfattribs={'layer':'HOLE_REF'})
             layout.append([uid,mat,t,bi+1,ang,mir,round(x-x0,4),round(y-y0,4),len(holes)])
-        boards.append(dict(margin=margin,gap=gap,grade=mat,thickness=t,index=num,pieces=len(group),area=round(area,2),utilization=round(area/2000,3),x=x0,y=y0))
+        boards.append(dict(before=round(before,4),after=round(height(group),4),margin=margin,gap=gap,grade=mat,thickness=t,index=num,pieces=len(group),area=round(area,2),utilization=round(area/2000,3),x=x0,y=y0))
     (out/'layout-progress.json').write_text(json.dumps(dict(boards=boards,failed=failed)))
 with (out/'Nesting.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f);w.writerow(['ID','GRADE','T','BOARD','ANGLE','MIRROR','X','Y','REFERENCE_CIRCLES']);w.writerows(layout)
-source=work/'EDM-500x400-review.dxf';outdoc.saveas(source)
+source=work/'EDM-500x400-R2-review.dxf';outdoc.saveas(source)
 dwg=convert(source,work/'final','DWG')
 assert dwg.read_bytes()[:6]==b'AC1021'
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
@@ -60,6 +74,15 @@ cuts=[Polygon(list(e.get_points('xy'))) for e in check.query('LWPOLYLINE[layer==
 assert len(cuts)==len(layout) and all(s.is_valid for s in cuts)
 assert all(s.distance(o)>=min(b["gap"] for b in boards)-.001 for s,o in itertools.combinations(cuts,2))
 assert {row[0] for row in layout}==set(items) and len(layout)==len(items)
+from shapely.strtree import STRtree
+tree=STRtree(cuts)
+seen=set()
+for uid,expected,bi in targets:
+    matches=[i for i in tree.query(expected) if expected.hausdorff_distance(cuts[i])<.001 and abs(expected.area-cuts[i].area)<.001]
+    assert len(matches)==1 and matches[0] not in seen,uid
+    seen.add(matches[0])
+assert len(seen)==len(cuts)==170
+assert len(boards)==len(parts)==25
 report=dict(release=False,boards=boards,qty=len(layout),failed=failed,sha256=hashlib.sha256(dwg.read_bytes()).hexdigest(),bytes=dwg.stat().st_size)
 (out/'checked.json').write_text(json.dumps(report))
 shutil.copy2(dwg,out/dwg.name)
@@ -67,3 +90,5 @@ preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['
 
 
 
+
+exec((here/'overview.py').read_text(encoding='utf-8-sig'))
