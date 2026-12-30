@@ -1,0 +1,7 @@
+# R57 侧挡和静力复核，未放行加工
+- R55 [初算](https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/actions/runs/52795487334) 79f05ba218a430e6c3a21d6c381b0ebb2ec56a3c [结果](https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/51da00f253003311015675255771a86304c3b9f6/friction.json)
+- [施力方向搜索](https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/actions/runs/52795782521) 70e24d61b9441695f9cb3c3c0332baedf1e75277 [结果](https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/1eaa450d15d3bb5de68f805aaecd7a16c6edb573/friction.json)
+- [R56](https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/actions/runs/52796047833) 5ba0a1d78dfb39f10e33c79bdd4e4acef2d9f87d [回退件及摘要](https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/89f8877a40d513469f00cb39880d7841a1c8b3da/inventory43.json)
+- [R57](https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/actions/runs/52797207131) 9303b81a139edc9baa5154bdcb1d0952b72d0810 [四工位](https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/tree/53637449a633d6f6c4e28ce8a330b2006da0c363) [字节及 SHA256](https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/53637449a633d6f6c4e28ce8a330b2006da0c363/inventory43.json)
+预焊158两侧靠从负X移到正X。假设摩擦0.30、被动法向反力合计不超过轴向力两倍，六点中最小反力可达到的理论最大值由轴向力的0.016%升至3.843%。沿法线输入的摩擦上限估算反而由0.372升至0.424。导向力仅假设，未建实物。轴向压紧在0.30时座框0、118、121仍无六点均正解。
+四件重开，84个安装点，12组理想约束满秩。抽样枪路及退回、静态硬件未检出干涉。未证明逐件映射、动态上下料、实际接触反力、失压保力或试焊。
