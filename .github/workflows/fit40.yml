@@ -1,0 +1,69 @@
+name: Check reference ACQS envelopes at R35 interfaces
+on:
+  push:
+    branches: [ug10-seat]
+    paths: ['jobs/fit40/**', '.github/workflows/fit40.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            jobs/fit40
+            jobs/verify30
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m venv "$RUNNER_TEMP/refvenv"
+          source "$RUNNER_TEMP/refvenv/bin/activate"
+          pip install -q cadquery==2.6.1 scipy==1.16.3
+          python jobs/fit40/ci.py 2> "$RUNNER_TEMP/err" || {
+            echo "::error::$(tail -1 "$RUNNER_TEMP/err" | cut -c1-170)"
+            exit 1
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fit40-proof
+          path: out/
+          retention-days: 3
+  archive:
+    needs: inspect
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fit40-proof
+          path: evidence
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd evidence
+          test -z "$(find . -name .git -o -name .github -o -type l)"
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" >SOURCE
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          git init -q
+          git config user.name cad-actions
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -qm "Archived fixture review $GITHUB_SHA"
+          gh auth setup-git
+          git push -q "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/evidence/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+
+
+
+
+
