@@ -101,11 +101,12 @@ def _facts(e):
     return None
 
 
-def _check_group(group, dim_index, cache):
+def _check_group(group, dim_index, cache, right):
     extent = bbox.extents(group, cache=cache)
     if not extent.has_data:
         return {'error':'empty projection'}
     lo,hi = extent.extmin,extent.extmax
+    datum=(hi.x if right else lo.x,lo.y)
     def inside(p):
         return all(lo[j]-EPS<=p[j]<=hi[j]+EPS for j in (0,1))
     coords = [set([lo[i],hi[i]]) for i in (0,1)]
@@ -150,14 +151,14 @@ def _check_group(group, dim_index, cache):
         if i in (0,1):
             if witness(f[3]) and witness(f[4]):
                 a,b=f[1:3]
-                if abs(b-lo[i])<abs(a-lo[i]):a,b=b,a
+                if abs(b-datum[i])<abs(a-datum[i]):a,b=b,a
                 refs[i].append((h,a,b))
         elif witness(f[1]):
             radius.append((h,*f))
     def covered(i,value):
-        return abs(value-lo[i])<=EPS or any(abs(v-lo[i])<=EPS and abs(w-value)<=EPS for _,v,w in refs[i])
+        return abs(value-datum[i])<=EPS or any(abs(v-datum[i])<=EPS and abs(w-value)<=EPS for _,v,w in refs[i])
     missing={name:sorted(set(round(v,4) for v in coords[i] if not covered(i,v))) for i,name in enumerate('XY')}
-    wrong=[h for i in (0,1) for h,v,w in refs[i] if abs(v-lo[i])>EPS]
+    wrong=[h for i in (0,1) for h,v,w in refs[i] if abs(v-datum[i])>EPS]
     holes=[dict(handle=h,axes=[name for i,name in enumerate('XY') if not covered(i,c[i])])
            for h,c in centers if not all(covered(i,c[i]) for i in (0,1))]
     # Only an exact count for a single same-kind, same-radius set in this
@@ -180,10 +181,8 @@ def _check_group(group, dim_index, cache):
         if not anchors:
             uncertain.append(dict(dimension=dim,quantity=qty,radius=u,reason='no_exact_radius_and_center_anchor'))
             continue
-        if qty==1 and len(anchors)==1:
-            proven.add(anchors[0])
-        elif qty and qty>1 and qty==len(peers) and len({round(r,6) for _,_,r in peers})==1 and (
-                k!=3 or len({_pt(c) for _,c,_ in peers})==qty):
+        unique_centers={(round(c.x,5),round(c.y,5)) for _,c,_ in peers}
+        if qty and qty==len(unique_centers):
             ids=[h for h,c,r in peers]
             proven.update(ids)
             grouped.append(dict(dimension=dim,kind=k,quantity=qty,members=ids))
@@ -191,7 +190,7 @@ def _check_group(group, dim_index, cache):
             uncertain.append(dict(dimension=dim,quantity=qty,matching_features=len(peers),anchors=anchors))
     absent=[dict(handle=h,center=_pt(c),radius=r,kind=t)
             for h,c,r,t in circles if h not in proven]
-    return dict(datum_xy=_pt(lo)[:2],missing=missing,missing_center=holes,missing_radius_or_diameter=absent,
+    return dict(datum_xy=datum,missing=missing,missing_center=holes,missing_radius_or_diameter=absent,
                 other_datum=wrong,manual_review=unresolved,
                 grouped_dimensions=grouped,unverified_counts=uncertain,
                 unresolved=bool(any(missing.values()) or holes or absent or wrong or unresolved or uncertain))
@@ -250,10 +249,12 @@ def check(doc,opened,out,views,original=None):
     overlaps,unreadable=_texts(opened)
     cache=bbox.Cache()
     rows=[]
+    import datum06
     for view in views:
+        right=datum06.right_views(view)
         for i,g in enumerate(view['groups']):
             try:
-                r=_check_group(list(g),refs,cache)
+                r=_check_group(list(g),refs,cache,i in right)
             except Exception as exc:
                 r=dict(error=type(exc).__name__)
             rows.append(dict(sheet=str(view['id']),projection=i,**r))
@@ -265,6 +266,6 @@ def check(doc,opened,out,views,original=None):
     result=dict(release=False,summary=summary,geometry_changes=changes,unsupported=[unknown0,unknown1],
                 geometry_errors=err0+err1,dimension_changes=dims_delta,invalid_dimensions=invalid,
                 text_overlaps=overlaps,unreadable=unreadable,projections=rows,
-                scope='Modelspace only. Baseline evidence is relative to projected minima. Text extents approximate. Review missing endpoints, curve definitions, block internals and tolerances manually.')
+                scope='Modelspace only. First-angle front/bottom left origin, right-side projection right origin. Text extents approximate. Verify manufacturing tolerances separately.')
     (Path(out)/'check06.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),encoding='utf8')
     return result

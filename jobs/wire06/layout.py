@@ -54,13 +54,22 @@ for ix in range(0,len(views),24):
                 if len(ps)>1:draw.line(ps,fill=['#1265aa','#b63322','#15764f','#801170'][h%4])
     im.save(out/('page'+str(ix)+'.png'))
 report=dims.annotate(doc,views,out)
-candidate=work/'HB-Vinfast-HJGZ-06-R04-review.dxf'
+candidate=work/'HB-Vinfast-HJGZ-06-R05-review.dxf'
 doc.saveas(candidate)
 dwg=convert(candidate,work/'final','DWG')
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
 qa=check06.check(doc,opened,out,views,original=ezdxf.readfile(next((work/'06').glob('*.[dD][xX][fF]'))))
 assert dwg.read_bytes()[:6]==b'AC1021'
 shutil.copyfile(dwg,out/dwg.name)
+import datum06
+reloaded=[]
+for source in views:
+    grouped=[[opened.entitydb.get(e.dxf.handle) for e in group] for group in source['groups']]
+    assert all(e is not None for g in grouped for e in g)
+    reloaded.append(dict(source,groups=grouped))
+cross=datum06.audit(reloaded)
+(out/'datum06.json').write_text(json.dumps(cross,ensure_ascii=False,indent=2,default=str))
+qa['summary']['cross_view']=cross['summary']
 (out/'summary06.json').write_text(json.dumps(dict(release=False,qty=report['count'],views=len(views),issues=len(report['issues']),qa=qa['summary'],bytes=dwg.stat().st_size,sha=hashlib.sha256(dwg.read_bytes()).hexdigest())))
 
 
@@ -85,12 +94,12 @@ for view in views:
     fig=plt.figure(figsize=(16,11.5))
     ax=fig.add_axes([0,0,1,1])
     backend=MatplotlibBackend(ax,adjust_figure=False)
-    engine=Frontend(ctx,backend,config=Configuration(background_policy=BackgroundPolicy.WHITE))
+    engine=Frontend(ctx,backend,config=Configuration(background_policy=BackgroundPolicy.BLACK))
     subset=[opened.entitydb.get(e.dxf.handle) for g in view['groups'] for e in g]
     subset=[e for e in subset if e is not None]
     subset.extend(e for x,y,e in bounds if l<=x<=r and b<=y<=t)
     engine.draw_entities(subset)
     backend.finalize()
     ax.set_xlim(l,r);ax.set_ylim(b,t);ax.set_aspect('equal');ax.axis('off')
-    fig.savefig(out/(key+'.png'),dpi=155,facecolor='white')
+    fig.savefig(out/(key+'.png'),dpi=100,facecolor='black')
     plt.close(fig)

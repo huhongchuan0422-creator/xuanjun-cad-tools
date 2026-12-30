@@ -1,6 +1,7 @@
 """Direct projected dimensions. Source entities and styles are left intact."""
 import math
 import json
+import datum06
 from collections import Counter, defaultdict
 from pathlib import Path
 from ezdxf import bbox
@@ -98,6 +99,7 @@ def annotate(doc,views,out):
         except Exception:issues.append(dict(source=e.dxf.handle,reason='original_extent_unavailable'))
     for sheet in views:
         key=sheet['id'];r=tuple(sheet['rect'])
+        right_views=set(datum06.right_views(sheet))
         groups=[list(g) for g in sheet['groups']]
         boxes=[_bounds(g) for g in groups]
         features=[_features(g) for g in groups]
@@ -118,7 +120,9 @@ def annotate(doc,views,out):
                 issues.append(dict(**context,reason='empty_projection'))
                 continue
             pts,radial,missing,ellipses=features[idx]
-            projected.append(dict(**context,datum=b[:2],extent=b,entities=len(group),ellipses=ellipses))
+            datum=(b[2] if idx in right_views else b[0], b[1])
+            projected.append(dict(**context,datum=datum,extent=b,entities=len(group),ellipses=ellipses,
+                                  x_direction=-1 if idx in right_views else 1))
             if missing:issues.append(dict(**context,reason='profile_definition',details=missing))
             def draw(kind,value,options,details):
                 nonlocal count
@@ -161,7 +165,10 @@ def annotate(doc,views,out):
             for axis in (0,1):
                 cross=1-axis
                 def pair(u,v):return (u,v) if not axis else (v,u)
-                lo,hi=b[axis],b[axis+2]
+                # In first-angle projections, the right-hand view projects
+                # depth towards the left from the shared lower plan datum.
+                lo=datum[axis]
+                hi=b[axis] if axis==0 and idx in right_views else b[axis+2]
                 # Datum coordinates are fixed. Only the witness position on
                 # the datum edge changes when a label is moved across the view.
                 coords=defaultdict(list)
@@ -169,8 +176,14 @@ def annotate(doc,views,out):
                     coords[round(p[axis],5)].append(p)
                 # Arc centres and ellipse poles may be outside the material.
                 # Keep the material datum; start every measurement there.
-                levels=sorted([u for u in coords if abs(u-lo)>.001 and abs(u-hi)>.001]+[hi],
-                              key=lambda u:abs(u-lo))
+                # Keep a source point (never an averaged ordinate) for each
+                # signed displayed offset. Never conflate opposite sides.
+                buckets=defaultdict(list)
+                for u in coords:
+                    if abs(u-lo)>.001 and abs(u-hi)>.001:
+                        buckets[round(u-lo,3)].append(u)
+                levels=sorted([min(values,key=lambda u:abs(u-lo-delta))
+                               for delta,values in buckets.items()]+[hi],key=lambda u:abs(u-lo))
                 # Reserve two distinct lanes for the two limits of each
                 # projection. For dense profiles stagger text across columns.
                 step=min(pitch,(r[cross+2]-r[cross]-b[cross+2]+b[cross]-6*h)/(len(levels)+4))
@@ -201,21 +214,31 @@ def annotate(doc,views,out):
                         # projection gets a leader. Move the label, never its
                         # datum or measured witness. Screen possible positions
                         # before asking ezdxf to generate the anonymous block.
-                        length=h*(len(f"{u-lo:.3f}")*.85+1.1)
+                        length=h*(len(f"{abs(u-lo):.3f}")*.85+1.1)
                         for sign,edge,base in order:
                             p=min(coords.get(round(lo,5),[pair(lo,edge)]),key=lambda p:abs(p[cross]-edge))
                             q=min(coords.get(round(u,5),[pair(u,edge)]),key=lambda p:abs(p[cross]-edge))
                             for n in range(12):
-                                for center in (u+(n+.72)*length,lo-(n+.72)*length):
+                                direction=1 if u>=lo else -1
+                                for center in (u+direction*(n+.72)*length,lo-direction*(n+.72)*length):
                                     tx,ty=pair(center,base+sign*h*.9)
                                     dx,dy=pair(length*.5,h*.65)
                                     test=(tx-dx,ty-dy,tx+dx,ty+dy)
                                     if _inside(r,test) and not any(_hit(test,z,h*.23) for z in occupied):
                                         yield lambda:make(p,q,base,(tx,ty))
-                    if draw('linear',abs(u-lo),choices(),dict(axis=axis,datum=lo,target=u)):
+                    if draw('linear',abs(u-lo),choices(),dict(axis=axis,datum=lo,target=u,
+                            represented=buckets.get(round(u-lo,3),[u]))):
                         base=doc.entitydb[records[-1]['handle']].dxf.defpoint[cross]
                         lanes[:]=[a for a in lanes if abs(a[2]-base)>.01]
             for (typ,radius),entries in radial.items():
+                centres=defaultdict(list)
+                for c,e in entries:
+                    centres[tuple(round(x,5) for x in c)].append(e.dxf.handle)
+                qty=len(centres)
+                if typ=='ARC':
+                    # Anchor a grouped callout on the longest visible segment.
+                    entries.sort(key=lambda item:(item[1].dxf.end_angle-item[1].dxf.start_angle)%360,
+                                 reverse=True)
                 def choices():
                     for center,e in entries:
                         if typ=='ARC':
@@ -235,17 +258,17 @@ def annotate(doc,views,out):
                                 if any(_hit((*loc,*loc),z,h*.3) for z in occupied):continue
                                 factory=m.add_diameter_dim if typ=='CIRCLE' else m.add_radius_dim
                                 yield lambda:factory(center=center,radius=radius,location=loc,
-                                    text=('%dx<>'%len(entries) if len(entries)>1 else '<>'),
+                                    text=('%dx<>'%qty if qty>1 else '<>'),
                                     dimstyle=style,override=dict(ov,dimtoh=1,dimtad=0,dimtmove=1,dimtofl=0,dimcen=0.),
                                     dxfattribs=attr.copy())
                 draw('diameter' if typ=='CIRCLE' else 'radius',radius*(2 if typ=='CIRCLE' else 1),
-                     choices(),dict(centers=[c for c,e in entries],radius=radius,
-                                    quantity=len(entries),members=[e.dxf.handle for c,e in entries]))
+                     choices(),dict(centers=list(centres),radius=radius,member_groups=list(centres.values()),
+                                    quantity=qty,members=[e.dxf.handle for c,e in entries]))
         if not count:issues.append(dict(id=key,reason='no_dimensions_added'))
     overlaps=[[a['handle'],b['handle']] for i,a in enumerate(records) for b in records[:i]
               if _hit(a['box'],b['box'])]
     report=dict(layer=LAYER,release=False,records=records,issues=issues,projections=projected,
                 overlaps=overlaps,count=len(records),types=dict(Counter(x['kind'] for x in records)),
-                method='Projected left/bottom datum per view. Estimated text boxes. Check datum alignment, visibility, machining tolerances and unplaced features before manufacture.')
+                method='First-angle baseline from left/bottom except depth X from right on linked side views. One count per projected centre and radius. Check visibility, machining tolerances and unplaced features before manufacture.')
     (Path(out)/'dims.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,default=str),encoding='utf-8')
     return report
