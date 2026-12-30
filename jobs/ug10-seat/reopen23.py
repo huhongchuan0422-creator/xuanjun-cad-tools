@@ -39,14 +39,18 @@ refs=meta['reference_facets']
 actual={}
 areas={}
 solids=0
+import compare29
+probe=compare29.Probe(path,meta)
 for names,shape in readstep(path):
     for key in refs:
         if key in names:
+            probe.add(key,shape)
             actual[key]=actual.get(key,0)+len(shape.Faces())
             areas.setdefault(key,[0.,refs[key]['area']])[0]+=shape.Area()
             break
     else:
         solids+=len(shape.Solids())
+probe.finish()
 checks={}
 for k,v in refs.items():
     observed=areas.get(k,[0.])[0]

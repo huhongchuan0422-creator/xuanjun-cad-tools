@@ -49,11 +49,13 @@ def embed(out,tag,pv,pt,local,gt,zones):
     # Record source area as an independent round-trip check.
     for role,verts,tris in [('PRODUCT_JT_REFERENCE',pv,pt),
                               ('TORCH_JT_REFERENCE_'+str(z['id']),gun,gt)]:
+        import compare29
+        compare29.capture(tag,role,verts,tris)
         shells = []
         count = 0
         area=0.
         for v,t in components(verts,tris):
-            pts = [add("CARTESIAN_POINT('',(%.14f,%.14f,%.14f))"%tuple(row)) for row in v]
+            # Each independent shell owns its vertex records to avoid shared edge healing.
             faces = []
             edges=v[t[:,1]]-v[t[:,0]]
             normals=np.cross(edges,v[t[:,2]]-v[t[:,0]])
@@ -62,6 +64,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
                 return vec/np.linalg.norm(vec,axis=1)[:,None]
             for (a,b,c),n,e in zip(t,unit(normals),unit(edges)):
                 assert np.isfinite(n).all() and np.isfinite(e).all()
+                pts={i:add("CARTESIAN_POINT('',(%.14f,%.14f,%.14f))"%tuple(v[i])) for i in (a,b,c)}
                 axis=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(n))
                 ref=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(e))
                 pos=add(f"AXIS2_PLACEMENT_3D('',{pts[a]},{axis},{ref})")
@@ -91,7 +94,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   f"REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION({xf})\n"
                   "SHAPE_REPRESENTATION_RELATIONSHIP())")
         add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rel},{link})")
-    target = out/(tag+'-R28-ASSEMBLY.stp')
+    target = out/(tag+'-R29-ASSEMBLY.stp')
     body = (head+''.join(lines)+'ENDSEC;'+tail).encode('latin1')
     assert len(body)<95000000
     target.write_bytes(body)
@@ -101,4 +104,4 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   representative_zone=z['id'],tip=z['tip'],matrix=z['matrix'],
                   source='JT mesh including markings, all nonzero facets, no decimation',
                   native_product_solids=False,production=False)
-    (out/(tag+'-R28-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
+    (out/(tag+'-R29-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))

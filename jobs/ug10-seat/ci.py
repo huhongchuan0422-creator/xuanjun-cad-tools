@@ -125,7 +125,7 @@ save('evaluation.json',{k:v for tag in ('part','seat','tube') for k,v in json.lo
 summary={}
 for tag in ('part','seat','staged','tube'):
     def load23(key):return json.loads((out/(tag+'-'+key+'.json')).read_text())
-    stp=out/(tag+'-R28-ASSEMBLY.stp')
+    stp=out/(tag+'-R29-ASSEMBLY.stp')
     ins=load23('inspection')
     poses=load23('r23-gun')['reference_poses']
     summary[tag]=dict(bytes=stp.stat().st_size,sha256=sha(stp),fixture_solids=ins['count'],
@@ -133,9 +133,9 @@ for tag in ('part','seat','staged','tube'):
         gun_hits=[p['zone'] for p in poses if p['surface_hits']],
         minimum_mm=min(p['gap_mm'] for p in poses),release=False,
         pending=['physical adjustment and mounting','dynamic actuation and hoses','loss of pressure','NX import','trial weld'])
-    (out/'R28.json').write_text(json.dumps(summary,indent=2))
+    (out/'R29.json').write_text(json.dumps(summary,indent=2))
 for tag in summary:
-    sp.run([sys.executable,root/'reopen23.py',out/(tag+'-R28-ASSEMBLY.stp')],check=False)
+    sp.run([sys.executable,root/'reopen23.py',out/(tag+'-R29-ASSEMBLY.stp')],check=False)
 sp.run([sys.executable,root/'report.py',out.resolve()],check=True)
 sp.run([sys.executable,root/'thermal.py',tmp,out.resolve()],check=True)
 sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)

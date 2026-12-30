@@ -103,6 +103,8 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     connections=joint24.upgrade(cq,tag,solids,out)
     import access28
     access28.audit(cq,tag,solids,out,connections)
+    import access29
+    access29.upgrade(cq,tag,solids,out,connections)
     import airtac24
     airtac24.audit(cq,tag,solids,out,report23)
     interfaces24.audit(tag,solids,out)
