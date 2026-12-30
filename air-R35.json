@@ -1,0 +1,1165 @@
+{
+ "release": false,
+ "sources": [
+  "https://eu-de.airtac.com/upload/JIS-F%C3%BChrungszylinder-TACQ-Serie-202403120522380066.PDF"
+ ],
+ "stations": {
+  "part": [
+   {
+    "body": "A1_GUIDE",
+    "output": "A1_CLAMP_BODY",
+    "candidate": "TACQ32x100",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 84,
+    "candidate_stroke_mm": 100,
+    "stroke_delta_mm": 16,
+    "original_bore_mm": 26.0,
+    "candidate_bore_mm": 32,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 50,
+     "B": 45,
+     "BA": 49.5,
+     "D": 16,
+     "KB": 34,
+     "ZA": 43,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1156.0,
+     524.0,
+     186.0
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "envelope_xyz_mm": [
+     49.5,
+     150.0,
+     49.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      8.75,
+      8.75
+     ],
+     [
+      38.0,
+      0
+     ],
+     [
+      8.75,
+      8.75
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 530.9292,
+      "candidate_N_per_MPa": 804.2477,
+      "difference_N_per_MPa": 273.3186,
+      "change_percent": 51.479
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 452.3893,
+      "candidate_N_per_MPa": 603.1858,
+      "difference_N_per_MPa": 150.7964,
+      "change_percent": 33.333
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "A2_GUIDE",
+    "output": "A2_CLAMP_BODY",
+    "candidate": "TACQ32x100",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 84,
+    "candidate_stroke_mm": 100,
+    "stroke_delta_mm": 16,
+    "original_bore_mm": 26.0,
+    "candidate_bore_mm": 32,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 50,
+     "B": 45,
+     "BA": 49.5,
+     "D": 16,
+     "KB": 34,
+     "ZA": 43,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1284.0,
+     524.0,
+     185.0
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "envelope_xyz_mm": [
+     49.5,
+     150.0,
+     49.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      8.75,
+      8.75
+     ],
+     [
+      38.0,
+      0
+     ],
+     [
+      8.75,
+      8.75
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 530.9292,
+      "candidate_N_per_MPa": 804.2477,
+      "difference_N_per_MPa": 273.3186,
+      "change_percent": 51.479
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 452.3893,
+      "candidate_N_per_MPa": 603.1858,
+      "difference_N_per_MPa": 150.7964,
+      "change_percent": 33.333
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "A3_GUIDE",
+    "output": "A3_CLAMP_BODY",
+    "candidate": "TACQ32x100",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 84,
+    "candidate_stroke_mm": 100,
+    "stroke_delta_mm": 16,
+    "original_bore_mm": 26.0,
+    "candidate_bore_mm": 32,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 50,
+     "B": 45,
+     "BA": 49.5,
+     "D": 16,
+     "KB": 34,
+     "ZA": 43,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1465.0,
+     524.0,
+     187.0
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "envelope_xyz_mm": [
+     49.5,
+     150.0,
+     49.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      8.75,
+      8.75
+     ],
+     [
+      38.0,
+      0
+     ],
+     [
+      8.75,
+      8.75
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 530.9292,
+      "candidate_N_per_MPa": 804.2477,
+      "difference_N_per_MPa": 273.3186,
+      "change_percent": 51.479
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 452.3893,
+      "candidate_N_per_MPa": 603.1858,
+      "difference_N_per_MPa": 150.7964,
+      "change_percent": 33.333
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "S4_GUIDE",
+    "output": "S4_CLAMP_BODY",
+    "candidate": "TACQ32x100",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 84,
+    "candidate_stroke_mm": 100,
+    "stroke_delta_mm": 16,
+    "original_bore_mm": 26.0,
+    "candidate_bore_mm": 32,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 50,
+     "B": 45,
+     "BA": 49.5,
+     "D": 16,
+     "KB": 34,
+     "ZA": 43,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1648.0,
+     524.0,
+     183.0
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "envelope_xyz_mm": [
+     49.5,
+     150.0,
+     49.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      8.75,
+      8.75
+     ],
+     [
+      38.0,
+      0
+     ],
+     [
+      8.75,
+      8.75
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 530.9292,
+      "candidate_N_per_MPa": 804.2477,
+      "difference_N_per_MPa": 273.3186,
+      "change_percent": 51.479
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 452.3893,
+      "candidate_N_per_MPa": 603.1858,
+      "difference_N_per_MPa": 150.7964,
+      "change_percent": 33.333
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   }
+  ],
+  "seat": [
+   {
+    "body": "SF_A1P_BARREL",
+    "output": "SF_A1P_AIR_PISTON",
+    "candidate": "TACQ40x10",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 10,
+    "candidate_stroke_mm": 10,
+    "stroke_delta_mm": 0,
+    "original_bore_mm": 38.0,
+    "candidate_bore_mm": 40,
+    "original_rod_mm": 22,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 46.5,
+     "B": 53,
+     "BA": 57,
+     "D": 16,
+     "KB": 40,
+     "ZA": 51,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1713.868,
+     246.0,
+     216.0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "envelope_xyz_mm": [
+     57.0,
+     57.0,
+     56.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      6.5,
+      6.5
+     ],
+     [
+      6.5,
+      6.5
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "retract",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 1134.1149,
+      "candidate_N_per_MPa": 1256.6371,
+      "difference_N_per_MPa": 122.5221,
+      "change_percent": 10.803
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 753.9822,
+      "candidate_N_per_MPa": 1055.5751,
+      "difference_N_per_MPa": 301.5929,
+      "change_percent": 40.0
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "SF_A2P_BARREL",
+    "output": "SF_A2P_AIR_PISTON",
+    "candidate": "TACQ40x10",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 10,
+    "candidate_stroke_mm": 10,
+    "stroke_delta_mm": 0,
+    "original_bore_mm": 38.0,
+    "candidate_bore_mm": 40,
+    "original_rod_mm": 22,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 46.5,
+     "B": 53,
+     "BA": 57,
+     "D": 16,
+     "KB": 40,
+     "ZA": 51,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1713.868,
+     470.0,
+     216.0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "envelope_xyz_mm": [
+     57.0,
+     57.0,
+     56.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      6.5,
+      6.5
+     ],
+     [
+      6.5,
+      6.5
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "retract",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 1134.1149,
+      "candidate_N_per_MPa": 1256.6371,
+      "difference_N_per_MPa": 122.5221,
+      "change_percent": 10.803
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 753.9822,
+      "candidate_N_per_MPa": 1055.5751,
+      "difference_N_per_MPa": 301.5929,
+      "change_percent": 40.0
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "SF_A3P_BARREL",
+    "output": "SF_A3P_AIR_PISTON",
+    "candidate": "TACQ40x10",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 10,
+    "candidate_stroke_mm": 10,
+    "stroke_delta_mm": 0,
+    "original_bore_mm": 38.0,
+    "candidate_bore_mm": 40,
+    "original_rod_mm": 22,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 46.5,
+     "B": 53,
+     "BA": 57,
+     "D": 16,
+     "KB": 40,
+     "ZA": 51,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1094.17,
+     487.0,
+     216.0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "envelope_xyz_mm": [
+     57.0,
+     57.0,
+     56.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      6.5,
+      6.5
+     ],
+     [
+      6.5,
+      6.5
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "retract",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 1134.1149,
+      "candidate_N_per_MPa": 1256.6371,
+      "difference_N_per_MPa": 122.5221,
+      "change_percent": 10.803
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 753.9822,
+      "candidate_N_per_MPa": 1055.5751,
+      "difference_N_per_MPa": 301.5929,
+      "change_percent": 40.0
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   }
+  ],
+  "staged": [
+   {
+    "body": "Rail0_lock",
+    "output": "Rail0_screw",
+    "candidate": "TACQ25x25",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 22,
+    "candidate_stroke_mm": 25,
+    "stroke_delta_mm": 3,
+    "original_bore_mm": 22.0,
+    "candidate_bore_mm": 25,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 12,
+    "mounting_table": {
+     "A": 35.5,
+     "B": 41,
+     "BA": null,
+     "D": 12,
+     "KB": 28,
+     "ZA": 40,
+     "P": "M5x0.8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1254.17,
+     280.0,
+     287.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "envelope_xyz_mm": [
+     41.0,
+     41.0,
+     60.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      6.5,
+      6.5
+     ],
+     [
+      6.5,
+      6.5
+     ],
+     [
+      0,
+      10.5
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 380.1327,
+      "candidate_N_per_MPa": 490.8739,
+      "difference_N_per_MPa": 110.7411,
+      "change_percent": 29.132
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 301.5929,
+      "candidate_N_per_MPa": 377.7765,
+      "difference_N_per_MPa": 76.1836,
+      "change_percent": 25.26
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "Rail1_lock",
+    "output": "Rail1_screw",
+    "candidate": "TACQ25x25",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 22,
+    "candidate_stroke_mm": 25,
+    "stroke_delta_mm": 3,
+    "original_bore_mm": 22.0,
+    "candidate_bore_mm": 25,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 12,
+    "mounting_table": {
+     "A": 35.5,
+     "B": 41,
+     "BA": null,
+     "D": 12,
+     "KB": 28,
+     "ZA": 40,
+     "P": "M5x0.8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1254.17,
+     466.0,
+     287.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "envelope_xyz_mm": [
+     41.0,
+     41.0,
+     60.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      6.5,
+      6.5
+     ],
+     [
+      6.5,
+      6.5
+     ],
+     [
+      0,
+      10.5
+     ]
+    ],
+    "envelope_intersections_mm3": {},
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 380.1327,
+      "candidate_N_per_MPa": 490.8739,
+      "difference_N_per_MPa": 110.7411,
+      "change_percent": 29.132
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 301.5929,
+      "candidate_N_per_MPa": 377.7765,
+      "difference_N_per_MPa": 76.1836,
+      "change_percent": 25.26
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   }
+  ],
+  "tube": [
+   {
+    "body": "Tube_Near_clamp_actuator",
+    "output": "Tube_Near_clamp_AIR_PISTON",
+    "candidate": "TACQ40x10",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 10,
+    "candidate_stroke_mm": 10,
+    "stroke_delta_mm": 0,
+    "original_bore_mm": 34.0,
+    "candidate_bore_mm": 40,
+    "original_rod_mm": 20,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 46.5,
+     "B": 53,
+     "BA": 57,
+     "D": 16,
+     "KB": 40,
+     "ZA": 51,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1535.866,
+     252.0,
+     188.0030461968724
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "envelope_xyz_mm": [
+     57.0,
+     57.0,
+     56.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      8.5,
+      8.5
+     ],
+     [
+      8.5,
+      8.5
+     ],
+     [
+      0,
+      0.003046
+     ]
+    ],
+    "envelope_intersections_mm3": {
+     "Tube_Near_clamp_gland": 1.463981
+    },
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "retract",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 907.9203,
+      "candidate_N_per_MPa": 1256.6371,
+      "difference_N_per_MPa": 348.7168,
+      "change_percent": 38.408
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 593.761,
+      "candidate_N_per_MPa": 1055.5751,
+      "difference_N_per_MPa": 461.8141,
+      "change_percent": 77.778
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "New envelope extends beyond existing body bounds",
+     "Resolve envelope conflicts against actual OEM solids",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "Tube_Far_clamp_actuator",
+    "output": "Tube_Far_clamp_AIR_PISTON",
+    "candidate": "TACQ40x10",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 10,
+    "candidate_stroke_mm": 10,
+    "stroke_delta_mm": 0,
+    "original_bore_mm": 34.0,
+    "candidate_bore_mm": 40,
+    "original_rod_mm": 20,
+    "candidate_D_mm": 16,
+    "mounting_table": {
+     "A": 46.5,
+     "B": 53,
+     "BA": 57,
+     "D": 16,
+     "KB": 40,
+     "ZA": 51,
+     "P": "1/8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1535.866,
+     515.0,
+     188.0030461968724
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "envelope_xyz_mm": [
+     57.0,
+     57.0,
+     56.5
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      8.5,
+      8.5
+     ],
+     [
+      8.5,
+      8.5
+     ],
+     [
+      0,
+      0.003046
+     ]
+    ],
+    "envelope_intersections_mm3": {
+     "Tube_Far_clamp_gland": 1.463981
+    },
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "retract",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 907.9203,
+      "candidate_N_per_MPa": 1256.6371,
+      "difference_N_per_MPa": 348.7168,
+      "change_percent": 38.408
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 593.761,
+      "candidate_N_per_MPa": 1055.5751,
+      "difference_N_per_MPa": 461.8141,
+      "change_percent": 77.778
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "New envelope extends beyond existing body bounds",
+     "Resolve envelope conflicts against actual OEM solids",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "Tube_axial_clamp_nut",
+    "output": "Tube_axial_clamp_knob",
+    "candidate": "TACQ25x15",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 14,
+    "candidate_stroke_mm": 15,
+    "stroke_delta_mm": 1,
+    "original_bore_mm": 22.0,
+    "candidate_bore_mm": 25,
+    "original_rod_mm": 12,
+    "candidate_D_mm": 12,
+    "mounting_table": {
+     "A": 35.5,
+     "B": 41,
+     "BA": null,
+     "D": 12,
+     "KB": 28,
+     "ZA": 40,
+     "P": "M5x0.8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1627.368179279251,
+     657.9000153541565,
+     168.945
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "envelope_xyz_mm": [
+     41.0,
+     50.5,
+     41.0
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      6.5,
+      6.5
+     ],
+     [
+      0,
+      1.5
+     ],
+     [
+      6.5,
+      6.5
+     ]
+    ],
+    "envelope_intersections_mm3": {
+     "Tube_axial_clamp_stem": 1017.87602
+    },
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 380.1327,
+      "candidate_N_per_MPa": 490.8739,
+      "difference_N_per_MPa": 110.7411,
+      "change_percent": 29.132
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 267.0354,
+      "candidate_N_per_MPa": 377.7765,
+      "difference_N_per_MPa": 110.7411,
+      "change_percent": 41.471
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Resolve envelope conflicts against actual OEM solids"
+    ]
+   },
+   {
+    "body": "Tube_master_clock_clamp_lock",
+    "output": "Tube_master_clock_clamp_knob",
+    "candidate": "TACQ25x15",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 14,
+    "candidate_stroke_mm": 15,
+    "stroke_delta_mm": 1,
+    "original_bore_mm": 22.0,
+    "candidate_bore_mm": 25,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 12,
+    "mounting_table": {
+     "A": 35.5,
+     "B": 41,
+     "BA": null,
+     "D": 12,
+     "KB": 28,
+     "ZA": 40,
+     "P": "M5x0.8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1446.5416049957275,
+     195.50001621246338,
+     130.31889498233795
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "envelope_xyz_mm": [
+     50.5,
+     41.0,
+     41.0
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      1.5,
+      0
+     ],
+     [
+      6.5,
+      6.5
+     ],
+     [
+      6.5,
+      6.5
+     ]
+    ],
+    "envelope_intersections_mm3": {
+     "Tube_master_clock_clamp_screw": 863.93798
+    },
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 380.1327,
+      "candidate_N_per_MPa": 490.8739,
+      "difference_N_per_MPa": 110.7411,
+      "change_percent": 29.132
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 301.5929,
+      "candidate_N_per_MPa": 377.7765,
+      "difference_N_per_MPa": 76.1836,
+      "change_percent": 25.26
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Resolve envelope conflicts against actual OEM solids",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "Tube_follow_clock_clamp_lock",
+    "output": "Tube_follow_clock_clamp_knob",
+    "candidate": "TACQ25x15",
+    "direct_replacement_verified": false,
+    "status": "engineering_review_required",
+    "required_stroke_mm": 14,
+    "candidate_stroke_mm": 15,
+    "stroke_delta_mm": 1,
+    "original_bore_mm": 22.0,
+    "candidate_bore_mm": 25,
+    "original_rod_mm": 10,
+    "candidate_D_mm": 12,
+    "mounting_table": {
+     "A": 35.5,
+     "B": 41,
+     "BA": null,
+     "D": 12,
+     "KB": 28,
+     "ZA": 40,
+     "P": "M5x0.8",
+     "K": "M6x1.0 through 5.2",
+     "J": 9,
+     "JA": 5.5
+    },
+    "nominal_front_mm": [
+     1426.6443824768066,
+     556.5000176429749,
+     106.04098439216614
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "envelope_xyz_mm": [
+     50.5,
+     41.0,
+     41.0
+    ],
+    "extension_beyond_original_min_max_xyz_mm": [
+     [
+      1.5,
+      0
+     ],
+     [
+      6.5,
+      6.5
+     ],
+     [
+      6.5,
+      6.5
+     ]
+    ],
+    "envelope_intersections_mm3": {
+     "Tube_follow_clock_clamp_screw": 863.93798
+    },
+    "unresolved_booleans": {},
+    "proxy_clamp_direction": "extend",
+    "ideal_single_piston": {
+     "extend": {
+      "original_N_per_MPa": 380.1327,
+      "candidate_N_per_MPa": 490.8739,
+      "difference_N_per_MPa": 110.7411,
+      "change_percent": 29.132
+     },
+     "retract_if_D_is_rod": {
+      "original_N_per_MPa": 301.5929,
+      "candidate_N_per_MPa": 377.7765,
+      "difference_N_per_MPa": 76.1836,
+      "change_percent": 25.26
+     }
+    },
+    "actions": [
+     "Confirm OEM guide plate, coupling, port and fastener pattern",
+     "Verify loaded stroke, moments, mechanical retention and pressure limits",
+     "Limit excess stroke or recheck the complete motion with stops",
+     "New envelope extends beyond existing body bounds",
+     "Resolve envelope conflicts against actual OEM solids",
+     "Confirm D and redesign rod interface if applicable"
+    ]
+   },
+   {
+    "body": "Tube_Near_diag_housing",
+    "output": "Tube_Near_diag_rod",
+    "candidate": null,
+    "direct_replacement_verified": false,
+    "status": "specification_missing",
+    "reason": "Inherited diagonal mechanism lacks explicit pneumatic specifications"
+   },
+   {
+    "body": "Tube_Far_diag_housing",
+    "output": "Tube_Far_diag_rod",
+    "candidate": null,
+    "direct_replacement_verified": false,
+    "status": "specification_missing",
+    "reason": "Inherited diagonal mechanism lacks explicit pneumatic specifications"
+   }
+  ]
+ },
+ "count": 16,
+ "candidate_counts": {
+  "TACQ32x100": 4,
+  "TACQ40x10": 5,
+  "TACQ25x25": 2,
+  "TACQ25x15": 3
+ },
+ "unspecified": 2,
+ "excess_stroke": 9,
+ "envelope_conflicts": 5,
+ "unresolved_boolean_count": 0,
+ "verified_direct_replacements": 0,
+ "limits": [
+  "Archive-only comparison. Table D as rod diameter is provisional.",
+  "Box overlaps are not proven solid collisions. Includes no hoses, guide extension or workpiece.",
+  "Ideal force per MPa excludes friction, opposing pressure and linkage. No applied loads were measured.",
+  "Zero pressure gives zero pneumatic holding force in this model. Retention needs independent verification."
+ ]
+}

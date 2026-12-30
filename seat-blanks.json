@@ -1,0 +1,123 @@
+{
+  "release": false,
+  "before": 221,
+  "after": 202,
+  "blanks": [
+    {
+      "item": "SF_A1P_ROD",
+      "segments": [
+        "SF_A1P_ROD",
+        "SF_A1P_AXLE"
+      ],
+      "volume_error_mm3": 2.139247953891754e-06,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A2P_ROD",
+      "segments": [
+        "SF_A2P_ROD",
+        "SF_A2P_AXLE"
+      ],
+      "volume_error_mm3": 2.1392334019765258e-06,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A3P_ROD",
+      "segments": [
+        "SF_A3P_ROD",
+        "SF_A3P_AXLE"
+      ],
+      "volume_error_mm3": 1.9837534637190402e-07,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A1P_RISER",
+      "segments": [
+        "SF_A1P_RISER",
+        "SF_A1P_FOOT"
+      ],
+      "volume_error_mm3": 0.0,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A2P_RISER",
+      "segments": [
+        "SF_A2P_RISER",
+        "SF_A2P_FOOT"
+      ],
+      "volume_error_mm3": 0.0,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A3P_BRIDGE",
+      "segments": [
+        "SF_A3P_BRIDGE",
+        "SF_A3P_TOWER",
+        "SF_A3P_FOOT"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A3_BRIDGE",
+      "segments": [
+        "SF_A3_BRIDGE",
+        "SF_A3_TOWER",
+        "SF_A3_FOOT"
+      ],
+      "volume_error_mm3": 5.820766091346741e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A1_COLUMN",
+      "segments": [
+        "SF_A1_COLUMN",
+        "SF_A1_FOOT",
+        "SF_A1_TOP"
+      ],
+      "volume_error_mm3": 6.402842700481415e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_A2_COLUMN",
+      "segments": [
+        "SF_A2_COLUMN",
+        "SF_A2_FOOT",
+        "SF_A2_TOP"
+      ],
+      "volume_error_mm3": 6.111804395914078e-10,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_B1_COLUMN",
+      "segments": [
+        "SF_B1_COLUMN",
+        "SF_B1_FOOT",
+        "SF_B1_HEAD"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_B2_COLUMN",
+      "segments": [
+        "SF_B2_COLUMN",
+        "SF_B2_FOOT",
+        "SF_B2_HEAD"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    },
+    {
+      "item": "SF_C1_COLUMN",
+      "segments": [
+        "SF_C1_COLUMN",
+        "SF_C1_FOOT",
+        "SF_C1_HEAD"
+      ],
+      "volume_error_mm3": 2.9103830456733704e-11,
+      "extent_error_mm": 0.0
+    }
+  ],
+  "limits": "Integral blank candidates. Original sections used in the local beam and motion models. No movable pair is merged. Does not establish manufacturing method, tolerances or tool reach."
+}
