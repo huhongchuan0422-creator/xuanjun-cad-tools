@@ -44,6 +44,32 @@ def _cover(p):
 
 def _poses(p):
     rects = _cover(p)
+    def area(b):return (b[2]-b[0])*(b[3]-b[1])
+    if sum(map(area,rects))>p.area*1.045:
+        for _ in range(6):
+            gain=22;best=None
+            for index,bounds in enumerate(rects):
+                s=p.intersection(box(*bounds))
+                if area(bounds)-s.area<gain:continue
+                for axis in (0,1):
+                    u,v=bounds[axis],bounds[axis+2]
+                    events={u+(v-u)*r/4 for r in (1,2,3)}
+                    events.update(x[axis] for x in p.simplify(.5).exterior.coords if u+1<x[axis]<v-1)
+                    for z in events:
+                        a,b=list(bounds),list(bounds)
+                        a[axis+2]=z;b[axis]=z
+                        children=[]
+                        for clip in (a,b):
+                            geom=s.intersection(box(*clip))
+                            chunks=[g for g in getattr(geom,'geoms',[geom]) if g.area>1.e-9]
+                            if not chunks:continue
+                            children.append((min(c.bounds[0] for c in chunks),min(c.bounds[1] for c in chunks),max(c.bounds[2] for c in chunks),max(c.bounds[3] for c in chunks)))
+                        diff=area(bounds)-sum(map(area,children))
+                        if diff>gain and len(children)==2:
+                            gain=diff;best=index,children
+            if best is None:break
+            i,children=best
+            rects[i:i+1]=children
     w,h = p.bounds[2:]
     seen = set()
     for a in range(0,360,90):
@@ -180,5 +206,6 @@ def pack(items,width=400,height=500,margin=10,gap=1):
     if sum(map(len,result))!=len(original):
         raise ValueError('lost part')
     return result
+
 
 
