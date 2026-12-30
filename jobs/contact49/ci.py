@@ -4,7 +4,7 @@ from pathlib import Path
 subprocess.run([sys.executable,'-m','pip','install','-q','scipy==1.16.3','numpy==2.2.6'],check=True)
 import numpy as np
 from scipy.optimize import linprog
-rev='2ec5cb6c0022b854bdbd19680172f31127080b41'
+rev='a18acdc0de441c8ede0774fecb6973c97b5ed559'
 base='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'+rev+'/'
 def raw(f):
     with urllib.request.urlopen(base+f,timeout=45) as r:return r.read()
@@ -56,6 +56,46 @@ def threshold(c,axis):
             if candidate:hi=mid
             else:lo=mid
     return dict(lower=max(mu_tip,lo*math.cos(math.pi/ring)),upper=max(mu_tip,hi),tip=mu_tip,passive_upper=hi)
+def seating(contacts,axis):
+    head=next(c for c in contacts if '_CLAMP_' in c['key'])
+    ref=np.asarray(head['sphere_to_JT']['point'])
+    pads=[c for c in contacts if c is not head]
+    assert len(pads)==6 and all(c['anchored'] and c['nominal_touch_witness'] for c in pads)
+    normal=np.asarray(head['sphere_to_JT']['normal'])
+    normal=normal/(normal@axis)
+    lateral=normal-axis
+    out=dict(side_load_per_axial=float(np.linalg.norm(lateral)),names=[p['key'] for p in pads],cases=[])
+    # Cone generators at the actual ball/facet locations. Limit summed normal
+    # reactions to avoid arbitrary self-stress in nearly singular layouts.
+    angles=np.arange(32)*math.pi/16
+    for mu in (0.,.1,.2,.3,.4,.5):
+        blocks=[]
+        for pad in pads:
+            w=pad['sphere_to_JT']
+            n=np.asarray(w['normal'])
+            u=np.cross(n,np.eye(3)[np.argmin(abs(n))])
+            u/=np.linalg.norm(u)
+            force=n+mu*(np.outer(np.cos(angles),u)+np.outer(np.sin(angles),np.cross(n,u)))
+            blocks.append(np.hstack([force,np.cross((np.asarray(w['point'])-ref)/100,force)]))
+        M=np.vstack(blocks).T
+        sums=np.repeat(np.eye(len(pads)),32,axis=1)
+        for guided in (False,True):
+            # Unassisted axial load requires friction at the tip too.
+            if not guided and np.linalg.norm(lateral)>mu+1.e-8:continue
+            applied=normal if guided else axis
+            rhs=np.r_[-applied,0.,0.,0.]
+            A=np.c_[-sums,np.ones(len(pads))]
+            C=np.vstack([A,np.r_[np.ones(M.shape[1]),0.]])
+            r=linprog(np.r_[np.zeros(M.shape[1]),-1.],A_ub=C,b_ub=np.r_[np.zeros(len(pads)),2.],
+                      A_eq=np.c_[M,np.zeros(6)],b_eq=rhs,bounds=(0,None),method='highs')
+            item=dict(mu=mu,normal_input=guided,status=int(r.status))
+            if r.success:
+                x=r.x[:-1]
+                assert np.linalg.norm(M@x-rhs)<1e-6 and min(x)>=-1e-7 and x.sum()<2.000001
+                item.update(best_min=float(min(sums@x)),reactions=(sums@x).tolist())
+            out['cases'].append(item)
+    return out
+
 rows=[]
 for tag in ('part','tube','seat','staged'):
     info=read(tag+'-inspect43.json')
@@ -68,7 +108,7 @@ for tag in ('part','tube','seat','staged'):
         actual=threshold(c,axis)
         normal=next(x['sphere_to_JT']['normal'] for x in c if '_CLAMP_' in x['key'])
         alt=threshold(c,np.array(normal))
-        rows.append(dict(tag=tag,owner=s['owner'],axial=actual,normal_input_only=alt))
+        rows.append(dict(tag=tag,owner=s['owner'],axial=actual,normal_input_only=alt,seating=seating(c,axis)))
 assert len(rows)==12
 Path('out/friction.json').write_text(json.dumps(dict(source=rev,release=False,rows=rows,
-    limits='Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical.'),indent=2,allow_nan=False))
+    limits='Unit input, no external wrench, heat, dynamics or measured friction. Seating sensitivity only: 32-ray inner cones, sum of passive normal loads <=2 per unit axial force. Positive best_min means existence only, not actual reactions. Guided alternative requires lateral load capacity.'),indent=2,allow_nan=False))
