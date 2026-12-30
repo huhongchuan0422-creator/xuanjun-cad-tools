@@ -42,6 +42,33 @@ def _sweep(vertices, tris, delta, mesh):
     return fcl.CollisionObject(mesh(both,faces)), _box(both)
 
 
+def sphere_witness(tri,point,n,r):
+    # Exact ball vs supplied triangles. Consider face interiors and clamped
+    # edge projections, including endpoints of degenerate triangles.
+    center=point+r*n
+    keep=((tri.min(axis=1)<=center+r+.1)&(tri.max(axis=1)>=center-r-.1)).all(axis=1)
+    t=tri[keep]-center
+    if not len(t):raise ValueError('no facet near contact')
+    edge=np.roll(t,-1,axis=1)-t
+    length2=(edge*edge).sum(axis=2)
+    u=np.clip(-(edge*t).sum(axis=2)/np.maximum(length2,1e-24),0.,1.)
+    on_edge=t+edge*u[:,:,None]
+    a,b,c=t.transpose(1,0,2)
+    normal=np.cross(b-a,c-a)
+    norm=np.linalg.norm(normal,axis=1)
+    normal/=np.maximum(norm[:,None],1e-24)
+    projected=normal*(normal*a).sum(axis=1)[:,None]
+    area=(np.cross(edge,projected[:,None]-t)*normal[:,None]).sum(axis=2)
+    inside=(norm>1e-12)&(area>=-1e-12).all(axis=1)
+    candidates=np.vstack([on_edge.reshape(-1,3),projected[inside]])
+    d=np.linalg.norm(candidates,axis=1)
+    j=np.argmin(d)
+    if d[j]<1e-9:raise ValueError('tip center on surface')
+    normal=-candidates[j]/d[j]
+    return dict(gap_mm=float(d[j]-r),normal=normal.tolist(),point=(center+candidates[j]).tolist(),
+                axis_error_deg=float(np.degrees(np.arccos(np.clip(n@normal,-1.,1.)))))
+
+
 def piston_check(name,solids,reached,p,n):
     """Nominal axial capture only. Retention does not prove pneumatic holding."""
     barrel=name[:-3]+'BARREL'
@@ -170,6 +197,11 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                          for j,p in enumerate(station.get('locators',[]))]
             center=bounds[i].mean(axis=0)
             vectors=[]
+            measured=[]
+            radii={'SUPPORT':station['pad_radius_mm'],'CLAMP':station['pad_radius_mm']}
+            for prefix,rows in [('SIDE',station['locators']),('REST',station.get('rests',[]))]:
+                radii.update({prefix+str(j):r['radius_mm'] for j,r in enumerate(rows)})
+            facets=pv[pt[owner==i]]
             for kind,point,normal in expected:
                 name='F'+str(i)+'_'+kind+'_PAD'
                 contact=dict(key=name,installed=name in fixed,anchored=name in reached)
@@ -182,6 +214,8 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                 if gap is None:gap=_gap(parts[i],fixed[name])
                 contact.update(spot_gap_mm=d,owner_gap_mm=gap,intersecting=gap==0.)
                 n=np.asarray(normal,float)
+                w=sphere_witness(facets,point,n,radii[kind])
+                contact['sphere_to_JT']=w
                 pad=mesh(*triangles[name])
                 def translated(dist):
                     return fcl.CollisionObject(pad,fcl.Transform(np.eye(3),dist*n))
@@ -191,6 +225,10 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                     d<=.001 and gap<=.001 and contact['retreat_gap_mm']>0 and contact['approach_hit'])
                 if contact['nominal_touch_witness'] and name in reached:
                     vectors.append(np.r_[n,np.cross(point-center,n)])
+                if (name in reached and -.000001<=w['gap_mm']<=.001 and w['axis_error_deg']<90
+                        and contact['retreat_gap_mm']>0 and contact['approach_hit']):
+                    direction=np.array(w['normal'])
+                    measured.append(np.r_[direction,np.cross(np.array(w['point'])-center,direction)])
                 if kind=='CLAMP':
                     motion=dict(stroke_mm=20.,product_hits=[],fixture_hits=[],exact_overlaps=[])
                     row['withdrawal']=motion
@@ -217,6 +255,11 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                                 motion['exact_overlaps'].append([float(travel),other,volume])
                                 break
             row['nearby_anchored_pads']=len(vectors)
+            row['sphere_contact_count']=len(measured)
+            if measured:
+                matrix=np.array(measured)
+                matrix[:,3:]/=max(1.,np.linalg.norm(bounds[i][1]-bounds[i][0]))
+                row['scaled_contact_singular_values']=np.linalg.svd(matrix,compute_uv=False).tolist()
             row['normal_constraint_rank']=int(np.linalg.matrix_rank(vectors,tol=1.e-6)) if vectors else 0
             row['unrestrained_modes_lower_bound_for_point_normals']=6-row['normal_constraint_rank']
         except Exception as e:
