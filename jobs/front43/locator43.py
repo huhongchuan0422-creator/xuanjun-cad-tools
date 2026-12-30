@@ -438,12 +438,15 @@ def run(out,tag,study,local,gt,mesh):
                     for coeff in ((1/3,)*3,(.5,.25,.25),(.25,.5,.25),(.25,.25,.5)):
                         for p in np.einsum('ijk,j->ik',tri[ordered],coeff):
                             yield p,0,True,12.,1.5
+            # Staged 158 has three downward contacts tilted toward -X.
+            # Prefer a +X stop to oppose the lateral component of their reactions.
+            reverse=tag=='staged' and owner_id==158 and j==0
             for pt0,requested,ring,limit,radius in trials():
                 p=pt0.copy()
                 if p@n-plane<30:continue
                 limits=cast(p)
                 if limits is None:continue
-                for sign,value in zip((-1,1),limits):
+                for sign,value in ([(1,limits[1]),(-1,limits[0])] if reverse else zip((-1,1),limits)):
                     if requested and requested!=sign:continue
                     if ring and abs(pt0[j]-value)>.01:continue
                     p[j]=value

@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib, json, math, os
 import numpy as np
+from seating import seating
 from scipy.optimize import linprog
 
 rev=os.environ.get('GITHUB_SHA','unknown')
@@ -138,7 +139,7 @@ for tag in ('part','tube','seat','staged'):
         actual=threshold(c,axis)
         alt=threshold(c,np.array(w['normal']))
         rows.append(dict(tag=tag,owner=s['owner'],axial=actual,normal_input_only=alt,
-                         ideal_probe_compliance=flexibility(a),
+                         ideal_probe_compliance=flexibility(a),seating=seating(c,axis),
                          frictionless=s['frictionless_axial_input']['equilibrium'],
                          rank=s['normal_constraint_rank'],
                          capture=s['withdrawal']['piston']['axial_capture_only']))
