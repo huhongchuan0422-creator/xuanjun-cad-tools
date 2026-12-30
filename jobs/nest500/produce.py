@@ -89,14 +89,21 @@ for uid,expected in enumerate(paths):
     seen.add(matches[0])
 assert len(seen)==len(cuts)==25
 assert len(boards)==len(parts)==25
-from collections import Counter
-def circle_id(x,y,r):return tuple(round(float(v),5) for v in (x,y,r))
-actual_holes=Counter(circle_id(*list(e.dxf.center)[:2],e.dxf.radius) for e in check.query('CIRCLE[layer=="HOLE_REF"]'))
+from shapely.geometry import LineString
+
+
 assert not list(check.query('CIRCLE ARC')) and all(e.closed for e in check.query('LWPOLYLINE[layer=="CUT"]'))
 assert all(len(row['title']['numbers']) for row in audit)
 for i,b in enumerate(boards):
     batch=[s for _,s,bi in targets if bi==i]
     assert all(s.difference(cuts[tree.nearest(paths[i])]).area<1e-5 for s in batch)
+    ids=[uid for uid,_,bi in targets if bi==i]
+    b['nearest_mm']={k:min((x.distance(y) for j,y in enumerate(batch) if idx!=j),default=None) for idx,(k,x) in enumerate(zip(ids,batch))}
+    b['apart']=[k for k,z in b['nearest_mm'].items() if z is not None and abs(z-.2)>.0001]
+    shell=cuts[tree.nearest(paths[i])].boundary.buffer(.00001)
+    for link in connections[i]['links']:
+        for rail in link['rails']:
+            assert LineString(rail).difference(shell).length<.00001
     b['minimum_gap']=min((a.distance(c) for a,c in itertools.combinations(batch,2)),default=None)
     u,v=b['x'],b['y']
     b['margins']=[min(s.bounds[0]-u for s in batch),min(s.bounds[1]-v for s in batch),min(u+400-s.bounds[2] for s in batch),min(v+500-s.bounds[3] for s in batch)]
@@ -105,6 +112,7 @@ for i,b in enumerate(boards):
     b['edge']=min(min(a.bounds[0]-b['x'],a.bounds[1]-b['y'],400+b['x']-a.bounds[2],500+b['y']-a.bounds[3]) for a in batch)
     assert b['minimum_gap'] is None or b['minimum_gap']>=b['gap']-.0001
     assert b['edge']>=b['margin']-.0001
+(out/'distance.json').write_text(json.dumps(boards))
 report=dict(holes=len(hole_targets),title_exceptions=title_report['exceptions'],release=False,boards=boards,qty=len(layout),failed=failed,sha256=hashlib.sha256(dwg.read_bytes()).hexdigest(),bytes=dwg.stat().st_size)
 (out/'checked.json').write_text(json.dumps(report))
 shutil.copy2(dwg,out/dwg.name)
