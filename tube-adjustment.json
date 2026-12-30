@@ -1,0 +1,428 @@
+{
+  "release": false,
+  "scope": "Shared mounting interface only, matched replaceable spacers and two keyed bushings. Not full travel of attached hardware.",
+  "axes": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "tests": [
+    {
+      "local_mm": [
+        -0.2,
+        -0.2,
+        -0.2
+      ],
+      "shim_mm": [
+        2.8,
+        2.8,
+        2.8
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        -0.2,
+        0.0
+      ],
+      "shim_mm": [
+        2.8,
+        2.8,
+        3.0
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        -0.2,
+        0.2
+      ],
+      "shim_mm": [
+        2.8,
+        2.8,
+        3.2
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        0.0,
+        -0.2
+      ],
+      "shim_mm": [
+        2.8,
+        3.0,
+        2.8
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        0.0,
+        0.0
+      ],
+      "shim_mm": [
+        2.8,
+        3.0,
+        3.0
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        0.0,
+        0.2
+      ],
+      "shim_mm": [
+        2.8,
+        3.0,
+        3.2
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        0.2,
+        -0.2
+      ],
+      "shim_mm": [
+        2.8,
+        3.2,
+        2.8
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        0.2,
+        0.0
+      ],
+      "shim_mm": [
+        2.8,
+        3.2,
+        3.0
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        -0.2,
+        0.2,
+        0.2
+      ],
+      "shim_mm": [
+        2.8,
+        3.2,
+        3.2
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        -0.2,
+        -0.2
+      ],
+      "shim_mm": [
+        3.0,
+        2.8,
+        2.8
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        -0.2,
+        0.0
+      ],
+      "shim_mm": [
+        3.0,
+        2.8,
+        3.0
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        -0.2,
+        0.2
+      ],
+      "shim_mm": [
+        3.0,
+        2.8,
+        3.2
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        0.0,
+        -0.2
+      ],
+      "shim_mm": [
+        3.0,
+        3.0,
+        2.8
+      ],
+      "screw_clearance_mm": 0.5,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shim_mm": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "screw_clearance_mm": 0.5,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "shim_mm": [
+        3.0,
+        3.0,
+        3.2
+      ],
+      "screw_clearance_mm": 0.5,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        0.2,
+        -0.2
+      ],
+      "shim_mm": [
+        3.0,
+        3.2,
+        2.8
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "shim_mm": [
+        3.0,
+        3.2,
+        3.0
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.0,
+        0.2,
+        0.2
+      ],
+      "shim_mm": [
+        3.0,
+        3.2,
+        3.2
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        -0.2,
+        -0.2
+      ],
+      "shim_mm": [
+        3.2,
+        2.8,
+        2.8
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        -0.2,
+        0.0
+      ],
+      "shim_mm": [
+        3.2,
+        2.8,
+        3.0
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        -0.2,
+        0.2
+      ],
+      "shim_mm": [
+        3.2,
+        2.8,
+        3.2
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        0.0,
+        -0.2
+      ],
+      "shim_mm": [
+        3.2,
+        3.0,
+        2.8
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "shim_mm": [
+        3.2,
+        3.0,
+        3.0
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        0.0,
+        0.2
+      ],
+      "shim_mm": [
+        3.2,
+        3.0,
+        3.2
+      ],
+      "screw_clearance_mm": 0.3,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        0.2,
+        -0.2
+      ],
+      "shim_mm": [
+        3.2,
+        3.2,
+        2.8
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 0.8,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        0.2,
+        0.0
+      ],
+      "shim_mm": [
+        3.2,
+        3.2,
+        3.0
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.0,
+      "clashes": []
+    },
+    {
+      "local_mm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "shim_mm": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "screw_clearance_mm": 0.217157287525381,
+      "pin_end_gap_mm": 1.2,
+      "clashes": []
+    }
+  ]
+}
