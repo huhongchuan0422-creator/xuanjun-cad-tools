@@ -1,0 +1,318 @@
+{
+ "part-JT": {
+  "source": "7fd2ceae74687d7963ce6d39c130b80932f4c64ee57def01c3a421e36cea0040",
+  "owners": 851,
+  "rims": 1584,
+  "diameters": [
+   [
+    "8.0",
+    647
+   ],
+   [
+    "9.0",
+    245
+   ],
+   [
+    "7.0",
+    239
+   ],
+   [
+    "6.8",
+    137
+   ],
+   [
+    "6.7",
+    100
+   ],
+   [
+    "6.6",
+    85
+   ],
+   [
+    "8.4",
+    42
+   ],
+   [
+    "8.5",
+    35
+   ],
+   [
+    "9.5",
+    20
+   ],
+   [
+    "6.5",
+    14
+   ],
+   [
+    "6.9",
+    12
+   ],
+   [
+    "8.3",
+    7
+   ]
+  ],
+  "scope": "axis-aligned JT rims only, no identification of holes, pins, threads or fits"
+ },
+ "part-DisplayJT": {
+  "source": "7fd2ceae74687d7963ce6d39c130b80932f4c64ee57def01c3a421e36cea0040",
+  "owners": 758,
+  "rims": 889,
+  "diameters": [
+   [
+    "8.0",
+    340
+   ],
+   [
+    "7.0",
+    197
+   ],
+   [
+    "9.0",
+    174
+   ],
+   [
+    "6.8",
+    62
+   ],
+   [
+    "8.5",
+    36
+   ],
+   [
+    "6.7",
+    20
+   ],
+   [
+    "6.5",
+    18
+   ],
+   [
+    "6.6",
+    12
+   ],
+   [
+    "9.5",
+    10
+   ],
+   [
+    "7.9",
+    8
+   ],
+   [
+    "8.4",
+    8
+   ],
+   [
+    "6.9",
+    2
+   ]
+  ],
+  "scope": "axis-aligned JT rims only, no identification of holes, pins, threads or fits"
+ },
+ "seat-JT": {
+  "source": "1d66f13943c97b9ef43e70508b049cbe0863cb8f7619822adeeb386834b56a85",
+  "owners": 941,
+  "rims": 1099,
+  "diameters": [
+   [
+    "8.0",
+    436
+   ],
+   [
+    "9.0",
+    216
+   ],
+   [
+    "7.0",
+    150
+   ],
+   [
+    "6.8",
+    77
+   ],
+   [
+    "8.5",
+    50
+   ],
+   [
+    "6.7",
+    27
+   ],
+   [
+    "8.4",
+    24
+   ],
+   [
+    "6.6",
+    21
+   ],
+   [
+    "8.3",
+    17
+   ],
+   [
+    "8.8",
+    12
+   ],
+   [
+    "9.5",
+    11
+   ],
+   [
+    "9.6",
+    10
+   ]
+  ],
+  "scope": "axis-aligned JT rims only, no identification of holes, pins, threads or fits"
+ },
+ "seat-DisplayJT": {
+  "source": "1d66f13943c97b9ef43e70508b049cbe0863cb8f7619822adeeb386834b56a85",
+  "owners": 940,
+  "rims": 615,
+  "diameters": [
+   [
+    "8.0",
+    203
+   ],
+   [
+    "7.0",
+    108
+   ],
+   [
+    "9.0",
+    108
+   ],
+   [
+    "8.5",
+    67
+   ],
+   [
+    "6.8",
+    30
+   ],
+   [
+    "6.6",
+    25
+   ],
+   [
+    "8.8",
+    12
+   ],
+   [
+    "6.7",
+    11
+   ],
+   [
+    "8.3",
+    9
+   ],
+   [
+    "8.4",
+    6
+   ],
+   [
+    "9.6",
+    4
+   ],
+   [
+    "7.1",
+    4
+   ]
+  ],
+  "scope": "axis-aligned JT rims only, no identification of holes, pins, threads or fits"
+ },
+ "tube-JT": {
+  "source": "df79f6d412375064274c1dbb41e678259707c58e548d37b960e177c7cc726815",
+  "owners": 160,
+  "rims": 231,
+  "diameters": [
+   [
+    "8.0",
+    90
+   ],
+   [
+    "9.0",
+    45
+   ],
+   [
+    "7.0",
+    41
+   ],
+   [
+    "8.5",
+    18
+   ],
+   [
+    "6.8",
+    13
+   ],
+   [
+    "8.4",
+    10
+   ],
+   [
+    "8.6",
+    4
+   ],
+   [
+    "8.3",
+    4
+   ],
+   [
+    "9.6",
+    2
+   ],
+   [
+    "7.6",
+    2
+   ],
+   [
+    "9.1",
+    1
+   ],
+   [
+    "9.2",
+    1
+   ]
+  ],
+  "scope": "axis-aligned JT rims only, no identification of holes, pins, threads or fits"
+ },
+ "tube-DisplayJT": {
+  "source": "df79f6d412375064274c1dbb41e678259707c58e548d37b960e177c7cc726815",
+  "owners": 160,
+  "rims": 151,
+  "diameters": [
+   [
+    "8.0",
+    55
+   ],
+   [
+    "7.0",
+    38
+   ],
+   [
+    "9.0",
+    24
+   ],
+   [
+    "8.5",
+    20
+   ],
+   [
+    "6.8",
+    8
+   ],
+   [
+    "8.3",
+    4
+   ],
+   [
+    "6.9",
+    2
+   ]
+  ],
+  "scope": "axis-aligned JT rims only, no identification of holes, pins, threads or fits"
+ }
+}
