@@ -16,6 +16,7 @@ def upgrade(cq,tag,solids,out,report):
     def fit(item,foot,row):
         base,table,height={'seat':(0.,'SF_TABLE',14.),'tube':(24.,'Tube_base_table',15.)}[tag]
         a,b=item['uv']
+        if tag=='tube' and foot.startswith('Tube_R') and foot.endswith('_stand'):height=16.
         name=item['name']
         def cyl(r,lo,hi):
             return cq.Solid.makeCylinder(r,hi-lo,(a,b,base+lo))
@@ -74,7 +75,7 @@ def upgrade(cq,tag,solids,out,report):
     for joint in report['joints']:
         if joint['status']!='modelled':continue
         for item in joint['M8']:
-            if not item['driver_hits']:continue
+            if not item['driver_hits'] and not (tag=='tube' and joint['foot'].endswith('_stand')):continue
             row=dict(name=item['name'],uv=item['uv'],foot=joint['foot'],
                      original_hits=item['driver_hits'],converted=False)
             result['checks'].append(row)

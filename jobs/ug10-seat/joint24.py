@@ -62,11 +62,14 @@ def upgrade(cq,tag,solids,out):
         key=frame[:-9]
         gb=key=='SF_GB_SHOULDER'
         prefix='SF_GB' if gb else stock[frame][:-5]
-        height=18 if gb else stack
+        cartridge=tube and key.endswith('_stand') and key.startswith('Tube_R')
+        height=18 if gb else 16 if cartridge else stack
         record={'foot':key,'status':'unchanged','issues':[],'M8':[],'D8':[]}
         report['joints'].append(record)
         try:
-            if gb:
+            if cartridge:
+                src=old=[]
+            elif gb:
                 src=[prefix+'_BOLT'+str(i) for i in range(1,5)]
                 old=src+[prefix+'_'+suffix+str(i) for suffix in ('WASHER','NUT') for i in range(1,5)]
                 oldpins=sorted(n for n in s if re.fullmatch(re.escape(prefix)+r'_DOWEL\d+',n))
@@ -84,8 +87,12 @@ def upgrade(cq,tag,solids,out):
             else:
                 src=[k for k in s if re.fullmatch(re.escape(prefix)+r'_\d+_\d+_bolt',k)]
                 old=src+[k[:-4]+'nut' for k in src]
-            if len(src)!=4 or not all(n in s for n in old):raise ValueError('legacy bolt pattern not identified')
-            pattern=sorted(axis(s[k]) for k in src)
+            if cartridge:
+                cx,cy=axis(s[frame])
+                pattern=[(cx+i,cy+j) for i in (-13.,13.) for j in (-11.,11.)]
+            else:
+                if len(src)!=4 or not all(n in s for n in old):raise ValueError('legacy bolt pattern not identified')
+                pattern=sorted(axis(s[k]) for k in src)
             pins=[axis(s[k]) for k in oldpins] if gb else pattern[1:3]
             bolts=pattern if gb else [pattern[0],pattern[-1]]
             record.update(former_pattern=pattern,proposed_M8=bolts,proposed_D8=pins)

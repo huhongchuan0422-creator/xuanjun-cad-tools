@@ -20,18 +20,12 @@ def build(cq,add,cx,cz,box,rod,cutters):
         def plane(a):return cq.Workplane(cq.Plane(origin=point(a),xDir=(0,1,0),normal=tuple(AXIS)))
         key=f'Tube_R{i}_'
         x=cx+41
-        # All four base screws enter from below, none hidden by the cartridge.
+        # The final table and stand bores are cut as a matched set with
+        # joint24 and access29 after the adjustment stack is generated.
         base=box(x,y,24,42,38,16)
         stem=box(x,y,40,22,24,cz+74-40)
         tower=base.fuse(stem,ring(72,120,21)).cut(ring(5,162,p))
-        taps=[]
-        for j,(u,v) in enumerate(itertools.product([x-13,x+13],[y-11,y+11]),1):
-            cutters.extend((rod(u,v,-1,5.8,8),rod(u,v,6,3.4,19)))
-            taps.append(rod(u,v,23,2.675,13).fuse(rod(u,v,35,2.5,3)).clean())
-            bolt=rod(u,v,7,3,17).fuse(rod(u,v,1,5,6),rod(u,v,24,2.675,11))
-            recess=cq.Workplane("XY",origin=(u,v,0)).polygon(6,5.774).extrude(5).val()
-            add(key+'base_M6_'+str(j),bolt.cut(recess).clean())
-        add(key+'stand',tower.cut(*taps).clean())
+        add(key+'stand',tower.clean())
         # Front gland, 0.8 captive travel, self-contained compression stack.
         # The external travel thread extends past the entire support after opening.
         case=ring(34,139,p).cut(ring(33,46.5,12.513),ring(46.5,102.9,12))
@@ -148,9 +142,9 @@ def release(cq,parts,add,out):
             thread_release.append(abs(pad.translate(tuple(-float(delta)*AXIS)).intersect(nose).Volume()))
         # Pin and thread engagement are independent geometric checks only.
         under=[]
-        for j in range(1,5):
-            b=parts[key+'base_M6_'+str(j)].BoundingBox()
-            tool=cq.Solid.makeCylinder(3.,80,((b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2,-79.01))
+        for j in (1,2):
+            b=parts[key+'base_M8_'+str(j)].BoundingBox()
+            tool=cq.Solid.makeCylinder(5.,120,((b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2,-120.01))
             under.append([n for n,(s,bb) in fixed.items() if possible(tool.BoundingBox(),bb) and abs(tool.intersect(s).Volume())>.001])
         summary.append(dict(**q,states=states,pin_block=pin_block,pad_without_pin=thread_release,internal_checks=total,internal_hits=self_hits,pair_checks=checks,motion_hits=results,opened_intersections=internal,
              tools=clearance_tools,lower_access=under,minimum_mesh_gap=min_gap))

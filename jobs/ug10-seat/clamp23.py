@@ -20,6 +20,8 @@ def upgrade(cq,tag,solids,out):
     # A post and its shoe may already have been machined as one blank.
     # Use the original stock provenance, then isolate the actual table face.
     lineage={k:k for k in S if k.lower().endswith('_foot') or k=='SF_GB_SHOULDER'}
+    if tag=='tube':
+        lineage.update({f'Tube_R{i}_stand':f'Tube_R{i}_base_foot' for i in range(1,5)})
     path=out/(tag+'-blanks.json')
     if path.exists():
         for row in json.loads(path.read_text())['blanks']:
