@@ -54,6 +54,33 @@ def threshold(c,axis):
             if candidate:hi=mid
             else:lo=mid
     return dict(lower=max(mu_tip,lo*math.cos(math.pi/ring)),upper=max(mu_tip,hi),tip=mu_tip,passive_upper=hi)
+def flexibility(st):
+    # Small deflection, ideal fixed foot and rigid corner, one newton along
+    # each probe. E is a comparison assumption. No shoulder or joint compliance.
+    E=210000.
+    def area(d):return math.pi*d*d/4
+    def inertia(d):return math.pi*d**4/64
+    result=[]
+    n=np.array(st['axis'])
+    for kind,items in [('SIDE',st['locators']),('REST',st['rests'])]:
+        for j,r in enumerate(items):
+            h=float((np.array(r['point'])-np.array(r['base']))@n)-16.
+            depth=r.get('elbow_depth_mm',0.)
+            L=r.get('reach_mm',0.)
+            if kind=='SIDE':
+                L=r['offset_mm']
+                # Horizontal reaction at the post head, axial nose.
+                travel=h**3/(3*E*inertia(16))+(L-14)/(E*area(12))
+                moment=h
+            else:
+                # Eccentric axial force applies constant moment to the upright.
+                travel=(h-14)/(E*area(16))+L**2*(h-depth)/(E*inertia(16))+L**3/(3*E*inertia(15))
+                moment=L
+            travel+=max(0.,13-r['radius_mm'])/(E*area(2*r['radius_mm']))
+            result.append(dict(key=kind+str(j),height_mm=h,reach_mm=L,
+                               deflection_mm_per_100N=100*travel,foot_moment_Nmm_per_100N=100*moment))
+    return result
+
 rows=[]
 for tag in ('part','tube','seat','staged'):
     info=read(tag+'-inspect43.json')
@@ -80,10 +107,11 @@ for tag in ('part','tube','seat','staged'):
         actual=threshold(c,axis)
         alt=threshold(c,np.array(w['normal']))
         rows.append(dict(tag=tag,owner=s['owner'],axial=actual,normal_input_only=alt,
+                         ideal_probe_compliance=flexibility(a),
                          frictionless=s['frictionless_axial_input']['equilibrium'],
                          rank=s['normal_constraint_rank'],
                          capture=s['withdrawal']['piston']['axial_capture_only']))
     assert not target
 assert len(rows)==12
 Path('out/friction.json').write_text(json.dumps(dict(source=rev,inputs=inputs,release=False,rows=rows,
-    limits='Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical.'),indent=2,allow_nan=False))
+    limits='Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical. Probe comparison only: E=210000 MPa, fixed foot, rigid elbow, no joint or shear compliance, 100 N per probe separately, not actual loads.'),indent=2,allow_nan=False))

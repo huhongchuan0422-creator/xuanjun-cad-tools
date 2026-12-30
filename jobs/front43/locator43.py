@@ -197,7 +197,7 @@ def run(out,tag,study,local,gt,mesh):
         for s in (-15.5,15.5):
             probes.append(cyl_probe(p+s*(d+np.cross(n,d)),n,22,30,6.5))
         return admit(probes)
-    def tip(p,outward,length,r,body,cast,end_ring=False,limit_deg=None):
+    def tip(p,outward,length,r,body,cast,end_ring=False,limit_deg=None,narrow=False):
         if length<=.002:return None
         # Ball end allows local draft on the product. Find first contact
         # on the requested owner before checking every other component.
@@ -206,7 +206,7 @@ def run(out,tag,study,local,gt,mesh):
         # The end ring can be narrower than the full ball diameter.
         # Verify the local bearing patch plus the complete ball and stem.
         # Do not allow an off-axis contact to masquerade as an axial stop.
-        for fraction in ((.35,) if end_ring else (.8,)):
+        for fraction in ((.35,) if end_ring or narrow else (.8,)):
             depths=[]
             for angle in np.arange(8)*np.pi/4:
                 pt=p.copy()
@@ -215,7 +215,7 @@ def run(out,tag,study,local,gt,mesh):
                 ray=cast(pt)
                 if ray is None:return None
                 depths.append((p[j]-ray[side])*outward[j])
-            if max(map(abs,depths))>(.01 if end_ring else .55*r):return None
+            if max(map(abs,depths))>(.01 if end_ring else (.1 if narrow else .55)*r):return None
         def sphere(s):
             return fcl.CollisionObject(fcl.Sphere(r),fcl.Transform(np.eye(3),p+(r+s)*outward))
         if not touches(sphere(-.002),body) or touches(sphere(.6*r),body):return None
@@ -292,7 +292,100 @@ def run(out,tag,study,local,gt,mesh):
                     if first_y is not None:return chosen
                     first_y=p[1]
         return chosen
-    def lateral(tri,vertices,body,existing=None):
+    def lateral(tri,vertices,body,existing=None,late=False):
+        if late:
+            # The existing pair and all of the support hardware remain fixed.
+            result=list(existing or [])
+            if tag!='part' or len(result)!=2:return result
+            st=next((s for s in stations if s.get('locators') is existing),None)
+            owner_id=st['owner'] if st else next((k for k,g in groups.items() if g is tri),None)
+            if owner_id!=57:return result
+            rec=next(r for r in records if r['owner']==owner_id)
+            diag=rec['third_side_search']=dict(status='no_direct_solution',directions={})
+            center=(vertices.min(0)+vertices.max(0))/2
+            def row(q,d):
+                return np.array([d@u,d@v,np.cross(q-center,d)@n/100.])
+            def witness(loc):
+                w=sphere_witness(tri,np.asarray(loc['point']),np.asarray(loc['outward']),loc['radius_mm'])
+                return row(np.asarray(w['point']),np.asarray(w['normal']))
+            prior=[witness(r) for r in result]
+            diag['original_rank']=int(np.linalg.matrix_rank(prior,tol=1e-6))
+            if diag['original_rank']<2:return result
+            tangents=tri[:,1:]-tri[:,0,None]
+            normals=np.cross(tangents[:,0],tangents[:,1])
+            weights=np.linalg.norm(normals,axis=1)
+            winners=[]
+            for j in (2,0):
+                across=2-j
+                cast=_raycast(tri,j)
+                old=next((r for r in result if abs(r['outward'][j])>.99),None)
+                if old is None:continue
+                anchor=old['point'][across]
+                idx=np.flatnonzero((weights>1e-6)&(np.abs(normals[:,j])>.93*weights))
+                idx=idx[np.argsort(-weights[idx],kind='stable')[:200]]
+                seeds=list(_points(vertices,tri,j))
+                # Thin stamped edges: interpolate in the actual triangular
+                # faces, with near-midline samples on each of the long edges.
+                for a in (.1,.25,.4,.5,.6,.75,.9):
+                    for shift in range(3):
+                        bary=np.roll([a,(1-a)/2,(1-a)/2],shift)
+                        seeds.extend(np.einsum('ijk,j->ik',tri[idx],bary))
+                seeds.sort(key=lambda p:-abs(p[across]-anchor))
+                for sign in (-1,1):
+                    stats=Counter()
+                    diag['directions'][('+' if sign>0 else '-')+'XYZ'[j]]=stats
+                    d=np.eye(3)[j]*sign
+                    seen=set()
+                    for p in seeds:
+                        lever=abs(p[across]-anchor)
+                        if lever<12.:break
+                        k=tuple(np.round([p[axis],p[across]],2))
+                        if k in seen:continue
+                        seen.add(k);stats['samples']+=1
+                        limits=cast(p)
+                        if limits is None:continue
+                        stats['on_surface']+=1
+                        pole=p.copy();pole[j]=limits[int(sign>0)]
+                        if pole@n-plane<30:continue
+                        # Full offset range of existing straight posts; a
+                        # longer side post would need new strength evidence.
+                        offsets=[]
+                        for s in range(26,95,2):
+                            b=plate_point(pole+s*d)
+                            if landing(b) and separated(b):offsets.append(float(s))
+                        if not offsets:continue
+                        stats['has_foot_space']+=1
+                        for flat in (True,False):
+                            q=pole.copy()
+                            pad=tip(q,d,13.,1.5,body,cast,flat,limit_deg=20.)
+                            if pad is not None:break
+                        if pad is None or conflict(pad):continue
+                        stats['tip_clear']+=1
+                        w=sphere_witness(tri,q,d,1.5)
+                        if not -.000001<=w['gap_mm']<=.001:continue
+                        contact=row(np.asarray(w['point']),np.asarray(w['normal']))
+                        volume=float(abs(np.linalg.det(prior+[contact])))
+                        if volume<.1:continue
+                        stats['independent']+=1
+                        for s in offsets:
+                            base=plate_point(q+s*d)
+                            if not landing(base) or not separated(base):continue
+                            post=passive_post(base,q,d,1.5,True)
+                            if post is None or conflict(post):continue
+                            stats['post_clear']+=1
+                            loc=dict(point=q.tolist(),outward=d.tolist(),base=base.tolist(),radius_mm=1.5,
+                                offset_mm=s,screen_angle_deg=20.,flat_patch=flat,supplemental=True,
+                                opposite=bool(sign*old['outward'][j]<0),lever_mm=float(lever),
+                                planar_rank_after=3,normal_det=volume,witness_error_deg=w['axis_error_deg'])
+                            winners.append((volume,-w['axis_error_deg'],-s,loc,pad+post))
+                            break
+                        if stats['post_clear']>=6:break
+            if winners:
+                _,_,_,loc,parts=max(winners,key=lambda c:c[:3])
+                hardware.extend(parts);feet.append(np.array(loc['base']))
+                result.append(loc)
+                diag.update(status='candidate',accepted=loc)
+            return result
         if tag=='tube' and np.ptp(vertices[:,1])>400:
             return tube_stops(tri,vertices,body)
         result=[] if existing is None else list(existing)
@@ -610,27 +703,45 @@ def run(out,tag,study,local,gt,mesh):
             for weights in ((.1,.45,.45),(.45,.1,.45),(.45,.45,.1),(.6,.2,.2),(.2,.6,.2),(.2,.2,.6)):
                 samples.extend(np.einsum('ijk,j->ik',faceset,weights))
         samples.sort(key=lever,reverse=True)
+        stats=st['rest_search']=Counter()
+        tight=tag=='seat' and i in (0,121)
+        directions=[u,-u,v,-v]
+        if tight:
+            directions.extend(np.cos(a)*u+np.sin(a)*v for a in np.arange(1,24)*np.pi/12
+                              if abs(np.sin(2*a))>1.e-6)
+        seen=set()
         for p in samples:
             if lever(p)<4:break
+            stats['offset_samples']+=1
             lim=cast(p)
             if lim is None:continue
             p[axis]=lim[int(n[axis]<0)]
             h=float(p@n-plane)
             if h<68:continue
+            stats['accessible_height']+=1
             for r,flat in ((2.,False),(1.5,False),(1.5,True)):
                 q=p.copy()
                 pad=tip(q,-n,13.,r,body,cast,end_ring=flat,limit_deg=25.)
                 if pad is not None:break
+            if pad is None and tight:
+                q=p.copy()
+                pad=tip(q,-n,13.,r,body,cast,narrow=True,limit_deg=15.)
             if pad is None or conflict(pad):continue
+            stats['clear_tip']+=1
             found=False
-            for depth in (36.,50.,68.,88.,108.,130.):
+            for depth in ((36.,42.,50.,60.,68.,78.,88.,108.,130.) if tight else (36.,50.,68.,88.,108.,130.)):
                 mid=q-depth*n
                 if mid@n-plane<32:break
                 stem=admit([cyl_probe(q,-n,13,14,4.5),cyl_probe(q,-n,14,depth+4,8)])
                 if stem is None:break
-                for dist,d in product((30.,42.,54.,66.,78.),(u,-u,v,-v)):
+                stats['clear_stem']+=1
+                key=tuple(np.round(mid/2))
+                if tight and key in seen:continue
+                seen.add(key)
+                for dist,d in product((30.,42.,54.,66.,78.),directions):
                     base=plate_point(mid+dist*d)
                     if not separated(base) or not landing(base):continue
+                    stats['free_foot']+=1
                     post=admit([mount_probe(base),cyl_probe(base,n,15,mid@n-plane+4,8),
                                 cyl_probe(mid,d,-6,dist+6,8)])
                     if post is None or conflict(stem+post):continue
@@ -639,9 +750,18 @@ def run(out,tag,study,local,gt,mesh):
                     hardware.extend(pad+stem+post)
                     feet.append(base)
                     found=True
+                    stats['installed_candidate']+=1
                     break
                 if found:break
             if found:break
+    for st in stations:
+        i=st['owner']
+        if tag!='part' or i!=57 or len(st['locators'])>=3:continue
+        idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+        body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+        st['locators']=lateral(groups[i],pv[idx],body,existing=st['locators'],late=True)
+        for row in missing:
+            if row['owner']==i:row['side_contact_count']=len(st['locators'])
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
