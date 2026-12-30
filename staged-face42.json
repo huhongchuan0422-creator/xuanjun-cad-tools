@@ -1,0 +1,1848 @@
+{
+  "tag": "staged",
+  "release": false,
+  "fixed_table": "Plate",
+  "front_normal": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "axis": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "origin": [
+    1269.4083452224731,
+    380.00038266181946,
+    193.3680921792984
+  ],
+  "minimum_height_mm": 155.49471974372864,
+  "plate_product_distance_mm": 155.4947197684072,
+  "choices": [
+    {
+      "angle_deg": 0,
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank": [
+        3,
+        0,
+        3,
+        -0.6443044725369671
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": -0.688262,
+          "seam_side": 0.23679768248677976,
+          "plate_gap_mm": 157.8522312523323
+        },
+        {
+          "id": "S08",
+          "shank_projection": -0.686234,
+          "seam_side": 0.2210545637292848,
+          "plate_gap_mm": 115.76388925516889
+        },
+        {
+          "id": "S14",
+          "shank_projection": -0.15327,
+          "seam_side": 0.42560928124696834,
+          "plate_gap_mm": 202.79483191701627
+        }
+      ]
+    },
+    {
+      "angle_deg": 180,
+      "rotation": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "translation": [
+        2538.8166904449463,
+        0.0,
+        386.7361843585968
+      ],
+      "rank": [
+        3,
+        3,
+        0,
+        0.6443044725369671
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": 0.688262,
+          "seam_side": -0.23679768248677976,
+          "plate_gap_mm": 186.85745700919867
+        },
+        {
+          "id": "S08",
+          "shank_projection": 0.686234,
+          "seam_side": -0.2210545637292848,
+          "plate_gap_mm": 184.45294320562996
+        },
+        {
+          "id": "S14",
+          "shank_projection": 0.15327,
+          "seam_side": -0.42560928124696834,
+          "plate_gap_mm": 178.43975015236776
+        }
+      ]
+    },
+    {
+      "angle_deg": 90,
+      "rotation": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "translation": [
+        1076.0402530431747,
+        0.0,
+        1504.6639740467072
+      ],
+      "rank": [
+        3,
+        2,
+        3,
+        0.13066300419148158
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": 0.162166,
+          "seam_side": 0.23499533090269545,
+          "plate_gap_mm": 253.3532064521935
+        },
+        {
+          "id": "S08",
+          "shank_projection": 0.170646,
+          "seam_side": 0.20493159382091608,
+          "plate_gap_mm": 246.61545956861866
+        },
+        {
+          "id": "S14",
+          "shank_projection": -0.690305,
+          "seam_side": 0.048229079467869994,
+          "plate_gap_mm": 112.32437843536994
+        }
+      ]
+    },
+    {
+      "angle_deg": -90,
+      "rotation": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "translation": [
+        1462.7764374017715,
+        0.0,
+        -1034.1527163982391
+      ],
+      "rank": [
+        3,
+        1,
+        0,
+        -0.13066300419148158
+      ],
+      "zones": [
+        {
+          "id": "S05",
+          "shank_projection": -0.162166,
+          "seam_side": -0.23499533090269545,
+          "plate_gap_mm": 208.9253273442841
+        },
+        {
+          "id": "S08",
+          "shank_projection": -0.170646,
+          "seam_side": -0.20493159382091608,
+          "plate_gap_mm": 114.96512311269008
+        },
+        {
+          "id": "S14",
+          "shank_projection": 0.690305,
+          "seam_side": -0.048229079467869994,
+          "plate_gap_mm": 233.3111471828127
+        }
+      ]
+    }
+  ],
+  "selected_deg": 180,
+  "rotation": [
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.0,
+      0.0,
+      -1.0
+    ]
+  ],
+  "translation": [
+    2538.8166904449463,
+    0.0,
+    386.7361843585968
+  ],
+  "changed": true,
+  "omitted_preweld_poses": [],
+  "all_poses": [
+    {
+      "id": "S05",
+      "tip": [
+        1288.1517864449463,
+        199.210045,
+        184.3997653585968
+      ],
+      "axis": [
+        0.162166,
+        -0.707105,
+        0.688262
+      ],
+      "matrix": [
+        [
+          -0.872973,
+          0.426115,
+          0.237369
+        ],
+        [
+          -0.126092,
+          0.272956,
+          -0.953727
+        ],
+        [
+          -0.471189,
+          -0.862509,
+          -0.184553
+        ]
+      ],
+      "tangent": [
+        -0.973866,
+        -0.002283,
+        0.227112
+      ],
+      "path_span": [
+        -8.007848,
+        8.007974
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "S08",
+      "tip": [
+        1285.7538754449463,
+        562.999651,
+        184.9960103585968
+      ],
+      "axis": [
+        0.170646,
+        0.707081,
+        0.686234
+      ],
+      "matrix": [
+        [
+          0.805678,
+          -0.207932,
+          0.554659
+        ],
+        [
+          -0.569683,
+          -0.015423,
+          0.82172
+        ],
+        [
+          -0.162307,
+          -0.978022,
+          -0.130881
+        ]
+      ],
+      "tangent": [
+        0.971194,
+        -0.003141,
+        -0.23827
+      ],
+      "path_span": [
+        -5.531247,
+        5.531128
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "S14",
+      "tip": [
+        1273.2551404449464,
+        198.633552,
+        177.2488333585968
+      ],
+      "axis": [
+        -0.690305,
+        -0.707097,
+        0.15327
+      ],
+      "matrix": [
+        [
+          -0.394954,
+          0.604681,
+          -0.691645
+        ],
+        [
+          0.918699,
+          0.261365,
+          -0.296108
+        ],
+        [
+          0.001721,
+          -0.752363,
+          -0.658747
+        ]
+      ],
+      "tangent": [
+        -0.221753,
+        0.005127,
+        -0.975089
+      ],
+      "path_span": [
+        -5.525342,
+        5.525301
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "base_clearance": {
+    "S05": {
+      "samples": 81,
+      "minimum_mm": 185.06475800542103,
+      "intersections": 0
+    },
+    "S08": {
+      "samples": 76,
+      "minimum_mm": 183.13500144650754,
+      "intersections": 0
+    },
+    "S14": {
+      "samples": 76,
+      "minimum_mm": 173.23828349473706,
+      "intersections": 0
+    }
+  },
+  "stock_candidates": [
+    10,
+    57,
+    125,
+    127,
+    145,
+    158
+  ],
+  "owners": [
+    {
+      "jt_owner": 5,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.2161283493042,
+          420.5469787120819,
+          178.484246134758
+        ],
+        [
+          1279.742956161499,
+          426.54699087142944,
+          182.7758103609085
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 10,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1273.5886573791504,
+          521.630048751831,
+          198.82722198963165
+        ],
+        [
+          1292.5869226455688,
+          528.3300876617432,
+          217.82703697681427
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 11,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1292.8643226623535,
+          535.1300239562988,
+          177.06936597824097
+        ],
+        [
+          1298.8643646240234,
+          550.1300692558289,
+          183.0693632364273
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 15,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.1773643493652,
+          522.1300721168518,
+          165.5360460281372
+        ],
+        [
+          1276.7040729522705,
+          528.130054473877,
+          169.82761025428772
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 24,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.2160091400146,
+          197.9999989271164,
+          178.48429083824158
+        ],
+        [
+          1279.74271774292,
+          203.99999618530273,
+          182.7758550643921
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 29,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.8628177642822,
+          557.6300621032715,
+          168.45667362213135
+        ],
+        [
+          1278.9890766143799,
+          563.6300444602966,
+          179.56306040287018
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 33,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.1420221328735,
+          557.6300621032715,
+          180.34684658050537
+        ],
+        [
+          1283.4335565567017,
+          563.6300444602966,
+          186.87359988689423
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 35,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.4606266021729,
+          522.5496292114258,
+          211.90959215164185
+        ],
+        [
+          1279.7107696533203,
+          528.540313243866,
+          218.24730932712555
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 38,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0625305175781,
+          420.5469787120819,
+          178.06202173233032
+        ],
+        [
+          1293.1690216064453,
+          426.54699087142944,
+          186.18817627429962
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 43,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1286.9304418563843,
+          557.6300621032715,
+          178.51895093917847
+        ],
+        [
+          1291.2219762802124,
+          563.6300444602966,
+          185.04568934440613
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 57,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1264.69886302948,
+          556.8803548812866,
+          197.32916355133057
+        ],
+        [
+          1294.084072113037,
+          557.8804016113281,
+          228.28222811222076
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 60,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.8628177642822,
+          522.1300721168518,
+          168.45667362213135
+        ],
+        [
+          1278.9889574050903,
+          528.130054473877,
+          179.56307530403137
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 72,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1292.8643226623535,
+          550.1300692558289,
+          177.06936597824097
+        ],
+        [
+          1298.8643646240234,
+          553.130030632019,
+          183.0693632364273
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 74,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1287.5819206237793,
+          522.5496292114258,
+          203.79666984081268
+        ],
+        [
+          1295.0856685638428,
+          528.5496115684509,
+          216.27555787563324
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 86,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0626497268677,
+          522.1300721168518,
+          179.20441925525665
+        ],
+        [
+          1288.3012294769287,
+          528.130054473877,
+          186.18814647197723
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 92,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0626497268677,
+          557.6300621032715,
+          179.20441925525665
+        ],
+        [
+          1288.3013486862183,
+          563.6300444602966,
+          186.18813157081604
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 94,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1291.7979955673218,
+          420.5469787120819,
+          177.37655341625214
+        ],
+        [
+          1296.0896492004395,
+          426.54699087142944,
+          183.9032918214798
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 97,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.141902923584,
+          420.5469787120819,
+          180.34689128398895
+        ],
+        [
+          1283.433437347412,
+          426.54699087142944,
+          186.8736296892166
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 98,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1272.3948955535889,
+          522.5496292114258,
+          199.68052208423615
+        ],
+        [
+          1278.9264917373657,
+          528.540313243866,
+          205.60307800769806
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 107,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1291.7981147766113,
+          198.54697585105896,
+          177.37656831741333
+        ],
+        [
+          1296.0896492004395,
+          204.5469880104065,
+          183.903306722641
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 116,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1286.9303226470947,
+          522.1300721168518,
+          178.51896584033966
+        ],
+        [
+          1291.2219762802124,
+          528.130054473877,
+          185.04570424556732
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 119,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1271.388053894043,
+          197.9999989271164,
+          170.69591581821442
+        ],
+        [
+          1277.9148817062378,
+          203.99999618530273,
+          174.98748004436493
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 125,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1266.3582563400269,
+          525.6300568580627,
+          165.39014875888824
+        ],
+        [
+          1301.8274307250977,
+          560.1300597190857,
+          231.24146461486816
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 127,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1189.6474361419678,
+          201.49999856948853,
+          171.2670922279358
+        ],
+        [
+          1349.1692543029785,
+          422.49998450279236,
+          229.08270359039307
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 129,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1292.8643226623535,
+          532.1300625801086,
+          177.06936597824097
+        ],
+        [
+          1298.8643646240234,
+          535.1300239562988,
+          183.0693632364273
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 133,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1272.073745727539,
+          420.5469787120819,
+          173.61651360988617
+        ],
+        [
+          1279.0573835372925,
+          426.54699087142944,
+          179.85518276691437
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 134,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1286.0342264175415,
+          522.5496292114258,
+          212.3013585805893
+        ],
+        [
+          1292.0770645141602,
+          528.540313243866,
+          218.7795788049698
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 145,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1264.69886302948,
+          527.8803706169128,
+          197.32916355133057
+        ],
+        [
+          1294.084072113037,
+          528.8804173469543,
+          228.28222811222076
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 147,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1287.5958681106567,
+          522.5496292114258,
+          200.41029155254364
+        ],
+        [
+          1294.198751449585,
+          528.540313243866,
+          206.06191456317902
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 153,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1271.388292312622,
+          420.5469787120819,
+          170.69587111473083
+        ],
+        [
+          1277.9150009155273,
+          426.54699087142944,
+          174.98743534088135
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 158,
+      "role": "stock_candidate",
+      "extent": [
+        [
+          1272.5419998168945,
+          167.90038347244263,
+          155.49471974372864
+        ],
+        [
+          1296.7485189437866,
+          592.1003818511963,
+          183.43473970890045
+        ]
+      ],
+      "old_hardware_within_1_mm": {
+        "WideR_rest": 0.0,
+        "ShortR_stop": 0.0
+      },
+      "must_resolve": [
+        "support",
+        "product_location",
+        "clamp",
+        "individual_XYZ_adjustment"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 164,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.1420221328735,
+          198.54697585105896,
+          180.34690618515015
+        ],
+        [
+          1283.4335565567017,
+          204.5469731092453,
+          186.8736445903778
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 169,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1282.0626497268677,
+          198.54697585105896,
+          178.06203663349152
+        ],
+        [
+          1293.1690216064453,
+          204.5469880104065,
+          186.18819117546082
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 172,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1272.07350730896,
+          197.9999989271164,
+          173.61655831336975
+        ],
+        [
+          1279.057264328003,
+          203.99999618530273,
+          179.85522747039795
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 173,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1271.0880041122437,
+          522.5772261619568,
+          202.87898182868958
+        ],
+        [
+          1278.2737016677856,
+          528.5220146179199,
+          215.49201011657715
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 181,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.147702217102,
+          557.6300621032715,
+          178.192138671875
+        ],
+        [
+          1279.6745300292969,
+          563.6300444602966,
+          182.4837028980255
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 182,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1279.1420221328735,
+          522.1300721168518,
+          180.34686148166656
+        ],
+        [
+          1283.4335565567017,
+          528.130054473877,
+          186.87359988689423
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 183,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1273.147702217102,
+          522.1300721168518,
+          178.1921535730362
+        ],
+        [
+          1279.6744108200073,
+          528.130054473877,
+          182.4837177991867
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    },
+    {
+      "jt_owner": 193,
+      "role": "candidate_weld",
+      "extent": [
+        [
+          1270.1773643493652,
+          557.6300621032715,
+          165.536031126976
+        ],
+        [
+          1276.70419216156,
+          563.6300444602966,
+          169.82759535312653
+        ]
+      ],
+      "old_hardware_within_1_mm": {},
+      "must_resolve": [
+        "identify_on_original_layer"
+      ],
+      "physical_part_confirmed": false
+    }
+  ],
+  "exclusions": [
+    "Plate remains fixed. Positive normal away from the mounting plane is a hypothesis requiring confirmation.",
+    "Original upper tooling is excluded. No support, clamping, location or adjustment qualification.",
+    "JT owners are not confirmed part IDs. Candidate weld marks rotate with the product.",
+    "One representative torch in STEP. hits contains only inherited tool/product flags.",
+    "Straight plate clearance sampled at weld and two end approaches. No robot or complete path certification."
+  ],
+  "step": {
+    "replaced_by": "R58 assembly including new hardware"
+  }
+}
