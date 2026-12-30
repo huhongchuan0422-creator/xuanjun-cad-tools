@@ -46,7 +46,7 @@ def solve(q,work,here,marginbox,gap):
         head=[len(q),tick(W),tick(H),math.ceil(gap*scale)+2,*map(tick,hole)]
         message=' '.join(map(str,head))+'\n'+data
         try:
-            proc=subprocess.run([str(binary),'173' if swap else '41','98'],
+            proc=subprocess.run([str(binary),'47' if swap else '762','98'],
                                 input=message,text=True,capture_output=True,timeout=110)
         except subprocess.TimeoutExpired:return None
         if proc.returncode==2:return None
@@ -76,3 +76,4 @@ def solve(q,work,here,marginbox,gap):
     with ThreadPoolExecutor(max_workers=2) as pool:
         choices=[v for v in pool.map(candidate,[False,True]) if v is not None]
     return min(choices,key=lambda c:c[:2])[2] if choices else None
+

@@ -29,7 +29,7 @@ for (t,mat),q in sorted(parts.items()):
         return max(place(dict(q)[k],*pos).bounds[3] for k,pos in placements.items())
     if len(q)==59:
         group=None
-        for gap in (.805,.5,.3,.2):
+        for gap in (.5,.3,.2):
             group=solve(q,work,here,margins,gap)
             if group is not None:break
         assert group is not None,'high density group cannot fit'
@@ -113,5 +113,6 @@ preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['
 
 
 exec((here/'overview.py').read_text(encoding='utf-8-sig'))
+
 
 
