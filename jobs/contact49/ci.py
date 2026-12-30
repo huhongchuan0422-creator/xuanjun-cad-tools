@@ -38,17 +38,22 @@ def threshold(c,axis):
     rhs=np.r_[-axis,[0.,0.,0.]]
     def feasible(mu):
         M=A+mu*B
-        r=linprog(np.ones(len(M)),A_eq=M.T,b_eq=rhs,bounds=(0,None),method='highs')
-        if r.status==2:return False
-        if not r.success or np.linalg.norm(M.T@r.x-rhs)>1e-6:raise ValueError(r.message)
-        return True
+        for method in ('highs-ds','highs-ipm'):
+            r=linprog(np.ones(len(M)),A_eq=M.T,b_eq=rhs,bounds=(0,None),method=method,
+                      options={'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
+            if r.status==2:return False
+            if r.success and np.linalg.norm(M.T@r.x-rhs)<=1e-7:return True
+        return None
     lo,hi=0.,2.
     if feasible(0):hi=0.
-    elif not feasible(hi):return dict(lower=hi*math.cos(math.pi/ring),upper=None,tip=mu_tip)
+    elif (top:=feasible(hi)) is not True:
+        return dict(lower=hi*math.cos(math.pi/ring) if top is False else mu_tip,upper=None,tip=mu_tip)
     else:
         for _ in range(15):
             mid=(lo+hi)/2
-            if feasible(mid):hi=mid
+            candidate=feasible(mid)
+            if candidate is None:break
+            if candidate:hi=mid
             else:lo=mid
     return dict(lower=max(mu_tip,lo*math.cos(math.pi/ring)),upper=max(mu_tip,hi),tip=mu_tip,passive_upper=hi)
 rows=[]
