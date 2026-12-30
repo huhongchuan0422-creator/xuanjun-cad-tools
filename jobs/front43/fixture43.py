@@ -1,0 +1,181 @@
+"""Nominal contact tooling for each accepted R43 product patch. Units mm."""
+import json
+import math
+import numpy as np
+
+
+def build(cq, tag, study, report, out):
+    side = tag == 'part'
+    z = np.array([0., -1., 0.] if side else [0., 0., 1.])
+    ex = np.array([1.,0.,0.])
+    ey = np.cross(z, ex)
+    thickness = dict(part=22., seat=24., staged=20., tube=24.)[tag]
+    table = study['table']
+    plate = table.BoundingBox()
+    face = -plate.ymin if side else plate.zmax
+    all_parts, rows, bases, cuts = {}, [], [], []
+
+    def xyz(p):
+        return tuple(map(float,p))
+
+    def unit(d):
+        d = np.asarray(d,float)
+        if not math.isclose(float(np.linalg.norm(d)), 1., abs_tol=1e-5):
+            raise ValueError('invalid direction')
+        return d/np.linalg.norm(d)
+
+    def solid(q):
+        bodies = q.clean().Solids()
+        if len(bodies)!=1 or bodies[0].Volume() <= 0 or not bodies[0].isValid():
+            raise ValueError('invalid or disconnected body')
+        return bodies[0]
+
+    def box(origin, u,v,w, a,b,c,d,e,f):
+        plane = cq.Plane(origin=xyz(origin+a*u+c*v+e*w),xDir=xyz(u),normal=xyz(w))
+        if np.dot(np.cross(u,v),w)<.99999:
+            raise ValueError('coordinate frame')
+        return cq.Workplane(plane).box(b-a,d-c,f-e,centered=(False,False,False)).val()
+
+    def cyl(p, direction, start,end,r):
+        return cq.Solid.makeCylinder(r,end-start,xyz(p+start*direction),xyz(direction))
+
+    def bolt(p,bearing,entry,tip):
+        # Nominal pitch cylinders. Drilling and tapping are manufacturing operations.
+        shank = cyl(p,z,bearing-8,bearing,6.5).fuse(cyl(p,z,bearing,entry,4),
+                                                   cyl(p,z,entry,tip,3.594))
+        pl = cq.Plane(origin=xyz(p+(bearing-8.5)*z),xDir=xyz(ex),normal=xyz(z))
+        key = cq.Workplane(pl).polygon(6,6/math.cos(math.pi/6)).extrude(4.5).val()
+        return solid(shank.cut(key))
+
+    def contact_post(o,p,d,r):
+        # A removable threaded tip seats against a shoulder on the fixed post.
+        h=float((p-o)@z)
+        if h < 30.-1e-5 or not 1.5<=r<=7.:
+            raise ValueError('insufficient contact stem clearance')
+        radial=abs(d@z)<1e-5
+        if radial:
+            offset=float((o-p)@d)
+            if offset<25 or np.linalg.norm(p+offset*d-o-h*z)>.005:
+                raise ValueError('side axis not aligned with stand')
+            upright=cyl(o,z,15,h,8.)
+            nose=cyl(p,d,14,offset+6,6.)
+            post=solid(upright.fuse(nose))
+        else:
+            if np.linalg.norm(p-o-h*z)>.005 or d@z>-.99999:
+                raise ValueError('support axis offset')
+            # For short stations the register runs into the base block.
+            post=cyl(p,d,14,h-14,8.)
+        tip=cyl(p,d,0,13,r).fuse(cyl(p,d,13,14,4.5),cyl(p,d,14,23,2.675))
+        return post,solid(tip),cyl(p,d,13.99,24,2.675)
+
+    def clamp(p,d,h,extra,prefix):
+        # Study of a direct acting compact actuator on a cantilever.
+        # Replace the provisional flange pattern with manufacturer geometry.
+        length=float(np.linalg.norm(d))
+        if length<43. or h<30.:raise ValueError('insufficient clamp clearance')
+        u=unit(d/length);v=np.cross(z,u)
+        def b(*bounds):return box(p,u,v,z,*bounds)
+        column=b(length-9,length+9,-10,10,15-h,40)
+        beam=b(0,length+9,-10,10,30,44)
+        boss=b(-22.5,22.5,-22.5,22.5,30,44)
+        carrier=solid(column.fuse(beam,boss).cut(cyl(p,z,29,45,8.2)))
+        main=b(-22.5,22.5,-22.5,22.5,44,97)
+        body=main.cut(cyl(p,z,43,56,8.15),cyl(p,z,50,91,16))
+        for t in (52.5,88.5):
+            body=body.cut(cyl(p+t*z,v,0,24,1.25))
+        # Match-drilled flange with two location pins, two socket head screws.
+        for j,(x,y) in enumerate(((-15.5,15.5),(15.5,-15.5))):
+            a=p+x*u+y*v
+            hole=cyl(a,z,29,55,4.)
+            carrier=carrier.cut(hole);body=body.cut(hole)
+            extra[prefix+'_FLANGE_PIN'+str(j+1)]=cyl(a,z,31,54,4.)
+        for j,(x,y) in enumerate(((-15.5,-15.5),(15.5,15.5))):
+            a=p+x*u+y*v
+            carrier=carrier.cut(cyl(a,z,29,45,4.5))
+            body=body.cut(cyl(a,z,43,56,3.594))
+            extra[prefix+'_FLANGE_M8_'+str(j+1)]=bolt(a,30,44,55)
+        extra[prefix+'_BARREL']=solid(body)
+        return carrier
+
+    def mount(prefix,role,o,p,r,d,row):
+        o=np.array(o,float);p=np.array(p,float);d=unit(d)
+        if not np.isfinite([*o,*p,*d,r]).all():raise ValueError('nonfinite geometry')
+        if abs(float(o@z)-face)>.01:raise ValueError('base does not meet datum')
+        if any(abs((o-q)@ex)<43 and abs((o-q)@ey)<41 for q in bases):
+            raise ValueError('overlaps prior 42x40 base')
+        def block(*bounds):return box(o,ex,ey,z,*bounds)
+        def land(q):
+            missing=sum(abs(t.Volume()) for t in q.cut(table).Solids())
+            if missing>.001:raise ValueError('plate void or edge at mount: %.4f mm3'%missing)
+        # Check the old plate before any drilling, retaining the torch bay.
+        land(block(-21,21,-20,20,-.25,0))
+        frame=block(-21,21,-20,20,0,3).cut(block(-6,6,-6,6,-1,4))
+        foot=block(-21,21,-20,20,3,16)
+        extra={};drills=[]
+        for name,key,shim,slot in [
+            ('X',(-21,-17,-4,4),(-17,-14,-4,4),(-22,-14,-4,4)),
+            ('Z' if side else 'Y',(-4,4,-20,-16),(-4,4,-16,-13),(-4,4,-21,-13))]:
+            frame=frame.fuse(block(*key,3,7))
+            foot=foot.cut(block(*slot,2,7))
+            extra[prefix+'_SHIM_'+name]=block(*shim,3,7)
+        holes=[]
+        for i,(x,y) in enumerate(((-13,12),(13,-12),(-13,-12),(13,12))):
+            a=o+x*ex+y*ey
+            pin=i<2
+            land(cyl(a,z,-thickness,0,5.5 if pin else 8.))
+            if pin:
+                drills.append(cyl(a,z,-thickness-1,1,4))
+                extra[prefix+'_PIN'+str(i+1)]=cyl(a,z,-12,13,4)
+            else:
+                drills.extend([cyl(a,z,-thickness-1,1,4.5),cyl(a,z,-thickness-1,-11,7)])
+                extra[prefix+'_M8_'+str(i-1)]=bolt(a,-11,3,14)
+            holes.append(dict(kind='D8' if pin else 'M8x1.25',axis_origin=xyz(a)))
+            frame=frame.cut(cyl(a,z,-1,4,4. if pin else 4.5))
+            foot=foot.cut(cyl(a,z,2,17,4. if pin else 3.594))
+        extra[prefix+'_SHIM_'+('Y' if side else 'Z')]=solid(frame)
+        if role=='clamp':
+            h=float((p-o)@z)
+            tower=clamp(p,o+h*z-p,h,extra,prefix)
+            stand=solid(foot.fuse(tower))
+            tip=solid(cyl(p,z,0,16,r).fuse(cyl(p,z,16,55,8),cyl(p,z,55,62,15.95)))
+        else:
+            tower,tip,bore=contact_post(o,p,d,r)
+            stand=solid(foot.fuse(tower).cut(bore))
+        extra[prefix+'_STAND']=stand
+        extra[prefix+'_PAD']=tip
+        if set(extra)&set(all_parts):raise ValueError('duplicate component name')
+        all_parts.update(extra)
+        cuts.extend(drills);bases.append(o)
+        row.update(installed=True,tip=xyz(p),radius_mm=r,direction=xyz(d),base=xyz(o),
+                   fasteners=holes,central_opening_mm=[12,12,3],parts=sorted(extra))
+
+    for st in report['stations']:
+        k='F'+str(st['owner'])
+        def add(prefix,role,origin,point,r,d):
+            row=dict(owner=int(st['owner']),prefix=prefix,role=role,installed=False)
+            rows.append(row)
+            try:mount(prefix,role,origin,point,float(r),d,row)
+            except Exception as e:row['reason']=str(e)[:180]
+        o=np.array(st['base'],float)
+        add(k+'_SUPPORT','support',o,st['support'],st['pad_radius_mm'],-z)
+        if st.get('arm_direction') is not None:
+            a=unit(st['arm_direction'])
+            add(k+'_CLAMP','clamp',o+52*a,st['clamp'],st['pad_radius_mm'],z)
+        else:
+            rows.append(dict(owner=int(st['owner']),prefix=k+'_CLAMP',role='clamp',
+                             installed=False,reason='no arm direction'))
+        for i,l in enumerate(st.get('locators',[])):
+            point=np.array(l['point'],float);d=unit(l['outward'])
+            base=point+d*l.get('offset_mm',40.)
+            base-=z*(base@z-face)
+            add(k+'_SIDE'+str(i),'side',l.get('base',base),point,l['radius_mm'],d)
+    if cuts:
+        study['table']=solid(table.cut(*cuts))
+    result=dict(release=False,tag=tag,rows=rows,pad_gap_mm=0.,mounts=len(bases),
+                parts=len(all_parts),stroke_mm=20.,clamp_direction=xyz(z),
+                limits=['Nominal tangent contacts require contact and motion checks.',
+                        'Flange, piston and ports are layout geometry, not certified AirTAC parts.',
+                        'D9 plate clearance with D14 counterbore. M8 pitch cylinders in stands.',
+                        'Shim setting precedes match drilling. Adjustment travel, loads, pressure loss, loading, seals and thread strength unverified.'])
+    (out/(tag+'-build43.json')).write_text(json.dumps(result,indent=2,allow_nan=False))
+    return all_parts
