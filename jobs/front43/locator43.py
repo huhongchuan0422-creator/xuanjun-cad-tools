@@ -96,6 +96,21 @@ def run(out,tag,study,local,gt,mesh):
         return all(bounds[0,j]+r<=p[j]<=bounds[1,j]-r for j,r in ((0,21),(3-axis,20)))
     sweeps=list(_sweeps(local,gt,study['zones'],mesh))
     boxes=np.asarray([x[1] for x in sweeps])
+    # Independently reproduce sub-millimetre static poses along the two
+    # paths with confirmed prior hardware conflicts. Prisms can miss a
+    # probe which is wholly enclosed within a swept triangle volume.
+    gun=mesh(local,gt)
+    witnesses=[]
+    for zone in study['zones']:
+        if zone['id'] not in ('S04','S14'):continue
+        R=np.asarray(zone['matrix'])
+        t=np.asarray(zone['tangent'])
+        a,b=[np.asarray(zone['tip'])+d*t for d in zone['path_span']]
+        up=60*np.asarray(zone['axis'])
+        tip0=np.asarray(zone['tip'])
+        for first,last in ((a+up,a),(a,b),(b,b+up),(tip0+up,tip0)):
+            for x in np.linspace(first,last,max(2,int(np.ceil(np.linalg.norm(last-first)))+1)):
+                witnesses.append(fcl.CollisionObject(gun,fcl.Transform(R,x)))
     stock=fcl.CollisionObject(mesh(pv,pt))
     def touches(a,b):
         return bool(fcl.collide(a,b,fcl.CollisionRequest(),fcl.CollisionResult()))
@@ -120,12 +135,52 @@ def run(out,tag,study,local,gt,mesh):
         return True
     def clear(obj):
         return not touches(obj,stock) and not any(touches(obj,h) for h in hardware)
-    def post(base,h):
-        # Bounding cylinder around an 18 x 20 mm section.
-        if h<=30:return None
-        obj=cylinder(base,base+h*n,13.46)
-        if not clear(obj) or blocked(obj,base,base+h*n,13.46):return None
-        return obj
+    def conflict(parts):
+        return any(touches(obj,g) for obj in parts for g in witnesses)
+    def box_between(p,q,dims):
+        mid=(p+q)/2
+        return fcl.CollisionObject(fcl.Box(*map(float,dims)),fcl.Transform(np.eye(3),mid))
+    def box_probe(mid,dims):
+        return box_between(mid,mid,dims),mid-dims/2,mid+dims/2,0.
+    def cyl_probe(p,d,a,b,r):
+        x,y=p+a*d,p+b*d
+        return cylinder(x,y,r),x,y,r
+    def mount_probe(base):
+        return box_probe(base+8*n,42*u+40*v+16*abs(n))
+    def admit(probes):
+        result=[]
+        for obj,p,q,r in probes:
+            if not clear(obj) or blocked(obj,p,q,r):return None
+            result.append(obj)
+        return result
+    def passive_post(base,p,d,r,side=False):
+        h=float((p-base)@n)
+        if h<30:return None
+        probes=[mount_probe(base),cyl_probe(p,d,13,14,4.5),cyl_probe(p,d,14,23,2.675)]
+        if side:
+            offset=float((base-p)@d)
+            probes.extend([cyl_probe(base,n,15,h,8),cyl_probe(p,d,14,offset+6,6)])
+        else:
+            probes.append(cyl_probe(p,d,14,h-14,8))
+        return admit(probes)
+    def clamp_post(base,p,d):
+        h=float((p-base)@n)
+        if h<30:return None
+        length=float((base-p)@d)
+        def block(a,b,c,e,f,g):
+            y=np.cross(n,d)
+            mid=p+d*((a+b)/2)+y*((c+e)/2)+n*((f+g)/2)
+            return box_probe(mid,abs(d)*(b-a)+abs(y)*(e-c)+abs(n)*(g-f))
+        # Bounding material of the actual bridge, 20 mm ram withdrawal,
+        # square barrel and the two projecting socket heads under its flange.
+        probes=[mount_probe(base),cyl_probe(p,n,16,55+20,8),
+                cyl_probe(p,n,55,62+20,15.95),
+                block(length-9,length+9,-10,10,15-h,40),
+                block(0,length+9,-10,10,30,44),
+                block(-22.5,22.5,-22.5,22.5,30,97)]
+        for s in (-15.5,15.5):
+            probes.append(cyl_probe(p+s*(d+np.cross(n,d)),n,22,30,6.5))
+        return admit(probes)
     def tip(p,outward,length,r,body,cast):
         if length<=.002:return None
         # Ball end allows local draft on the product. Find first contact
@@ -151,13 +206,13 @@ def run(out,tag,study,local,gt,mesh):
             if touches(sphere(mid),body):low=mid
             else:high=mid
         bead=sphere(high+.0001)
-        end=p+outward*length
+        end=p+outward*(length+high)
         start=p+(high+r)*outward
         obj=cylinder(start,end,r)
         if not clear(obj) or not clear(bead):return None
         if blocked(obj,start,end,r) or blocked(bead,start,start,r):return None
         p+=high*outward
-        return obj
+        return [obj,bead]
     def lateral(tri,vertices,body):
         result=[]
         for j in (0,3-axis):
@@ -175,17 +230,20 @@ def run(out,tag,study,local,gt,mesh):
                         base=plate_point(center)
                         if not separated(base) or not landing(base):continue
                         point=p.copy()
-                        pad=tip(point,direction,offset,2.,body,cast)
+                        pad=tip(point,direction,13.,2.,body,cast)
                         if pad is None:continue
-                        support=post(base,float(center@n-plane)+3)
+                        base=plate_point(point+offset*direction)
+                        if not separated(base) or not landing(base):continue
+                        support=passive_post(base,point,direction,2.,True)
                         if support is None:continue
+                        if conflict(pad+support):continue
                         choices.append((dict(point=point.tolist(),outward=direction.tolist(),
                             radius_mm=2.,base=base.tolist(),offset_mm=offset),pad,support))
                         break
                 if choices:break
             if choices:
                 opt,pad,support=choices[0]
-                result.append(opt);hardware.extend([pad,support]);feet.append(np.array(opt['base']))
+                result.append(opt);hardware.extend(pad+support);feet.append(np.array(opt['base']))
         return result
     owners=[int(i) for i in study['workpieces']]
     groups={i:pv[pt[owner==i]] for i in owners}
@@ -213,29 +271,29 @@ def run(out,tag,study,local,gt,mesh):
                 why['base_height_edge_or_spacing']+=1;continue
             for radius in (3.,2.,1.5):
                 support[axis],clamp[axis]=limits[::int(n[axis])]
-                foot=tip(support,-n,height,radius,body,cast)
+                foot=tip(support,-n,13.,radius,body,cast)
                 if foot is None:continue
-                head=tip(clamp,n,30.,radius,body,cast)
+                head=tip(clamp,n,36.,radius,body,cast)
                 if head is not None:break
             else:
                 why['contact_occlusion_or_gun']+=1;continue
+            support_body=passive_post(base,support,-n,radius)
+            if support_body is None:
+                why['support_stem_or_base']+=1;continue
+            if conflict(foot+head+support_body):
+                why['S04_or_S14_sample']+=1;continue
             for direction in (u,-u,v,-v):
                 rear=base+52*direction
                 if not separated(rear,[base]) or not landing(rear):continue
-                h=float((clamp-base)@n)+30
-                riser=post(rear,h)
-                if riser is None:continue
-                end=clamp+30*n
-                barrel=cylinder(end,clamp+97*n,31.82)
-                if not clear(barrel) or blocked(barrel,end,clamp+97*n,31.82):continue
-                arm=cylinder(end,end+52*direction,13.46)
-                if not clear(arm) or blocked(arm,end,end+52*direction,13.46):continue
+                clamp_body=clamp_post(rear,clamp,direction)
+                if clamp_body is None:continue
+                if conflict(clamp_body):continue
                 selected=dict(owner=i,support=support.tolist(),clamp=clamp.tolist(),
                         axis=n.tolist(),base=base.tolist(),pad_radius_mm=radius,
                         arm_direction=direction.tolist(),arm_base=rear.tolist(),locators=[],pin=None,
                         support_height_mm=height,span_mm=float((clamp-support)@n))
                 stations.append(selected)
-                hardware.extend([foot,head,riser,arm,barrel]);feet.extend([base,rear])
+                hardware.extend(foot+head+support_body+clamp_body);feet.extend([base,rear])
                 break
             if selected:break
             why['no_clear_arm']+=1
@@ -255,7 +313,7 @@ def run(out,tag,study,local,gt,mesh):
                 stations=stations,missing=missing,records=records,
                 assumptions=['JT owner numbers only; not confirmed part numbers or manufacturing datums.',
                 'Ball-end axial approach; tip coordinates are axial poles. Verify point loading separately.',
-                'Two eight-point rings at 45% and 95% radius screen holes and opposing slopes. A curved contact still needs a matched shoe.',
+                'One eight-point ring at 80% radius screens holes and slopes. Ball and shank clearances screened separately.',
                 'One contact pair alone cannot establish six-axis restraint. No inferred bore is promoted to a locating pin.',
                 '42x40 seats on enlarged rectangular plate. Old bores and openings not retained. Verify base access.',
                 'Full JT facet prism boundaries on straight approach, weld and retreat. No robot or hoses.',
