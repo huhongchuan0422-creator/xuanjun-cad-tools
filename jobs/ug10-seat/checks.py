@@ -240,4 +240,6 @@ def make_fixture(module,tag,pv,pt,out,mesh):
         importlib.import_module(tag+'motion').run(solids,pv,pt,out,mesh,air=True)
         import envelope41
         envelope41.run(solids,pv,pt,mesh,out)
+    import face42
+    face42.capture(tag,solids)
     return fixture

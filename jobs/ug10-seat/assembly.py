@@ -199,6 +199,8 @@ for tag in [tag]:
     import collision23, assembly23
     collision23.gun(tag,fixtures,product['zones'],gv-start,gt,out,mesh)
     assembly23.embed(out,tag,pv,pt,gv-start,gt,product['zones'])
+    import face42
+    face42.run(out,tag,pv,pt,owner[owner!=gun],keys,gv-start,gt,product['zones'],mesh)
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
 (out/(tag+'-evaluation.json')).write_text(json.dumps(diagnostics))
 assert diagnostics[tag].get('fixture_solids',0)>0,'incomplete fixture set'

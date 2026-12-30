@@ -254,6 +254,8 @@ for tag in ('seat',):
     import collision23, assembly23
     collision23.gun('staged',fixtures,product['zones'],gv-start,gt,out,mesh)
     assembly23.embed(out,'staged',pv,pt,gv-start,gt,product['zones'])
+    import face42
+    face42.run(out,'staged',pv,pt,owner[stock],keys,gv-start,gt,product['zones'],mesh)
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
     (out/'stage-evaluation.json').write_text(json.dumps(diagnostics))
 (out/'stage-evaluation.json').write_text(json.dumps(diagnostics))
