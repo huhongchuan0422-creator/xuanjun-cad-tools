@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import product
 import numpy as np
 import cadquery as cq
-from inspect43 import _sweep
+from inspect43 import _sweep, sphere_witness
 import fcl
 
 
@@ -39,6 +39,7 @@ def _raycast(tri,axis):
         z=z[inside]
         if not len(z):return None
         return float(z.min()),float(z.max())
+    cast.facets=tri
     return cast
 
 
@@ -196,7 +197,7 @@ def run(out,tag,study,local,gt,mesh):
         for s in (-15.5,15.5):
             probes.append(cyl_probe(p+s*(d+np.cross(n,d)),n,22,30,6.5))
         return admit(probes)
-    def tip(p,outward,length,r,body,cast,end_ring=False):
+    def tip(p,outward,length,r,body,cast,end_ring=False,limit_deg=None):
         if length<=.002:return None
         # Ball end allows local draft on the product. Find first contact
         # on the requested owner before checking every other component.
@@ -229,6 +230,9 @@ def run(out,tag,study,local,gt,mesh):
         obj=cylinder(start,end,r)
         if not clear(obj) or not clear(bead):return None
         if blocked(obj,start,end,r) or blocked(bead,start,start,r):return None
+        if limit_deg is not None:
+            w=sphere_witness(cast.facets,p+high*outward,outward,r)
+            if w['axis_error_deg']>limit_deg:return None
         p+=high*outward
         return [obj,bead]
     def tube_stops(tri,vertices,body):
@@ -236,7 +240,7 @@ def run(out,tag,study,local,gt,mesh):
         rows=[]
         center=(vertices.min(0)+vertices.max(0))/2
         traces={j:_raycast(tri,j) for j in (0,1)}
-        def attempt(p,j,sign,end_ring=False):
+        def attempt(p,j,sign,end_ring=False,limit=None):
             limits=traces[j](p)
             if limits is None:return False
             pole=p.copy()
@@ -245,7 +249,7 @@ def run(out,tag,study,local,gt,mesh):
             d=np.eye(3)[j]*sign
             for radius in ((1.5,2.) if end_ring else (2.,1.5)):
                 q=pole.copy()
-                pad=tip(q,d,13.,radius,body,traces[j],end_ring)
+                pad=tip(q,d,13.,radius,body,traces[j],end_ring,limit_deg=limit)
                 if pad is None:continue
                 # A nominally identical normal adds yaw restraint only with
                 # a lever arm. Explicitly require a gain in planar rank.
@@ -258,15 +262,18 @@ def run(out,tag,study,local,gt,mesh):
                     if post is None or conflict(pad+post):continue
                     chosen.append(dict(point=q.tolist(),outward=d.tolist(),base=base.tolist(),
                             offset_mm=offset,radius_mm=radius,
-                            witness='end_ring' if end_ring else 'side',
+                            witness='end_ring' if end_ring else 'side',screen_angle_deg=limit,
                             planar_row=jac,planar_rank_after=len(rows)+1))
                     rows.append(jac);hardware.extend(pad+post);feet.append(base)
                     return True
             return False
         # First reserve a genuine axial datum rather than using two parallel
         # radial normals as evidence for both X and Y.
-        for p,s in _end_ring(tri):
-            if attempt(p,1,s,True):break
+        for limit in (12.,20.,None):
+            for trial,(p,s) in enumerate(_end_ring(tri)):
+                if limit is not None and trial>=64:break
+                if attempt(p,1,s,True,limit):break
+            if chosen:break
         if not chosen:
             for p in _points(vertices,tri,1):
                 if any(attempt(p,1,s) for s in (-1,1)):break
@@ -277,52 +284,86 @@ def run(out,tag,study,local,gt,mesh):
         candidates.extend(center+v*dy for dy in np.arange(-160.,161.,4.))
         candidates.sort(key=lambda p:abs(abs(p[1]-center[1])-90.))
         first_y=None
-        for p in candidates:
-            if first_y is not None and abs(p[1]-first_y)<70.:continue
-            if any(attempt(p,0,s) for s in (-1,1)):
-                if first_y is not None:break
-                first_y=p[1]
+        for limit in (12.,20.,None):
+            for trial,p in enumerate(candidates):
+                if limit is not None and trial>=120:break
+                if first_y is not None and abs(p[1]-first_y)<70.:continue
+                if any(attempt(p,0,s,limit=limit) for s in (-1,1)):
+                    if first_y is not None:return chosen
+                    first_y=p[1]
         return chosen
     def lateral(tri,vertices,body,existing=None):
         if tag=='tube' and np.ptp(vertices[:,1])>400:
             return tube_stops(tri,vertices,body)
         result=[] if existing is None else list(existing)
         extra=existing is not None
-        for j in ((0,3-axis) if not extra else (0,3-axis,0,3-axis)):
+        axes=(0,3-axis)
+        if extra:
+            # Prefer a missing translation before a second yaw stop.
+            axes=tuple(sorted(axes,key=lambda j:sum(abs(r['outward'][j])>.99 for r in result)))
+            if not result:axes+=axes
+        for j in axes:
             if extra and len(result)>=3:break
             across=3-axis-j
             old=[row for row in result if abs(row['outward'][j])>.99]
             if len(old)>=2:continue
             cast=_raycast(tri,j)
             choices=[]
-            pts=_points(vertices,tri,j)
+            pts=list(_points(vertices,tri,j))
             if old:
                 anchor=old[0]['point'][across]
                 pts=sorted(pts,key=lambda p:abs(p[across]-anchor),reverse=True)
-            for p in pts:
-                if old and abs(p[across]-anchor)<25:break
+            def trials():
+                if j==1 and not old and np.ptp(vertices[:,j])>400:
+                    # Both ends of the rail. Sample both even when the end
+                    # nearest to another installed member cannot be reached.
+                    for k,(p,sign) in enumerate(_end_ring(tri)):
+                        if k>=320:break
+                        yield p,sign,True,12.,1.5
+                for limit in (12.,20.,None):
+                    for k,p in enumerate(pts):
+                        if old and abs(p[across]-anchor)<25:break
+                        if limit is not None and k>=96:break
+                        yield p,0,False,limit,1.5 if extra else 2.
+                # Thin stamped ends and narrow flat lands may not host a
+                # full D4 pad. Screen a D3 ball on a local planar patch.
+                if not old:
+                    f=tri[:,1:]-tri[:,0,None]
+                    normals=np.cross(f[:,0],f[:,1])
+                    weight=abs(normals[:,j])
+                    flat=(weight>1.e-4)&(weight>=.99999*np.linalg.norm(normals,axis=1))
+                    idx=np.flatnonzero(flat)
+                    ordered=idx[np.argsort(-weight[idx],kind='stable')[:96]]
+                    for coeff in ((1/3,)*3,(.5,.25,.25),(.25,.5,.25),(.25,.25,.5)):
+                        for p in np.einsum('ijk,j->ik',tri[ordered],coeff):
+                            yield p,0,True,12.,1.5
+            for pt0,requested,ring,limit,radius in trials():
+                p=pt0.copy()
                 if p@n-plane<30:continue
                 limits=cast(p)
                 if limits is None:continue
                 for sign,value in zip((-1,1),limits):
+                    if requested and requested!=sign:continue
+                    if ring and abs(pt0[j]-value)>.01:continue
                     p[j]=value
                     direction=np.eye(3)[j]*sign
                     if old and old[0]['outward'][j]*sign<0:continue
-                    for offset in ((30.,40.,52.,64.) if extra else (40.,52.)):
-                        center=p+offset*direction
-                        base=plate_point(center)
-                        if not separated(base) or not landing(base):continue
-                        point=p.copy()
-                        radius=1.5 if extra else 2.
-                        pad=tip(point,direction,13.,radius,body,cast)
-                        if pad is None:continue
+                    offsets=(30.,40.,52.,64.) if extra else (40.,52.)
+                    if ring or extra:offsets+=(26.,34.,46.,58.,70.,76.)
+                    if not any(separated(q) and landing(q) for q in
+                               (plate_point(p+o*direction) for o in offsets)):continue
+                    point=p.copy()
+                    pad=tip(point,direction,13.,radius,body,cast,ring,limit_deg=limit)
+                    if pad is None:continue
+                    for offset in offsets:
                         base=plate_point(point+offset*direction)
                         if not separated(base) or not landing(base):continue
                         support=passive_post(base,point,direction,radius,True)
                         if support is None:continue
                         if conflict(pad+support):continue
                         choices.append((dict(point=point.tolist(),outward=direction.tolist(),
-                            radius_mm=radius,base=base.tolist(),offset_mm=offset),pad,support))
+                            radius_mm=radius,base=base.tolist(),offset_mm=offset,
+                            screen_angle_deg=limit,flat_patch=ring),pad,support))
                         break
                 if choices:break
             if choices:
@@ -342,7 +383,9 @@ def run(out,tag,study,local,gt,mesh):
         record=dict(owner=i,extent_mm=np.ptp(vertices,axis=0).tolist(),candidates=0,rejections=why)
         records.append(record)
         selected=None
-        for p in _points(vertices,tri,axis):
+        samples=list(_points(vertices,tri,axis))
+        for limit,p in ((lim,q) for lim,count in [(10.,100),(20.,160),(None,len(samples))]
+                        for q in samples[:count]):
             record['candidates']+=1
             limits=cast(p)
             if limits is None or limits[1]-limits[0]<.05:
@@ -355,9 +398,9 @@ def run(out,tag,study,local,gt,mesh):
                 why['base_height_edge_or_spacing']+=1;continue
             for radius in (3.,2.,1.5):
                 support[axis],clamp[axis]=limits[::int(n[axis])]
-                foot=tip(support,-n,13.,radius,body,cast)
+                foot=tip(support,-n,13.,radius,body,cast,limit_deg=limit)
                 if foot is None:continue
-                head=tip(clamp,n,36.,radius,body,cast)
+                head=tip(clamp,n,36.,radius,body,cast,limit_deg=limit)
                 if head is not None:break
             else:
                 why['contact_occlusion_or_gun']+=1;continue
@@ -413,7 +456,9 @@ def run(out,tag,study,local,gt,mesh):
                 transverse=np.cross(n,baseline)/np.linalg.norm(baseline)
             def score(q):
                 return abs((q-origin)@transverse) if j else np.linalg.norm(q-origin)
-            for base in sorted(candidates,key=score,reverse=True):
+            ordered=sorted(candidates,key=score,reverse=True)
+            for limit,base in ((lim,q) for lim,count in [(10.,200),(20.,300),(None,len(ordered))]
+                               for q in ordered[:count]):
                 if score(base)<5 or not separated(base):continue
                 limits=cast(base)
                 if limits is None:continue
@@ -422,7 +467,7 @@ def run(out,tag,study,local,gt,mesh):
                 if (p-base)@n<30 or not landing(base):continue
                 for r in (3.,2.,1.5):
                     q=p.copy()
-                    pad=tip(q,-n,13.,r,body,cast)
+                    pad=tip(q,-n,13.,r,body,cast,limit_deg=limit)
                     if pad is None:continue
                     post=passive_post(base,q,-n,r)
                     if post is None or conflict(pad+post):continue

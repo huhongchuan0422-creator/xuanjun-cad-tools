@@ -7,6 +7,7 @@ import re
 import cadquery as cq
 import fcl
 import numpy as np
+from scipy.optimize import linprog
 
 
 def _box(v):
@@ -198,6 +199,8 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
             center=bounds[i].mean(axis=0)
             vectors=[]
             measured=[]
+            measured_names=[]
+            clamp_line=None
             radii={'SUPPORT':station['pad_radius_mm'],'CLAMP':station['pad_radius_mm']}
             for prefix,rows in [('SIDE',station['locators']),('REST',station.get('rests',[]))]:
                 radii.update({prefix+str(j):r['radius_mm'] for j,r in enumerate(rows)})
@@ -229,6 +232,9 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                         and contact['retreat_gap_mm']>0 and contact['approach_hit']):
                     direction=np.array(w['normal'])
                     measured.append(np.r_[direction,np.cross(np.array(w['point'])-center,direction)])
+                    measured_names.append(kind)
+                if kind=='CLAMP' and -.000001<=w['gap_mm']<=.001 and contact['approach_hit']:
+                    clamp_line=np.r_[axis,np.cross(np.array(w['point'])-center,axis)]
                 if kind=='CLAMP':
                     motion=dict(stroke_mm=20.,product_hits=[],fixture_hits=[],exact_overlaps=[])
                     row['withdrawal']=motion
@@ -258,8 +264,21 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
             row['sphere_contact_count']=len(measured)
             if measured:
                 matrix=np.array(measured)
-                matrix[:,3:]/=max(1.,np.linalg.norm(bounds[i][1]-bounds[i][0]))
+                size=max(1.,np.linalg.norm(bounds[i][1]-bounds[i][0]))
+                matrix[:,3:]/=size
                 row['scaled_contact_singular_values']=np.linalg.svd(matrix,compute_uv=False).tolist()
+                # One unit axial input, no gravity or friction. All reactions must push.
+                # This is a load-path diagnostic, not a rated load or pressure test.
+                if clamp_line is None:raise ValueError('no axial input witness')
+                clamp_line[3:]/=size
+                m=len(matrix)
+                test=linprog(np.ones(m),A_eq=matrix.T,b_eq=-clamp_line,
+                             bounds=(0,None),method='highs')
+                result=dict(passive=measured_names,equilibrium=bool(test.success),status=int(test.status))
+                if test.success:
+                    result['reactions_per_unit']=test.x.tolist()
+                    result['residual']=float(np.linalg.norm(matrix.T@test.x+clamp_line))
+                row['frictionless_axial_input']=result
             row['normal_constraint_rank']=int(np.linalg.matrix_rank(vectors,tol=1.e-6)) if vectors else 0
             row['unrestrained_modes_lower_bound_for_point_normals']=6-row['normal_constraint_rank']
         except Exception as e:
