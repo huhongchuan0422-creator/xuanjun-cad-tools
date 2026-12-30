@@ -1,0 +1,67 @@
+#include <bits/stdc++.h>
+using namespace std;
+struct R{int x,y,r,t;};
+struct Pose{int w,h,a;vector<R> rect;};
+struct Pl{int id,a,x,y;};
+int main(int argc,char**argv){
+ int n,W,H,G;cin>>n>>W>>H>>G;
+ vector<vector<Pose>> p(n);
+ vector<double> area(n);
+ for(int i=0;i<n;i++){
+   int m;cin>>m>>area[i];while(m--){
+     Pose u;int z;cin>>u.a>>u.w>>u.h>>z;
+     while(z--){R r;cin>>r.x>>r.y>>r.r>>r.t;u.rect.push_back(r);}
+     p[i].push_back(u);
+   }
+ }
+ mt19937 gen(41);int best=999999;
+ vector<Pl> res;vector<pair<int,vector<int>>> elite;
+ auto start=clock();int trial=0;
+ while((clock()-start)<CLOCKS_PER_SEC*75 && best>H){
+    vector<int> order(n);iota(order.begin(),order.end(),0);
+    if(trial<16||gen()%9==0){
+       vector<double> val(n);
+       for(int i:order){auto &u=p[i][0];val[i]=(trial%3==0?area[i]:trial%3==1?max(u.w,u.h):u.w*u.h)*(1.+(gen()%50)*.01);}
+       sort(order.begin(),order.end(),[&](int i,int j){return val[i]>val[j];});
+    }else{
+       order=elite[gen()%elite.size()].second;
+       int swaps=1+gen()%6;
+       while(swaps--){int i=gen()%n,j=gen()%n;swap(order[i],order[j]);}
+    }
+    vector<R> fixed;vector<Pl> sheet;
+    int height=0,style=trial%5;
+    for(int i:order){
+       int opt=INT_MAX,bx=0,by=0,ba=0;
+       for(int a=0;a<(int)p[i].size();a++){
+          auto &u=p[i][a];
+          vector<R> forbid;
+          for(auto r:fixed)for(auto b:u.rect){
+             R l{r.x-b.r-G,r.y-b.t-G,r.r-b.x+G,r.t-b.y+G};
+             if(l.r>0&&l.x<W-u.w&&l.t>0)forbid.push_back(l);
+          }
+          sort(forbid.begin(),forbid.end(),[](R a,R b){return a.y<b.y;});
+          int x=0;
+          while(x+u.w<=W){
+             int y=0,nx=W+1;
+             for(auto &f:forbid){
+                if(f.y>=y)break;
+                if(f.t>y&&f.x<x&&x<f.r){y=f.t;nx=min(nx,f.r);}
+             }
+             int v=style==0?y*10:style==1?10*(y+u.h):style==2?10*y+3*u.h:style==3?10*y+x:10*max(height,y+u.h)+y;
+             if(v<opt||(v==opt&&x<bx)){opt=v;bx=x;by=y;ba=a;}
+             if(y==0)break;
+             x=nx;
+          }
+       }
+       auto &u=p[i][ba];
+       height=max(height,by+u.h);
+       sheet.push_back({i,u.a,bx,by});
+       for(auto r:u.rect)fixed.push_back({r.x+bx,r.y+by,r.r+bx,r.t+by});
+    }
+    if(height<best){best=height;res=sheet;}
+    elite.push_back({height,order});sort(elite.begin(),elite.end());if(elite.size()>20)elite.pop_back();
+    trial++;
+ }
+ cout<<best<<" "<<trial<<endl;
+ for(auto u:res)cout<<u.id<<" "<<u.a<<" "<<u.x<<" "<<u.y<<endl;
+}

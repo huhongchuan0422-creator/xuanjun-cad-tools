@@ -18,10 +18,8 @@ for (t,mat),q in sorted(parts.items()):
     margin=10;gap=1
     try:
         if len(q)>40:
-            for margin,gap in [(10,1),(5,.8),(3,.5)]:
-                groups=pack(q,width=400,height=850,margin=margin,gap=gap)
-                if len(groups)==1 and max(y+place(dict(q)[k],a,0,0).bounds[3] for k,(a,x,y) in groups[0].items())<=500-margin+.00001:break
-            else:groups=pack(q,margin=margin,gap=gap)
+            exec((here/'dense.py').read_text(encoding='utf-8-sig'))
+            groups,margin,gap=dense(q)
         else:groups=pack(q)
     except Exception as ex:failed.append([t,type(ex).__name__,str(ex)[:100]]);continue
     for num,group in enumerate(groups,1):
@@ -66,5 +64,6 @@ report=dict(release=False,boards=boards,qty=len(layout),failed=failed,sha256=has
 (out/'checked.json').write_text(json.dumps(report))
 shutil.copy2(dwg,out/dwg.name)
 preview(opened,[(str(i+1)+' T='+str(b['thickness']),b['x'],b['y'],b['x']+400,b['y']+500) for i,b in enumerate(boards)],4,360,460,'nest')
+
 
 
