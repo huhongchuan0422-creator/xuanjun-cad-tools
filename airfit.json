@@ -1,0 +1,285 @@
+{
+  "release": false,
+  "catalog": "https://eu-de.airtac.com/upload/JIS-F%C3%BChrungszylinder-TACQ-Serie-202403120522380066.PDF",
+  "removed": [
+    "Tube_Far_clamp_AIR_PISTON",
+    "Tube_Far_clamp_actuator",
+    "Tube_Near_clamp_AIR_PISTON",
+    "Tube_Near_clamp_actuator",
+    "Tube_axial_clamp_knob",
+    "Tube_axial_clamp_nut",
+    "Tube_follow_clock_clamp_knob",
+    "Tube_follow_clock_clamp_lock",
+    "Tube_master_clock_clamp_knob",
+    "Tube_master_clock_clamp_lock"
+  ],
+  "preserved": 277,
+  "rows": [
+    {
+      "barrel": "Tube_Near_clamp_actuator",
+      "candidate": "TACQ40x10",
+      "land": "Tube_Near_clamp_gland",
+      "retained_output": "Tube_Near_clamp_spindle",
+      "support_face": 0.003046196872389828,
+      "rod_end": -7.996953703127616,
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "trial_start": 3.00304619687239,
+      "trial_limit": 20.50304619687239,
+      "full_stroke": 10.0,
+      "original_overlap": {
+        "Tube_Near_clamp_gland": 1.4639808635317026
+      },
+      "blocked": [],
+      "body_intervals": [
+        [
+          3.00304619687239,
+          20.50304619687239
+        ]
+      ],
+      "rejected": [],
+      "checked_interval": [
+        3.00304619687239,
+        20.50304619687239
+      ],
+      "offset": 3.5,
+      "front": [
+        1535.866,
+        252.0,
+        184.5030461968724
+      ],
+      "rod_extension": 11.496953703127616,
+      "shortest_link": 11.496953703127616,
+      "longest_link": 21.496953703127616,
+      "spacer": 3.49695380312761,
+      "pedestal": 20.00304619687239,
+      "contacts_mm": {
+        "front": 0.0,
+        "rod": 9.999999406318238e-08,
+        "spacer_to_box": 0.0,
+        "rod_to_box": 0.0,
+        "rear": 0.0,
+        "pedestal_to_box": 0.0
+      },
+      "nominal_hits": {}
+    },
+    {
+      "barrel": "Tube_Far_clamp_actuator",
+      "candidate": "TACQ40x10",
+      "land": "Tube_Far_clamp_gland",
+      "retained_output": "Tube_Far_clamp_spindle",
+      "support_face": 0.003046196872389828,
+      "rod_end": -7.996953703127616,
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "trial_start": 3.00304619687239,
+      "trial_limit": 20.50304619687239,
+      "full_stroke": 10.0,
+      "original_overlap": {
+        "Tube_Far_clamp_gland": 1.4639808635317015
+      },
+      "blocked": [],
+      "body_intervals": [
+        [
+          3.00304619687239,
+          20.50304619687239
+        ]
+      ],
+      "rejected": [],
+      "checked_interval": [
+        3.00304619687239,
+        20.50304619687239
+      ],
+      "offset": 3.5,
+      "front": [
+        1535.866,
+        515.0,
+        184.5030461968724
+      ],
+      "rod_extension": 11.496953703127616,
+      "shortest_link": 11.496953703127616,
+      "longest_link": 21.496953703127616,
+      "spacer": 3.49695380312761,
+      "pedestal": 20.00304619687239,
+      "contacts_mm": {
+        "front": 0.0,
+        "rod": 9.999999406318238e-08,
+        "spacer_to_box": 0.0,
+        "rod_to_box": 0.0,
+        "rear": 0.0,
+        "pedestal_to_box": 0.0
+      },
+      "nominal_hits": {}
+    },
+    {
+      "barrel": "Tube_axial_clamp_nut",
+      "candidate": "TACQ25x15",
+      "land": "Tube_axial_clamp_post",
+      "retained_output": "Tube_axial_clamp_stem",
+      "support_face": -6.480149750132114e-12,
+      "rod_end": 8.99999999999352,
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "trial_start": 26.99999999999352,
+      "trial_limit": 65.0,
+      "full_stroke": 15.0,
+      "original_overlap": {
+        "Tube_axial_clamp_stem": 1017.8760197623596
+      },
+      "blocked": [],
+      "body_intervals": [
+        [
+          26.99999999999352,
+          65.0
+        ]
+      ],
+      "rejected": [],
+      "checked_interval": [
+        26.99999999999352,
+        65.0
+      ],
+      "offset": 27.0,
+      "front": [
+        1627.368179279251,
+        684.9000153541565,
+        168.945
+      ],
+      "rod_extension": 18.00000000000648,
+      "shortest_link": 3.00000000000648,
+      "longest_link": 18.00000000000648,
+      "spacer": 27.00000000000648,
+      "pedestal": null,
+      "contacts_mm": {
+        "front": 0.0,
+        "rod": 0.0,
+        "spacer_to_box": 0.0,
+        "rod_to_box": 0.0
+      },
+      "nominal_hits": {}
+    },
+    {
+      "barrel": "Tube_master_clock_clamp_lock",
+      "candidate": "TACQ25x15",
+      "land": "Tube_master_clock_clamp_post",
+      "retained_output": "Tube_master_clock_clamp_screw",
+      "support_face": -2.72393663180992e-10,
+      "rod_end": 10.999999999727606,
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "trial_start": 28.999999999727606,
+      "trial_limit": 65.0,
+      "full_stroke": 15.0,
+      "original_overlap": {
+        "Tube_master_clock_clamp_screw": 863.9379797157994
+      },
+      "blocked": [],
+      "body_intervals": [
+        [
+          28.999999999727606,
+          65.0
+        ]
+      ],
+      "rejected": [],
+      "checked_interval": [
+        28.999999999727606,
+        65.0
+      ],
+      "offset": 29.0,
+      "front": [
+        1417.5416049957275,
+        195.50001621246338,
+        130.31889498233795
+      ],
+      "rod_extension": 18.000000000272394,
+      "shortest_link": 3.0000000002723937,
+      "longest_link": 18.000000000272394,
+      "spacer": 29.000000000272394,
+      "pedestal": null,
+      "contacts_mm": {
+        "front": 0.0,
+        "rod": 0.0,
+        "spacer_to_box": 0.0,
+        "rod_to_box": 0.0
+      },
+      "nominal_hits": {}
+    },
+    {
+      "barrel": "Tube_follow_clock_clamp_lock",
+      "candidate": "TACQ25x15",
+      "land": "Tube_follow_clock_clamp_post",
+      "retained_output": "Tube_follow_clock_clamp_screw",
+      "support_face": -1.9326762412674725e-10,
+      "rod_end": 10.999999999806732,
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "trial_start": 28.999999999806732,
+      "trial_limit": 65.0,
+      "full_stroke": 15.0,
+      "original_overlap": {
+        "Tube_follow_clock_clamp_screw": 863.937979722014
+      },
+      "blocked": [],
+      "body_intervals": [
+        [
+          28.999999999806732,
+          65.0
+        ]
+      ],
+      "rejected": [],
+      "checked_interval": [
+        28.999999999806732,
+        65.0
+      ],
+      "offset": 29.0,
+      "front": [
+        1397.6443824768066,
+        556.5000176429749,
+        106.04098439216614
+      ],
+      "rod_extension": 18.000000000193268,
+      "shortest_link": 3.0000000001932676,
+      "longest_link": 18.000000000193268,
+      "spacer": 29.000000000193268,
+      "pedestal": null,
+      "contacts_mm": {
+        "front": 0.0,
+        "rod": 0.0,
+        "spacer_to_box": 0.0,
+        "rod_to_box": 0.0
+      },
+      "nominal_hits": {}
+    }
+  ],
+  "cross_hits": [],
+  "assumptions": [
+    "Positive displacement follows original retract axis. Input front planes inferred from R31.",
+    "Envelope uses published trial box, not a pneumatic solid. All non-replaced fixture members retained.",
+    "3 mm minimum spacer and residual coupling reserve are layout assumptions. Actual coupler and mount not selected.",
+    "Full catalog stroke reserved at the coaxial interface. Product, gun, hoses, guide plate and downstream moving members need separate motion checks.",
+    "Adapter lands are geometric loads paths only. Fastening, tolerances, sealing, structural and anti-drop performance unverified.",
+    "Fixture must be rebuilt. Do not purchase or manufacture from this study."
+  ],
+  "fitted": 5,
+  "pair_checks": 10,
+  "reimport": {
+    "count": 294,
+    "expected": 294,
+    "valid": true,
+    "volume_delta": 1.4901161193847656e-07
+  }
+}

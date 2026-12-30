@@ -1,0 +1,451 @@
+{
+  "release": false,
+  "stations": [
+    {
+      "id": "Tube_Near_diag_",
+      "axis": [
+        0.6819983600623168,
+        0.0,
+        0.7313537016193399
+      ],
+      "elevation_deg": 47.00000000001423,
+      "nominal_piston_diameter_mm": 18.0,
+      "bore_diameter_mm": 18.1,
+      "shaft_diameter_mm": 8.0,
+      "bore_eccentricity_mm": 2.779928575587193e-10,
+      "radial_clearance_mm": 0.04999999972200785,
+      "annular_piston_area_mm2": 204.20352248333654,
+      "installed_front_margin_mm": 8.999999999674401,
+      "installed_rear_margin_mm": 25.999999999522288,
+      "model_retraction_mm": 22.0,
+      "rear_margin_at_retraction_mm": 3.999999999522288,
+      "released_endpoint_overlaps_mm3": {
+        "housing": 0,
+        "gland": 0,
+        "lock_yoke": 0,
+        "lock_screw": 0
+      },
+      "screw_gap_mm": 5.402398528531194e-10,
+      "released_tail_margin_mm": 3.00000000054024,
+      "lock_pin_diameter_mm": 4.0,
+      "tail_hole_diameter_mm": 4.04,
+      "yoke_hole_diameter_mm": 4.0,
+      "pin_axis_offset_mm": 0.0,
+      "centered_pin_takeup_mm": 0.020000000000000018,
+      "locked_probe": [
+        {
+          "travel_mm": 0.0,
+          "pin_overlap_mm3": 0,
+          "stop_overlap_mm3": 0
+        },
+        {
+          "travel_mm": 0.01,
+          "pin_overlap_mm3": 0,
+          "stop_overlap_mm3": 0.5026548136578353
+        },
+        {
+          "travel_mm": 0.02,
+          "pin_overlap_mm3": 0,
+          "stop_overlap_mm3": 1.0053096382249238
+        },
+        {
+          "travel_mm": 0.03,
+          "pin_overlap_mm3": 0.17525253048082856,
+          "stop_overlap_mm3": 1.5079644628055497
+        },
+        {
+          "travel_mm": 0.04,
+          "pin_overlap_mm3": 0.430027964890078,
+          "stop_overlap_mm3": 2.010619287375264
+        },
+        {
+          "travel_mm": 0.1,
+          "pin_overlap_mm3": 2.1874624681583317,
+          "stop_overlap_mm3": 5.0265482348210915
+        }
+      ],
+      "contact_chain": [
+        {
+          "pair": [
+            "tip",
+            "plunger"
+          ],
+          "gap_mm": 5.327591148574168e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "plunger",
+            "pack_0"
+          ],
+          "gap_mm": 1.4197082839662363e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_0",
+            "washer_0"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_0",
+            "pack_1"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_1",
+            "washer_1"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_1",
+            "pack_2"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_2",
+            "washer_2"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_2",
+            "pack_3"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_3",
+            "washer_3"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_3",
+            "pack_4"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_4",
+            "washer_4"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_4",
+            "pack_5"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_5",
+            "endcap"
+          ],
+          "gap_mm": 1.4197082839662363e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "endcap",
+            "rod"
+          ],
+          "gap_mm": 3.5579842133120657e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "rod",
+            "lock_screw"
+          ],
+          "gap_mm": 3.2601264244885116e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "lock_screw",
+            "lock_yoke"
+          ],
+          "gap_mm": 4.5169922755938503e-10,
+          "pitch_cylinders_only": true
+        },
+        {
+          "pair": [
+            "lock_yoke",
+            "housing"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": true
+        },
+        {
+          "pair": [
+            "housing",
+            "stand"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "stand",
+            "base_foot"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        }
+      ],
+      "chain_touch_only": true,
+      "verified_mechanical_retention": false
+    },
+    {
+      "id": "Tube_Far_diag_",
+      "axis": [
+        0.6819983600623168,
+        0.0,
+        0.7313537016193399
+      ],
+      "elevation_deg": 47.00000000001423,
+      "nominal_piston_diameter_mm": 18.0,
+      "bore_diameter_mm": 18.1,
+      "shaft_diameter_mm": 8.0,
+      "bore_eccentricity_mm": 2.779928575587193e-10,
+      "radial_clearance_mm": 0.04999999972200785,
+      "annular_piston_area_mm2": 204.20352248333654,
+      "installed_front_margin_mm": 8.999999999674401,
+      "installed_rear_margin_mm": 25.999999999522288,
+      "model_retraction_mm": 22.0,
+      "rear_margin_at_retraction_mm": 3.999999999522288,
+      "released_endpoint_overlaps_mm3": {
+        "housing": 0,
+        "gland": 0,
+        "lock_yoke": 0,
+        "lock_screw": 0
+      },
+      "screw_gap_mm": 5.402398528531194e-10,
+      "released_tail_margin_mm": 3.00000000054024,
+      "lock_pin_diameter_mm": 4.0,
+      "tail_hole_diameter_mm": 4.04,
+      "yoke_hole_diameter_mm": 4.0,
+      "pin_axis_offset_mm": 0.0,
+      "centered_pin_takeup_mm": 0.020000000000000018,
+      "locked_probe": [
+        {
+          "travel_mm": 0.0,
+          "pin_overlap_mm3": 0,
+          "stop_overlap_mm3": 0
+        },
+        {
+          "travel_mm": 0.01,
+          "pin_overlap_mm3": 0,
+          "stop_overlap_mm3": 0.5026548136578363
+        },
+        {
+          "travel_mm": 0.02,
+          "pin_overlap_mm3": 0,
+          "stop_overlap_mm3": 1.005309638224926
+        },
+        {
+          "travel_mm": 0.03,
+          "pin_overlap_mm3": 0.17525252876732078,
+          "stop_overlap_mm3": 1.507964462805553
+        },
+        {
+          "travel_mm": 0.04,
+          "pin_overlap_mm3": 0.43002796575221325,
+          "stop_overlap_mm3": 2.010619287375268
+        },
+        {
+          "travel_mm": 0.1,
+          "pin_overlap_mm3": 2.187462480638886,
+          "stop_overlap_mm3": 5.026548234821102
+        }
+      ],
+      "contact_chain": [
+        {
+          "pair": [
+            "tip",
+            "plunger"
+          ],
+          "gap_mm": 5.327591148574168e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "plunger",
+            "pack_0"
+          ],
+          "gap_mm": 1.4197082839662363e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_0",
+            "washer_0"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_0",
+            "pack_1"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_1",
+            "washer_1"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_1",
+            "pack_2"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_2",
+            "washer_2"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_2",
+            "pack_3"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_3",
+            "washer_3"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_3",
+            "pack_4"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_4",
+            "washer_4"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "washer_4",
+            "pack_5"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "pack_5",
+            "endcap"
+          ],
+          "gap_mm": 1.4197082839662363e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "endcap",
+            "rod"
+          ],
+          "gap_mm": 3.5579842133120657e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "rod",
+            "lock_screw"
+          ],
+          "gap_mm": 3.2601264244885116e-10,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "lock_screw",
+            "lock_yoke"
+          ],
+          "gap_mm": 4.5169922755938503e-10,
+          "pitch_cylinders_only": true
+        },
+        {
+          "pair": [
+            "lock_yoke",
+            "housing"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": true
+        },
+        {
+          "pair": [
+            "housing",
+            "stand"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        },
+        {
+          "pair": [
+            "stand",
+            "base_foot"
+          ],
+          "gap_mm": 0.0,
+          "pitch_cylinders_only": false
+        }
+      ],
+      "chain_touch_only": true,
+      "verified_mechanical_retention": false
+    }
+  ],
+  "limits": [
+    "Custom R31 shapes. No manufacturer bore, rated stroke, seals or pneumatic ports inferred.",
+    "Contact distances are nominal, not force transmission. No credit for preload or thread friction.",
+    "Probe overlaps indicate rigid constraints only, not lock strength or residual seating force.",
+    "Released endpoint excludes extracted pin and checks only rod against named local parts."
+  ]
+}
