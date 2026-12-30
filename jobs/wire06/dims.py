@@ -100,7 +100,7 @@ def annotate(doc,views,out):
         suffix+=1
         style=f'W06_BASE_MM3_{suffix}'
     doc.dimstyles.new(style,dxfattribs=dict(numeric))
-    records=[];issues=[];projected=[];labels=[]
+    records=[];issues=[];projected=[];labels=[];notes=[]
     existing=[]
     for e in m.query("TEXT MTEXT DIMENSION"):
         try:
@@ -286,10 +286,41 @@ def annotate(doc,views,out):
                 draw('diameter' if typ=='CIRCLE' else 'radius',radius*(2 if typ=='CIRCLE' else 1),
                      choices(),dict(centers=list(centres),radius=radius,member_groups=list(centres.values()),
                                     quantity=qty,members=[e.dxf.handle for c,e in entries]))
+        def callout(text,point,idx,leader=True):
+            th=max(h,2.)
+            width=th*(len(text)*.97+2)
+            choices=[]
+            for row in range(2,int((r[3]-r[1])/(2*th))):
+                for col in range(2,int((r[2]-r[0]-width)/(2*th))):
+                    x,y=r[0]+col*2*th,r[3]-row*2*th
+                    box=(x-th,y-th,x+width,y+th*1.6)
+                    if any(_hit(box,e,.3*th) for e in occupied):continue
+                    choices.append((math.hypot(x-point[0],y-point[1]),x,y,box))
+            if not choices:
+                issues.append(dict(id=key,view=idx,reason='unplaced_annotation',text=text))
+                return
+            _,x,y,box=min(choices)
+            e=m.add_text(text,dxfattribs=dict(layer=LAYER,height=th,insert=(x,y),color=4))
+            if leader:m.add_leader([point,(x-2*th,y+.4*th),(x-.4*th,y+.4*th)],dimstyle=style,dxfattribs=dict(layer=LAYER,color=4))
+            notes.append(dict(id=key,view=idx,handle=e.dxf.handle,text=text))
+            occupied.append(box)
+        seen=set()
+        for idx,(_,_,_,ellipses) in enumerate(features):
+            for e in ellipses:
+                if e['minor']<.01*e['major']:continue
+                sig=(idx,*(round(t,3) for t in e['center']),round(e['major'],3),round(e['minor'],3))
+                if sig in seen:continue
+                seen.add(sig)
+                a,b=sig[-2:]
+                label='ELL %.3f x %.3f'%(a,b)
+                if a!=b:label+=' / %.3f deg'%(e['angle_deg']%180)
+                callout(label,e['endpoints'][0],idx)
+        if key.startswith('BJ-01_'):
+            callout('BJ-01  H 32.507 / 32.500 mm  (SOURCE VIEWS)',(r[0]+20,r[3]-12),0,False)
         if not count:issues.append(dict(id=key,reason='no_dimensions_added'))
     overlaps=[[a['handle'],b['handle']] for i,a in enumerate(records) for b in records[:i]
               if _hit(a['box'],b['box'])]
-    report=dict(layer=LAYER,style=style,precision_mm=.001,release=False,records=records,issues=issues,projections=projected,
+    report=dict(layer=LAYER,style=style,precision_mm=.001,release=False,records=records,issues=issues,projections=projected,notes=notes,
                 overlaps=overlaps,count=len(records),types=dict(Counter(x['kind'] for x in records)),
                 method='First-angle baseline from left/bottom except depth X from right on linked side views. One count per projected centre and radius. Check visibility, machining tolerances and unplaced features before manufacture.')
     (Path(out)/'dims.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,default=str),encoding='utf-8')

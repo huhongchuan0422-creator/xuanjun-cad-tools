@@ -23,7 +23,8 @@ for i,(x,y) in enumerate(anchors):
     packed=[]
     for typ,layer,handle,l,b,r,t,block in data['objects']:
         if layer not in ('0','DRAWING','12','13','1') or typ=='INSERT' or l<x-320*scale or r>x+66*scale or b<y-44*scale or t>y+238*scale:continue
-        if l>x-117*scale and b<y+48*scale or l>x-5*scale and b>y+182*scale:continue
+    # Frame entities are excluded by layer. A rectangular title-block mask
+    # also clipped the end radius and second bore on P04-10.
         e=doc.entitydb[handle];line=e.dxf.linetype.upper()
         lines[line]+=1
         if any(z in line for z in ('CENTER','PHANTOM','DOT')):continue
@@ -55,7 +56,7 @@ for ix in range(0,len(views),24):
                 if len(ps)>1:draw.line(ps,fill=['#1265aa','#b63322','#15764f','#801170'][h%4])
     im.save(out/('page'+str(ix)+'.png'))
 report=dims.annotate(doc,views,out)
-candidate=work/'HB-Vinfast-HJGZ-06-R06-review.dxf'
+candidate=work/'HB-Vinfast-HJGZ-06-R07-review.dxf'
 doc.saveas(candidate)
 dwg=convert(candidate,work/'final','DWG')
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
@@ -71,6 +72,9 @@ for source in views:
 cross=datum06.audit(reloaded,views)
 (out/'datum06.json').write_text(json.dumps(cross,ensure_ascii=False,indent=2,default=str))
 qa['summary']['cross_view']=cross['summary']
+notes=[e for e in opened.modelspace() if e.dxf.layer==dims.LAYER and e.dxftype() in ('TEXT','LEADER')]
+qa['summary']['note_count']=len(notes)
+qa['summary']['notes_match']=sorted(e.plain_text() for e in notes if e.dxftype()=='TEXT')==sorted(n['text'] for n in report['notes'])
 (out/'summary06.json').write_text(json.dumps(dict(release=False,qty=report['count'],views=len(views),issues=len(report['issues']),qa=qa['summary'],bytes=dwg.stat().st_size,sha=hashlib.sha256(dwg.read_bytes()).hexdigest())))
 
 
@@ -85,7 +89,7 @@ ctx.set_current_layout(opened.modelspace())
 cache=bbox.Cache()
 bounds=[]
 for e in opened.modelspace():
-    if e.dxftype()=='DIMENSION' and e.dxf.layer==dims.LAYER:
+    if e.dxftype() in ('DIMENSION','TEXT','LEADER') and e.dxf.layer==dims.LAYER:
         b=bbox.extents([e],cache=cache)
         if b.has_data:bounds.append((b.center.x,b.center.y,e))
 for view in views:
