@@ -1,0 +1,5 @@
+# 06 线割板 R07 零件尺寸
+[云运行](https://github.com/huhongchuan0422-creator/xuanjun-cad-tools/actions/runs/52813170251) 29454b45a1d560f93b9bea70bc1a478838b07024 [DWG 2007](https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/28d950c15a3df51baf360e1164d6bbb1630adfbd/HB-Vinfast-HJGZ-06-R07-review.dwg) 9584320 bytes SHA256 bda6851a7981a82b2482d4ca0bdca6c9c4ba733fed68928b9be18c69848a7cbb
+[读数与几何](https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/28d950c15a3df51baf360e1164d6bbb1630adfbd/check06.json) 110张零件图，336个视图，3765线性、342直径、134半径，合计4241。模型空间所查几何一致，数字逐项核对，未检出文字框重叠。七张装配类图原样保留。含P00-02三组投影。第一角法侧视图深度自右向左。
+[基准](https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/28d950c15a3df51baf360e1164d6bbb1630adfbd/datum06.json) 原图BJ-01高度约32.507及32.500，保留差异，须由设计方确认。深度不代表毛坯厚度。未批准加工。
+历史 R05 e520aee 作业52811063718发现取整，R06 9e6c0f7 作业52812202141发现 P04-10 右端漏标。均不作交付，回退至原始 jobs/wire06/06.dwg，SHA256 443a996486ab3548d912ed8e0b9a7dab7c7fbb39538190e91513f1c66f2e6198。
