@@ -880,7 +880,94 @@ def run(out,tag,study,local,gt,mesh):
         st['clamp_axis']=ram.tolist()
         st['original_pole']=st['clamp']
         st['clamp']=(np.asarray(st['clamp'])+st['pad_radius_mm']*(n-ram)).tolist()
+    ears=[]
+    ear_search={}
+    if tag=='tube':
+        def side_station(i):
+            tri=groups[i]
+            idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+            body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+            vertices=pv[idx]
+            cast=_raycast(tri,1)
+            stats=ear_search[str(i)]=Counter()
+            lo,hi=vertices.min(0),vertices.max(0)
+            center=(lo+hi)*.5
+            # Both clocking plates lie to opposite sides of the tube centre.
+            # First approach from between the plates, leaving the outer
+            # shoulders and the axial ends accessible where possible.
+            tube_center=np.mean(np.array([groups[3][:,:,1].min(),groups[3][:,:,1].max()]))
+            preferred=1. if center[1]<tube_center else -1.
+            candidates=list(_points(vertices,tri,1))
+            # Include face centroids on thin vertical returns and narrow lands.
+            edges=tri[:,1:]-tri[:,0,None]
+            norms=np.cross(edges[:,0],edges[:,1])
+            area=np.linalg.norm(norms,axis=1)
+            eligible=np.flatnonzero((area>1e-5)&(abs(norms[:,1])>.965*area))
+            chosen=eligible[np.argsort(-area[eligible],kind='stable')[:120]]
+            for w in ((.5,.25,.25),(.25,.5,.25),(.25,.25,.5)):
+                candidates.extend(np.einsum('ijk,j->ik',tri[chosen],w))
+            candidates.sort(key=lambda p:(p[2]>center[2]+10.,abs(p[2]-center[2]),-p[0]))
+            sites=[];seen=set()
+            for seed in candidates:
+                key=tuple(np.round(seed[[0,2]],3))
+                if key in seen:continue
+                seen.add(key)
+                if seed@n-plane<45.:continue
+                span=cast(seed)
+                if span is None or span[1]-span[0]<.2:continue
+                sites.append((seed,span))
+            stats['opposed_rays']=len(sites)
+            for sign in (preferred,-preferred):
+                d=np.array([0.,sign,0.])
+                for seed,span in sites:
+                    pressure=seed.copy();support=seed.copy()
+                    pressure[1]=span[int(sign>0)]
+                    support[1]=span[int(sign<0)]
+                    arm_base=plate_point(pressure+37*d)
+                    if not separated(arm_base) or not landing(arm_base):continue
+                    stats['arm_foot_room']+=1
+                    for radius,narrow,limit in ((3.,False,12.),(2.,False,20.),(1.5,True,15.)):
+                        p=pressure.copy();q=support.copy()
+                        back=tip(q,-d,13.,radius,body,cast,limit_deg=limit,narrow=narrow)
+                        if back is None:continue
+                        pad=tip(p,d,36.,radius,body,cast,limit_deg=limit,narrow=narrow)
+                        if pad is None or conflict(back+pad):continue
+                        break
+                    else:continue
+                    stats['both_tips_clear']+=1
+                    arm_base=plate_point(p+37*d)
+                    if not separated(arm_base) or not landing(arm_base):continue
+                    h=float((p-arm_base)@n)
+                    # Keep the support column below the shaft. The nominal
+                    # swept piston is internal to the 45 mm square envelope.
+                    probes=[mount_probe(arm_base),
+                            box_probe(arm_base+n*((15+h-22.5)/2),np.array([18.,20.,h-37.5])),
+                            box_probe(arm_base+n*(h-20.25),np.array([18.,12.,4.5])),
+                            box_probe(p+63.5*d,np.array([45.,67.,45.])),
+                            cyl_probe(p,d,16.,75.,8.),cyl_probe(p,d,55.,82.,15.95)]
+                    for sx in (-15.5,15.5):
+                        probes.append(cyl_probe(p+sx*(u+np.cross(d,u)),d,22.,30.,6.5))
+                    drive=admit(probes)
+                    if drive is None or conflict(drive):continue
+                    stats['drive_clear']+=1
+                    for offset in (40.,52.,58.,34.,46.,64.,70.,76.):
+                        base=plate_point(q-offset*d)
+                        if not separated(base,[arm_base]) or not landing(base):continue
+                        stats['reaction_foot_room']+=1
+                        post=passive_post(base,q,-d,radius,True)
+                        if post is None or conflict(post):continue
+                        if any(touches(x,y) for x in post+back for y in drive+pad):continue
+                        ears.append(dict(owner=i,point=p.tolist(),support=q.tolist(),
+                            axis=d.tolist(),radius_mm=radius,base=base.tolist(),arm_base=arm_base.tolist(),
+                            offset_mm=offset,arm_offset_mm=37.,span_mm=float((p-q)@d),
+                            screen_angle_deg=limit,narrow=narrow,release=False))
+                        hardware.extend(back+pad+post+drive);feet.extend([base,arm_base])
+                        stats['accepted']=1
+                        return
+        for i in (13,14):
+            if i in groups:side_station(i)
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
+                ears=ears,ear_search=ear_search,
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,
                 stations=stations,missing=missing,records=records,
                 assumptions=['JT owner numbers only; not confirmed part numbers or manufacturing datums.',

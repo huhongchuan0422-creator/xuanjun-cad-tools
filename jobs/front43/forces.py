@@ -124,7 +124,8 @@ for tag in ('part','tube','seat','staged'):
         raise ValueError((tag,'planned to installed mismatch'))
     if not all(c['installed'] for row in info['stations'] for c in row['contacts']):
         raise ValueError((tag,'missing contact geometry'))
-    stations=read(tag+'-locator43.json')['stations']
+    design=read(tag+'-locator43.json')
+    stations=design['stations']+design.get('ears',[])
     if info['errors']:raise ValueError((tag,info['errors']))
     target={t['owner']:t for t in stations}
     assert len(stations)==len(target)==len(info['stations'])
@@ -132,18 +133,19 @@ for tag in ('part','tube','seat','staged'):
         a=target.pop(s['owner'])
         axis=np.asarray(a.get('clamp_axis',a['axis']),dtype=float)
         assert abs(np.linalg.norm(axis)-1)<1.e-6
-        c=s['contacts']
+        c=[dict(x,key=x['key'].replace('_EARCLAMP_','_CLAMP_')) for x in s['contacts']]
         clamp=next(x for x in c if '_CLAMP_' in x['key'])
         w=clamp['sphere_to_JT']
         assert -.000001<=w['gap_mm']<=.001 and clamp['approach_hit'] and clamp['retreat_gap_mm']>0
         actual=threshold(c,axis)
         alt=threshold(c,np.array(w['normal']))
         rows.append(dict(tag=tag,owner=s['owner'],axial=actual,normal_input_only=alt,
-                         ideal_probe_compliance=flexibility(a),seating=seating(c,axis),
+                         ideal_probe_compliance=flexibility(a) if not s.get('ear') else [],
+                         seating=seating(c,axis) if len(c)==7 else dict(unresolved=True,contacts=len(c)),
                          frictionless=s['frictionless_axial_input']['equilibrium'],
                          rank=s['normal_constraint_rank'],
                          capture=s['withdrawal']['piston']['axial_capture_only']))
     assert not target
-assert len(rows)==12
+assert len(rows)==len({(r['tag'],r['owner']) for r in rows})
 Path('out/friction.json').write_text(json.dumps(dict(source=rev,inputs=inputs,release=False,rows=rows,
     limits='Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical. Separate axial 100 N probe comparisons only, E=210000 MPa, nu=.30. Fixed feet, rigid joints. SIDE includes post bending, eccentric torsion and shear (k=.85), D14 transverse arm bending and shear, axial D12 nose with D5.35 bore, nominal tip shank. Collar assumes full composite action below the selected neck; plain_D16 gives no collar credit. REST neglects shear. No contact indentation, joint slip, local weakening or off-axis force. Not a deflection upper bound.'),indent=2,allow_nan=False))

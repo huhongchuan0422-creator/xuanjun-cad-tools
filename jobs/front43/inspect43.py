@@ -181,14 +181,16 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                 if d<=.1:
                     data['product_contacts'].append(dict(key=name,owner=i,stock=i in pieces,
                         gap_mm=d,surface_intersection=d==0.,expected_pad_name=bool(
-                            re.fullmatch('F'+str(i)+'_(SUPPORT|CLAMP|SIDE[0-9]+|REST[0-9]+)_PAD',name))))
+                            re.fullmatch('F'+str(i)+'_(SUPPORT|CLAMP|EARBACK|EARCLAMP|SIDE[0-9]+|REST[0-9]+)_PAD',name))))
             except Exception as e:
                 issue('product_pair',[name,i],e)
-    stations=report['stations']
+    stations=list(report['stations'])
+    for ear in report.get('ears',[]):
+        stations.append({**ear,'ear':True,'clamp':ear['point'],'pad_radius_mm':ear['radius_mm'],'locators':[]})
     data['missing_owners']=sorted(pieces-{int(s['owner']) for s in stations})
     for station in stations:
         i=int(station['owner'])
-        row=dict(owner=i,contacts=[],location_verified=False)
+        row=dict(owner=i,contacts=[],location_verified=False,ear=station.get('ear',False))
         data['stations'].append(row)
         try:
             axis=np.asarray(station['axis'],float)
@@ -208,6 +210,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
             facets=pv[pt[owner==i]]
             for kind,point,normal in expected:
                 name='F'+str(i)+'_'+kind+'_PAD'
+                if row['ear']:name='F'+str(i)+('_EARCLAMP_PAD' if kind=='CLAMP' else '_EARBACK_PAD')
                 contact=dict(key=name,installed=name in fixed,anchored=name in reached)
                 row['contacts'].append(contact)
                 if name not in fixed:continue

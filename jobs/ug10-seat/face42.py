@@ -116,7 +116,7 @@ def _export(out, tag, table, v, t, local, gt, zones):
     return report
 
 
-def run(out, tag, pv, pt, owner, keys, local, gt, zones, mesh):
+def run(out, tag, pv, pt, owner, keys, local, gt, zones, mesh, seam_first=False):
     solids = _frames.pop(tag)
     table_name = _tables[tag]
     table = solids[table_name]
@@ -164,7 +164,10 @@ def run(out, tag, pv, pt, owner, keys, local, gt, zones, mesh):
                sum(x['shank_projection']+x['seam_side'] for x in approach))
         table_poses.append(dict(angle_deg=deg,rotation=R.tolist(),translation=d.tolist(),
                                 rank=score,zones=approach))
-    best=max(table_poses,key=lambda a:a['rank'])
+    def priority(a):
+        clear,forward,front,score=a['rank']
+        return (clear,front,forward,score) if seam_first else a['rank']
+    best=max(table_poses,key=priority)
     R,d=np.asarray(best['rotation']),np.asarray(best['translation'])
     new=pv@R.T+d
     assert np.max(np.abs((new-d)@R-pv))<1.e-7
