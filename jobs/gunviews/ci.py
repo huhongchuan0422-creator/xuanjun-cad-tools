@@ -5,7 +5,7 @@ exec(Path('jobs/ug10-seat/reopen23.py').read_text().split('import sys,json')[0])
 import vtk,numpy as np
 from vtk.util.numpy_support import numpy_to_vtk,numpy_to_vtkIdTypeArray,vtk_to_numpy
 from PIL import Image,ImageDraw,ImageFont
-rev='57801660d24ef74948acc73d5df6379a99fe0205'
+rev='e187fef94518176ea99204188b3f09bac29f195f'
 url='https://raw.githubusercontent.com/huhongchuan0422-creator/xuanjun-cad-tools/'+rev+'/'
 def raw(k):
     with urllib.request.urlopen(url+k,timeout=120) as r:return r.read()
@@ -60,8 +60,8 @@ for tag in ['tube','staged','part','seat']:
         actor=model(local@np.array(pose['matrix']).T+np.array(pose['tip']),gun_t,'DD3926')
         cam=renderer.GetActiveCamera()
         cam.SetFocalPoint(0,0,0)
-        cam.SetPosition(*((.26,-1,.52) if tag=='part' else (.42,-.61,1)))
-        cam.SetViewUp(*((0,0,1) if tag=='part' else (0,1,0)))
+        cam.SetPosition(*((.26,-1,.52) if tag=='part' else (.38,-.9,.65)))
+        cam.SetViewUp(*((0,0,1) if tag=='part' else (0,0,1)))
         cam.ParallelProjectionOn();renderer.ResetCamera()
         window.Render()
         capture=vtk.vtkWindowToImageFilter();capture.SetInput(window);capture.ReadFrontBufferOff();capture.Update()
