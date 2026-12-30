@@ -1,0 +1,208 @@
+{
+  "manufacturing_release": false,
+  "route_intersections": [],
+  "samples": 8520,
+  "sweeps": 163,
+  "S13_underside": true,
+  "assembly_insertion": {
+    "low": {
+      "count": 4,
+      "blocked": [
+        [
+          194,
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            3,
+            2,
+            1,
+            0.5,
+            0.1,
+            0
+          ]
+        ]
+      ]
+    },
+    "high": {
+      "count": 69,
+      "blocked": [
+        [
+          37,
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            3,
+            2,
+            1,
+            0.5,
+            0.1,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "part": {
+      "count": 138,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [
+        [
+          "A1_CLAMP_BODY",
+          "A1_JAW"
+        ],
+        [
+          "A2_CLAMP_BODY",
+          "A2_JAW"
+        ],
+        [
+          "A3_CLAMP_BODY",
+          "A3_JAW"
+        ],
+        [
+          "S4_CLAMP_BODY",
+          "S4_JAW"
+        ]
+      ],
+      "max_descriptor_delta_mm": 0.004973187987161509
+    },
+    "seat": {
+      "count": 155,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [
+        [
+          "SF_A3P_ADJUSTER",
+          "SF_A3P_AIR_PISTON",
+          "SF_A3P_ARM",
+          "SF_A3P_INDEX",
+          "SF_A3P_INDEX_NUT",
+          "SF_A3P_INDEX_WASHER",
+          "SF_A3P_JAM",
+          "SF_A3P_LOCK",
+          "SF_A3P_RETAINER",
+          "SF_A3P_ROD",
+          "SF_A3_JAW"
+        ],
+        [
+          "SF_A1P_ADJUSTER",
+          "SF_A1P_AIR_PISTON",
+          "SF_A1P_ARM",
+          "SF_A1P_INDEX",
+          "SF_A1P_INDEX_NUT",
+          "SF_A1P_INDEX_WASHER",
+          "SF_A1P_JAM",
+          "SF_A1P_LOCK",
+          "SF_A1P_RETAINER",
+          "SF_A1P_ROD",
+          "SF_A1_JAW"
+        ],
+        [
+          "SF_A2P_ADJUSTER",
+          "SF_A2P_AIR_PISTON",
+          "SF_A2P_ARM",
+          "SF_A2P_INDEX",
+          "SF_A2P_INDEX_NUT",
+          "SF_A2P_INDEX_WASHER",
+          "SF_A2P_JAM",
+          "SF_A2P_LOCK",
+          "SF_A2P_RETAINER",
+          "SF_A2P_ROD",
+          "SF_A2_JAW"
+        ]
+      ],
+      "max_descriptor_delta_mm": 0.008392185978252087
+    },
+    "tube": {
+      "count": 287,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [
+        [
+          "Tube_axial_clamp_button",
+          "Tube_axial_clamp_knob",
+          "Tube_axial_clamp_stem"
+        ],
+        [
+          "Tube_follow_clock_clamp_knob",
+          "Tube_follow_clock_clamp_screw",
+          "Tube_follow_clock_clamp_shoe"
+        ],
+        [
+          "Tube_master_clock_clamp_knob",
+          "Tube_master_clock_clamp_screw",
+          "Tube_master_clock_clamp_shoe"
+        ]
+      ],
+      "max_descriptor_delta_mm": 0.005268465086373908
+    },
+    "staged": {
+      "count": 105,
+      "internal": [],
+      "product_contacts": [],
+      "vertex_depth": {},
+      "detached": [
+        [
+          "Rail0_screw"
+        ],
+        [
+          "Rail1_screw"
+        ]
+      ],
+      "max_descriptor_delta_mm": 0.006344153372424444
+    }
+  },
+  "independent_end_contact_pairs": {
+    "37": {
+      "contact_pairs": 81,
+      "limits": [
+        [
+          1242.1051025390625,
+          579.9004516601562,
+          203.33836364746094
+        ],
+        [
+          1258.8157958984375,
+          586.1004638671875,
+          229.484375
+        ]
+      ]
+    },
+    "194": {
+      "contact_pairs": 102,
+      "limits": [
+        [
+          1242.105224609375,
+          173.9000244140625,
+          203.33819580078125
+        ],
+        [
+          1258.8172607421875,
+          180.10006713867188,
+          229.48947143554688
+        ]
+      ]
+    }
+  },
+  "open_items": [
+    "stage grouping and process approval",
+    "real datum and tolerance study",
+    "original layers and candidate ring classification",
+    "insertion and unloading",
+    "opening and release sequence",
+    "gun TCP and WPS angles",
+    "robot, services and transfer movements",
+    "load, clamp force and thermal distortion",
+    "weld trial and dimensional inspection"
+  ]
+}
