@@ -142,7 +142,7 @@ def build(cq, points, add):
     for key,x in [('B1',1280.),('B2',1490.)]:
         sample=pts[(pts[:,0]>1190)&(pts[:,0]<1540)&(pts[:,2]<zmin+9)]
         y=float(np.median(sample[:,1]))
-        foot(key,x,70,42)
+        foot(key,x,70,46)  # corner radius clearance for M8 head at paired stops
         keep(key+"_REST",box(x,(796+y-10)/2,70,19,796-y+10,19))
         keep(key+"_STOP",add.fit(lambda s:rod(x,y,79.5,16,13+s,(0,0,1)),65))
     end=pts[pts[:,0]>xmax-2]

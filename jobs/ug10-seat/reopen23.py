@@ -37,14 +37,16 @@ tag=path.name.split('-')[0]
 inspection=json.loads((path.parent/(tag+'-inspection.json')).read_text())
 refs=meta['reference_facets']
 actual={}
+areas={}
 solids=0
 for names,shape in readstep(path):
     for key in refs:
         if key in names:
             actual[key]=len(shape.Faces())
+            areas[key]=[shape.Area(),refs[key]['area']]
             break
     else:
         solids+=len(shape.Solids())
 ok=solids==inspection['count'] and all(actual.get(k)==v['exported'] for k,v in refs.items())
-path.with_suffix('.reopen.json').write_text(json.dumps(dict(occt=ok,solids=solids,facets=actual,nx=False,release=False)))
+path.with_suffix('.reopen.json').write_text(json.dumps(dict(occt=ok,solids=solids,facets=actual,areas=areas,nx=False,release=False)))
 assert ok,(actual,solids)

@@ -59,17 +59,20 @@ def embed(out,tag,pv,pt,local,gt,zones):
     def refs(items):
         return ',\n'.join(','.join(items[i:i+9]) for i in range(0,len(items),9))
     stats = {}
+    # Record source area as an independent round-trip check.
     budget = min(260000,(93000000-len(head))//245)
     assert budget>1000
     for role,verts,tris,share in [('PRODUCT_JT_REFERENCE',pv,pt,.76),
                                     ('TORCH_JT_REFERENCE_'+str(z['id']),gun,gt,.24)]:
         shells = []
         count = 0
+        area=0.
         for v,t in components(verts,tris,int(budget*share)):
             pts = [add("CARTESIAN_POINT('',(%.9f,%.9f,%.9f))"%tuple(row)) for row in v]
             faces = []
             edges=v[t[:,1]]-v[t[:,0]]
             normals=np.cross(edges,v[t[:,2]]-v[t[:,0]])
+            area+=float(np.linalg.norm(normals,axis=1).sum()*.5)
             def unit(vec):
                 return vec/np.linalg.norm(vec,axis=1)[:,None]
             for (a,b,c),n,e in zip(t,unit(normals),unit(edges)):
@@ -84,7 +87,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
             shells.append(add(f"OPEN_SHELL('',({refs(faces)}))"))
             count += len(faces)
         assert count
-        stats[role] = dict(source=len(tris),exported=count,shells=len(shells))
+        stats[role] = dict(source=len(tris),exported=count,shells=len(shells),area=area)
         model = add(f"SHELL_BASED_SURFACE_MODEL('{role}',({refs(shells)}))")
         child = add(f"MANIFOLD_SURFACE_SHAPE_REPRESENTATION('',({origin},{model}),{geo})")
         prod = add(f"PRODUCT('{role}','{role}','JT reference only',({pctx}))")
@@ -99,7 +102,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   f"REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION({xf})\n"
                   "SHAPE_REPRESENTATION_RELATIONSHIP())")
         add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rel},{link})")
-    target = out/(tag+'-R26-ASSEMBLY.stp')
+    target = out/(tag+'-R27-ASSEMBLY.stp')
     body = (head+''.join(lines)+'ENDSEC;'+tail).encode('latin1')
     assert len(body)<95000000
     target.write_bytes(body)
@@ -109,4 +112,4 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   representative_zone=z['id'],tip=z['tip'],matrix=z['matrix'],
                   source='JT mesh including markings, display may be simplified',
                   native_product_solids=False,production=False)
-    (out/(tag+'-R26-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
+    (out/(tag+'-R27-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
