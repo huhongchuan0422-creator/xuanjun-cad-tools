@@ -9,7 +9,7 @@ jobs:
   inspect:
     if: github.repository == 'huhongchuan0422-creator/xuanjun-cad-tools' && github.ref == 'refs/heads/ug10-seat'
     runs-on: ubuntu-24.04
-    timeout-minutes: 32
+    timeout-minutes: 55
     permissions:
       contents: read
     steps:

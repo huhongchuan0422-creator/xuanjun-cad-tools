@@ -100,7 +100,9 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     original=dict(solids)
     report23=clamp23.upgrade(cq,tag,solids,out)
     import joint24,interfaces24
-    joint24.upgrade(cq,tag,solids,out)
+    connections=joint24.upgrade(cq,tag,solids,out)
+    import access28
+    access28.audit(cq,tag,solids,out,connections)
     import airtac24
     airtac24.audit(cq,tag,solids,out,report23)
     interfaces24.audit(tag,solids,out)

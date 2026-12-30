@@ -42,11 +42,19 @@ solids=0
 for names,shape in readstep(path):
     for key in refs:
         if key in names:
-            actual[key]=len(shape.Faces())
-            areas[key]=[shape.Area(),refs[key]['area']]
+            actual[key]=actual.get(key,0)+len(shape.Faces())
+            areas.setdefault(key,[0.,refs[key]['area']])[0]+=shape.Area()
             break
     else:
         solids+=len(shape.Solids())
-ok=solids==inspection['count'] and all(actual.get(k)==v['exported'] for k,v in refs.items())
-path.with_suffix('.reopen.json').write_text(json.dumps(dict(occt=ok,solids=solids,facets=actual,areas=areas,nx=False,release=False)))
-assert ok,(actual,solids)
+checks={}
+for k,v in refs.items():
+    observed=areas.get(k,[0.])[0]
+    checks[k]=dict(full_source=v['source']==v['exported']+v['zero_area'],
+                   all_faces=actual.get(k)==v['exported'],
+                   area_delta_mm2=observed-v['area'],
+                   area_ok=math.isclose(observed,v['area'],abs_tol=1e-6,rel_tol=1e-10))
+ok=(solids==inspection['count'] and len(refs)==2 and
+    all(c['full_source'] and c['all_faces'] and c['area_ok'] for c in checks.values()))
+path.with_suffix('.reopen.json').write_text(json.dumps(dict(occt=ok,solids=solids,facets=actual,areas=areas,checks=checks,nx=False,release=False)))
+assert ok,(actual,solids,checks)

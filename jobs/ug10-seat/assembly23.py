@@ -6,31 +6,18 @@ import re
 import numpy as np
 
 
-def components(vertices, faces, budget):
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import connected_components
-    vertices, inverse = np.unique(vertices, axis=0, return_inverse=True)
+def components(vertices, faces):
+    # Equal coordinates may share CARTESIAN_POINT entities. No snapping or
+    # decimation. Explicitly account for zero-area JT strip connectors.
+    vertices, inverse = np.unique(np.asarray(vertices,dtype=np.float64), axis=0, return_inverse=True)
     faces = inverse.reshape(-1)[faces]
     assert np.isfinite(vertices).all()
     a,b,c = vertices[faces].transpose(1,0,2)
-    faces = faces[np.linalg.norm(np.cross(b-a,c-a),axis=1)>1e-10]
-    edges = faces[:,[0,1,2,0]]
-    graph = coo_matrix((np.ones(len(edges)*3),
-                        (edges[:,:3].ravel(),edges[:,1:].ravel())),
-                       shape=(len(vertices),)*2)
-    _,labels = connected_components(graph,directed=False)
-    ids = labels[faces[:,0]]
-    order = ids.argsort()
-    for ix in np.split(order,np.where(np.diff(ids[order]))[0]+1):
-        used,ind = np.unique(faces[ix].ravel(),return_inverse=True)
-        v,t = vertices[used],ind.reshape(-1,3)
-        limit = max(32,int(budget*len(t)/len(faces)))
-        if len(t)>limit:
-            import fast_simplification
-            x,y = fast_simplification.simplify(v,t.astype(np.int32),target_count=limit)
-            if len(y) and np.isfinite(x).all():
-                v,t = x,y
-        yield v,t
+    area2=np.linalg.norm(np.cross(b-a,c-a),axis=1)
+    assert np.isfinite(area2).all()
+    valid=faces[area2>0]
+    used,ind=np.unique(valid.ravel(),return_inverse=True)
+    yield vertices[used],ind.reshape(-1,3)
 
 
 def embed(out,tag,pv,pt,local,gt,zones):
@@ -60,15 +47,13 @@ def embed(out,tag,pv,pt,local,gt,zones):
         return ',\n'.join(','.join(items[i:i+9]) for i in range(0,len(items),9))
     stats = {}
     # Record source area as an independent round-trip check.
-    budget = min(260000,(93000000-len(head))//245)
-    assert budget>1000
-    for role,verts,tris,share in [('PRODUCT_JT_REFERENCE',pv,pt,.76),
-                                    ('TORCH_JT_REFERENCE_'+str(z['id']),gun,gt,.24)]:
+    for role,verts,tris in [('PRODUCT_JT_REFERENCE',pv,pt),
+                              ('TORCH_JT_REFERENCE_'+str(z['id']),gun,gt)]:
         shells = []
         count = 0
         area=0.
-        for v,t in components(verts,tris,int(budget*share)):
-            pts = [add("CARTESIAN_POINT('',(%.9f,%.9f,%.9f))"%tuple(row)) for row in v]
+        for v,t in components(verts,tris):
+            pts = [add("CARTESIAN_POINT('',(%.14f,%.14f,%.14f))"%tuple(row)) for row in v]
             faces = []
             edges=v[t[:,1]]-v[t[:,0]]
             normals=np.cross(edges,v[t[:,2]]-v[t[:,0]])
@@ -76,18 +61,22 @@ def embed(out,tag,pv,pt,local,gt,zones):
             def unit(vec):
                 return vec/np.linalg.norm(vec,axis=1)[:,None]
             for (a,b,c),n,e in zip(t,unit(normals),unit(edges)):
-                if not np.isfinite(n).all():continue
-                axis=add("DIRECTION('',(%.12f,%.12f,%.12f))"%tuple(n))
-                ref=add("DIRECTION('',(%.12f,%.12f,%.12f))"%tuple(e))
+                assert np.isfinite(n).all() and np.isfinite(e).all()
+                axis=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(n))
+                ref=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(e))
                 pos=add(f"AXIS2_PLACEMENT_3D('',{pts[a]},{axis},{ref})")
                 plane=add(f"PLANE('',{pos})")
                 loop = add(f"POLY_LOOP('',({pts[a]},{pts[b]},{pts[c]}))")
                 bound = add(f"FACE_OUTER_BOUND('',{loop},.T.)")
                 faces.append(add(f"FACE_SURFACE('',({bound}),{plane},.T.)"))
-            shells.append(add(f"OPEN_SHELL('',({refs(faces)}))"))
+            # JT may contain overlapping sheets or non-manifold edges.
+            # Keep each reference face independent during STEP healing.
+            for face in faces:
+                shells.append(add(f"OPEN_SHELL('',({face}))"))
             count += len(faces)
         assert count
-        stats[role] = dict(source=len(tris),exported=count,shells=len(shells),area=area)
+        stats[role] = dict(source=len(tris),zero_area=len(tris)-count,
+                           exported=count,shells=len(shells),area=area)
         model = add(f"SHELL_BASED_SURFACE_MODEL('{role}',({refs(shells)}))")
         child = add(f"MANIFOLD_SURFACE_SHAPE_REPRESENTATION('',({origin},{model}),{geo})")
         prod = add(f"PRODUCT('{role}','{role}','JT reference only',({pctx}))")
@@ -102,7 +91,7 @@ def embed(out,tag,pv,pt,local,gt,zones):
                   f"REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION({xf})\n"
                   "SHAPE_REPRESENTATION_RELATIONSHIP())")
         add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rel},{link})")
-    target = out/(tag+'-R27-ASSEMBLY.stp')
+    target = out/(tag+'-R28-ASSEMBLY.stp')
     body = (head+''.join(lines)+'ENDSEC;'+tail).encode('latin1')
     assert len(body)<95000000
     target.write_bytes(body)
@@ -110,6 +99,6 @@ def embed(out,tag,pv,pt,local,gt,zones):
     assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
     report = dict(sha256=digest,bytes=len(body),reference_facets=stats,
                   representative_zone=z['id'],tip=z['tip'],matrix=z['matrix'],
-                  source='JT mesh including markings, display may be simplified',
+                  source='JT mesh including markings, all nonzero facets, no decimation',
                   native_product_solids=False,production=False)
-    (out/(tag+'-R27-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
+    (out/(tag+'-R28-ASSEMBLY.json')).write_text(json.dumps(report,indent=2))
