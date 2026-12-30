@@ -1,0 +1,65 @@
+name: Wire EDM 500x400
+on:
+  push:
+    branches: [nest500]
+    paths: ['inputs/**', 'jobs/**', '.github/workflows/nest.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inspect:
+    if: github.repository == 'huhongchuan0422-creator/xuanjun-cad-tools' && github.ref == 'refs/heads/nest500'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run input-specific CAD jobs
+        run: |
+          mkdir -p out
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          for job in jobs/nest500/ci.py; do
+            python "$job"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plate-reports
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+  archive:
+    needs: inspect
+    if: always() && github.repository == 'huhongchuan0422-creator/xuanjun-cad-tools' && github.ref == 'refs/heads/nest500' && needs.inspect.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: plate-reports
+          path: evidence
+      - name: Store CAD evidence by source SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd evidence
+          test -z "$(find . -name .git -o -name .github -o -type l)"
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" >SOURCE
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          git init -q
+          git config user.name cad-actions
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -qm "Wire EDM 500x400 evidence for $GITHUB_SHA"
+          gh auth setup-git
+          git push -q "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/evidence/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
