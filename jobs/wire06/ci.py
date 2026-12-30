@@ -4,7 +4,7 @@ assert os.getenv('RUNNER_ENVIRONMENT')=='github-hosted'
 src=Path('jobs/linear-plate/ci.py').read_text(encoding='utf-8-sig')
 exec(src[:src.index("f=P('inputs")]+src[src.index('here=P('):src.index('def fallback')])
 exe,env=fetch()
-run([sys.executable,'-m','pip','install','-q','ezdxf==1.4.3','shapely==2.1.2','rectpack==0.2.2','pillow==11.3.0'],140)
+run([sys.executable,'-m','pip','install','-q','ezdxf==1.4.3','shapely==2.1.2','matplotlib==3.10.8','pillow==11.3.0'],140)
 import ezdxf
 from ezdxf import bbox
 docs={}
@@ -26,5 +26,6 @@ for name,digest in [('06','443a996486ab3548d912ed8e0b9a7dab7c7fbb39538190e91513f
             if b.has_data:data['objects'].append([t,e.dxf.layer,e.dxf.handle,*[round(x,4) for x in (b.extmin.x,b.extmin.y,b.extmax.x,b.extmax.y)],e.dxf.get('name') if t=='INSERT' else ''])
     (out/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False))
 if (here/'layout.py').exists():exec((here/'layout.py').read_text(encoding='utf-8-sig'))
+
 
 

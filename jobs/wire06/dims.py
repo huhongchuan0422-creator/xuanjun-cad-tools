@@ -35,13 +35,20 @@ def _text_box(e):
     deg=e.get_rotation() if e.dxftype()=='MTEXT' else a.rotation
     c=abs(math.cos(math.radians(deg)));s=abs(math.sin(math.radians(deg)))
     u,v=(w*c+h*s)/2,(h*c+w*s)/2
-    return [p.x-u,p.y-v,p.x+u,p.y+v],text
+    rect=[p.x-u,p.y-v,p.x+u,p.y+v]
+    # Include the actual DXF font metrics and the line-height allowance
+    # used by the independent checker, including rotated extension labels.
+    real=_bounds([e])
+    if real:
+        rect=[min(x,y) if i<2 else max(x,y) for i,(x,y) in enumerate(zip(real,rect))]
+    return rect,text
 
 
 def _features(group):
     points=[]
     radial=defaultdict(list)
     unresolved=[]
+    ellipses=[]
     def xy(v):return float(v[0]),float(v[1])
     def collect(e):
         typ=e.dxftype()
@@ -58,13 +65,23 @@ def _features(group):
         elif typ in ('ELLIPSE','SPLINE'):
             p=e.construction_tool()
             if typ=='ELLIPSE':
-                points.extend([xy(p.center),xy(p.start_point),xy(p.end_point)])
-            else:points.extend([xy(p.point(0)),xy(p.point(p.max_t))])
-            unresolved.append([typ,d.get('handle'),'profile requires engineering definition'])
+                # A clipped elliptical arc still uses its parent ellipse's
+                # true projected axes. Do not replace it with a circular arc.
+                poles=[xy(p.center+v*sign) for v in (p.major_axis,p.minor_axis)
+                       for sign in (-1.,1.)]
+                pts=[xy(p.center),*poles,xy(p.start_point),xy(p.end_point)]
+                points.extend(pts)
+                ellipses.append(dict(handle=d.handle,center=pts[0],poles=poles,
+                    endpoints=pts[-2:],major=2*p.major_axis.magnitude,
+                    minor=2*p.minor_axis.magnitude,
+                    angle_deg=math.degrees(math.atan2(p.major_axis.y,p.major_axis.x))))
+            else:
+                points.extend([xy(p.point(0)),xy(p.point(p.max_t))])
+                unresolved.append([typ,d.get('handle'),'profile requires engineering definition'])
     for e in group:
         try:collect(e)
         except Exception as exc:unresolved.append([e.dxftype(),e.dxf.handle,type(exc).__name__])
-    return points,radial,unresolved
+    return points,radial,unresolved,ellipses
 
 
 def annotate(doc,views,out):
@@ -84,7 +101,7 @@ def annotate(doc,views,out):
         groups=[list(g) for g in sheet['groups']]
         boxes=[_bounds(g) for g in groups]
         features=[_features(g) for g in groups]
-        density=max((len(set(round(p[i],5) for p in pts)) for pts,_,_ in features for i in (0,1)),default=0)
+        density=max((len(set(round(p[i],5) for p in pts)) for pts,_,_,_ in features for i in (0,1)),default=0)
         h=min(2.5,max(1.6,min(r[2]-r[0],r[3]-r[1])/130.))
         if density>=40:h=1.65
         pitch=2.15*h
@@ -100,8 +117,8 @@ def annotate(doc,views,out):
             if not b:
                 issues.append(dict(**context,reason='empty_projection'))
                 continue
-            pts,radial,missing=features[idx]
-            projected.append(dict(**context,datum=b[:2],extent=b,entities=len(group)))
+            pts,radial,missing,ellipses=features[idx]
+            projected.append(dict(**context,datum=b[:2],extent=b,entities=len(group),ellipses=ellipses))
             if missing:issues.append(dict(**context,reason='profile_definition',details=missing))
             def draw(kind,value,options,details):
                 nonlocal count
@@ -117,8 +134,8 @@ def annotate(doc,views,out):
                         if len(txt)!=1:raise ValueError('label count')
                         rect,text=_text_box(txt[0])
                         if not _inside(r,rect):errors.append('outside')
-                        elif any(_hit(rect,e,h*.22) for e in occupied):errors.append('overlap')
-                        elif abs(float(d.get_measurement())-value)>.001:errors.append('measurement')
+                        elif any(_hit(rect,e,h*.12) for e in occupied):errors.append('overlap')
+                        elif abs(abs(float(d.get_measurement()))-value)>.001:errors.append('measurement')
                         else:
                             rec=dict(**context,kind=kind,value=value,handle=d.dxf.handle,
                                      label=text,box=rect,**details)
@@ -149,9 +166,11 @@ def annotate(doc,views,out):
                 # the datum edge changes when a label is moved across the view.
                 coords=defaultdict(list)
                 for p in pts:
-                    if lo-.001<=p[axis]<=hi+.001:
-                        coords[round(p[axis],5)].append(p)
-                levels=sorted(u for u in coords if u>lo+.001 and u<hi-.001)+[hi]
+                    coords[round(p[axis],5)].append(p)
+                # Arc centres and ellipse poles may be outside the material.
+                # Keep the material datum; start every measurement there.
+                levels=sorted([u for u in coords if abs(u-lo)>.001 and abs(u-hi)>.001]+[hi],
+                              key=lambda u:abs(u-lo))
                 # Reserve two distinct lanes for the two limits of each
                 # projection. For dense profiles stagger text across columns.
                 step=min(pitch,(r[cross+2]-r[cross]-b[cross+2]+b[cross]-6*h)/(len(levels)+4))
@@ -193,7 +212,7 @@ def annotate(doc,views,out):
                                     test=(tx-dx,ty-dy,tx+dx,ty+dy)
                                     if _inside(r,test) and not any(_hit(test,z,h*.23) for z in occupied):
                                         yield lambda:make(p,q,base,(tx,ty))
-                    if draw('linear',u-lo,choices(),dict(axis=axis,datum=lo,target=u)):
+                    if draw('linear',abs(u-lo),choices(),dict(axis=axis,datum=lo,target=u)):
                         base=doc.entitydb[records[-1]['handle']].dxf.defpoint[cross]
                         lanes[:]=[a for a in lanes if abs(a[2]-base)>.01]
             for (typ,radius),entries in radial.items():

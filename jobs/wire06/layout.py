@@ -46,14 +46,15 @@ for ix in range(0,len(views),24):
     for j,view in enumerate(views[ix:ix+24]):
         a,b=j%4*360,j//4*264
         draw.text((a+3,b+2),view['id'],fill='black')
+        scale=312/(view['rect'][2]-view['rect'][0])
         for h,g in enumerate(view['groups']):
             for e in g:
-                try:ps=[(a+10+.84*(v.x-view['rect'][0]),b+16+.84*(view['rect'][3]-v.y)) for v in make_path(e).flattening(.03)]
+                try:ps=[(a+10+scale*(v.x-view['rect'][0]),b+16+scale*(view['rect'][3]-v.y)) for v in make_path(e).flattening(.03)]
                 except Exception:continue
                 if len(ps)>1:draw.line(ps,fill=['#1265aa','#b63322','#15764f','#801170'][h%4])
     im.save(out/('page'+str(ix)+'.png'))
 report=dims.annotate(doc,views,out)
-candidate=work/'HB-Vinfast-HJGZ-06-R02-review.dxf'
+candidate=work/'HB-Vinfast-HJGZ-06-R03-review.dxf'
 doc.saveas(candidate)
 dwg=convert(candidate,work/'final','DWG')
 opened=ezdxf.readfile(convert(dwg,work/'check','DXF'))
@@ -62,3 +63,34 @@ assert dwg.read_bytes()[:6]==b'AC1021'
 shutil.copyfile(dwg,out/dwg.name)
 (out/'summary06.json').write_text(json.dumps(dict(release=False,qty=report['count'],views=len(views),issues=len(report['issues']),qa=qa['summary'],bytes=dwg.stat().st_size,sha=hashlib.sha256(dwg.read_bytes()).hexdigest())))
 
+
+from ezdxf.addons.drawing import Frontend,RenderContext
+from ezdxf.addons.drawing.matplotlib import MatplotlibBackend
+from ezdxf.addons.drawing.config import Configuration,BackgroundPolicy
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+ctx=RenderContext(opened)
+ctx.set_current_layout(opened.modelspace())
+cache=bbox.Cache()
+bounds=[]
+for e in opened.modelspace():
+    if e.dxftype()=='DIMENSION' and e.dxf.layer==dims.LAYER:
+        b=bbox.extents([e],cache=cache)
+        if b.has_data:bounds.append((b.center.x,b.center.y,e))
+for view in views:
+    key=view['id']
+    if key.split('_')[0] not in ('P01-01','P04-03','P04-11','P02-22','BJ-01','P00-02'):continue
+    l,b,r,t=view['rect']
+    fig=plt.figure(figsize=(16,11.5))
+    ax=fig.add_axes([0,0,1,1])
+    backend=MatplotlibBackend(ax,adjust_figure=False)
+    engine=Frontend(ctx,backend,config=Configuration(background_policy=BackgroundPolicy.WHITE))
+    subset=[opened.entitydb.get(e.dxf.handle) for g in view['groups'] for e in g]
+    subset=[e for e in subset if e is not None]
+    subset.extend(e for x,y,e in bounds if l<=x<=r and b<=y<=t)
+    engine.draw_entities(subset)
+    backend.finalize()
+    ax.set_xlim(l,r);ax.set_ylim(b,t);ax.set_aspect('equal');ax.axis('off')
+    fig.savefig(out/(key+'.png'),dpi=155,facecolor='white')
+    plt.close(fig)

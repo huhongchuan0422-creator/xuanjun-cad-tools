@@ -109,7 +109,7 @@ def _check_group(group, dim_index, cache):
     def inside(p):
         return all(lo[j]-EPS<=p[j]<=hi[j]+EPS for j in (0,1))
     coords = [set([lo[i],hi[i]]) for i in (0,1)]
-    centers, circles, unresolved = [], [], []
+    centers, circles, unresolved, external = [], [], [], []
     for e in group:
         t,d = e.dxftype(),e.dxf
         pts = []
@@ -122,6 +122,12 @@ def _check_group(group, dim_index, cache):
             pts=[c]
             if t=='ARC':
                 pts.extend((e.start_point,e.end_point))
+        elif t=='ELLIPSE':
+            curve=e.construction_tool()
+            pts=[curve.center,curve.start_point,curve.end_point]
+            pts.extend(curve.center+axis*sign for axis in (curve.major_axis,curve.minor_axis)
+                       for sign in (-1.,1.))
+            centers.append((d.handle,curve.center))
         elif t in ('POLYLINE','LWPOLYLINE'):
             pts=list(e.points_in_wcs() if t=='POLYLINE' else e.vertices_in_wcs())
             if e.has_arc:
@@ -129,16 +135,24 @@ def _check_group(group, dim_index, cache):
         else:
             unresolved.append([d.handle,t])
         for p in pts:
+            if not inside(p):
+                external.append(p)
             for i in (0,1):
                 coords[i].add(p[i])
+    # External centres/poles can have a negative ordinate. Only accept
+    # actual source witnesses there, not an expanded rectangular search.
+    def witness(p):
+        return inside(p) or any(math.hypot(q.x-p.x,q.y-p.y)<=1e-5 for q in external)
     refs=[[],[]]
     radius=[]
     for h,f in dim_index:
         i=f[0]
         if i in (0,1):
-            if inside(f[3]) and inside(f[4]):
-                refs[i].append((h,*f[1:3]))
-        elif inside(f[1]):
+            if witness(f[3]) and witness(f[4]):
+                a,b=f[1:3]
+                if abs(b-lo[i])<abs(a-lo[i]):a,b=b,a
+                refs[i].append((h,a,b))
+        elif witness(f[1]):
             radius.append((h,*f))
     def covered(i,value):
         return abs(value-lo[i])<=EPS or any(abs(v-lo[i])<=EPS and abs(w-value)<=EPS for _,v,w in refs[i])
@@ -152,9 +166,17 @@ def _check_group(group, dim_index, cache):
     grouped=[]
     uncertain=[]
     for dim,k,p,u,qty in radius:
-        peers=[(h,c,r) for h,c,r,t in circles if t==k and abs(r-u)<=EPS]
-        anchors=[h for h,c,r in peers if (c-p).magnitude<=EPS]
-        if not anchors:continue
+        # The renderer groups by the original radius rounded to 6 decimals.
+        # Do not pool different radii inside the much larger baseline EPS:
+        # concentric fragments can have different dimension groups.
+        nearby=[(h,c,r) for h,c,r,t in circles if t==k and abs(r-u)<=EPS and (c-p).magnitude<=EPS]
+        if not nearby:continue
+        bucket=round(u,6)
+        peers=[(h,c,r) for h,c,r,t in circles if t==k and round(r,6)==bucket]
+        anchors=[h for h,c,r in peers if (c-p).magnitude<=1e-5]
+        if not anchors:
+            uncertain.append(dict(dimension=dim,quantity=qty,radius=u,reason='no_exact_radius_and_center_anchor'))
+            continue
         if qty==1 and len(anchors)==1:
             proven.add(anchors[0])
         elif qty and qty>1 and qty==len(peers) and len({round(r,6) for _,_,r in peers})==1 and (
