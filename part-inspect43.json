@@ -1,0 +1,2720 @@
+{
+  "tag": "part",
+  "release": false,
+  "fixture_count": 177,
+  "clashes": [],
+  "contact_pairs": [
+    [
+      "F35_SUPPORT_SHIM_X",
+      "F35_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_SHIM_X",
+      "F35_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_SHIM_Z",
+      "F35_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_SHIM_Z",
+      "F35_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_PIN1",
+      "F35_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_PIN1",
+      "F35_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_PIN2",
+      "F35_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_PIN2",
+      "F35_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_M8_1",
+      "F35_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_M8_2",
+      "F35_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_SHIM_Y",
+      "F35_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SUPPORT_STAND",
+      "F35_SUPPORT_PAD",
+      0.0
+    ],
+    [
+      "F35_REST0_SHIM_X",
+      "F35_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST0_SHIM_X",
+      "F35_REST0_STAND",
+      0.0
+    ],
+    [
+      "F35_REST0_SHIM_Z",
+      "F35_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST0_SHIM_Z",
+      "F35_REST0_STAND",
+      0.0
+    ],
+    [
+      "F35_REST0_PIN1",
+      "F35_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST0_PIN1",
+      "F35_REST0_STAND",
+      0.0
+    ],
+    [
+      "F35_REST0_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST0_PIN2",
+      "F35_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST0_PIN2",
+      "F35_REST0_STAND",
+      0.0
+    ],
+    [
+      "F35_REST0_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST0_M8_1",
+      "F35_REST0_STAND",
+      0.0
+    ],
+    [
+      "F35_REST0_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST0_M8_2",
+      "F35_REST0_STAND",
+      0.0
+    ],
+    [
+      "F35_REST0_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST0_SHIM_Y",
+      "F35_REST0_STAND",
+      0.0
+    ],
+    [
+      "F35_REST0_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST0_STAND",
+      "F35_REST0_PAD",
+      0.0
+    ],
+    [
+      "F35_REST1_SHIM_X",
+      "F35_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST1_SHIM_X",
+      "F35_REST1_STAND",
+      0.0
+    ],
+    [
+      "F35_REST1_SHIM_Z",
+      "F35_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST1_SHIM_Z",
+      "F35_REST1_STAND",
+      0.0
+    ],
+    [
+      "F35_REST1_PIN1",
+      "F35_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST1_PIN1",
+      "F35_REST1_STAND",
+      0.0
+    ],
+    [
+      "F35_REST1_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST1_PIN2",
+      "F35_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_REST1_PIN2",
+      "F35_REST1_STAND",
+      0.0
+    ],
+    [
+      "F35_REST1_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST1_M8_1",
+      "F35_REST1_STAND",
+      0.0
+    ],
+    [
+      "F35_REST1_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST1_M8_2",
+      "F35_REST1_STAND",
+      0.0
+    ],
+    [
+      "F35_REST1_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST1_SHIM_Y",
+      "F35_REST1_STAND",
+      0.0
+    ],
+    [
+      "F35_REST1_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_REST1_STAND",
+      "F35_REST1_PAD",
+      0.0
+    ],
+    [
+      "F35_CLAMP_SHIM_X",
+      "F35_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_CLAMP_SHIM_X",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_SHIM_Z",
+      "F35_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_CLAMP_SHIM_Z",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_PIN1",
+      "F35_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_CLAMP_PIN1",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_CLAMP_PIN2",
+      "F35_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_CLAMP_PIN2",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_CLAMP_M8_1",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_CLAMP_M8_2",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_CLAMP_SHIM_Y",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_PIN1",
+      "F35_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_PIN1",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_PIN2",
+      "F35_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_PIN2",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_M8_1",
+      "F35_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_M8_1",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_M8_2",
+      "F35_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F35_CLAMP_FLANGE_M8_2",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_CLAMP_BARREL",
+      "F35_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_SHIM_X",
+      "F35_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE0_SHIM_X",
+      "F35_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_SHIM_Z",
+      "F35_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE0_SHIM_Z",
+      "F35_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_PIN1",
+      "F35_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE0_PIN1",
+      "F35_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE0_PIN2",
+      "F35_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE0_PIN2",
+      "F35_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE0_M8_1",
+      "F35_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE0_M8_2",
+      "F35_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE0_SHIM_Y",
+      "F35_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE0_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE0_STAND",
+      "F35_SIDE0_PAD",
+      0.0
+    ],
+    [
+      "F35_SIDE1_SHIM_X",
+      "F35_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE1_SHIM_X",
+      "F35_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE1_SHIM_Z",
+      "F35_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE1_SHIM_Z",
+      "F35_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE1_PIN1",
+      "F35_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE1_PIN1",
+      "F35_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE1_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE1_PIN2",
+      "F35_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE1_PIN2",
+      "F35_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE1_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE1_M8_1",
+      "F35_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE1_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE1_M8_2",
+      "F35_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE1_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE1_SHIM_Y",
+      "F35_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE1_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE1_STAND",
+      "F35_SIDE1_PAD",
+      0.0
+    ],
+    [
+      "F35_SIDE2_SHIM_X",
+      "F35_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE2_SHIM_X",
+      "F35_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE2_SHIM_Z",
+      "F35_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE2_SHIM_Z",
+      "F35_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE2_PIN1",
+      "F35_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE2_PIN1",
+      "F35_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE2_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE2_PIN2",
+      "F35_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F35_SIDE2_PIN2",
+      "F35_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE2_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE2_M8_1",
+      "F35_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE2_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE2_M8_2",
+      "F35_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE2_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE2_SHIM_Y",
+      "F35_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F35_SIDE2_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F35_SIDE2_STAND",
+      "F35_SIDE2_PAD",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_SHIM_X",
+      "F13_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_SHIM_X",
+      "F13_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_SHIM_Z",
+      "F13_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_SHIM_Z",
+      "F13_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_PIN1",
+      "F13_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_PIN1",
+      "F13_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_PIN2",
+      "F13_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_PIN2",
+      "F13_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_M8_1",
+      "F13_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_M8_2",
+      "F13_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_SHIM_Y",
+      "F13_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SUPPORT_STAND",
+      "F13_SUPPORT_PAD",
+      0.0
+    ],
+    [
+      "F13_REST0_SHIM_X",
+      "F13_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST0_SHIM_X",
+      "F13_REST0_STAND",
+      0.0
+    ],
+    [
+      "F13_REST0_SHIM_Z",
+      "F13_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST0_SHIM_Z",
+      "F13_REST0_STAND",
+      0.0
+    ],
+    [
+      "F13_REST0_PIN1",
+      "F13_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST0_PIN1",
+      "F13_REST0_STAND",
+      0.0
+    ],
+    [
+      "F13_REST0_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST0_PIN2",
+      "F13_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST0_PIN2",
+      "F13_REST0_STAND",
+      0.0
+    ],
+    [
+      "F13_REST0_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST0_M8_1",
+      "F13_REST0_STAND",
+      0.0
+    ],
+    [
+      "F13_REST0_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST0_M8_2",
+      "F13_REST0_STAND",
+      0.0
+    ],
+    [
+      "F13_REST0_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST0_SHIM_Y",
+      "F13_REST0_STAND",
+      0.0
+    ],
+    [
+      "F13_REST0_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST0_STAND",
+      "F13_REST0_PAD",
+      0.0
+    ],
+    [
+      "F13_REST1_SHIM_X",
+      "F13_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST1_SHIM_X",
+      "F13_REST1_STAND",
+      0.0
+    ],
+    [
+      "F13_REST1_SHIM_Z",
+      "F13_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST1_SHIM_Z",
+      "F13_REST1_STAND",
+      0.0
+    ],
+    [
+      "F13_REST1_PIN1",
+      "F13_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST1_PIN1",
+      "F13_REST1_STAND",
+      0.0
+    ],
+    [
+      "F13_REST1_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST1_PIN2",
+      "F13_REST1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_REST1_PIN2",
+      "F13_REST1_STAND",
+      0.0
+    ],
+    [
+      "F13_REST1_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST1_M8_1",
+      "F13_REST1_STAND",
+      0.0
+    ],
+    [
+      "F13_REST1_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST1_M8_2",
+      "F13_REST1_STAND",
+      0.0
+    ],
+    [
+      "F13_REST1_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST1_SHIM_Y",
+      "F13_REST1_STAND",
+      0.0
+    ],
+    [
+      "F13_REST1_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_REST1_STAND",
+      "F13_REST1_PAD",
+      0.0
+    ],
+    [
+      "F13_CLAMP_SHIM_X",
+      "F13_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_CLAMP_SHIM_X",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_SHIM_Z",
+      "F13_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_CLAMP_SHIM_Z",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_PIN1",
+      "F13_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_CLAMP_PIN1",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_CLAMP_PIN2",
+      "F13_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_CLAMP_PIN2",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_CLAMP_M8_1",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_CLAMP_M8_2",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_CLAMP_SHIM_Y",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_PIN1",
+      "F13_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_PIN1",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_PIN2",
+      "F13_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_PIN2",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_M8_1",
+      "F13_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_M8_1",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_M8_2",
+      "F13_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F13_CLAMP_FLANGE_M8_2",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_CLAMP_BARREL",
+      "F13_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_SHIM_X",
+      "F13_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE0_SHIM_X",
+      "F13_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_SHIM_Z",
+      "F13_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE0_SHIM_Z",
+      "F13_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_PIN1",
+      "F13_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE0_PIN1",
+      "F13_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE0_PIN2",
+      "F13_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE0_PIN2",
+      "F13_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE0_M8_1",
+      "F13_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE0_M8_2",
+      "F13_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE0_SHIM_Y",
+      "F13_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE0_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE0_STAND",
+      "F13_SIDE0_PAD",
+      0.0
+    ],
+    [
+      "F13_SIDE1_SHIM_X",
+      "F13_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE1_SHIM_X",
+      "F13_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE1_SHIM_Z",
+      "F13_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE1_SHIM_Z",
+      "F13_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE1_PIN1",
+      "F13_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE1_PIN1",
+      "F13_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE1_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE1_PIN2",
+      "F13_SIDE1_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE1_PIN2",
+      "F13_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE1_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE1_M8_1",
+      "F13_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE1_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE1_M8_2",
+      "F13_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE1_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE1_SHIM_Y",
+      "F13_SIDE1_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE1_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE1_STAND",
+      "F13_SIDE1_PAD",
+      0.0
+    ],
+    [
+      "F13_SIDE2_SHIM_X",
+      "F13_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE2_SHIM_X",
+      "F13_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE2_SHIM_Z",
+      "F13_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE2_SHIM_Z",
+      "F13_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE2_PIN1",
+      "F13_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE2_PIN1",
+      "F13_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE2_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE2_PIN2",
+      "F13_SIDE2_SHIM_Y",
+      0.0
+    ],
+    [
+      "F13_SIDE2_PIN2",
+      "F13_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE2_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE2_M8_1",
+      "F13_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE2_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE2_M8_2",
+      "F13_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE2_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE2_SHIM_Y",
+      "F13_SIDE2_STAND",
+      0.0
+    ],
+    [
+      "F13_SIDE2_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F13_SIDE2_STAND",
+      "F13_SIDE2_PAD",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_SHIM_X",
+      "F57_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_SHIM_X",
+      "F57_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_SHIM_Z",
+      "F57_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_SHIM_Z",
+      "F57_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_PIN1",
+      "F57_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_PIN1",
+      "F57_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_PIN2",
+      "F57_SUPPORT_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_PIN2",
+      "F57_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_M8_1",
+      "F57_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_M8_2",
+      "F57_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_SHIM_Y",
+      "F57_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SUPPORT_STAND",
+      "F57_SUPPORT_PAD",
+      0.0
+    ],
+    [
+      "F57_REST0_SHIM_X",
+      "F57_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_REST0_SHIM_X",
+      "F57_REST0_STAND",
+      0.0
+    ],
+    [
+      "F57_REST0_SHIM_Z",
+      "F57_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_REST0_SHIM_Z",
+      "F57_REST0_STAND",
+      0.0
+    ],
+    [
+      "F57_REST0_PIN1",
+      "F57_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_REST0_PIN1",
+      "F57_REST0_STAND",
+      0.0
+    ],
+    [
+      "F57_REST0_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_REST0_PIN2",
+      "F57_REST0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_REST0_PIN2",
+      "F57_REST0_STAND",
+      0.0
+    ],
+    [
+      "F57_REST0_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_REST0_M8_1",
+      "F57_REST0_STAND",
+      0.0
+    ],
+    [
+      "F57_REST0_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_REST0_M8_2",
+      "F57_REST0_STAND",
+      0.0
+    ],
+    [
+      "F57_REST0_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_REST0_SHIM_Y",
+      "F57_REST0_STAND",
+      0.0
+    ],
+    [
+      "F57_REST0_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_REST0_STAND",
+      "F57_REST0_PAD",
+      0.0
+    ],
+    [
+      "F57_CLAMP_SHIM_X",
+      "F57_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_CLAMP_SHIM_X",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_SHIM_Z",
+      "F57_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_CLAMP_SHIM_Z",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_PIN1",
+      "F57_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_CLAMP_PIN1",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_CLAMP_PIN2",
+      "F57_CLAMP_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_CLAMP_PIN2",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_CLAMP_M8_1",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_CLAMP_M8_2",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_CLAMP_SHIM_Y",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_PIN1",
+      "F57_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_PIN1",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_PIN2",
+      "F57_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_PIN2",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_M8_1",
+      "F57_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_M8_1",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_M8_2",
+      "F57_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F57_CLAMP_FLANGE_M8_2",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_CLAMP_BARREL",
+      "F57_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_SHIM_X",
+      "F57_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SIDE0_SHIM_X",
+      "F57_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_SHIM_Z",
+      "F57_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SIDE0_SHIM_Z",
+      "F57_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_PIN1",
+      "F57_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SIDE0_PIN1",
+      "F57_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SIDE0_PIN2",
+      "F57_SIDE0_SHIM_Y",
+      0.0
+    ],
+    [
+      "F57_SIDE0_PIN2",
+      "F57_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SIDE0_M8_1",
+      "F57_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SIDE0_M8_2",
+      "F57_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SIDE0_SHIM_Y",
+      "F57_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F57_SIDE0_SHIM_Y",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F57_SIDE0_STAND",
+      "F57_SIDE0_PAD",
+      0.0
+    ]
+  ],
+  "detached": [
+    "F13_CLAMP_PAD",
+    "F35_CLAMP_PAD",
+    "F57_CLAMP_PAD"
+  ],
+  "errors": [],
+  "product_contacts": [
+    {
+      "key": "F35_SUPPORT_PAD",
+      "owner": 35,
+      "stock": true,
+      "gap_mm": 0.00015507351845950684,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F35_REST0_PAD",
+      "owner": 35,
+      "stock": true,
+      "gap_mm": 3.585815875339904e-07,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F35_REST1_PAD",
+      "owner": 35,
+      "stock": true,
+      "gap_mm": 2.6059169109872324e-05,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F35_CLAMP_PAD",
+      "owner": 35,
+      "stock": true,
+      "gap_mm": 9.207412485165838e-05,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F35_SIDE0_PAD",
+      "owner": 35,
+      "stock": true,
+      "gap_mm": 0.000646678949502318,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F35_SIDE1_PAD",
+      "owner": 35,
+      "stock": true,
+      "gap_mm": 0.0006396614935936972,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F35_SIDE2_PAD",
+      "owner": 35,
+      "stock": true,
+      "gap_mm": 0.0002457244432981491,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F13_SUPPORT_PAD",
+      "owner": 13,
+      "stock": true,
+      "gap_mm": 4.3577055723290314e-05,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F13_REST0_PAD",
+      "owner": 13,
+      "stock": true,
+      "gap_mm": 4.1236936643681035e-05,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F13_REST1_PAD",
+      "owner": 13,
+      "stock": true,
+      "gap_mm": 4.2819976897590095e-07,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F13_CLAMP_PAD",
+      "owner": 13,
+      "stock": true,
+      "gap_mm": 4.5746310711899506e-05,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F13_SIDE0_PAD",
+      "owner": 13,
+      "stock": true,
+      "gap_mm": 7.013947111862465e-05,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F13_SIDE1_PAD",
+      "owner": 13,
+      "stock": true,
+      "gap_mm": 0.0007011898148419093,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F13_SIDE2_PAD",
+      "owner": 13,
+      "stock": true,
+      "gap_mm": 4.2819976897590095e-07,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F57_SUPPORT_PAD",
+      "owner": 57,
+      "stock": true,
+      "gap_mm": 3.585815875339904e-07,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F57_REST0_PAD",
+      "owner": 57,
+      "stock": true,
+      "gap_mm": 4.2819976897590095e-07,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F57_CLAMP_PAD",
+      "owner": 57,
+      "stock": true,
+      "gap_mm": 3.585815875339904e-07,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F57_SIDE0_PAD",
+      "owner": 57,
+      "stock": true,
+      "gap_mm": 4.2819965528906323e-07,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    }
+  ],
+  "stations": [
+    {
+      "owner": 35,
+      "contacts": [
+        {
+          "key": "F35_SUPPORT_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 0.00015507351845950684,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 8.2848556104409e-07,
+            "normal": [
+              -0.15175696527374072,
+              0.9884159950460553,
+              0.0019089861238225459
+            ],
+            "point": [
+              1440.450440661137,
+              588.2429797204138,
+              189.75480899547605
+            ],
+            "axis_error_deg": 8.729454986139189
+          },
+          "retreat_gap_mm": 0.0021319055084959605,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F35_CLAMP_PAD",
+          "installed": true,
+          "anchored": false,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 9.207412485165838e-05,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 2.1237887359859542e-07,
+            "normal": [
+              0.3248418449174949,
+              -0.9455946815452096,
+              -0.01812385235019711
+            ],
+            "point": [
+              1439.0206440358454,
+              586.5454410311388,
+              189.8149075163288
+            ],
+            "axis_error_deg": 18.986601789313646
+          },
+          "retreat_gap_mm": 0.001983263487885726,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F35_REST0_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 3.585815875339904e-07,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 3.585815875339904e-07,
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "point": [
+              1214.0748649835587,
+              581.1004042625427,
+              225.4600156294672
+            ],
+            "axis_error_deg": 0.0
+          },
+          "retreat_gap_mm": 0.0020003585815402403,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F35_REST1_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 2.6059169109872324e-05,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 1.173679291532892e-07,
+            "normal": [
+              -0.10367265816709774,
+              0.8299337321181833,
+              -0.5481441236034111
+            ],
+            "point": [
+              1597.3126297040694,
+              599.7637825228522,
+              234.52057334244643
+            ],
+            "axis_error_deg": 33.90806870816087
+          },
+          "retreat_gap_mm": 0.0016859266333084854,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F35_SIDE0_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 0.000646678949502318,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 3.7448326928313236e-07,
+            "normal": [
+              0.845163232806076,
+              -0.032078725789593344,
+              0.5335448109245359
+            ],
+            "point": [
+              1673.769028039187,
+              603.1979153727311,
+              185.94733231269655
+            ],
+            "axis_error_deg": 32.31057085922885
+          },
+          "retreat_gap_mm": 0.0023370054148905473,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F35_SIDE1_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 0.0006396614935936972,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 4.753433699988818e-07,
+            "normal": [
+              -0.07936464161360585,
+              -1.7036859670895764e-06,
+              -0.9968456518732683
+            ],
+            "point": [
+              1594.8635731062109,
+              594.7184979100386,
+              139.34286475410823
+            ],
+            "axis_error_deg": 4.552046261530744
+          },
+          "retreat_gap_mm": 0.0026333527973522613,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F35_SIDE2_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 0.0002457244432981491,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 1.3660620035160775e-07,
+            "normal": [
+              -0.38593625672854015,
+              -0.016582251689899633,
+              -0.9223764061765972
+            ],
+            "point": [
+              1253.4610584325612,
+              592.7877114484127,
+              184.21664895002982
+            ],
+            "axis_error_deg": 22.72399323728488
+          },
+          "retreat_gap_mm": 0.00209047725567437,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        }
+      ],
+      "location_verified": false,
+      "withdrawal": {
+        "stroke_mm": 20.0,
+        "product_hits": [],
+        "fixture_hits": [],
+        "exact_overlaps": [],
+        "piston": {
+          "axial_capture_only": true,
+          "body_supported": true,
+          "missing_mm3": 0,
+          "outside_mm3": 0,
+          "stroke_interference_mm3": [
+            0,
+            0
+          ],
+          "stroke_min_gaps_mm": [
+            0.049999999999928026,
+            0.19999999999994958
+          ],
+          "before_stop_mm3": [
+            0,
+            0
+          ],
+          "beyond_stop_mm3": [
+            5.90556587021272,
+            7.9922902505414966
+          ],
+          "stop_brackets_mm": [
+            [
+              -5.01,
+              -4.99
+            ],
+            [
+              28.99,
+              29.01
+            ]
+          ]
+        }
+      },
+      "nearby_anchored_pads": 6,
+      "sphere_contact_count": 6,
+      "scaled_contact_singular_values": [
+        1.8277027122722194,
+        1.5135579624617552,
+        0.675220148587367,
+        0.5680718536939569,
+        0.46638142354972867,
+        0.06445916617436336
+      ],
+      "normal_constraint_rank": 6,
+      "unrestrained_modes_lower_bound_for_point_normals": 0
+    },
+    {
+      "owner": 13,
+      "contacts": [
+        {
+          "key": "F13_SUPPORT_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.3577055723290314e-05,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 5.589599756383734e-07,
+            "normal": [
+              0.0039991160826354025,
+              0.9934129294079275,
+              0.1145196871970816
+            ],
+            "point": [
+              1450.5718803718294,
+              636.429835626212,
+              106.86630264398558
+            ],
+            "axis_error_deg": 6.579948152320281
+          },
+          "retreat_gap_mm": 0.002030402914553664,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F13_CLAMP_PAD",
+          "installed": true,
+          "anchored": false,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.5746310711899506e-05,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 4.227795145084201e-07,
+            "normal": [
+              0.005348383014330262,
+              -0.9883055781077039,
+              0.1523925164840095
+            ],
+            "point": [
+              1450.5691818379403,
+              631.451097373758,
+              106.79055698499522
+            ],
+            "axis_error_deg": 8.771041272449933
+          },
+          "retreat_gap_mm": 0.0020223574668340955,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F13_REST0_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.1236936643681035e-05,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 8.500422232771143e-08,
+            "normal": [
+              -0.10933196135279337,
+              0.8839282542986363,
+              0.45466181220695967
+            ],
+            "point": [
+              1208.876206796481,
+              626.6312463062341,
+              133.59864039168136
+            ],
+            "axis_error_deg": 27.88008089931929
+          },
+          "retreat_gap_mm": 0.0018090934451662295,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F13_REST1_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.2819976897590095e-07,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 4.2819976897590095e-07,
+            "normal": [
+              -0.0,
+              1.0,
+              -0.0
+            ],
+            "point": [
+              1574.0748167037964,
+              599.5000004768372,
+              154.03912961483002
+            ],
+            "axis_error_deg": 0.0
+          },
+          "retreat_gap_mm": 0.002000428199721682,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F13_SIDE0_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 7.013947111862465e-05,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 4.669490052400249e-07,
+            "normal": [
+              -0.9492918190681254,
+              -0.27604415287156886,
+              0.1504814537268541
+            ],
+            "point": [
+              1535.956624092813,
+              610.7174460243633,
+              136.8037196466192
+            ],
+            "axis_error_deg": 18.32437367573668
+          },
+          "retreat_gap_mm": 0.001967540886065951,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F13_SIDE1_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 0.0007011898148419093,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 1.535002218666648e-07,
+            "normal": [
+              -0.03484673153405658,
+              -0.07397972354163085,
+              -0.9966507441456597
+            ],
+            "point": [
+              1221.8538864804018,
+              633.9130367831866,
+              112.25337781966212
+            ],
+            "axis_error_deg": 4.69065056513048
+          },
+          "retreat_gap_mm": 0.0026944913031313722,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F13_SIDE2_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.2819976897590095e-07,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 4.2819976897590095e-07,
+            "normal": [
+              -0.0,
+              -0.0,
+              -1.0
+            ],
+            "point": [
+              1518.8614130020142,
+              634.2359781265259,
+              101.8478125333786
+            ],
+            "axis_error_deg": 0.0
+          },
+          "retreat_gap_mm": 0.0020004281997643147,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        }
+      ],
+      "location_verified": false,
+      "withdrawal": {
+        "stroke_mm": 20.0,
+        "product_hits": [],
+        "fixture_hits": [],
+        "exact_overlaps": [],
+        "piston": {
+          "axial_capture_only": true,
+          "body_supported": true,
+          "missing_mm3": 0,
+          "outside_mm3": 0,
+          "stroke_interference_mm3": [
+            0,
+            0
+          ],
+          "stroke_min_gaps_mm": [
+            0.0499999999998808,
+            0.1999999999999327
+          ],
+          "before_stop_mm3": [
+            0,
+            0
+          ],
+          "beyond_stop_mm3": [
+            5.9055658702127225,
+            7.992290250541499
+          ],
+          "stop_brackets_mm": [
+            [
+              -5.01,
+              -4.99
+            ],
+            [
+              28.99,
+              29.01
+            ]
+          ]
+        }
+      },
+      "nearby_anchored_pads": 6,
+      "sphere_contact_count": 6,
+      "scaled_contact_singular_values": [
+        1.791763865618807,
+        1.4321224941866202,
+        0.9359161962706534,
+        0.6342705706619534,
+        0.44748863890791896,
+        0.08090174377989819
+      ],
+      "normal_constraint_rank": 6,
+      "unrestrained_modes_lower_bound_for_point_normals": 0
+    },
+    {
+      "owner": 57,
+      "contacts": [
+        {
+          "key": "F57_SUPPORT_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 3.585815875339904e-07,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 3.585815875339904e-07,
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "point": [
+              1152.9258606923804,
+              602.1970510482788,
+              183.4889563383042
+            ],
+            "axis_error_deg": 0.0
+          },
+          "retreat_gap_mm": 0.0020003585815402403,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F57_CLAMP_PAD",
+          "installed": true,
+          "anchored": false,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 3.585815875339904e-07,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 3.585815875339904e-07,
+            "normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "point": [
+              1152.9258606923804,
+              599.6970534324646,
+              183.4889563383042
+            ],
+            "axis_error_deg": 0.0
+          },
+          "retreat_gap_mm": 0.0020003585815402403,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F57_REST0_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.2819976897590095e-07,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 4.2819976897590095e-07,
+            "normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "point": [
+              1230.097598499722,
+              606.7000031471252,
+              182.15740404345772
+            ],
+            "axis_error_deg": 0.0
+          },
+          "retreat_gap_mm": 0.002000428199721682,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F57_SIDE0_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.2819965528906323e-07,
+          "intersecting": false,
+          "sphere_to_JT": {
+            "gap_mm": 4.2819965528906323e-07,
+            "normal": [
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            "point": [
+              1235.5318069458008,
+              605.4500043392181,
+              188.3910596370697
+            ],
+            "axis_error_deg": 0.0
+          },
+          "retreat_gap_mm": 0.0020004281996079953,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        }
+      ],
+      "location_verified": false,
+      "withdrawal": {
+        "stroke_mm": 20.0,
+        "product_hits": [],
+        "fixture_hits": [],
+        "exact_overlaps": [],
+        "piston": {
+          "axial_capture_only": true,
+          "body_supported": true,
+          "missing_mm3": 0,
+          "outside_mm3": 0,
+          "stroke_interference_mm3": [
+            0,
+            0
+          ],
+          "stroke_min_gaps_mm": [
+            0.049999999999928026,
+            0.19999999999994958
+          ],
+          "before_stop_mm3": [
+            0,
+            0
+          ],
+          "beyond_stop_mm3": [
+            5.90556587021272,
+            7.9922902505414966
+          ],
+          "stop_brackets_mm": [
+            [
+              -5.01,
+              -4.99
+            ],
+            [
+              28.99,
+              29.01
+            ]
+          ]
+        }
+      },
+      "nearby_anchored_pads": 3,
+      "sphere_contact_count": 3,
+      "scaled_contact_singular_values": [
+        1.419523339032664,
+        1.0075811311045728,
+        0.47805745789072424
+      ],
+      "normal_constraint_rank": 3,
+      "unrestrained_modes_lower_bound_for_point_normals": 3
+    }
+  ],
+  "poses": [
+    {
+      "id": "P06",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "P04",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "P03",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "P05",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "P01",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "P02",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 17,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    }
+  ],
+  "gun_hits": [],
+  "product_path_hits": [],
+  "limits": [
+    "Closed hardware and individual 20 mm nominal clamp withdrawal. No product loading test.",
+    "FCL triangle boundaries cannot certify containment or manufacturing tolerance.",
+    "The full torch includes the wire. Product contacts need process review.",
+    "Sweep covers straight nominal translations, not robot links, fittings or curved travel.",
+    "Gap checks and frictionless point-normal ranks do not establish stable holding.",
+    "A contact chain to the base is not proof of mechanical retention."
+  ],
+  "fixture_pairs": 15753,
+  "stock_candidates": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    30,
+    32,
+    33,
+    34,
+    35,
+    36,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    51,
+    52,
+    53,
+    57,
+    58,
+    60,
+    61,
+    62,
+    63
+  ],
+  "other_JT_owners": [
+    0,
+    1,
+    10,
+    15,
+    16,
+    18,
+    26,
+    29,
+    31,
+    37,
+    38,
+    39,
+    50,
+    54,
+    55,
+    56,
+    59,
+    64
+  ],
+  "missing_owners": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    14,
+    17,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    30,
+    32,
+    33,
+    34,
+    36,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    51,
+    52,
+    53,
+    58,
+    60,
+    61,
+    62,
+    63
+  ],
+  "unresolved_stations": [
+    57
+  ]
+}
