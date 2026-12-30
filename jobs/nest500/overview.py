@@ -3,9 +3,9 @@ im=Image.new('RGB',(1600,2310),'#edf2f7')
 dr=ImageDraw.Draw(im)
 def txt(x,y,text,size,color='#173752'):
     dr.text((x,y),text,font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',size,index=2),fill=color)
-txt(34,14,'线割板排版   /   R4 评审稿',40)
+txt(34,14,'线割板排版   /   R5 评审稿',40)
 txt(36,80,'500 × 400 mm     107 个图号     170 件     25 组      蓝色为零件外轮廓，浅绿色为整宽余料区',23)
-txt(36,120,'左、上各留 14 mm，右、下各留 10 mm。板厚按视图估算，件距待工艺复核。',20,'#8a462d')
+txt(36,120,'左、上各留 14 mm，右、下各留 10 mm。板厚按视图估算，件距 0.2 mm，双线连接，已去内孔线。',20,'#8a462d')
 for i,b in enumerate(boards):
     x=25+312*(i%5);y=181+424*(i//5)
     dr.rounded_rectangle((x,y,x+300,y+412),10,fill='white')
@@ -18,6 +18,7 @@ for i,b in enumerate(boards):
         if j==i:
             dr.polygon([(X+(u-b['x'])*f,Y-(v-b['y'])*f) for u,v in shape.exterior.coords],fill='#5895d9',outline='#133c6a')
     txt(x+18,y+374,f"占高 {b['after']-10:.1f} mm    件距 {b['gap']:g}",18)
-im.save(out/'R4-overview.png')
+im.save(out/'R5-overview.png')
+
 
 
