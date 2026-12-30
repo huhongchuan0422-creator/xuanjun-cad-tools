@@ -20,7 +20,7 @@ def components(vertices, faces):
     yield vertices[used],ind.reshape(-1,3)
 
 
-def embed(out,tag,pv,pt,local,gt,zones):
+def embed(out,tag,pv,pt,local,gt,zones,compact=False):
     z = min(zones,key=lambda q:sum(bool(h) for h in q['hits']))
     gun = local @ np.asarray(z['matrix']).T + np.asarray(z['tip'])
     base = (out/(tag+'-REVIEW-ONLY.stp')).read_bytes().decode('latin1')
@@ -55,7 +55,9 @@ def embed(out,tag,pv,pt,local,gt,zones):
         count = 0
         area=0.
         for v,t in components(verts,tris):
-            # Each independent shell owns its vertex records to avoid shared edge healing.
+            # Reuse only identical point indices within a component. Faces,
+            # loops and shells remain separate, with no vertex welding.
+            points={}
             faces = []
             edges=v[t[:,1]]-v[t[:,0]]
             normals=np.cross(edges,v[t[:,2]]-v[t[:,0]])
@@ -64,7 +66,11 @@ def embed(out,tag,pv,pt,local,gt,zones):
                 return vec/np.linalg.norm(vec,axis=1)[:,None]
             for (a,b,c),n,e in zip(t,unit(normals),unit(edges)):
                 assert np.isfinite(n).all() and np.isfinite(e).all()
-                pts={i:add("CARTESIAN_POINT('',(%.14f,%.14f,%.14f))"%tuple(v[i])) for i in (a,b,c)}
+                if not compact:points.clear()
+                for i in (a,b,c):
+                    if i not in points:
+                        points[i]=add("CARTESIAN_POINT('',(%.14f,%.14f,%.14f))"%tuple(v[i]))
+                pts=points
                 axis=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(n))
                 ref=add("DIRECTION('',(%.16f,%.16f,%.16f))"%tuple(e))
                 pos=add(f"AXIS2_PLACEMENT_3D('',{pts[a]},{axis},{ref})")
