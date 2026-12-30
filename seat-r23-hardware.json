@@ -1,0 +1,1766 @@
+{
+  "candidate_pairs": 9982,
+  "changed": [
+    "SF_A1P_AIR_PISTON",
+    "SF_A1P_BARREL",
+    "SF_A1P_D8_MATCH_1",
+    "SF_A1P_D8_MATCH_2",
+    "SF_A1P_GLAND",
+    "SF_A1P_M8_1",
+    "SF_A1P_M8_2",
+    "SF_A1P_RISER",
+    "SF_A1P_RISER_ADJ_BASE",
+    "SF_A1P_RISER_ADJ_X",
+    "SF_A1P_RISER_ADJ_Y",
+    "SF_A1_COLUMN",
+    "SF_A1_COLUMN_ADJ_BASE",
+    "SF_A1_COLUMN_ADJ_X",
+    "SF_A1_COLUMN_ADJ_Y",
+    "SF_A1_D8_MATCH_1",
+    "SF_A1_D8_MATCH_2",
+    "SF_A1_M8_1",
+    "SF_A1_M8_2",
+    "SF_A2P_AIR_PISTON",
+    "SF_A2P_BARREL",
+    "SF_A2P_D8_MATCH_1",
+    "SF_A2P_D8_MATCH_2",
+    "SF_A2P_GLAND",
+    "SF_A2P_M8_1",
+    "SF_A2P_M8_2",
+    "SF_A2P_RISER",
+    "SF_A2P_RISER_ADJ_BASE",
+    "SF_A2P_RISER_ADJ_X",
+    "SF_A2P_RISER_ADJ_Y",
+    "SF_A2_COLUMN",
+    "SF_A2_COLUMN_ADJ_BASE",
+    "SF_A2_COLUMN_ADJ_X",
+    "SF_A2_COLUMN_ADJ_Y",
+    "SF_A2_D8_MATCH_1",
+    "SF_A2_D8_MATCH_2",
+    "SF_A2_M8_1",
+    "SF_A2_M8_2",
+    "SF_A3P_AIR_PISTON",
+    "SF_A3P_BARREL",
+    "SF_A3P_BRIDGE",
+    "SF_A3P_BRIDGE_ADJ_BASE",
+    "SF_A3P_BRIDGE_ADJ_X",
+    "SF_A3P_BRIDGE_ADJ_Y",
+    "SF_A3P_D8_MATCH_1",
+    "SF_A3P_D8_MATCH_2",
+    "SF_A3P_GLAND",
+    "SF_A3P_M8_1",
+    "SF_A3P_M8_2",
+    "SF_A3_BRIDGE",
+    "SF_A3_BRIDGE_ADJ_BASE",
+    "SF_A3_BRIDGE_ADJ_X",
+    "SF_A3_BRIDGE_ADJ_Y",
+    "SF_A3_D8_MATCH_1",
+    "SF_A3_D8_MATCH_2",
+    "SF_A3_M8_1",
+    "SF_A3_M8_2",
+    "SF_B1_COLUMN",
+    "SF_B1_COLUMN_ADJ_BASE",
+    "SF_B1_COLUMN_ADJ_X",
+    "SF_B1_COLUMN_ADJ_Y",
+    "SF_B1_D8_MATCH_1",
+    "SF_B1_D8_MATCH_2",
+    "SF_B1_M8_1",
+    "SF_B1_M8_2",
+    "SF_B2_COLUMN",
+    "SF_B2_COLUMN_ADJ_BASE",
+    "SF_B2_COLUMN_ADJ_X",
+    "SF_B2_COLUMN_ADJ_Y",
+    "SF_B2_D8_MATCH_1",
+    "SF_B2_D8_MATCH_2",
+    "SF_B2_M8_1",
+    "SF_B2_M8_2",
+    "SF_C1_COLUMN",
+    "SF_C1_COLUMN_ADJ_BASE",
+    "SF_C1_COLUMN_ADJ_X",
+    "SF_C1_COLUMN_ADJ_Y",
+    "SF_C1_D8_MATCH_1",
+    "SF_C1_D8_MATCH_2",
+    "SF_C1_M8_1",
+    "SF_C1_M8_2",
+    "SF_GB_D8_MATCH_1",
+    "SF_GB_D8_MATCH_2",
+    "SF_GB_M8_1",
+    "SF_GB_M8_2",
+    "SF_GB_M8_3",
+    "SF_GB_M8_4",
+    "SF_GB_SHOULDER",
+    "SF_GB_SHOULDER_ADJ_BASE",
+    "SF_GB_SHOULDER_ADJ_X",
+    "SF_GB_SHOULDER_ADJ_Y",
+    "SF_TABLE"
+  ],
+  "common_mm3": [],
+  "exact_pairs": 259,
+  "limitations": "Static nominal geometry only. Mesh distances cannot certify containment or tolerances. Contact paths do not establish fastening.",
+  "nearby_mm": [
+    [
+      "SF_TABLE_SPACER_01",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_02",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_03",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_04",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_05",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_06",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_07",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_08",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_09",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_TABLE_SPACER_10",
+      "SF_TABLE",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_CRADLE",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_M8_1",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN",
+      "SF_A1_M8_2",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_FLANGE",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_RISER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_RISER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_RISER_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_M8_1",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER",
+      "SF_A1P_M8_2",
+      0.0
+    ],
+    [
+      "SF_A1P_FLANGE",
+      "SF_A1P_BARREL",
+      0.0
+    ],
+    [
+      "SF_A1P_BARREL",
+      "SF_A1P_GLAND",
+      0.0
+    ],
+    [
+      "SF_A1P_BARREL",
+      "SF_A1P_AIR_PISTON",
+      0.04999999999980661
+    ],
+    [
+      "SF_A1P_GLAND",
+      "SF_A1P_ROD",
+      0.15000000000009095
+    ],
+    [
+      "SF_A1P_GLAND",
+      "SF_A1P_AIR_PISTON",
+      0.15000000000009095
+    ],
+    [
+      "SF_A1P_ROD",
+      "SF_A1P_AIR_PISTON",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_STEM",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_GB_SHOULDER",
+      3.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      3.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_M8_1",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_B1_M8_2",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_CRADLE",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_M8_1",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN",
+      "SF_A2_M8_2",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_FLANGE",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_RISER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_RISER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_RISER_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_M8_1",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER",
+      "SF_A2P_M8_2",
+      0.0
+    ],
+    [
+      "SF_A2P_FLANGE",
+      "SF_A2P_BARREL",
+      0.0
+    ],
+    [
+      "SF_A2P_BARREL",
+      "SF_A2P_GLAND",
+      0.0
+    ],
+    [
+      "SF_A2P_BARREL",
+      "SF_A2P_AIR_PISTON",
+      0.04999999999979248
+    ],
+    [
+      "SF_A2P_GLAND",
+      "SF_A2P_ROD",
+      0.15000000000009095
+    ],
+    [
+      "SF_A2P_GLAND",
+      "SF_A2P_AIR_PISTON",
+      0.15000000000001812
+    ],
+    [
+      "SF_A2P_ROD",
+      "SF_A2P_AIR_PISTON",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_STEM",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_M8_1",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN",
+      "SF_B2_M8_2",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_COLUMN",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_BRIDGE_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_M8_1",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE",
+      "SF_A3_M8_2",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_FLANGE",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_BRIDGE_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_M8_1",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE",
+      "SF_A3P_M8_2",
+      0.0
+    ],
+    [
+      "SF_A3P_FLANGE",
+      "SF_A3P_BARREL",
+      0.0
+    ],
+    [
+      "SF_A3P_BARREL",
+      "SF_A3P_GLAND",
+      0.0
+    ],
+    [
+      "SF_A3P_BARREL",
+      "SF_A3P_AIR_PISTON",
+      0.04999999999979248
+    ],
+    [
+      "SF_A3P_GLAND",
+      "SF_A3P_ROD",
+      0.15000000000009095
+    ],
+    [
+      "SF_A3P_GLAND",
+      "SF_A3P_AIR_PISTON",
+      0.15000000000001812
+    ],
+    [
+      "SF_A3P_ROD",
+      "SF_A3P_AIR_PISTON",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_PLUNGER",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_TABLE",
+      3.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_M8_1",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN",
+      "SF_C1_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_SHOULDER",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_SHOULDER_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1P_RISER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1P_RISER_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1P_RISER_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2P_RISER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2P_RISER_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2P_RISER_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3P_BRIDGE_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3P_BRIDGE_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3_BRIDGE_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3_BRIDGE_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3_BRIDGE_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1_COLUMN_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1_COLUMN_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2_COLUMN_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2_COLUMN_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B1_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B1_COLUMN_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B1_COLUMN_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B2_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B2_COLUMN_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B2_COLUMN_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_C1_COLUMN_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_C1_COLUMN_ADJ_X",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_C1_COLUMN_ADJ_Y",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1P_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1P_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A1_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2P_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2P_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A2_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3P_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3P_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_A3_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B1_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B1_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B2_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_B2_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_C1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_C1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_C1_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_C1_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_M8_1",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_M8_2",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_M8_3",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_M8_4",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_G2_P_LOCK",
+      0.10000000000002274
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_G2_CARRIER",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_SHOULDER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_SHOULDER_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_B1_COLUMN_ADJ_BASE",
+      3.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_M8_1",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_M8_2",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_M8_3",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_M8_4",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_SHOULDER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_SHOULDER_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_B1_COLUMN_ADJ_BASE",
+      3.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_M8_1",
+      0.4999999999999049
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_M8_2",
+      0.4999999999999049
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_M8_3",
+      0.4999999999999049
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_M8_4",
+      0.4999999999999049
+    ],
+    [
+      "SF_A1P_RISER_ADJ_BASE",
+      "SF_A1P_RISER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER_ADJ_BASE",
+      "SF_A1P_RISER_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER_ADJ_BASE",
+      "SF_A1P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER_ADJ_BASE",
+      "SF_A1P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A1P_RISER_ADJ_BASE",
+      "SF_A1P_M8_1",
+      0.49999999999988687
+    ],
+    [
+      "SF_A1P_RISER_ADJ_BASE",
+      "SF_A1P_M8_2",
+      0.49999999999990175
+    ],
+    [
+      "SF_A2P_RISER_ADJ_BASE",
+      "SF_A2P_RISER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER_ADJ_BASE",
+      "SF_A2P_RISER_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER_ADJ_BASE",
+      "SF_A2P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER_ADJ_BASE",
+      "SF_A2P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A2P_RISER_ADJ_BASE",
+      "SF_A2P_M8_1",
+      0.49999999999990175
+    ],
+    [
+      "SF_A2P_RISER_ADJ_BASE",
+      "SF_A2P_M8_2",
+      0.49999999999990175
+    ],
+    [
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      "SF_A3P_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      "SF_A3P_BRIDGE_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      "SF_A3P_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      "SF_A3P_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      "SF_A3P_M8_1",
+      0.49999999999986355
+    ],
+    [
+      "SF_A3P_BRIDGE_ADJ_BASE",
+      "SF_A3P_M8_2",
+      0.49999999999986355
+    ],
+    [
+      "SF_A3_BRIDGE_ADJ_BASE",
+      "SF_A3_BRIDGE_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE_ADJ_BASE",
+      "SF_A3_BRIDGE_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE_ADJ_BASE",
+      "SF_A3_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE_ADJ_BASE",
+      "SF_A3_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A3_BRIDGE_ADJ_BASE",
+      "SF_A3_M8_1",
+      0.49999999999986355
+    ],
+    [
+      "SF_A3_BRIDGE_ADJ_BASE",
+      "SF_A3_M8_2",
+      0.49999999999986355
+    ],
+    [
+      "SF_A1_COLUMN_ADJ_BASE",
+      "SF_A1_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN_ADJ_BASE",
+      "SF_A1_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN_ADJ_BASE",
+      "SF_A1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN_ADJ_BASE",
+      "SF_A1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A1_COLUMN_ADJ_BASE",
+      "SF_A1_M8_1",
+      0.4999999999998235
+    ],
+    [
+      "SF_A1_COLUMN_ADJ_BASE",
+      "SF_A1_M8_2",
+      0.499999999999979
+    ],
+    [
+      "SF_A2_COLUMN_ADJ_BASE",
+      "SF_A2_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN_ADJ_BASE",
+      "SF_A2_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN_ADJ_BASE",
+      "SF_A2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN_ADJ_BASE",
+      "SF_A2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_A2_COLUMN_ADJ_BASE",
+      "SF_A2_M8_1",
+      0.499999999999979
+    ],
+    [
+      "SF_A2_COLUMN_ADJ_BASE",
+      "SF_A2_M8_2",
+      0.499999999999979
+    ],
+    [
+      "SF_B1_COLUMN_ADJ_BASE",
+      "SF_B1_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN_ADJ_BASE",
+      "SF_B1_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN_ADJ_BASE",
+      "SF_B1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN_ADJ_BASE",
+      "SF_B1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN_ADJ_BASE",
+      "SF_B1_M8_1",
+      0.4999999999998235
+    ],
+    [
+      "SF_B1_COLUMN_ADJ_BASE",
+      "SF_B1_M8_2",
+      0.499999999999979
+    ],
+    [
+      "SF_B2_COLUMN_ADJ_BASE",
+      "SF_B2_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN_ADJ_BASE",
+      "SF_B2_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN_ADJ_BASE",
+      "SF_B2_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN_ADJ_BASE",
+      "SF_B2_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_B2_COLUMN_ADJ_BASE",
+      "SF_B2_M8_1",
+      0.499999999999979
+    ],
+    [
+      "SF_B2_COLUMN_ADJ_BASE",
+      "SF_B2_M8_2",
+      0.499999999999979
+    ],
+    [
+      "SF_C1_COLUMN_ADJ_BASE",
+      "SF_C1_COLUMN_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN_ADJ_BASE",
+      "SF_C1_COLUMN_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN_ADJ_BASE",
+      "SF_C1_D8_MATCH_1",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN_ADJ_BASE",
+      "SF_C1_D8_MATCH_2",
+      0.0
+    ],
+    [
+      "SF_C1_COLUMN_ADJ_BASE",
+      "SF_C1_M8_1",
+      0.49999999795780387
+    ],
+    [
+      "SF_C1_COLUMN_ADJ_BASE",
+      "SF_C1_M8_2",
+      0.49999999795780387
+    ]
+  ],
+  "no_contact_path_to_unchanged": [],
+  "product_mesh": {
+    "SF_A1P_AIR_PISTON": {
+      "gap_mm": 66.83156869560698,
+      "surface_hit": false
+    },
+    "SF_A1P_BARREL": {
+      "gap_mm": 63.02811804808362,
+      "surface_hit": false
+    },
+    "SF_A1P_D8_MATCH_1": {
+      "gap_mm": 157.66477470635272,
+      "surface_hit": false
+    },
+    "SF_A1P_D8_MATCH_2": {
+      "gap_mm": 165.9184658468719,
+      "surface_hit": false
+    },
+    "SF_A1P_GLAND": {
+      "gap_mm": 80.47437136232266,
+      "surface_hit": false
+    },
+    "SF_A1P_M8_1": {
+      "gap_mm": 146.4794302114219,
+      "surface_hit": false
+    },
+    "SF_A1P_M8_2": {
+      "gap_mm": 181.26941801970293,
+      "surface_hit": false
+    },
+    "SF_A1P_RISER": {
+      "gap_mm": 88.57399412163765,
+      "surface_hit": false
+    },
+    "SF_A1P_RISER_ADJ_BASE": {
+      "gap_mm": 150.29007137719344,
+      "surface_hit": false
+    },
+    "SF_A1P_RISER_ADJ_X": {
+      "gap_mm": 157.37452055249585,
+      "surface_hit": false
+    },
+    "SF_A1P_RISER_ADJ_Y": {
+      "gap_mm": 158.81708937159104,
+      "surface_hit": false
+    },
+    "SF_A1_COLUMN": {
+      "gap_mm": 15.84045615716412,
+      "surface_hit": false
+    },
+    "SF_A1_COLUMN_ADJ_BASE": {
+      "gap_mm": 116.57234876944226,
+      "surface_hit": false
+    },
+    "SF_A1_COLUMN_ADJ_X": {
+      "gap_mm": 118.44443998908255,
+      "surface_hit": false
+    },
+    "SF_A1_COLUMN_ADJ_Y": {
+      "gap_mm": 125.65761204335324,
+      "surface_hit": false
+    },
+    "SF_A1_D8_MATCH_1": {
+      "gap_mm": 121.53238603894604,
+      "surface_hit": false
+    },
+    "SF_A1_D8_MATCH_2": {
+      "gap_mm": 131.49667168816708,
+      "surface_hit": false
+    },
+    "SF_A1_M8_1": {
+      "gap_mm": 101.23751837722432,
+      "surface_hit": false
+    },
+    "SF_A1_M8_2": {
+      "gap_mm": 129.89584434013864,
+      "surface_hit": false
+    },
+    "SF_A2P_AIR_PISTON": {
+      "gap_mm": 66.7855285187506,
+      "surface_hit": false
+    },
+    "SF_A2P_BARREL": {
+      "gap_mm": 63.07606824589147,
+      "surface_hit": false
+    },
+    "SF_A2P_D8_MATCH_1": {
+      "gap_mm": 157.66292183968733,
+      "surface_hit": false
+    },
+    "SF_A2P_D8_MATCH_2": {
+      "gap_mm": 181.93547532514523,
+      "surface_hit": false
+    },
+    "SF_A2P_GLAND": {
+      "gap_mm": 80.47436613228354,
+      "surface_hit": false
+    },
+    "SF_A2P_M8_1": {
+      "gap_mm": 159.70053701592602,
+      "surface_hit": false
+    },
+    "SF_A2P_M8_2": {
+      "gap_mm": 181.2716230355979,
+      "surface_hit": false
+    },
+    "SF_A2P_RISER": {
+      "gap_mm": 90.11034243620469,
+      "surface_hit": false
+    },
+    "SF_A2P_RISER_ADJ_BASE": {
+      "gap_mm": 161.81516742634582,
+      "surface_hit": false
+    },
+    "SF_A2P_RISER_ADJ_X": {
+      "gap_mm": 163.43106721749132,
+      "surface_hit": false
+    },
+    "SF_A2P_RISER_ADJ_Y": {
+      "gap_mm": 174.170465658852,
+      "surface_hit": false
+    },
+    "SF_A2_COLUMN": {
+      "gap_mm": 24.050835681922422,
+      "surface_hit": false
+    },
+    "SF_A2_COLUMN_ADJ_BASE": {
+      "gap_mm": 123.71678047994074,
+      "surface_hit": false
+    },
+    "SF_A2_COLUMN_ADJ_X": {
+      "gap_mm": 135.76564342854255,
+      "surface_hit": false
+    },
+    "SF_A2_COLUMN_ADJ_Y": {
+      "gap_mm": 147.17438745498657,
+      "surface_hit": false
+    },
+    "SF_A2_D8_MATCH_1": {
+      "gap_mm": 121.48206012283568,
+      "surface_hit": false
+    },
+    "SF_A2_D8_MATCH_2": {
+      "gap_mm": 142.5454920759316,
+      "surface_hit": false
+    },
+    "SF_A2_M8_1": {
+      "gap_mm": 132.8580016976846,
+      "surface_hit": false
+    },
+    "SF_A2_M8_2": {
+      "gap_mm": 130.47898687605888,
+      "surface_hit": false
+    },
+    "SF_A3P_AIR_PISTON": {
+      "gap_mm": 105.83900546348403,
+      "surface_hit": false
+    },
+    "SF_A3P_BARREL": {
+      "gap_mm": 98.81794189081197,
+      "surface_hit": false
+    },
+    "SF_A3P_BRIDGE": {
+      "gap_mm": 77.35657759569929,
+      "surface_hit": false
+    },
+    "SF_A3P_BRIDGE_ADJ_BASE": {
+      "gap_mm": 152.83162641009926,
+      "surface_hit": false
+    },
+    "SF_A3P_BRIDGE_ADJ_X": {
+      "gap_mm": 180.6725506155186,
+      "surface_hit": false
+    },
+    "SF_A3P_BRIDGE_ADJ_Y": {
+      "gap_mm": 178.38996248955127,
+      "surface_hit": false
+    },
+    "SF_A3P_D8_MATCH_1": {
+      "gap_mm": 167.80589923075857,
+      "surface_hit": false
+    },
+    "SF_A3P_D8_MATCH_2": {
+      "gap_mm": 164.1716457920453,
+      "surface_hit": false
+    },
+    "SF_A3P_GLAND": {
+      "gap_mm": 106.48109027089198,
+      "surface_hit": false
+    },
+    "SF_A3P_M8_1": {
+      "gap_mm": 182.40397411334735,
+      "surface_hit": false
+    },
+    "SF_A3P_M8_2": {
+      "gap_mm": 149.43551377464652,
+      "surface_hit": false
+    },
+    "SF_A3_BRIDGE": {
+      "gap_mm": 44.25015592097516,
+      "surface_hit": false
+    },
+    "SF_A3_BRIDGE_ADJ_BASE": {
+      "gap_mm": 120.89899560286395,
+      "surface_hit": false
+    },
+    "SF_A3_BRIDGE_ADJ_X": {
+      "gap_mm": 132.5521033119319,
+      "surface_hit": false
+    },
+    "SF_A3_BRIDGE_ADJ_Y": {
+      "gap_mm": 147.6293830364715,
+      "surface_hit": false
+    },
+    "SF_A3_D8_MATCH_1": {
+      "gap_mm": 116.23873009726195,
+      "surface_hit": false
+    },
+    "SF_A3_D8_MATCH_2": {
+      "gap_mm": 140.14676967104745,
+      "surface_hit": false
+    },
+    "SF_A3_M8_1": {
+      "gap_mm": 138.2775036243462,
+      "surface_hit": false
+    },
+    "SF_A3_M8_2": {
+      "gap_mm": 115.56960678295636,
+      "surface_hit": false
+    },
+    "SF_B1_COLUMN": {
+      "gap_mm": 22.49998116493225,
+      "surface_hit": false
+    },
+    "SF_B1_COLUMN_ADJ_BASE": {
+      "gap_mm": 101.99772171581121,
+      "surface_hit": false
+    },
+    "SF_B1_COLUMN_ADJ_X": {
+      "gap_mm": 107.84071306137415,
+      "surface_hit": false
+    },
+    "SF_B1_COLUMN_ADJ_Y": {
+      "gap_mm": 102.36381515681931,
+      "surface_hit": false
+    },
+    "SF_B1_D8_MATCH_1": {
+      "gap_mm": 109.63930706689483,
+      "surface_hit": false
+    },
+    "SF_B1_D8_MATCH_2": {
+      "gap_mm": 100.04838589428097,
+      "surface_hit": false
+    },
+    "SF_B1_M8_1": {
+      "gap_mm": 87.96166545887901,
+      "surface_hit": false
+    },
+    "SF_B1_M8_2": {
+      "gap_mm": 102.98830144365597,
+      "surface_hit": false
+    },
+    "SF_B2_COLUMN": {
+      "gap_mm": 44.03279498291022,
+      "surface_hit": false
+    },
+    "SF_B2_COLUMN_ADJ_BASE": {
+      "gap_mm": 108.52819928016343,
+      "surface_hit": false
+    },
+    "SF_B2_COLUMN_ADJ_X": {
+      "gap_mm": 120.69882654266375,
+      "surface_hit": false
+    },
+    "SF_B2_COLUMN_ADJ_Y": {
+      "gap_mm": 141.17269451413054,
+      "surface_hit": false
+    },
+    "SF_B2_D8_MATCH_1": {
+      "gap_mm": 103.28540291064256,
+      "surface_hit": false
+    },
+    "SF_B2_D8_MATCH_2": {
+      "gap_mm": 137.62770400089764,
+      "surface_hit": false
+    },
+    "SF_B2_M8_1": {
+      "gap_mm": 123.95401600753193,
+      "surface_hit": false
+    },
+    "SF_B2_M8_2": {
+      "gap_mm": 102.51142689598086,
+      "surface_hit": false
+    },
+    "SF_C1_COLUMN": {
+      "gap_mm": 60.1000109910965,
+      "surface_hit": false
+    },
+    "SF_C1_COLUMN_ADJ_BASE": {
+      "gap_mm": 134.02007434726173,
+      "surface_hit": false
+    },
+    "SF_C1_COLUMN_ADJ_X": {
+      "gap_mm": 154.17137503936854,
+      "surface_hit": false
+    },
+    "SF_C1_COLUMN_ADJ_Y": {
+      "gap_mm": 168.11974410280317,
+      "surface_hit": false
+    },
+    "SF_C1_D8_MATCH_1": {
+      "gap_mm": 136.26974389230122,
+      "surface_hit": false
+    },
+    "SF_C1_D8_MATCH_2": {
+      "gap_mm": 158.62505322781524,
+      "surface_hit": false
+    },
+    "SF_C1_M8_1": {
+      "gap_mm": 155.01493558900142,
+      "surface_hit": false
+    },
+    "SF_C1_M8_2": {
+      "gap_mm": 121.04400164550137,
+      "surface_hit": false
+    },
+    "SF_GB_D8_MATCH_1": {
+      "gap_mm": 143.18269773824386,
+      "surface_hit": false
+    },
+    "SF_GB_D8_MATCH_2": {
+      "gap_mm": 134.63540823003657,
+      "surface_hit": false
+    },
+    "SF_GB_M8_1": {
+      "gap_mm": 123.21185526655698,
+      "surface_hit": false
+    },
+    "SF_GB_M8_2": {
+      "gap_mm": 149.33883702651377,
+      "surface_hit": false
+    },
+    "SF_GB_M8_3": {
+      "gap_mm": 113.62848528545453,
+      "surface_hit": false
+    },
+    "SF_GB_M8_4": {
+      "gap_mm": 141.20302417360014,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER": {
+      "gap_mm": 18.647436141967773,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER_ADJ_BASE": {
+      "gap_mm": 125.9396956016883,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER_ADJ_X": {
+      "gap_mm": 169.68617444709167,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER_ADJ_Y": {
+      "gap_mm": 129.61265396265088,
+      "surface_hit": false
+    },
+    "SF_TABLE": {
+      "gap_mm": 94.96619552373886,
+      "surface_hit": false
+    }
+  },
+  "release": false,
+  "tag": "seat",
+  "unresolved": []
+}

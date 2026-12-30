@@ -1,0 +1,266 @@
+{
+  "tag": "staged",
+  "feet": [
+    {
+      "foot": "Rail0_tower",
+      "original": "Rail0_foot",
+      "frame": "Rail0_tower_ADJ_BASE",
+      "shim": [
+        "Rail0_tower_ADJ_X",
+        "Rail0_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1254.17,
+        280.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Rail0P_tower",
+      "original": "Rail0P_foot",
+      "frame": "Rail0P_tower_ADJ_BASE",
+      "shim": [
+        "Rail0P_tower_ADJ_X",
+        "Rail0P_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1158.17,
+        280.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Rail1_tower",
+      "original": "Rail1_foot",
+      "frame": "Rail1_tower_ADJ_BASE",
+      "shim": [
+        "Rail1_tower_ADJ_X",
+        "Rail1_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1254.17,
+        466.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Rail1P_tower",
+      "original": "Rail1P_foot",
+      "frame": "Rail1P_tower_ADJ_BASE",
+      "shim": [
+        "Rail1P_tower_ADJ_X",
+        "Rail1P_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1158.17,
+        466.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "WideL_tower",
+      "original": "WideL_foot",
+      "frame": "WideL_tower_ADJ_BASE",
+      "shim": [
+        "WideL_tower_ADJ_X",
+        "WideL_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1132.0,
+        342.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "WideR_tower",
+      "original": "WideR_foot",
+      "frame": "WideR_tower_ADJ_BASE",
+      "shim": [
+        "WideR_tower_ADJ_X",
+        "WideR_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1292.0,
+        342.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "ShortL_tower",
+      "original": "ShortL_foot",
+      "frame": "ShortL_tower_ADJ_BASE",
+      "shim": [
+        "ShortL_tower_ADJ_X",
+        "ShortL_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1175.0,
+        540.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "ShortR_tower",
+      "original": "ShortR_foot",
+      "frame": "ShortR_tower_ADJ_BASE",
+      "shim": [
+        "ShortR_tower_ADJ_X",
+        "ShortR_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1350.0,
+        540.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "SideR_tower",
+      "original": "SideR_foot",
+      "frame": "SideR_tower_ADJ_BASE",
+      "shim": [
+        "SideR_tower_ADJ_X",
+        "SideR_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1340.0,
+        466.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "foot": "Gauge_tower",
+      "original": "Gauge_foot",
+      "frame": "Gauge_tower_ADJ_BASE",
+      "shim": [
+        "Gauge_tower_ADJ_X",
+        "Gauge_tower_ADJ_Y"
+      ],
+      "normal": "Z",
+      "centre": [
+        1206.17,
+        455.0
+      ],
+      "gap_mm": 3.0,
+      "lateral_mm": [
+        3.0,
+        3.0
+      ]
+    }
+  ],
+  "cylinders": [
+    {
+      "barrel": "Rail0_lock",
+      "ram": "Rail0_screw",
+      "bore_mm": 22.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        0,
+        1
+      ],
+      "design_stroke_mm": 22,
+      "port_axes": [
+        [
+          [
+            1254.17,
+            280.0,
+            295.5
+          ],
+          [
+            1254.17,
+            280.0,
+            329.5
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "barrel": "Rail1_lock",
+      "ram": "Rail1_screw",
+      "bore_mm": 22.0,
+      "rod_mm": 10,
+      "retract_axis": [
+        0,
+        0,
+        1
+      ],
+      "design_stroke_mm": 22,
+      "port_axes": [
+        [
+          [
+            1254.17,
+            466.0,
+            295.5
+          ],
+          [
+            1254.17,
+            466.0,
+            329.5
+          ]
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "release": false,
+  "limits": [
+    "Nominal shim stack, 3 mm central opening, not +/-3 mm travel.",
+    "XY (XZ for part) setting by selective packing and bolt clearance; secure before use.",
+    "Independent adjustment of shared heads, packing retention, dowelling, bolt preload and allowable range require qualification.",
+    "Air ports are pilot holes only. Seals, fittings, fastener threads, swing drive, forces and fail-safe operation not qualified."
+  ]
+}
