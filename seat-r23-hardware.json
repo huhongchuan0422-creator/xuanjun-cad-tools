@@ -1,0 +1,286 @@
+{
+  "candidate_pairs": 2613,
+  "changed": [
+    "SF_A1P_AIR_PISTON",
+    "SF_A1P_BARREL",
+    "SF_A1P_GLAND",
+    "SF_A2P_AIR_PISTON",
+    "SF_A2P_BARREL",
+    "SF_A2P_GLAND",
+    "SF_A3P_AIR_PISTON",
+    "SF_A3P_BARREL",
+    "SF_A3P_GLAND",
+    "SF_GB_SHOULDER",
+    "SF_GB_SHOULDER_ADJ_BASE",
+    "SF_GB_SHOULDER_ADJ_X",
+    "SF_GB_SHOULDER_ADJ_Y"
+  ],
+  "common_mm3": [],
+  "exact_pairs": 43,
+  "limitations": "Static nominal geometry only. Mesh distances cannot certify containment or tolerances. Contact paths do not establish fastening.",
+  "nearby_mm": [
+    [
+      "SF_A1P_FLANGE",
+      "SF_A1P_BARREL",
+      0.0
+    ],
+    [
+      "SF_A1P_BARREL",
+      "SF_A1P_GLAND",
+      0.0
+    ],
+    [
+      "SF_A1P_BARREL",
+      "SF_A1P_AIR_PISTON",
+      0.04999999999980661
+    ],
+    [
+      "SF_A1P_GLAND",
+      "SF_A1P_ROD",
+      0.15000000000009095
+    ],
+    [
+      "SF_A1P_GLAND",
+      "SF_A1P_AIR_PISTON",
+      0.15000000000009095
+    ],
+    [
+      "SF_A1P_ROD",
+      "SF_A1P_AIR_PISTON",
+      0.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_GB_SHOULDER",
+      3.0
+    ],
+    [
+      "SF_B1_COLUMN",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      3.0
+    ],
+    [
+      "SF_A2P_FLANGE",
+      "SF_A2P_BARREL",
+      0.0
+    ],
+    [
+      "SF_A2P_BARREL",
+      "SF_A2P_GLAND",
+      0.0
+    ],
+    [
+      "SF_A2P_BARREL",
+      "SF_A2P_AIR_PISTON",
+      0.04999999999979248
+    ],
+    [
+      "SF_A2P_GLAND",
+      "SF_A2P_ROD",
+      0.15000000000009095
+    ],
+    [
+      "SF_A2P_GLAND",
+      "SF_A2P_AIR_PISTON",
+      0.15000000000001812
+    ],
+    [
+      "SF_A2P_ROD",
+      "SF_A2P_AIR_PISTON",
+      0.0
+    ],
+    [
+      "SF_A3P_FLANGE",
+      "SF_A3P_BARREL",
+      0.0
+    ],
+    [
+      "SF_A3P_BARREL",
+      "SF_A3P_GLAND",
+      0.0
+    ],
+    [
+      "SF_A3P_BARREL",
+      "SF_A3P_AIR_PISTON",
+      0.04999999999979248
+    ],
+    [
+      "SF_A3P_GLAND",
+      "SF_A3P_ROD",
+      0.15000000000009095
+    ],
+    [
+      "SF_A3P_GLAND",
+      "SF_A3P_AIR_PISTON",
+      0.15000000000001812
+    ],
+    [
+      "SF_A3P_ROD",
+      "SF_A3P_AIR_PISTON",
+      0.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_SHOULDER",
+      3.0
+    ],
+    [
+      "SF_TABLE",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_GB_BOLT1",
+      "SF_GB_SHOULDER",
+      0.0
+    ],
+    [
+      "SF_GB_BOLT1",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.49999999999986977
+    ],
+    [
+      "SF_GB_BOLT2",
+      "SF_GB_SHOULDER",
+      0.0
+    ],
+    [
+      "SF_GB_BOLT2",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.49999999999986977
+    ],
+    [
+      "SF_GB_BOLT3",
+      "SF_GB_SHOULDER",
+      0.0
+    ],
+    [
+      "SF_GB_BOLT3",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.49999999999986977
+    ],
+    [
+      "SF_GB_BOLT4",
+      "SF_GB_SHOULDER",
+      0.0
+    ],
+    [
+      "SF_GB_BOLT4",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.49999999999986977
+    ],
+    [
+      "SF_GB_DOWEL0",
+      "SF_GB_SHOULDER",
+      0.49999999999985545
+    ],
+    [
+      "SF_GB_DOWEL0",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_GB_DOWEL1",
+      "SF_GB_SHOULDER",
+      0.49999999999992717
+    ],
+    [
+      "SF_GB_DOWEL1",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_G2_P_LOCK",
+      0.10000000000002274
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_G2_CARRIER",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_SHOULDER_ADJ_BASE",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_SHOULDER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER",
+      "SF_GB_SHOULDER_ADJ_Y",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_SHOULDER_ADJ_X",
+      0.0
+    ],
+    [
+      "SF_GB_SHOULDER_ADJ_BASE",
+      "SF_GB_SHOULDER_ADJ_Y",
+      0.0
+    ]
+  ],
+  "no_contact_path_to_unchanged": [],
+  "product_mesh": {
+    "SF_A1P_AIR_PISTON": {
+      "gap_mm": 66.83156869560698,
+      "surface_hit": false
+    },
+    "SF_A1P_BARREL": {
+      "gap_mm": 63.02811804808362,
+      "surface_hit": false
+    },
+    "SF_A1P_GLAND": {
+      "gap_mm": 80.47437136232266,
+      "surface_hit": false
+    },
+    "SF_A2P_AIR_PISTON": {
+      "gap_mm": 66.7855285187506,
+      "surface_hit": false
+    },
+    "SF_A2P_BARREL": {
+      "gap_mm": 63.07606824589147,
+      "surface_hit": false
+    },
+    "SF_A2P_GLAND": {
+      "gap_mm": 80.47436613228354,
+      "surface_hit": false
+    },
+    "SF_A3P_AIR_PISTON": {
+      "gap_mm": 105.83900546348403,
+      "surface_hit": false
+    },
+    "SF_A3P_BARREL": {
+      "gap_mm": 98.81794189081197,
+      "surface_hit": false
+    },
+    "SF_A3P_GLAND": {
+      "gap_mm": 106.48109027089198,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER": {
+      "gap_mm": 18.647436141967773,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER_ADJ_BASE": {
+      "gap_mm": 125.9396956016883,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER_ADJ_X": {
+      "gap_mm": 169.68617444709167,
+      "surface_hit": false
+    },
+    "SF_GB_SHOULDER_ADJ_Y": {
+      "gap_mm": 147.63429121176762,
+      "surface_hit": false
+    }
+  },
+  "release": false,
+  "tag": "seat",
+  "unresolved": []
+}

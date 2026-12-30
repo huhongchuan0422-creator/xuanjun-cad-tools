@@ -1,0 +1,29 @@
+{
+  "fixture_count": 115,
+  "limitations": "Reference poses only. Consult separate path sample results.",
+  "reference_poses": [
+    {
+      "gap_mm": 80.86520538527485,
+      "nearby_mm": {},
+      "nearest": "Rail0_rest",
+      "surface_hits": [],
+      "zone": "S05"
+    },
+    {
+      "gap_mm": 26.73676446632058,
+      "nearby_mm": {},
+      "nearest": "ShortR_stop",
+      "surface_hits": [],
+      "zone": "S08"
+    },
+    {
+      "gap_mm": 85.5931132755637,
+      "nearby_mm": {},
+      "nearest": "Rail0_rest",
+      "surface_hits": [],
+      "zone": "S14"
+    }
+  ],
+  "release": false,
+  "tag": "staged"
+}

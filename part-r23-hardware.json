@@ -1,0 +1,216 @@
+{
+  "candidate_pairs": 2238,
+  "changed": [
+    "A1_CLAMP_BODY",
+    "A1_GUIDE",
+    "A1_NUT",
+    "A2_CLAMP_BODY",
+    "A2_GUIDE",
+    "A2_NUT",
+    "A3_CLAMP_BODY",
+    "A3_GUIDE",
+    "A3_NUT",
+    "S4_CLAMP_BODY",
+    "S4_GUIDE",
+    "S4_NUT"
+  ],
+  "common_mm3": [],
+  "exact_pairs": 28,
+  "limitations": "Static nominal geometry only. Mesh distances cannot certify containment or tolerances. Contact paths do not establish fastening.",
+  "nearby_mm": [
+    [
+      "A1_SLIDE",
+      "A1_GUIDE",
+      0.0
+    ],
+    [
+      "A1_SLIDE",
+      "A1_NUT",
+      0.0
+    ],
+    [
+      "A1_SLIDE",
+      "A1_CLAMP_BODY",
+      1.9999999999998312
+    ],
+    [
+      "A1_GUIDE",
+      "A1_NUT",
+      0.0
+    ],
+    [
+      "A1_GUIDE",
+      "A1_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "A1_NUT",
+      "A1_CLAMP_BODY",
+      0.1499999999999621
+    ],
+    [
+      "A1_CLAMP_BODY",
+      "A1_JAW",
+      0.0
+    ],
+    [
+      "A2_SLIDE",
+      "A2_GUIDE",
+      0.0
+    ],
+    [
+      "A2_SLIDE",
+      "A2_NUT",
+      0.0
+    ],
+    [
+      "A2_SLIDE",
+      "A2_CLAMP_BODY",
+      1.99999999999981
+    ],
+    [
+      "A2_GUIDE",
+      "A2_NUT",
+      0.0
+    ],
+    [
+      "A2_GUIDE",
+      "A2_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "A2_NUT",
+      "A2_CLAMP_BODY",
+      0.14999999999995015
+    ],
+    [
+      "A2_CLAMP_BODY",
+      "A2_JAW",
+      0.0
+    ],
+    [
+      "A3_SLIDE",
+      "A3_GUIDE",
+      0.0
+    ],
+    [
+      "A3_SLIDE",
+      "A3_NUT",
+      0.0
+    ],
+    [
+      "A3_SLIDE",
+      "A3_CLAMP_BODY",
+      1.9999999999998481
+    ],
+    [
+      "A3_GUIDE",
+      "A3_NUT",
+      0.0
+    ],
+    [
+      "A3_GUIDE",
+      "A3_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "A3_NUT",
+      "A3_CLAMP_BODY",
+      0.1499999999999772
+    ],
+    [
+      "A3_CLAMP_BODY",
+      "A3_JAW",
+      0.0
+    ],
+    [
+      "S4_SLIDE",
+      "S4_GUIDE",
+      0.0
+    ],
+    [
+      "S4_SLIDE",
+      "S4_NUT",
+      0.0
+    ],
+    [
+      "S4_SLIDE",
+      "S4_CLAMP_BODY",
+      1.999999999999852
+    ],
+    [
+      "S4_GUIDE",
+      "S4_NUT",
+      0.0
+    ],
+    [
+      "S4_GUIDE",
+      "S4_CLAMP_BODY",
+      0.04999999999986767
+    ],
+    [
+      "S4_NUT",
+      "S4_CLAMP_BODY",
+      0.15000000000000197
+    ],
+    [
+      "S4_CLAMP_BODY",
+      "S4_JAW",
+      0.0
+    ]
+  ],
+  "no_contact_path_to_unchanged": [],
+  "product_mesh": {
+    "A1_CLAMP_BODY": {
+      "gap_mm": 2.015581264495836,
+      "surface_hit": false
+    },
+    "A1_GUIDE": {
+      "gap_mm": 51.6970534324646,
+      "surface_hit": false
+    },
+    "A1_NUT": {
+      "gap_mm": 39.6970534324646,
+      "surface_hit": false
+    },
+    "A2_CLAMP_BODY": {
+      "gap_mm": 2.0188805007934434,
+      "surface_hit": false
+    },
+    "A2_GUIDE": {
+      "gap_mm": 36.65971526568114,
+      "surface_hit": false
+    },
+    "A2_NUT": {
+      "gap_mm": 24.294564396190964,
+      "surface_hit": false
+    },
+    "A3_CLAMP_BODY": {
+      "gap_mm": 2.0195189857482774,
+      "surface_hit": false
+    },
+    "A3_GUIDE": {
+      "gap_mm": 39.00042963027954,
+      "surface_hit": false
+    },
+    "A3_NUT": {
+      "gap_mm": 27.00042963027954,
+      "surface_hit": false
+    },
+    "S4_CLAMP_BODY": {
+      "gap_mm": 2.016200675964342,
+      "surface_hit": false
+    },
+    "S4_GUIDE": {
+      "gap_mm": 42.90025843802181,
+      "surface_hit": false
+    },
+    "S4_NUT": {
+      "gap_mm": 30.572685485971366,
+      "surface_hit": false
+    }
+  },
+  "release": false,
+  "tag": "part",
+  "unresolved": []
+}

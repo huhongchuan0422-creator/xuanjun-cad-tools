@@ -1,0 +1,42 @@
+{
+  "sha256": "a2d5cfa2cfee7718496c9beee37cd1ff856570a524d8785a561d5b0f75531dbc",
+  "bytes": 19246815,
+  "reference_facets": {
+    "PRODUCT_JT_REFERENCE": {
+      "source": 15774,
+      "exported": 15774,
+      "shells": 11
+    },
+    "TORCH_JT_REFERENCE_T01": {
+      "source": 3262,
+      "exported": 3262,
+      "shells": 3
+    }
+  },
+  "representative_zone": "T01",
+  "tip": [
+    1598.734996,
+    177.304449,
+    161.715344
+  ],
+  "matrix": [
+    [
+      0.453275,
+      0.474947,
+      -0.754299
+    ],
+    [
+      -0.884435,
+      0.134276,
+      -0.446929
+    ],
+    [
+      -0.110984,
+      0.86971,
+      0.480924
+    ]
+  ],
+  "source": "JT mesh including markings, display may be simplified",
+  "native_product_solids": false,
+  "production": false
+}

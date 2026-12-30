@@ -1,0 +1,215 @@
+{
+  "tag": "staged",
+  "model": "linear elastic screening",
+  "release": false,
+  "units": {
+    "length": "mm",
+    "load": "N",
+    "stress": "MPa",
+    "moment": "N mm unless marked Nm"
+  },
+  "assumed_E_MPa": 200000.0,
+  "assumed_Poisson": 0.3,
+  "reference_N": 100.0,
+  "scaling": "For another assumed tip force multiply stress, moment and travel by force_N / 100. This is not a rated load.",
+  "stations": [
+    {
+      "station": "Rail0",
+      "load_xy_mm": [
+        1254.17,
+        280.0
+      ],
+      "input_force_N": 100.0,
+      "path": [
+        "Rail0_press",
+        "Rail0_screw",
+        "Rail0_bar",
+        "Rail0_pivot",
+        "Rail0P_tower",
+        "Plate",
+        "Rail0_tower",
+        "Rail0_rest"
+      ],
+      "pivot_offset_mm": 96.0,
+      "required_root_moment_Nm": 9.6,
+      "arm_size_mm": [
+        120.0,
+        28.0,
+        16.0
+      ],
+      "bore_mm": [
+        12.2,
+        10.0
+      ],
+      "pin_mm": 12.0,
+      "diametral_play_mm": 0.1999999999999993,
+      "root_ligament_each_mm": 7.9,
+      "gross_bend_MPa": 8.035714285714285,
+      "net_bend_MPa": 14.240506329113924,
+      "gross_arm_mm": 0.015428571428571429,
+      "perforated_arm_mm": 0.017768833090852577,
+      "screw_gross_axial_MPa": 1.2732395447351628,
+      "projected_pressure_lower_bound_MPa": 0.649612012619981,
+      "posts": [
+        {
+          "name": "Rail0P_tower",
+          "section_mm": [
+            21.0,
+            22.0
+          ],
+          "height_mm": 259.0,
+          "eccentricity_xy_mm": [
+            96.0,
+            0.0
+          ],
+          "axial_MPa": 0.21645021645021645,
+          "nominal_peak_MPa": 6.153370439084725,
+          "axial_mm": 0.0002803030303030303,
+          "rotation_at_load_mm": 0.07029313543599257
+        },
+        {
+          "name": "Rail0_tower",
+          "section_mm": [
+            21.0,
+            22.0
+          ],
+          "height_mm": 100.0,
+          "eccentricity_xy_mm": [
+            0.0,
+            0.0
+          ],
+          "axial_MPa": 0.21645021645021645,
+          "nominal_peak_MPa": 0.21645021645021645,
+          "axial_mm": 0.00010822510822510823,
+          "rotation_at_load_mm": 0.0
+        },
+        {
+          "name": "Rail0_rest",
+          "section_mm": [
+            16.0,
+            16.0
+          ],
+          "height_mm": 53.610976562500014,
+          "eccentricity_xy_mm": [
+            0.0,
+            0.0
+          ],
+          "axial_MPa": 0.4973591971621729,
+          "nominal_peak_MPa": 0.4973591971621729,
+          "axial_mm": 0.0001333195613110254,
+          "rotation_at_load_mm": 0.0
+        }
+      ],
+      "bridges": [],
+      "posts_at_load_mm": 0.07081498313583175,
+      "bridges_at_load_mm": 0,
+      "partial_tip_compliance_mm_per_100N": 0.08858381622668432,
+      "reference_stiffness_N_per_mm": 1128.8743729904554
+    },
+    {
+      "station": "Rail1",
+      "load_xy_mm": [
+        1254.17,
+        466.0
+      ],
+      "input_force_N": 100.0,
+      "path": [
+        "Rail1_press",
+        "Rail1_screw",
+        "Rail1_bar",
+        "Rail1_pivot",
+        "Rail1P_tower",
+        "Plate",
+        "Rail1_tower",
+        "Rail1_rest"
+      ],
+      "pivot_offset_mm": 96.0,
+      "required_root_moment_Nm": 9.6,
+      "arm_size_mm": [
+        120.0,
+        28.0,
+        16.0
+      ],
+      "bore_mm": [
+        12.2,
+        10.0
+      ],
+      "pin_mm": 12.0,
+      "diametral_play_mm": 0.1999999999999993,
+      "root_ligament_each_mm": 7.9,
+      "gross_bend_MPa": 8.035714285714285,
+      "net_bend_MPa": 14.240506329113924,
+      "gross_arm_mm": 0.015428571428571429,
+      "perforated_arm_mm": 0.017768833090852577,
+      "screw_gross_axial_MPa": 1.2732395447351628,
+      "projected_pressure_lower_bound_MPa": 0.649612012619981,
+      "posts": [
+        {
+          "name": "Rail1P_tower",
+          "section_mm": [
+            21.0,
+            22.0
+          ],
+          "height_mm": 259.0,
+          "eccentricity_xy_mm": [
+            96.0,
+            0.0
+          ],
+          "axial_MPa": 0.21645021645021645,
+          "nominal_peak_MPa": 6.153370439084725,
+          "axial_mm": 0.0002803030303030303,
+          "rotation_at_load_mm": 0.07029313543599257
+        },
+        {
+          "name": "Rail1_tower",
+          "section_mm": [
+            21.0,
+            22.0
+          ],
+          "height_mm": 160.0,
+          "eccentricity_xy_mm": [
+            0.0,
+            0.0
+          ],
+          "axial_MPa": 0.21645021645021645,
+          "nominal_peak_MPa": 0.21645021645021645,
+          "axial_mm": 0.00017316017316017316,
+          "rotation_at_load_mm": 0.0
+        },
+        {
+          "name": "Rail1_rest",
+          "section_mm": [
+            16.0,
+            16.0
+          ],
+          "height_mm": 31.284316406250014,
+          "eccentricity_xy_mm": [
+            0.0,
+            0.0
+          ],
+          "axial_MPa": 0.4973591971621729,
+          "nominal_peak_MPa": 0.4973591971621729,
+          "axial_mm": 7.779771245789952e-05,
+          "rotation_at_load_mm": 0.0
+        }
+      ],
+      "bridges": [],
+      "posts_at_load_mm": 0.07082439635191368,
+      "bridges_at_load_mm": 0,
+      "partial_tip_compliance_mm_per_100N": 0.08859322944276625,
+      "reference_stiffness_N_per_mm": 1128.7544277252343
+    }
+  ],
+  "highest_compliance": "Rail1",
+  "highest_net_arm_bending": "Rail0",
+  "limitations": [
+    "One stationary vertical tip load per station. Nominal linear elastic comparison only.",
+    "Gross post and rod sections, ideal fixed roots. Root-hole stress ignores notch and bearing concentration.",
+    "The projected pressure bound assumes the whole projected footprint carries load. Actual pressure is unknown.",
+    "Actuator internals, preload, joint slip, fastener prying, base flex, thermal distortion and contact compliance are excluded.",
+    "No measured force, yield, permitted deflection, weld load or thin-wall denting data. No operating pressure is specified.",
+    "Rail1P_tower has a transverse bore for SideL. Gross bending values omit this local weakness and lateral preload.",
+    "Rail0 may load an intermediate stamping above the fitted rest. Verify that the load closes through the intended parts.",
+    "Hold-down pivots require positive torque restraint. A plain pivot and top cap do not prove moment transfer."
+  ]
+}

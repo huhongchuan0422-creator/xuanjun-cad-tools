@@ -1,0 +1,18 @@
+{
+  "release": false,
+  "unit": "mm",
+  "fixture": "part",
+  "joints": [],
+  "spec": {
+    "thread": "M8x1.25 tapped base; mating pitch cylinders D7.188, engagement 12; through tap drill D6.8",
+    "moving_side": "D9 through, including the adjustable frame",
+    "pins": "2 x D8 per converted foot. Clamp adjusted foot, match drill and ream assembled, then insert pins. Remove pins and requalify for any adjustment.",
+    "screw": "D13 x 8 head AF6. Grip and under-head length vary; select length before release.",
+    "tool": "D10 straight shaft, 120 mm above installed head; assembled tooling only, no product or operator",
+    "scope": "New stock only. Former D9 table clearance holes cannot be retapped M8. Existing oversized holes and locator slots require replacement parts.",
+    "limits": "Nominal dimensions only; minimum wall checks are geometric screening. No strength, fit, torque, spacing, fatigue or assembly approval."
+  },
+  "unchanged": [],
+  "outside_scope": [],
+  "modelled": 0
+}
