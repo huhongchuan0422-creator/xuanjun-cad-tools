@@ -186,7 +186,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
                 issue('product_pair',[name,i],e)
     stations=list(report['stations'])
     for ear in report.get('ears',[]):
-        stations.append({**ear,'ear':True,'clamp':ear['point'],'pad_radius_mm':ear['radius_mm'],'locators':[]})
+        stations.append({**ear,'ear':True,'clamp':ear['point'],'pad_radius_mm':ear['radius_mm']})
     data['missing_owners']=sorted(pieces-{int(s['owner']) for s in stations})
     for station in stations:
         i=int(station['owner'])
@@ -196,7 +196,8 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
             axis=np.asarray(station['axis'],float)
             ram=np.asarray(station.get('clamp_axis',axis),float)
             expected=[('SUPPORT',station['support'],-axis),('CLAMP',station['clamp'],ram)]
-            expected += [('REST'+str(j),r['point'],-axis) for j,r in enumerate(station.get('rests',[]))]
+            rest_dir=-np.asarray(station.get('base_normal',axis))
+            expected += [('REST'+str(j),r['point'],rest_dir) for j,r in enumerate(station.get('rests',[]))]
             expected += [('SIDE'+str(j),p['point'],p['outward'])
                          for j,p in enumerate(station.get('locators',[]))]
             center=bounds[i].mean(axis=0)
@@ -210,7 +211,7 @@ def audit(tag,study,hardware,report,local,gt,mesh,out):
             facets=pv[pt[owner==i]]
             for kind,point,normal in expected:
                 name='F'+str(i)+'_'+kind+'_PAD'
-                if row['ear']:name='F'+str(i)+('_EARCLAMP_PAD' if kind=='CLAMP' else '_EARBACK_PAD')
+                if row['ear'] and kind in ('SUPPORT','CLAMP'):name='F'+str(i)+('_EARCLAMP_PAD' if kind=='CLAMP' else '_EARBACK_PAD')
                 contact=dict(key=name,installed=name in fixed,anchored=name in reached)
                 row['contacts'].append(contact)
                 if name not in fixed:continue

@@ -970,6 +970,74 @@ def run(out,tag,study,local,gt,mesh):
             for j in (1,0):
                 side_station(i,j)
                 if any(e['owner']==i for e in ears):break
+    def supplement(st):
+        i=st['owner']
+        tri=groups[i]
+        idx,faces=np.unique(pt[owner==i].ravel(),return_inverse=True)
+        body=fcl.CollisionObject(mesh(pv[idx],faces.reshape(-1,3)))
+        origin=np.asarray(st['support'])
+        st['base_normal']=n.tolist()
+        def wrench(p,d):return np.r_[d,np.cross(p-origin,d)/100]
+        prior=[wrench(origin,-np.array(st['axis']))]
+        for r in st.setdefault('locators',[]):prior.append(wrench(np.array(r['point']),np.array(r['outward'])))
+        for r in st.setdefault('rests',[]):prior.append(wrench(np.array(r['point']),-n))
+        for j in (2,0,1,2,0,1,2):
+            if len(prior)>=6:return
+            cast=_raycast(tri,j)
+            basis=np.eye(3)[j]
+            free=np.linalg.svd(prior,full_matrices=True)[2][len(prior):]
+            def gain(p):return np.linalg.norm(free@wrench(p,basis))
+            done=False
+            for p in sorted(_points(pv[idx],tri,j),key=gain,reverse=True)[:480]:
+                if gain(p)<.035:break
+                limits=cast(p)
+                if limits is None:continue
+                for sign in ((-1,) if j==2 else (-1,1)):
+                    d=sign*basis
+                    if d@np.array(st['axis'])>.99:continue
+                    q=p.copy();q[j]=limits[int(sign>0)]
+                    if q@n-plane<48:continue
+                    for narrow in (False,True):
+                        a=q.copy()
+                        pad=tip(a,d,13.,1.5,body,cast,narrow=narrow,limit_deg=18.)
+                        if pad is not None:break
+                    if pad is None or conflict(pad):continue
+                    if j==2:
+                        for depth,reach,t in [(0.,0.,0.)]+list(product((36.,56.,80.),(34.,52.,72.),np.arange(12)*np.pi/6)):
+                            arm=np.cos(t)*u+np.sin(t)*v
+                            base=plate_point(a+reach*arm)
+                            if not landing(base) or not separated(base):continue
+                            mid=a-depth*n
+                            if mid@n-plane<32:continue
+                            if depth:
+                                post=admit([mount_probe(base),cyl_probe(a,-n,13,14,4.5),
+                                    cyl_probe(a,-n,14,depth+4,8),cyl_probe(base,n,15,mid@n-plane+4,8),
+                                    cyl_probe(mid,arm,-6,reach+6,8)])
+                            else:post=passive_post(base,a,-n,1.5)
+                            if post is None or conflict(post):continue
+                            entry=dict(point=a.tolist(),base=base.tolist(),radius_mm=1.5)
+                            if depth:entry.update(elbow_depth_mm=depth,reach_mm=reach)
+                            st['rests'].append(entry)
+                            done=True
+                            break
+                    else:
+                        for offset in (30.,40.,52.,66.,78.):
+                            base=plate_point(a+offset*d)
+                            if not separated(base) or not landing(base):continue
+                            post=passive_post(base,a,d,1.5,True)
+                            if post is None or conflict(post):continue
+                            st['locators'].append(dict(point=a.tolist(),base=base.tolist(),radius_mm=1.5,
+                                outward=d.tolist(),offset_mm=offset))
+                            done=True
+                            break
+                    if done:
+                        hardware.extend(pad+post);feet.append(base)
+                        prior.append(wrench(a,d))
+                        break
+                if done:break
+    for st in ears:supplement(st)
+    for st in stations:
+        if tag=='staged' and st['owner']==125:supplement(st)
     report=dict(tag=tag,release=False,owner_count=len(owners),station_count=len(stations),
                 ears=ears,ear_search=ear_search,
                 new_blank_bounds_mm=bounds.tolist(),new_blank_required=True,

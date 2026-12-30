@@ -208,6 +208,10 @@ def build(cq, tag, study, report, out):
             axis=unit(st['axis'])
             add(k+'_EARBACK','side',o,st['support'],st['radius_mm'],-axis)
             add(k+'_EARCLAMP','clamp',st['arm_base'],st['point'],st['radius_mm'],axis,details=st)
+            for j,rest in enumerate(st['rests']):
+                add(k+'_REST'+str(j),'support',rest['base'],rest['point'],rest['radius_mm'],-z,rest.get('elbow_depth_mm'))
+            for j,l in enumerate(st['locators']):
+                add(k+'_SIDE'+str(j),'side',l['base'],l['point'],l['radius_mm'],l['outward'],details=l)
             continue
         add(k+'_SUPPORT','support',o,st['support'],st['pad_radius_mm'],-z)
         for j,rest in enumerate(st.get('rests',[])):
