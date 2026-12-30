@@ -26,6 +26,8 @@ for k,x,y,f,rect,near in pages:
     idx=2 if k in bottoms else 0
     th=round(sizes[0][1] if idx==2 else sizes[1][0],3)
     mat={'45#':'C45','镀锌板':'GI','铬锆铜':'CuCrZr','40Cr':'40Cr'}.get(next(iter(rec['material']),''),'CHECK')
+    rec['measured']=th
+    if abs(th-round(th))<.006:th=float(round(th))
     rec.update(th=th,view=idx,grade=mat)
     lines=[];circs=[]
     for o in g[idx]:
@@ -60,6 +62,7 @@ for k,x,y,f,rect,near in pages:
 (out/'cut.json').write_text(json.dumps(audit))
 (out/'areas.json').write_text(json.dumps({str(t):[len(q),sum(s.area for _,s in q)] for t,q in parts.items()}))
 if (here/'produce.py').exists():exec((here/'produce.py').read_text(encoding='utf-8-sig'))
+
 
 
 

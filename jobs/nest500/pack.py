@@ -138,8 +138,8 @@ def pack(items,width=400,height=500,margin=10,gap=1):
     best = (len(poses)+1,float('inf'),float('inf'))
     chosen = None
     elite = []
-    for i in range(420):
-        if chosen is not None and time.monotonic()-started>min(85,2+len(items)*1.6):
+    for i in range(1600 if len(items)>40 else 160):
+        if chosen is not None and time.monotonic()-started>min(62,2+len(items)*1.6):
             break
         if i<36 or not elite or i%4==0:
             col = (i//6 if i<36 else rng.randrange(8))
@@ -180,4 +180,5 @@ def pack(items,width=400,height=500,margin=10,gap=1):
     if sum(map(len,result))!=len(original):
         raise ValueError('lost part')
     return result
+
 
