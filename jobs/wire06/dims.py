@@ -83,7 +83,10 @@ def annotate(doc,views,out):
         key=sheet['id'];r=tuple(sheet['rect'])
         groups=[list(g) for g in sheet['groups']]
         boxes=[_bounds(g) for g in groups]
+        features=[_features(g) for g in groups]
+        density=max((len(set(round(p[i],5) for p in pts)) for pts,_,_ in features for i in (0,1)),default=0)
         h=min(2.5,max(1.6,min(r[2]-r[0],r[3]-r[1])/130.))
+        if density>=40:h=1.65
         pitch=2.15*h
         occupied=[b for b in existing if _hit(b,r)]+[b for b in boxes if b]
         occupied.extend(b for b in labels if _hit(b,r))
@@ -97,7 +100,7 @@ def annotate(doc,views,out):
             if not b:
                 issues.append(dict(**context,reason='empty_projection'))
                 continue
-            pts,radial,missing=_features(group)
+            pts,radial,missing=features[idx]
             projected.append(dict(**context,datum=b[:2],extent=b,entities=len(group)))
             if missing:issues.append(dict(**context,reason='profile_definition',details=missing))
             def draw(kind,value,options,details):
@@ -117,8 +120,13 @@ def annotate(doc,views,out):
                         elif any(_hit(rect,e,h*.22) for e in occupied):errors.append('overlap')
                         elif abs(float(d.get_measurement())-value)>.001:errors.append('measurement')
                         else:
-                            records.append(dict(**context,kind=kind,value=value,handle=d.dxf.handle,
-                                                label=text,box=rect,**details))
+                            rec=dict(**context,kind=kind,value=value,handle=d.dxf.handle,
+                                     label=text,box=rect,**details)
+                            if kind=='linear':
+                                rec.update(witness1=list(d.dxf.defpoint2)[:2],
+                                           witness2=list(d.dxf.defpoint3)[:2],
+                                           lane=float(d.dxf.defpoint[1-details['axis']]))
+                            records.append(rec)
                             labels.append(rect);occupied.append(rect);count+=1
                             return True
                     except Exception as exc:
@@ -144,22 +152,47 @@ def annotate(doc,views,out):
                     if lo-.001<=p[axis]<=hi+.001:
                         coords[round(p[axis],5)].append(p)
                 levels=sorted(u for u in coords if u>lo+.001 and u<hi-.001)+[hi]
+                # Reserve two distinct lanes for the two limits of each
+                # projection. For dense profiles stagger text across columns.
+                step=min(pitch,(r[cross+2]-r[cross]-b[cross+2]+b[cross]-6*h)/(len(levels)+4))
+                step=max(.96*h,step)
                 lanes=[]
                 for sign in (-1,1):
                     edge=b[cross if sign==-1 else cross+2]
                     end=r[cross if sign==-1 else cross+2]
-                    for j in range(int(abs(end-edge)/pitch)):
-                        base=edge+sign*(j+1)*pitch
+                    for j in range(int(abs(end-edge)/step)):
+                        base=edge+sign*(j+1)*step
                         if base<r[cross]+h or base>r[cross+2]-h:continue
                         lanes.append((sign,edge,base))
                 for u in levels:
                     def choices():
-                        for lane in sorted(lanes,key=lambda a:abs(a[2]-a[1])):
+                        order=sorted(lanes,key=lambda a:abs(a[2]-a[1]))
+                        def make(p,q,base,location=None):
+                            obj=m.add_linear_dim(base=pair(lo,base),p1=p,p2=q,angle=90*axis,
+                                                 dimstyle=style,override=dict(ov),dxfattribs=attr.copy())
+                            if location is not None:
+                                obj.set_location(location,leader=True,relative=False)
+                            return obj
+                        for lane in order:
                             sign,edge,base=lane
                             p=min(coords.get(round(lo,5),[pair(lo,edge)]),key=lambda p:abs(p[cross]-edge))
                             q=min(coords.get(round(u,5),[pair(u,edge)]),key=lambda p:abs(p[cross]-edge))
-                            yield lambda:m.add_linear_dim(base=pair(lo,base),p1=p,p2=q,angle=90*axis,
-                                                          dimstyle=style,override=dict(ov),dxfattribs=attr.copy())
+                            yield lambda:make(p,q,base)
+                        # A dimension whose midpoint falls inside a neighbouring
+                        # projection gets a leader. Move the label, never its
+                        # datum or measured witness. Screen possible positions
+                        # before asking ezdxf to generate the anonymous block.
+                        length=h*(len(f"{u-lo:.3f}")*.85+1.1)
+                        for sign,edge,base in order:
+                            p=min(coords.get(round(lo,5),[pair(lo,edge)]),key=lambda p:abs(p[cross]-edge))
+                            q=min(coords.get(round(u,5),[pair(u,edge)]),key=lambda p:abs(p[cross]-edge))
+                            for n in range(12):
+                                for center in (u+(n+.72)*length,lo-(n+.72)*length):
+                                    tx,ty=pair(center,base+sign*h*.9)
+                                    dx,dy=pair(length*.5,h*.65)
+                                    test=(tx-dx,ty-dy,tx+dx,ty+dy)
+                                    if _inside(r,test) and not any(_hit(test,z,h*.23) for z in occupied):
+                                        yield lambda:make(p,q,base,(tx,ty))
                     if draw('linear',u-lo,choices(),dict(axis=axis,datum=lo,target=u)):
                         base=doc.entitydb[records[-1]['handle']].dxf.defpoint[cross]
                         lanes[:]=[a for a in lanes if abs(a[2]-base)>.01]
@@ -187,7 +220,8 @@ def annotate(doc,views,out):
                                     dimstyle=style,override=dict(ov,dimtoh=1,dimtad=0,dimtmove=1,dimtofl=0,dimcen=0.),
                                     dxfattribs=attr.copy())
                 draw('diameter' if typ=='CIRCLE' else 'radius',radius*(2 if typ=='CIRCLE' else 1),
-                     choices(),dict(centers=[c for c,e in entries],radius=radius))
+                     choices(),dict(centers=[c for c,e in entries],radius=radius,
+                                    quantity=len(entries),members=[e.dxf.handle for c,e in entries]))
         if not count:issues.append(dict(id=key,reason='no_dimensions_added'))
     overlaps=[[a['handle'],b['handle']] for i,a in enumerate(records) for b in records[:i]
               if _hit(a['box'],b['box'])]

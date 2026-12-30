@@ -1,6 +1,7 @@
 """Independent read-back checks for single-datum production drawing review."""
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -32,7 +33,7 @@ def _geom(e):
         return _pt(d.start), _pt(d.end)
     if t in ('CIRCLE', 'ARC'):
         return (_pt(d.center), round(d.radius, 5), _pt(d.extrusion),
-                tuple(round(d.get(k, 0) % 360, 5) for k in ('start_angle','end_angle')))
+                tuple(round(d.get(k, 0) % 360, 5) for k in ('start_angle','end_angle')) if t=='ARC' else ())
     if t == 'ELLIPSE':
         return _pt(d.center), _pt(d.major_axis), _pt((d.ratio,d.start_param,d.end_param))
     if t == 'LWPOLYLINE':
@@ -93,7 +94,10 @@ def _facts(e):
     if t in (3,4):
         a,b = d.defpoint,d.defpoint4
         center = (a+b)*.5 if t==3 else a
-        return t,center,(a-b).magnitude/(2 if t==3 else 1)
+        text=str(d.get('text','')).strip()
+        token=re.fullmatch(r'([1-9][0-9]*)\s*[xX×]\s*<>',text)
+        quantity=int(token.group(1)) if token else (1 if text in ('','<>') else None)
+        return t,center,(a-b).magnitude/(2 if t==3 else 1),quantity
     return None
 
 
@@ -142,12 +146,30 @@ def _check_group(group, dim_index, cache):
     wrong=[h for i in (0,1) for h,v,w in refs[i] if abs(v-lo[i])>EPS]
     holes=[dict(handle=h,axes=[name for i,name in enumerate('XY') if not covered(i,c[i])])
            for h,c in centers if not all(covered(i,c[i]) for i in (0,1))]
+    # Only an exact count for a single same-kind, same-radius set in this
+    # projection can cover unlabelled peers. Datum coordinates remain individual.
+    proven=set()
+    grouped=[]
+    uncertain=[]
+    for dim,k,p,u,qty in radius:
+        peers=[(h,c,r) for h,c,r,t in circles if t==k and abs(r-u)<=EPS]
+        anchors=[h for h,c,r in peers if (c-p).magnitude<=EPS]
+        if not anchors:continue
+        if qty==1 and len(anchors)==1:
+            proven.add(anchors[0])
+        elif qty and qty>1 and qty==len(peers) and len({round(r,6) for _,_,r in peers})==1 and (
+                k!=3 or len({_pt(c) for _,c,_ in peers})==qty):
+            ids=[h for h,c,r in peers]
+            proven.update(ids)
+            grouped.append(dict(dimension=dim,kind=k,quantity=qty,members=ids))
+        else:
+            uncertain.append(dict(dimension=dim,quantity=qty,matching_features=len(peers),anchors=anchors))
     absent=[dict(handle=h,center=_pt(c),radius=r,kind=t)
-            for h,c,r,t in circles if not any(t==k and abs(r-u)<=EPS and (c-p).magnitude<=EPS
-                                              for _,k,p,u in radius)]
+            for h,c,r,t in circles if h not in proven]
     return dict(datum_xy=_pt(lo)[:2],missing=missing,missing_center=holes,missing_radius_or_diameter=absent,
                 other_datum=wrong,manual_review=unresolved,
-                unresolved=bool(any(missing.values()) or holes or absent or wrong or unresolved))
+                grouped_dimensions=grouped,unverified_counts=uncertain,
+                unresolved=bool(any(missing.values()) or holes or absent or wrong or unresolved or uncertain))
 
 
 def _texts(doc):
