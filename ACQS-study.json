@@ -1,0 +1,445 @@
+{
+  "release": false,
+  "catalog": "https://airtac-samux.com/wp-content/uploads/2024/05/JIS-Cylinder-ACQ-Series-202402270321500666.pdf#page=3",
+  "study": "ACQS-50X50",
+  "stations": {
+    "part": [
+      {
+        "name": "A1_GUIDE",
+        "stroke_delta": -34,
+        "rod_delta": 10,
+        "bore_delta": 24.0,
+        "front": [
+          1156.0,
+          524.0,
+          186.0
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "A2_GUIDE",
+        "stroke_delta": -34,
+        "rod_delta": 10,
+        "bore_delta": 24.0,
+        "front": [
+          1284.0,
+          524.0,
+          185.0
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "A3_GUIDE",
+        "stroke_delta": -34,
+        "rod_delta": 10,
+        "bore_delta": 24.0,
+        "front": [
+          1465.0,
+          524.0,
+          187.0
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "S4_GUIDE",
+        "stroke_delta": -34,
+        "rod_delta": 10,
+        "bore_delta": 24.0,
+        "front": [
+          1648.0,
+          524.0,
+          183.0
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      }
+    ],
+    "seat": [
+      {
+        "name": "SF_A1P_BARREL",
+        "stroke_delta": 40,
+        "rod_delta": -2,
+        "bore_delta": 12.0,
+        "front": [
+          1713.868,
+          246.0,
+          216.0
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "SF_A2P_BARREL",
+        "stroke_delta": 40,
+        "rod_delta": -2,
+        "bore_delta": 12.0,
+        "front": [
+          1713.868,
+          470.0,
+          216.0
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "SF_A3P_BARREL",
+        "stroke_delta": 40,
+        "rod_delta": -2,
+        "bore_delta": 12.0,
+        "front": [
+          1094.17,
+          487.0,
+          216.0
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      }
+    ],
+    "staged": [
+      {
+        "name": "Rail0_lock",
+        "stroke_delta": 28,
+        "rod_delta": 10,
+        "bore_delta": 28.0,
+        "front": [
+          1254.17,
+          280.0,
+          287.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "Rail1_lock",
+        "stroke_delta": 28,
+        "rod_delta": 10,
+        "bore_delta": 28.0,
+        "front": [
+          1254.17,
+          466.0,
+          287.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {}
+          },
+          {
+            "width": 71.0,
+            "overlap": {}
+          }
+        ],
+        "installation_verified": false
+      }
+    ],
+    "tube": [
+      {
+        "name": "Tube_Near_clamp_actuator",
+        "stroke_delta": 40,
+        "rod_delta": 0,
+        "bore_delta": 16.0,
+        "front": [
+          1535.866,
+          252.0,
+          188.0030461968724
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {
+              "Tube_Near_clamp_column": 1628.68574,
+              "Tube_Near_clamp_flange": 16286.01632,
+              "Tube_Near_clamp_gland": 1.46398
+            }
+          },
+          {
+            "width": 71.0,
+            "overlap": {
+              "Tube_Near_clamp_column": 1628.68574,
+              "Tube_Near_clamp_flange": 16286.01632,
+              "Tube_Near_clamp_gland": 1.46398
+            }
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "Tube_Far_clamp_actuator",
+        "stroke_delta": 40,
+        "rod_delta": 0,
+        "bore_delta": 16.0,
+        "front": [
+          1535.866,
+          515.0,
+          188.0030461968724
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {
+              "Tube_Far_clamp_column": 1628.68574,
+              "Tube_Far_clamp_flange": 16286.01632,
+              "Tube_Far_clamp_gland": 1.46398
+            }
+          },
+          {
+            "width": 71.0,
+            "overlap": {
+              "Tube_Far_clamp_column": 1628.68574,
+              "Tube_Far_clamp_flange": 16286.01632,
+              "Tube_Far_clamp_gland": 1.46398
+            }
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "Tube_axial_clamp_nut",
+        "stroke_delta": 36,
+        "rod_delta": 8,
+        "bore_delta": 28.0,
+        "front": [
+          1627.368179279251,
+          657.9000153541565,
+          168.945
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {
+              "Tube_axial_clamp_stem": 1017.87602
+            }
+          },
+          {
+            "width": 71.0,
+            "overlap": {
+              "Tube_axial_clamp_stem": 1017.87602
+            }
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "Tube_master_clock_clamp_lock",
+        "stroke_delta": 36,
+        "rod_delta": 10,
+        "bore_delta": 28.0,
+        "front": [
+          1446.5416049957275,
+          195.50001621246338,
+          130.31889498233795
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {
+              "Tube_master_clock_clamp_screw": 863.93798
+            }
+          },
+          {
+            "width": 71.0,
+            "overlap": {
+              "Tube_master_clock_clamp_screw": 863.93798
+            }
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "Tube_follow_clock_clamp_lock",
+        "stroke_delta": 36,
+        "rod_delta": 10,
+        "bore_delta": 28.0,
+        "front": [
+          1426.6443824768066,
+          556.5000176429749,
+          106.04098439216614
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "width": 64.0,
+            "overlap": {
+              "Tube_follow_clock_clamp_screw": 863.93798
+            }
+          },
+          {
+            "width": 71.0,
+            "overlap": {
+              "Tube_follow_clock_clamp_screw": 863.93798
+            }
+          }
+        ],
+        "installation_verified": false
+      },
+      {
+        "name": "Tube_Near_diag_housing",
+        "unclassified": "No coaxial mount defined. Check the independent diagonal mechanism."
+      },
+      {
+        "name": "Tube_Far_diag_housing",
+        "unclassified": "No coaxial mount defined. Check the independent diagonal mechanism."
+      }
+    ]
+  },
+  "scope": "Two body boxes at the archived mounting face. No change to contact or clamp force. Port, fitting, mounting clearance, rod coupling and hose space require real vendor geometry.",
+  "dimensions_mm": {
+    "bore": 50,
+    "stroke": 50,
+    "rod": 20,
+    "body_length": 90.5,
+    "total_length": 98.5,
+    "B": 64,
+    "BA": 71
+  },
+  "pair_overlap": {
+    "part": [],
+    "seat": [],
+    "staged": [],
+    "tube": []
+  }
+}
