@@ -20,5 +20,6 @@ def build(t):
     if run.returncode:print(t,run.stderr.decode(errors='replace')[-1300:],flush=True)
     return run.returncode
 with concurrent.futures.ThreadPoolExecutor(2) as pool:codes=list(pool.map(build,tags))
+if not any(codes):sp.run([sys.executable,'jobs/front43/forces.py'],check=True)
 save('inventory43.json',{p.name:[p.stat().st_size,sha(p)] for p in out.iterdir() if p.is_file()})
 assert not any(codes),codes

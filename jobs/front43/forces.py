@@ -1,0 +1,81 @@
+"""Closed-state unit load check. Same 32-sided Coulomb bounds as contact49."""
+from pathlib import Path
+import hashlib, json, math, os
+import numpy as np
+from scipy.optimize import linprog
+
+rev=os.environ.get('GITHUB_SHA','unknown')
+inputs={}
+def read(f):
+    data=(Path('out')/f).read_bytes()
+    inputs[f]=dict(bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+    return json.loads(data)
+
+def threshold(c,axis):
+    clamp=next(x for x in c if '_CLAMP_' in x['key'])
+    ref=np.array(clamp['sphere_to_JT']['point'])
+    cos=np.dot(axis,clamp['sphere_to_JT']['normal'])
+    assert 0<cos<=1.000001
+    mu_tip=math.sqrt(max(0,1/cos**2-1))
+    ring=32
+    angles=np.arange(ring)*2*np.pi/ring
+    columns=[]
+    for x in c:
+        if x is clamp or not x['anchored']:continue
+        w=x['sphere_to_JT']
+        assert -.000001<=w['gap_mm']<=.001 and x['approach_hit'] and x['retreat_gap_mm']>0
+        n=np.array(w['normal'])
+        u=np.cross(n,np.eye(3)[np.argmin(abs(n))])
+        u/=np.linalg.norm(u)
+        v=np.cross(n,u)
+        tangent=np.outer(np.cos(angles),u)+np.outer(np.sin(angles),v)
+        arm=(np.array(w['point'])-ref)/100
+        def wrench(a):return np.hstack([a,np.cross(arm,a)])
+        columns.append((wrench(np.tile(n,(ring,1))),wrench(tangent)))
+    A,B=map(np.vstack,zip(*columns))
+    rhs=np.r_[-axis,[0.,0.,0.]]
+    def feasible(mu):
+        M=A+mu*B
+        for method in ('highs-ds','highs-ipm'):
+            r=linprog(np.ones(len(M)),A_eq=M.T,b_eq=rhs,bounds=(0,None),method=method,
+                      options={'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
+            if r.status==2:return False
+            if r.success and np.linalg.norm(M.T@r.x-rhs)<=1e-7:return True
+        return None
+    lo,hi=0.,2.
+    if feasible(0):hi=0.
+    elif (top:=feasible(hi)) is not True:
+        return dict(lower=hi*math.cos(math.pi/ring) if top is False else mu_tip,upper=None,tip=mu_tip)
+    else:
+        for _ in range(15):
+            mid=(lo+hi)/2
+            candidate=feasible(mid)
+            if candidate is None:break
+            if candidate:hi=mid
+            else:lo=mid
+    return dict(lower=max(mu_tip,lo*math.cos(math.pi/ring)),upper=max(mu_tip,hi),tip=mu_tip,passive_upper=hi)
+rows=[]
+for tag in ('part','tube','seat','staged'):
+    info=read(tag+'-inspect43.json')
+    stations=read(tag+'-locator43.json')['stations']
+    if info['errors']:raise ValueError((tag,info['errors']))
+    target={t['owner']:t for t in stations}
+    assert len(stations)==len(target)==len(info['stations'])
+    for s in info['stations']:
+        a=target.pop(s['owner'])
+        axis=np.asarray(a['axis'],dtype=float)
+        assert abs(np.linalg.norm(axis)-1)<1.e-6
+        c=s['contacts']
+        clamp=next(x for x in c if '_CLAMP_' in x['key'])
+        w=clamp['sphere_to_JT']
+        assert -.000001<=w['gap_mm']<=.001 and clamp['approach_hit'] and clamp['retreat_gap_mm']>0
+        actual=threshold(c,axis)
+        alt=threshold(c,np.array(w['normal']))
+        rows.append(dict(tag=tag,owner=s['owner'],axial=actual,normal_input_only=alt,
+                         frictionless=s['frictionless_axial_input']['equilibrium'],
+                         rank=s['normal_constraint_rank'],
+                         capture=s['withdrawal']['piston']['axial_capture_only']))
+    assert not target
+assert len(rows)==12
+Path('out/friction.json').write_text(json.dumps(dict(source=rev,inputs=inputs,release=False,rows=rows,
+    limits='Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical.'),indent=2,allow_nan=False))

@@ -297,6 +297,11 @@ def run(out,tag,study,local,gt,mesh):
             return tube_stops(tri,vertices,body)
         result=[] if existing is None else list(existing)
         extra=existing is not None
+        owner_id=next((k for k,chunk in groups.items() if chunk is tri),None)
+        # Preserve all original candidates, including the existing two
+        # opposed stop normals. Only fill remaining gaps on the three
+        # under-constrained brackets, after the distributed rest pass.
+        supplement=extra and (tag,owner_id) in {('part',57),('seat',118),('seat',121)}
         axes=(0,3-axis)
         if extra:
             # Prefer a missing translation before a second yaw stop.
@@ -369,9 +374,100 @@ def run(out,tag,study,local,gt,mesh):
             if choices:
                 opt,pad,support=choices[0]
                 result.append(opt);hardware.extend(pad+support);feet.append(np.array(opt['base']))
+        if supplement and len(result)<3:
+            # Correct a yaw deficit with a spread on the same side first.
+            # Prefer the Y datum on 118 where the old single Y pad had no
+            # useful yaw lever. Never add a coaxial opposite duplicate.
+            cross=3-axis
+            order=(cross,0,cross,0) if owner_id==118 else (0,cross,0,cross)
+            face_edges=tri[:,1:]-tri[:,0,None]
+            normals=np.cross(face_edges[:,0],face_edges[:,1])
+            weights=np.linalg.norm(normals,axis=1)
+            center=(vertices.min(0)+vertices.max(0))*.5
+            traces={j:_raycast(tri,j) for j in (0,cross)}
+            def constraint(point,d):
+                return [d[0],d[cross],np.cross(point-center,d)@n/100.]
+            prior=[constraint(np.asarray(a['point']),np.asarray(a['outward'])) for a in result]
+            def fill(j):
+                across=cross-j
+                old=[a for a in result if abs(a['outward'][j])>.99]
+                if len(old)>=2:return False
+                anchor=old[0]['point'][across] if old else None
+                cast=traces[j]
+                # Local face samples include short returns that disappear
+                # from the coarse grid. Never extend a ray past the first
+                # visible face on the approached side.
+                eligible=np.flatnonzero((weights>1e-5)&(abs(normals[:,j])>.94*weights))
+                seq=eligible[np.argsort(-weights[eligible],kind='stable')[:160]]
+                candidates=[]
+                for bary in ((1/3,)*3,(.5,.25,.25),(.25,.5,.25),(.25,.25,.5),
+                             (.45,.45,.1),(.45,.1,.45),(.1,.45,.45)):
+                    candidates.extend(np.einsum('ijk,j->ik',tri[seq],bary))
+                candidates.extend(_points(vertices,tri,j))
+                if old:candidates.sort(key=lambda p:-abs(p[across]-anchor))
+                seen=set()
+                for p in candidates:
+                    if old and abs(p[across]-anchor)<20.:break
+                    if p@n-plane<30:continue
+                    key=(round(p[across],3),round(p[axis],3))
+                    if key in seen:continue
+                    seen.add(key)
+                    limits=cast(p)
+                    if limits is None:continue
+                    for sign,value in zip((-1,1),limits):
+                        if old and old[0]['outward'][j]*sign<0:continue
+                        d=np.eye(3)[j]*sign
+                        pole=p.copy();pole[j]=value
+                        distances=(44.,48.,56.,60.,66.,72.,78.,82.,86.,90.,94.,28.,32.,36.,38.,
+                                   40.,52.,64.,30.,34.,58.,70.,76.,26.)
+                        offsets=[s for s in distances if separated(plate_point(pole+s*d))
+                                 and landing(plate_point(pole+s*d))]
+                        if not offsets:continue
+                        for flat in (True,False):
+                            q=pole.copy()
+                            pad=tip(q,d,13.,1.5,body,cast,flat,limit_deg=20.)
+                            if pad is not None:break
+                        if pad is None or conflict(pad):continue
+                        row=constraint(q,d)
+                        if np.linalg.matrix_rank(prior+[row],tol=1e-6)<=len(prior):continue
+                        for s in offsets:
+                            base=plate_point(q+s*d)
+                            if not separated(base) or not landing(base):continue
+                            post=passive_post(base,q,d,1.5,True)
+                            if post is None or conflict(post):continue
+                            result.append(dict(point=q.tolist(),outward=d.tolist(),radius_mm=1.5,
+                                base=base.tolist(),offset_mm=s,screen_angle_deg=20.,flat_patch=flat,
+                                supplemental=True,planar_row=row,lever_mm=abs(q[across]-anchor) if old else None))
+                            prior.append(row);feet.append(base);hardware.extend(pad+post)
+                            return True
+                return False
+            exhausted=set()
+            for j in order:
+                if len(result)>=3:break
+                if j not in exhausted and not fill(j):exhausted.add(j)
         return result
     owners=[int(i) for i in study['workpieces']]
     groups={i:pv[pt[owner==i]] for i in owners}
+    def align_head(lower,upper,r,body,cast):
+        # Match the projected sphere contact points, not the two pole coordinates.
+        target=np.asarray(sphere_witness(cast.facets,lower,-n,r)['point'])
+        q=upper.copy()
+        for iteration in range(9):
+            w=sphere_witness(cast.facets,q,n,r)
+            delta=target-np.array(w['point'])
+            delta[axis]=0
+            if np.linalg.norm(delta)<1.e-8:
+                return (q,probe) if iteration else None
+            q+=delta
+            if np.linalg.norm(plate_point(q)-plate_point(lower))>3.2:return None
+            lim=cast(q)
+            if lim is None:return None
+            q[axis]=lim[int(n[axis]>0)]
+            if (q-lower)@n<.05:return None
+            probe=tip(q,n,36.,r,body,cast,limit_deg=32.)
+            if probe is None:return None
+        return None
+
     # Allocate one opposed pair per accessible owner before optional side stops.
     for i in sorted(owners,key=lambda i:(-np.ptp(groups[i].reshape(-1,3),axis=0).max(),i)):
         tri=groups[i]
@@ -384,7 +480,8 @@ def run(out,tag,study,local,gt,mesh):
         records.append(record)
         selected=None
         samples=list(_points(vertices,tri,axis))
-        for limit,p in ((lim,q) for lim,count in [(10.,100),(20.,160),(None,len(samples))]
+        deeper=tag=='seat' and i in (118,121)
+        for limit,p in ((lim,q) for lim,count in [(10.,100),(20.,len(samples) if deeper else 160),(None,len(samples))]
                         for q in samples[:count]):
             record['candidates']+=1
             limits=cast(p)
@@ -409,18 +506,22 @@ def run(out,tag,study,local,gt,mesh):
                 why['support_stem_or_base']+=1;continue
             if conflict(foot+head+support_body):
                 why['S04_or_S14_sample']+=1;continue
-            for direction in (u,-u,v,-v):
-                rear=base+52*direction
+            adjusted=align_head(support,clamp,radius,body,cast)
+            options=[(clamp,head)]
+            if adjusted is not None and not conflict(adjusted[1]):options.insert(0,adjusted)
+            for (upper,probe),direction in product(options,(u,-u,v,-v)):
+                rear=plate_point(upper)+52*direction
                 if not separated(rear,[base]) or not landing(rear):continue
-                clamp_body=clamp_post(rear,clamp,direction)
+                clamp_body=clamp_post(rear,upper,direction)
                 if clamp_body is None:continue
                 if conflict(clamp_body):continue
-                selected=dict(owner=i,support=support.tolist(),clamp=clamp.tolist(),
+                selected=dict(owner=i,support=support.tolist(),clamp=upper.tolist(),
+                        head_shift_mm=float(np.linalg.norm(plate_point(upper)-base)),
                         axis=n.tolist(),base=base.tolist(),pad_radius_mm=radius,
                         arm_direction=direction.tolist(),arm_base=rear.tolist(),locators=[],pin=None,
-                        support_height_mm=height,span_mm=float((clamp-support)@n))
+                        support_height_mm=height,span_mm=float((upper-support)@n))
                 stations.append(selected)
-                hardware.extend(foot+head+support_body+clamp_body);feet.extend([base,rear])
+                hardware.extend(foot+probe+support_body+clamp_body);feet.extend([base,rear])
                 break
             if selected:break
             why['no_clear_arm']+=1

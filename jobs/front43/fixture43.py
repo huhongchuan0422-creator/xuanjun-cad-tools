@@ -166,7 +166,7 @@ def build(cq, tag, study, report, out):
             add(k+'_REST'+str(j),'support',rest['base'],rest['point'],rest['radius_mm'],-z)
         if st.get('arm_direction') is not None:
             a=unit(st['arm_direction'])
-            add(k+'_CLAMP','clamp',o+52*a,st['clamp'],st['pad_radius_mm'],z)
+            add(k+'_CLAMP','clamp',st['arm_base'],st['clamp'],st['pad_radius_mm'],z)
         else:
             rows.append(dict(owner=int(st['owner']),prefix=k+'_CLAMP',role='clamp',
                              installed=False,reason='no arm direction'))
