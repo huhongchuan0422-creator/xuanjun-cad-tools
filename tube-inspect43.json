@@ -1,0 +1,592 @@
+{
+  "tag": "tube",
+  "release": false,
+  "fixture_count": 32,
+  "clashes": [],
+  "contact_pairs": [
+    [
+      "F3_SUPPORT_SHIM_X",
+      "F3_SUPPORT_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_SHIM_X",
+      "F3_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_SHIM_Y",
+      "F3_SUPPORT_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_SHIM_Y",
+      "F3_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_PIN1",
+      "F3_SUPPORT_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_PIN1",
+      "F3_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_PIN2",
+      "F3_SUPPORT_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_PIN2",
+      "F3_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_M8_1",
+      "F3_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_M8_2",
+      "F3_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_SHIM_Z",
+      "F3_SUPPORT_STAND",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_SHIM_Z",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SUPPORT_STAND",
+      "F3_SUPPORT_PAD",
+      0.0
+    ],
+    [
+      "F3_CLAMP_SHIM_X",
+      "F3_CLAMP_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_CLAMP_SHIM_X",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_SHIM_Y",
+      "F3_CLAMP_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_CLAMP_SHIM_Y",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_PIN1",
+      "F3_CLAMP_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_CLAMP_PIN1",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_CLAMP_PIN2",
+      "F3_CLAMP_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_CLAMP_PIN2",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_CLAMP_M8_1",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_CLAMP_M8_2",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_CLAMP_SHIM_Z",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_SHIM_Z",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_PIN1",
+      "F3_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_PIN1",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_PIN2",
+      "F3_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_PIN2",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_M8_1",
+      "F3_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_M8_1",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_M8_2",
+      "F3_CLAMP_BARREL",
+      0.0
+    ],
+    [
+      "F3_CLAMP_FLANGE_M8_2",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_CLAMP_BARREL",
+      "F3_CLAMP_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_SHIM_X",
+      "F3_SIDE0_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SIDE0_SHIM_X",
+      "F3_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_SHIM_Y",
+      "F3_SIDE0_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SIDE0_SHIM_Y",
+      "F3_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_PIN1",
+      "F3_SIDE0_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SIDE0_PIN1",
+      "F3_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_PIN1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SIDE0_PIN2",
+      "F3_SIDE0_SHIM_Z",
+      0.0
+    ],
+    [
+      "F3_SIDE0_PIN2",
+      "F3_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_PIN2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SIDE0_M8_1",
+      "F3_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_M8_1",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SIDE0_M8_2",
+      "F3_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_M8_2",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SIDE0_SHIM_Z",
+      "F3_SIDE0_STAND",
+      0.0
+    ],
+    [
+      "F3_SIDE0_SHIM_Z",
+      "__BASE__",
+      0.0
+    ],
+    [
+      "F3_SIDE0_STAND",
+      "F3_SIDE0_PAD",
+      0.0
+    ]
+  ],
+  "detached": [
+    "F3_CLAMP_PAD"
+  ],
+  "errors": [],
+  "product_contacts": [
+    {
+      "key": "F3_SUPPORT_PAD",
+      "owner": 3,
+      "stock": true,
+      "gap_mm": 0.00033972806938232543,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F3_CLAMP_PAD",
+      "owner": 3,
+      "stock": true,
+      "gap_mm": 4.588008686856181e-06,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    },
+    {
+      "key": "F3_SIDE0_PAD",
+      "owner": 3,
+      "stock": true,
+      "gap_mm": 0.00038629633363213825,
+      "surface_intersection": false,
+      "expected_pad_name": true
+    }
+  ],
+  "stations": [
+    {
+      "owner": 3,
+      "contacts": [
+        {
+          "key": "F3_SUPPORT_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 0.00033972806938232543,
+          "intersecting": false,
+          "retreat_gap_mm": 0.002339501837542555,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F3_CLAMP_PAD",
+          "installed": true,
+          "anchored": false,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 4.588008686856181e-06,
+          "intersecting": false,
+          "retreat_gap_mm": 0.002002914552426445,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        },
+        {
+          "key": "F3_SIDE0_PAD",
+          "installed": true,
+          "anchored": true,
+          "spot_gap_mm": 0.0,
+          "owner_gap_mm": 0.00038629633363213825,
+          "intersecting": false,
+          "retreat_gap_mm": 0.0023658733828315344,
+          "approach_hit": true,
+          "nominal_touch_witness": true
+        }
+      ],
+      "location_verified": false,
+      "withdrawal": {
+        "stroke_mm": 20.0,
+        "product_hits": [],
+        "fixture_hits": [],
+        "exact_overlaps": []
+      },
+      "nearby_anchored_pads": 2,
+      "normal_constraint_rank": 2,
+      "unrestrained_modes_lower_bound_for_point_normals": 4
+    }
+  ],
+  "poses": [
+    {
+      "id": "T05",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T03",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T04",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 61,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 61,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T02",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 22,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T01",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 24,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    },
+    {
+      "id": "T06",
+      "legs": [
+        {
+          "leg": "advance",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "weld",
+          "steps": 24,
+          "contacts": {}
+        },
+        {
+          "leg": "withdraw",
+          "steps": 60,
+          "contacts": {}
+        },
+        {
+          "leg": "centre_approach",
+          "steps": 60,
+          "contacts": {}
+        }
+      ],
+      "hardware_hits": [],
+      "product_hits": []
+    }
+  ],
+  "gun_hits": [],
+  "product_path_hits": [],
+  "limits": [
+    "Closed hardware and individual 20 mm nominal clamp withdrawal. No product loading test.",
+    "FCL triangle boundaries cannot certify containment or manufacturing tolerance.",
+    "The full torch includes the wire. Product contacts need process review.",
+    "Sweep covers straight nominal translations, not robot links, fittings or curved travel.",
+    "Gap checks and frictionless point-normal ranks do not establish stable holding.",
+    "A contact chain to the base is not proof of mechanical retention."
+  ],
+  "fixture_pairs": 528,
+  "stock_candidates": [
+    3,
+    13,
+    14
+  ],
+  "other_JT_owners": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "missing_owners": [
+    13,
+    14
+  ],
+  "unresolved_stations": [
+    3
+  ]
+}
