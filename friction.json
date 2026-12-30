@@ -1,0 +1,199 @@
+{
+  "source": "2ec5cb6c0022b854bdbd19680172f31127080b41",
+  "release": false,
+  "rows": [
+    {
+      "tag": "part",
+      "owner": 35,
+      "axial": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "normal_input_only": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      }
+    },
+    {
+      "tag": "part",
+      "owner": 13,
+      "axial": {
+        "lower": 0.25997257264141865,
+        "upper": 0.26129150390625,
+        "tip": 0.154290681618792,
+        "passive_upper": 0.26129150390625
+      },
+      "normal_input_only": {
+        "lower": 0.30364553519496534,
+        "upper": 0.30517578125,
+        "tip": 1.4901161193847656e-08,
+        "passive_upper": 0.30517578125
+      }
+    },
+    {
+      "tag": "part",
+      "owner": 57,
+      "axial": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      },
+      "normal_input_only": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "tip": 0.0,
+        "passive_upper": 0.0
+      }
+    },
+    {
+      "tag": "tube",
+      "owner": 3,
+      "axial": {
+        "lower": 0.04093359236052131,
+        "upper": 0.04093359236052131,
+        "tip": 0.04093359236052131,
+        "passive_upper": 0.02691650390625
+      },
+      "normal_input_only": {
+        "lower": 0.05369526967640516,
+        "upper": 0.05401611328125,
+        "tip": 0.0,
+        "passive_upper": 0.05401611328125
+      }
+    },
+    {
+      "tag": "seat",
+      "owner": 194,
+      "axial": {
+        "lower": 0.20712768053907418,
+        "upper": 0.20819091796875,
+        "tip": 0.1535495584099113,
+        "passive_upper": 0.20819091796875
+      },
+      "normal_input_only": {
+        "lower": 0.3006084724304628,
+        "upper": 0.3021240234375,
+        "tip": 0.0,
+        "passive_upper": 0.3021240234375
+      }
+    },
+    {
+      "tag": "seat",
+      "owner": 27,
+      "axial": {
+        "lower": 0.11644507671951553,
+        "upper": 0.11644507671951553,
+        "tip": 0.11644507671951553,
+        "passive_upper": 0.06927490234375
+      },
+      "normal_input_only": {
+        "lower": 0.27345713131580995,
+        "upper": 0.27484130859375,
+        "tip": 1.4901161193847656e-08,
+        "passive_upper": 0.27484130859375
+      }
+    },
+    {
+      "tag": "seat",
+      "owner": 0,
+      "axial": {
+        "lower": 0.6175563425339493,
+        "upper": 0.62060546875,
+        "tip": 0.06450887105564251,
+        "passive_upper": 0.62060546875
+      },
+      "normal_input_only": {
+        "lower": 0.2680511595949954,
+        "upper": 0.2694091796875,
+        "tip": 0.0,
+        "passive_upper": 0.2694091796875
+      }
+    },
+    {
+      "tag": "seat",
+      "owner": 127,
+      "axial": {
+        "lower": 0.1513672081828073,
+        "upper": 0.15216064453125,
+        "tip": 0.08748974442459817,
+        "passive_upper": 0.15216064453125
+      },
+      "normal_input_only": {
+        "lower": 0.08582739372484217,
+        "upper": 0.0863037109375,
+        "tip": 0.0,
+        "passive_upper": 0.0863037109375
+      }
+    },
+    {
+      "tag": "seat",
+      "owner": 118,
+      "axial": {
+        "lower": 1.8125797991104144,
+        "upper": 1.8214111328125,
+        "tip": 0.397272065348049,
+        "passive_upper": 1.8214111328125
+      },
+      "normal_input_only": {
+        "lower": 1.9274415128639009,
+        "upper": 1.93682861328125,
+        "tip": 0.0,
+        "passive_upper": 1.93682861328125
+      }
+    },
+    {
+      "tag": "seat",
+      "owner": 121,
+      "axial": {
+        "lower": 0.6109355457073338,
+        "upper": 0.61395263671875,
+        "tip": 0.3456239411398449,
+        "passive_upper": 0.61395263671875
+      },
+      "normal_input_only": {
+        "lower": 0.6093562730697925,
+        "upper": 0.61236572265625,
+        "tip": 0.0,
+        "passive_upper": 0.61236572265625
+      }
+    },
+    {
+      "tag": "staged",
+      "owner": 158,
+      "axial": {
+        "lower": 0.2868202074796212,
+        "upper": 0.28826904296875,
+        "tip": 0.2347049983153151,
+        "passive_upper": 0.28826904296875
+      },
+      "normal_input_only": {
+        "lower": 0.4101249557184249,
+        "upper": 0.41217041015625,
+        "tip": 2.1073424255447017e-08,
+        "passive_upper": 0.41217041015625
+      }
+    },
+    {
+      "tag": "staged",
+      "owner": 127,
+      "axial": {
+        "lower": 0.08748973763671207,
+        "upper": 0.08748973763671207,
+        "tip": 0.08748973763671207,
+        "passive_upper": 0.00897216796875
+      },
+      "normal_input_only": {
+        "lower": 0.0005466712976104597,
+        "upper": 0.0006103515625,
+        "tip": 1.4901161193847656e-08,
+        "passive_upper": 0.0006103515625
+      }
+    }
+  ],
+  "limits": "Unit force only. No external forces, heat, dynamics, force caps, preload reserve or measured friction. Normal input is hypothetical."
+}
