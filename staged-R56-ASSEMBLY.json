@@ -1,0 +1,46 @@
+{
+  "sha256": "81b665c81392f4770d419262616d64f39a16a2f390279aa63ff20844e28e501c",
+  "bytes": 15229567,
+  "reference_facets": {
+    "PRODUCT_JT_REFERENCE": {
+      "source": 10456,
+      "zero_area": 0,
+      "exported": 10456,
+      "shells": 10456,
+      "area": 152296.06885708042
+    },
+    "TORCH_JT_REFERENCE_S05": {
+      "source": 3262,
+      "zero_area": 0,
+      "exported": 3262,
+      "shells": 3262,
+      "area": 88295.29975209213
+    }
+  },
+  "representative_zone": "S05",
+  "tip": [
+    1288.1517864449463,
+    199.210045,
+    184.3997653585968
+  ],
+  "matrix": [
+    [
+      -0.872973,
+      0.426115,
+      0.237369
+    ],
+    [
+      -0.126092,
+      0.272956,
+      -0.953727
+    ],
+    [
+      -0.471189,
+      -0.862509,
+      -0.184553
+    ]
+  ],
+  "source": "JT mesh including markings, all nonzero facets, no decimation",
+  "native_product_solids": false,
+  "production": false
+}
