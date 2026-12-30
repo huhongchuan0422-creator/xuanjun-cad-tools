@@ -1,0 +1,204 @@
+{
+  "fixture_count": 208,
+  "limitations": "Reference poses only. Consult separate path sample results.",
+  "reference_poses": [
+    {
+      "gap_mm": 10.17295853344389,
+      "nearby_mm": {},
+      "nearest": "SF_A3P_ARM",
+      "surface_hits": [],
+      "zone": "S01"
+    },
+    {
+      "gap_mm": 120.48418891902678,
+      "nearby_mm": {},
+      "nearest": "SF_G2_W_LOCK",
+      "surface_hits": [],
+      "zone": "S02"
+    },
+    {
+      "gap_mm": 27.494715972480304,
+      "nearby_mm": {},
+      "nearest": "SF_A3P_ARM",
+      "surface_hits": [],
+      "zone": "S03"
+    },
+    {
+      "gap_mm": 7.583620278534654,
+      "nearby_mm": {},
+      "nearest": "SF_A3P_BRIDGE",
+      "surface_hits": [],
+      "zone": "S04"
+    },
+    {
+      "gap_mm": 11.530792276515761,
+      "nearby_mm": {},
+      "nearest": "SF_G2_CARRIER",
+      "surface_hits": [],
+      "zone": "S05"
+    },
+    {
+      "gap_mm": 12.753530438204402,
+      "nearby_mm": {},
+      "nearest": "SF_TABLE",
+      "surface_hits": [],
+      "zone": "S06"
+    },
+    {
+      "gap_mm": 128.7872150710839,
+      "nearby_mm": {},
+      "nearest": "SF_G2_W_LOCK",
+      "surface_hits": [],
+      "zone": "S07"
+    },
+    {
+      "gap_mm": 16.66231236128764,
+      "nearby_mm": {},
+      "nearest": "SF_A2P_LOCK",
+      "surface_hits": [],
+      "zone": "S08"
+    },
+    {
+      "gap_mm": 5.138467800143201,
+      "nearby_mm": {},
+      "nearest": "SF_A3_COLUMN",
+      "surface_hits": [],
+      "zone": "S09"
+    },
+    {
+      "gap_mm": 49.303762979378675,
+      "nearby_mm": {},
+      "nearest": "SF_G2_CARRIER",
+      "surface_hits": [],
+      "zone": "S10"
+    },
+    {
+      "gap_mm": 29.943083608378526,
+      "nearby_mm": {},
+      "nearest": "SF_A1P_ARM",
+      "surface_hits": [],
+      "zone": "S11"
+    },
+    {
+      "gap_mm": 13.192560652846103,
+      "nearby_mm": {},
+      "nearest": "SF_A3_JAW",
+      "surface_hits": [],
+      "zone": "S12"
+    },
+    {
+      "gap_mm": 3.3051535183385923,
+      "nearby_mm": {},
+      "nearest": "SF_A3_GUIDE",
+      "surface_hits": [],
+      "zone": "S13"
+    },
+    {
+      "gap_mm": 12.338724440015941,
+      "nearby_mm": {},
+      "nearest": "SF_A1P_ARM",
+      "surface_hits": [],
+      "zone": "S14"
+    },
+    {
+      "gap_mm": 9.594022327856816,
+      "nearby_mm": {},
+      "nearest": "SF_A3_SIDE",
+      "surface_hits": [],
+      "zone": "S15"
+    },
+    {
+      "gap_mm": 34.99751527086972,
+      "nearby_mm": {},
+      "nearest": "SF_A3_GUIDE",
+      "surface_hits": [],
+      "zone": "S16"
+    },
+    {
+      "gap_mm": 75.42201844745642,
+      "nearby_mm": {},
+      "nearest": "SF_GB_SHOULDER",
+      "surface_hits": [],
+      "zone": "S17"
+    },
+    {
+      "gap_mm": 25.68934575093204,
+      "nearby_mm": {},
+      "nearest": "SF_A3_SIDE",
+      "surface_hits": [],
+      "zone": "S18"
+    },
+    {
+      "gap_mm": 31.23921823485341,
+      "nearby_mm": {},
+      "nearest": "SF_A3_COLUMN",
+      "surface_hits": [],
+      "zone": "S19"
+    },
+    {
+      "gap_mm": 9.919973765672193,
+      "nearby_mm": {},
+      "nearest": "SF_A3_COLUMN",
+      "surface_hits": [],
+      "zone": "S20"
+    },
+    {
+      "gap_mm": 142.6833134693503,
+      "nearby_mm": {},
+      "nearest": "SF_C1_COLUMN",
+      "surface_hits": [],
+      "zone": "S21"
+    },
+    {
+      "gap_mm": 121.77411771184401,
+      "nearby_mm": {},
+      "nearest": "SF_A3_SIDE",
+      "surface_hits": [],
+      "zone": "S22"
+    },
+    {
+      "gap_mm": 96.04820025643507,
+      "nearby_mm": {},
+      "nearest": "SF_C1_PLUNGER",
+      "surface_hits": [],
+      "zone": "S23"
+    },
+    {
+      "gap_mm": 112.54954581983449,
+      "nearby_mm": {},
+      "nearest": "SF_A2P_ADJUSTER",
+      "surface_hits": [],
+      "zone": "S24"
+    },
+    {
+      "gap_mm": 57.803008784107234,
+      "nearby_mm": {},
+      "nearest": "SF_C1_COLUMN",
+      "surface_hits": [],
+      "zone": "S25"
+    },
+    {
+      "gap_mm": 62.23900635484856,
+      "nearby_mm": {},
+      "nearest": "SF_C1_COLUMN",
+      "surface_hits": [],
+      "zone": "S26"
+    },
+    {
+      "gap_mm": 71.7502297197079,
+      "nearby_mm": {},
+      "nearest": "SF_A1_CRADLE",
+      "surface_hits": [],
+      "zone": "S27"
+    },
+    {
+      "gap_mm": 37.88719780069941,
+      "nearby_mm": {},
+      "nearest": "SF_TABLE",
+      "surface_hits": [],
+      "zone": "S28"
+    }
+  ],
+  "release": false,
+  "tag": "seat"
+}
