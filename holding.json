@@ -1,0 +1,688 @@
+{
+  "release": false,
+  "stations_y_mm": [
+    252.0,
+    515.0
+  ],
+  "heads": [
+    "Tube_R1_",
+    "Tube_R2_",
+    "Tube_R3_",
+    "Tube_R4_"
+  ],
+  "missing": [],
+  "lock_sensitivity": [
+    {
+      "lost_count": 0,
+      "combinations": 1,
+      "nonpositive_cases": 0,
+      "worst_N": 156.07135867069786,
+      "top_only_zero_contact_boundary_N": [
+        0.0,
+        0.0
+      ],
+      "diagonal_only_zero_contact_boundary_N": [
+        0.0,
+        0.0
+      ],
+      "common_lock_fraction_boundary": 0.0,
+      "margin_at_079_N": 206.26278118977325,
+      "margin_at_full_N": 220.16561930038984
+    },
+    {
+      "lost_count": 1,
+      "combinations": 4,
+      "nonpositive_cases": 0,
+      "worst_N": 50.232568622138615,
+      "top_only_zero_contact_boundary_N": [
+        0.0,
+        0.0
+      ],
+      "diagonal_only_zero_contact_boundary_N": [
+        0.0,
+        0.0
+      ],
+      "common_lock_fraction_boundary": 0.0,
+      "margin_at_079_N": 147.2592151079374,
+      "margin_at_full_N": 161.16205321855398
+    },
+    {
+      "lost_count": 2,
+      "combinations": 6,
+      "nonpositive_cases": 168,
+      "worst_N": -109.90236494212684,
+      "top_only_zero_contact_boundary_N": [
+        144.82302810086983,
+        147.0780721879957
+      ],
+      "diagonal_only_zero_contact_boundary_N": [
+        107.64087817024432,
+        109.31695778985963
+      ],
+      "common_lock_fraction_boundary": 0.32786302780032983,
+      "margin_at_079_N": 102.43912760702408,
+      "margin_at_full_N": 116.34196571764066
+    },
+    {
+      "lost_count": 3,
+      "combinations": 4,
+      "nonpositive_cases": 384,
+      "worst_N": -216.32111102585637,
+      "top_only_zero_contact_boundary_N": [
+        287.23916032219523,
+        289.49415237790635
+      ],
+      "diagonal_only_zero_contact_boundary_N": [
+        213.49281165720208,
+        215.16885260405073
+      ],
+      "common_lock_fraction_boundary": 0.6279677890558446,
+      "margin_at_079_N": 57.457484652068985,
+      "margin_at_full_N": 86.55647541239097
+    },
+    {
+      "lost_count": 4,
+      "combinations": 1,
+      "nonpositive_cases": 144,
+      "worst_N": -272.06418906235575,
+      "top_only_zero_contact_boundary_N": [
+        361.83796862078935,
+        364.0929515916503
+      ],
+      "diagonal_only_zero_contact_boundary_N": [
+        268.93897475028103,
+        270.6150089447418
+      ],
+      "common_lock_fraction_boundary": 0.785165310558579,
+      "margin_at_079_N": 1.714406615569601,
+      "margin_at_full_N": 59.10996997567062
+    }
+  ],
+  "cases": 144,
+  "coil": "D4 wire, mean D18, assumed eight active turns, 56 mm free, 49.6 installed, preload captured with 0.8 mm stroke. Envelope only.",
+  "assumed_G_MPa": 79300.0,
+  "assumed_k_N_mm": 54.38957475994513,
+  "contact_bounds_mm": [
+    [
+      0.0152435302734375,
+      0.015244293212890624
+    ],
+    [
+      0.015235137939453126,
+      0.01523590087890625
+    ],
+    [
+      0.01523284912109375,
+      0.015233612060546874
+    ],
+    [
+      0.015242767333984376,
+      0.0152435302734375
+    ]
+  ],
+  "remaining_travel_after_012_mm": [
+    0.6647557067871094,
+    0.6647640991210938,
+    0.6647663879394532,
+    0.6647564697265625
+  ],
+  "response_matrix": [
+    [
+      0.21919533777051498,
+      0.1665041508064489,
+      0.1106514926245388,
+      0.057960305660472715
+    ],
+    [
+      0.7831495387143744,
+      0.5948924380618806,
+      0.39533991137023705,
+      0.20708281071774326
+    ],
+    [
+      0.057960305660472715,
+      0.11065149262453883,
+      0.1665041508064489,
+      0.21919533777051498
+    ],
+    [
+      0.20708281071774326,
+      0.3953399113702371,
+      0.5948924380618806,
+      0.7831495387143744
+    ]
+  ],
+  "face_order": [
+    "near_minus",
+    "near_plus",
+    "far_minus",
+    "far_plus"
+  ],
+  "nominal_N": [
+    347.26416858626,
+    347.2646250417367,
+    347.2647495295939,
+    347.26421008221246
+  ],
+  "lower_N": [
+    269.18254510500134,
+    269.1829057048279,
+    269.1830040502351,
+    269.18257788680376
+  ],
+  "upper_N": [
+    495.30731362760133,
+    495.30795266526866,
+    495.3081269482688,
+    495.3073717219347
+  ],
+  "faults": [
+    {
+      "lost": [],
+      "nonpositive": 0,
+      "worst": {
+        "force_N": 156.07135867069786,
+        "case": 3,
+        "top_side_a_b_d_e": [
+          100,
+          50,
+          0.8,
+          0.8,
+          1.2,
+          0.8
+        ],
+        "face": "far_minus"
+      },
+      "peak": {
+        "force_N": 1571.6546360670902,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R1_"
+      ],
+      "nonpositive": 0,
+      "worst": {
+        "force_N": 51.917565370759746,
+        "case": 35,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          1.2,
+          0.8
+        ],
+        "face": "near_plus"
+      },
+      "peak": {
+        "force_N": 1469.0850053920317,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R2_"
+      ],
+      "nonpositive": 0,
+      "worst": {
+        "force_N": 102.59287634037645,
+        "case": 35,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          1.2,
+          0.8
+        ],
+        "face": "near_plus"
+      },
+      "peak": {
+        "force_N": 1375.8396339594292,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R3_"
+      ],
+      "nonpositive": 0,
+      "worst": {
+        "force_N": 100.9078467598697,
+        "case": 34,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "far_plus"
+      },
+      "peak": {
+        "force_N": 1371.8291100683475,
+        "case": 138,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          1.2,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "near_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R4_"
+      ],
+      "nonpositive": 0,
+      "worst": {
+        "force_N": 50.232568622138615,
+        "case": 34,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "far_plus"
+      },
+      "peak": {
+        "force_N": 1465.074538371638,
+        "case": 138,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          1.2,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "near_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R1_",
+        "Tube_R2_"
+      ],
+      "nonpositive": 36,
+      "worst": {
+        "force_N": -108.21730968856662,
+        "case": 35,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          1.2,
+          0.8
+        ],
+        "face": "near_plus"
+      },
+      "peak": {
+        "force_N": 1273.270003284371,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R1_",
+        "Tube_R3_"
+      ],
+      "nonpositive": 24,
+      "worst": {
+        "force_N": -54.50121959283439,
+        "case": 35,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          1.2,
+          0.8
+        ],
+        "face": "near_plus"
+      },
+      "peak": {
+        "force_N": 1174.4299461599126,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R1_",
+        "Tube_R4_"
+      ],
+      "nonpositive": 24,
+      "worst": {
+        "force_N": -5.51050941436074,
+        "case": 34,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "far_plus"
+      },
+      "peak": {
+        "force_N": 1081.1852657061695,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R2_",
+        "Tube_R3_"
+      ],
+      "nonpositive": 24,
+      "worst": {
+        "force_N": -5.51089932385986,
+        "case": 34,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "far_plus"
+      },
+      "peak": {
+        "force_N": 1081.18457472731,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R2_",
+        "Tube_R4_"
+      ],
+      "nonpositive": 24,
+      "worst": {
+        "force_N": -56.186177461590916,
+        "case": 34,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "far_plus"
+      },
+      "peak": {
+        "force_N": 1170.4195828191578,
+        "case": 138,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          1.2,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "near_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R3_",
+        "Tube_R4_"
+      ],
+      "nonpositive": 36,
+      "worst": {
+        "force_N": -109.90236494212684,
+        "case": 34,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "far_plus"
+      },
+      "peak": {
+        "force_N": 1269.2594673629512,
+        "case": 138,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          1.2,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "near_plus"
+      }
+    },
+    {
+      "lost": [
+        "Tube_R1_",
+        "Tube_R2_",
+        "Tube_R3_",
+        "Tube_R4_"
+      ],
+      "nonpositive": 144,
+      "worst": {
+        "force_N": -272.06418906235575,
+        "case": 34,
+        "top_side_a_b_d_e": [
+          100,
+          200,
+          0.8,
+          0.8,
+          0.8,
+          1.2
+        ],
+        "face": "far_plus"
+      },
+      "peak": {
+        "force_N": 590.7152043663893,
+        "case": 135,
+        "top_side_a_b_d_e": [
+          500,
+          200,
+          0.8,
+          1.2,
+          1.2,
+          0.8
+        ],
+        "face": "far_plus"
+      }
+    }
+  ],
+  "minimum_equal_head_N_lift_boundary_with_one_failed": 227.22855110955334,
+  "minimum_equal_head_N_lift_boundary_all_present": 137.37391492934975,
+  "maximum_equal_head_N_given_allowable_face_force": {
+    "expression": "min((allowable_face_N - primary_peak_N) / slope) over four faces",
+    "primary_peak_N": [
+      562.02132205066,
+      586.704817621159,
+      529.637531800055,
+      590.7152043663893
+    ],
+    "slope": [
+      0.5543112868619754,
+      1.9804646988642354,
+      0.5543112868619755,
+      1.9804646988642354
+    ]
+  },
+  "preload_tradeoff": [
+    {
+      "requested_minimum_N": 0.0,
+      "feasible": true,
+      "backoff_mm": [
+        0.6647557067871094,
+        0.6647640991210938,
+        0.6647663879394532,
+        0.6647564697265625
+      ],
+      "stroke_remaining_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_N": [
+        240.6194787379972,
+        240.61947873799718,
+        240.61947873799718,
+        240.6194787379972
+      ],
+      "upper_N": [
+        444.6892213316446,
+        444.68922133164466,
+        444.6892213316446,
+        444.6892213316446
+      ],
+      "worst_N": 16.033160658005443,
+      "peak_N": 1471.4065091791363
+    },
+    {
+      "requested_minimum_N": 25.116284311069307,
+      "feasible": true,
+      "backoff_mm": [
+        0.5474305396069971,
+        0.5207368325857372,
+        0.4459736287785046,
+        0.6647564697265625
+      ],
+      "stroke_remaining_mm": [
+        0.11732516718011232,
+        0.14402726653535658,
+        0.2187927591609486,
+        0.0
+      ],
+      "lower_N": [
+        245.66067883973417,
+        246.80800834474647,
+        250.02051439173925,
+        240.6194787379972
+      ],
+      "upper_N": [
+        453.6229936638367,
+        455.6562358246181,
+        461.3492845154913,
+        444.6892213316446
+      ],
+      "worst_N": 25.116284311069307,
+      "peak_N": 1487.5031840073507
+    },
+    {
+      "requested_minimum_N": 50.232568622138615,
+      "feasible": true,
+      "backoff_mm": [
+        -0.0,
+        0.0,
+        0.0,
+        0.1893704719701709
+      ],
+      "stroke_remaining_mm": [
+        0.6647557067871094,
+        0.6647640991210938,
+        0.6647663879394532,
+        0.4753859977563917
+      ],
+      "lower_N": [
+        269.18254510500134,
+        269.1829057048279,
+        269.1830040502351,
+        261.04575212719107
+      ],
+      "upper_N": [
+        495.30731362760133,
+        495.30795266526866,
+        495.3081269482688,
+        480.8876805023679
+      ],
+      "worst_N": 50.232568622138615,
+      "peak_N": 1564.6581108896044
+    }
+  ],
+  "limits": [
+    "Hypothetical loads from R31, not measured production data. All 144 combinations kept.",
+    "Dry loss: zero top and diagonal holding, external clock and jack loads retained. Peak includes full primary holding.",
+    "Independent 0.79 to 1.4 force multipliers and +/-0.12 mm displacement are stress screens only.",
+    "Offsets are theoretical force tradeoffs, not settings. Pad contact before lip stop and rigid load paths assumed.",
+    "No verified crush, yield, thread, spring, friction, thermal, dynamic or common-cause capacity. No certification."
+  ]
+}
