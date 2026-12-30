@@ -251,6 +251,9 @@ for tag in ('seat',):
         touched=sorted(touched)
         print('ZONE',zone['id'],len(hits),sum(h>0 for h in hits),touched,flush=True)
         product['zones'].append(dict(id=zone['id'],full_check=full_check,before=before,blockers=blocker,work_angle=work_angle,reference_mesh=int(ids[pick]),swept=swept,search_count=attempts,projection_gap=lift_gap,tip=arr(tip),axis=arr(target),matrix=arr(mat),non_wire_samples=body_hits,far_contact=max(depths,default=0),hit_ids=collision_ids,hits=hits,travel_samples=len(travel),path_span=arr([lo,hi]),tangent=arr(tangent),fixture=touched,roll=roll,assumed_angle=angle,tilt=tilt,angle_to_proxy_normal=float(np.degrees(np.arccos(abs(target@n))))))
+    import collision23, assembly23
+    collision23.gun('staged',fixtures,product['zones'],gv-start,gt,out,mesh)
+    assembly23.embed(out,'staged',pv,pt,gv-start,gt,product['zones'])
     diagnostics[tag]=dict(fixture_solids=len(fixtures),S13=approach,poses=product['zones'],pending_rings=len(product['rings']))
     (out/'stage-evaluation.json').write_text(json.dumps(diagnostics))
 (out/'stage-evaluation.json').write_text(json.dumps(diagnostics))

@@ -96,6 +96,12 @@ def make_fixture(module,tag,pv,pt,out,mesh):
     import fabrication
     sections=solids
     solids=fabrication.finish(tag,sections,out)
+    import clamp23,collision23
+    original=dict(solids)
+    clamp23.upgrade(cq,tag,solids,out)
+    changed={k for k,v in solids.items() if original.get(k) is not v}
+    assert changed,tag
+    collision23.audit(tag,solids,changed,pv,pt,out,mesh)
     for key,body in solids.items():assembly.add(body,name=key)
     def overlaps(a,b):
         return all(getattr(a,t+'max')>getattr(b,t+'min')+.0001 and getattr(b,t+'max')>getattr(a,t+'min')+.0001 for t in 'xyz')

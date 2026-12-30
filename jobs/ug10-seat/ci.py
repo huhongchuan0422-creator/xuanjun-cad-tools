@@ -109,8 +109,21 @@ sp.run([sys.executable,'-m','pip','install','-q','shapely==2.1.2'],check=True)
 fetch(base+'1f9fc3cd72cc8b3954ac9ca27fd05d3c2a3a9dec/joint.json',tmp/'r07-joint.json','1ea01ab39494f9da4f4293449344b65ce266d209a4aa8e751e4168758d1fcb9e')
 sp.run([sys.executable,root/'datum.py',tmp,out.resolve()],check=True)
 fetch(base+'6c89988a5a55698a185edfa8d0b6d85bae7cbf64/final.json',tmp/'s13-path.json','a5f1b8c055e3907fb876aa4d9596e954e8c7b0af05626ce47db83dd9a2e45a18')
+sp.run([sys.executable,'-m','pip','install','-q','fast-simplification==0.1.12'],check=True)
 sp.run([sys.executable,root/'assembly.py',tmp,out.resolve()],check=True)
 sp.run([sys.executable,root/'stage.py',tmp,out.resolve()],check=True)
+summary={}
+for tag in ('part','seat','staged','tube'):
+    def load23(key):return json.loads((out/(tag+'-'+key+'.json')).read_text())
+    stp=out/(tag+'-R23-ASSEMBLY.stp')
+    ins=load23('inspection')
+    poses=load23('r23-gun')['reference_poses']
+    summary[tag]=dict(bytes=stp.stat().st_size,sha256=sha(stp),fixture_solids=ins['count'],
+        clashes=ins['internal'],detached=ins['detached'],poses=len(poses),
+        gun_hits=[p['zone'] for p in poses if p['surface_hits']],
+        minimum_mm=min(p['gap_mm'] for p in poses),release=False,
+        pending=['physical adjustment and mounting','dynamic actuation and hoses','loss of pressure','NX import','trial weld'])
+    (out/'R23.json').write_text(json.dumps(summary,indent=2))
 sp.run([sys.executable,root/'report.py',out.resolve()],check=True)
 sp.run([sys.executable,root/'thermal.py',tmp,out.resolve()],check=True)
 sp.run(['sudo','apt-get','install','-y','libglu1-mesa'],check=True)
